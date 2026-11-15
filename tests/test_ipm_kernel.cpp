@@ -3652,6 +3652,98 @@ void product_budget_equations(const ProductBudgetData& data, const std::vector<S
         3e-14L * std::max(1.0L, std::abs(expected[i])), "Double及LD模板都须符合原G/S/Z/tau/kappa的独立完整五块");
 }
 
+void check_cached_homogeneous_scaling() {
+  using namespace solver::detail;
+  constexpr std::size_t columns = 2;
+  constexpr std::size_t rows = 5500;
+  std::vector<bool> inequality(rows);
+  for (std::size_t row = 0; row < rows; ++row) inequality[row] = row % 5 != 4;
+  std::vector<double> slack(rows), dual(rows);
+  IpmHomogeneousScaling cached;
+  cached.layout = make_ipm_full_newton_layout(columns, inequality);
+  const auto count = cached.layout.inequality_rows.size();
+  require(count > 4096, "混合缓存夹具应跨过一个内部预算检查边界");
+  cached.weights.resize(count);
+  cached.lambda.resize(count);
+  const auto* const weight_buffer = cached.weights.data();
+  const auto* const lambda_buffer = cached.lambda.data();
+  const auto* const row_buffer = cached.layout.inequality_rows.data();
+
+  const auto load = [&](IpmHomogeneousScaling& scaling) {
+    for (std::size_t i = 0; i < count; ++i) {
+      const auto row = scaling.layout.inequality_rows[i];
+      scaling.weights[i] = static_cast<long double>(slack[row]) / dual[row];
+      scaling.lambda[i] = static_cast<long double>(slack[row]) * dual[row];
+    }
+  };
+  const auto same = [](const IpmHomogeneousScaling& left, const IpmHomogeneousScaling& right) {
+    return left.layout.columns == right.layout.columns && left.layout.rows == right.layout.rows &&
+        left.layout.inequality_rows == right.layout.inequality_rows &&
+        left.weights == right.weights && left.lambda == right.lambda &&
+        left.d == right.d && left.lambda_tau == right.lambda_tau;
+  };
+
+  int original_checks = 0;
+  for (int point = 0; point < 2; ++point) {
+    for (std::size_t row = 0; row < rows; ++row) {
+      slack[row] = inequality[row] ? static_cast<double>(point + 1) * (2 + row % 7) : 0.0;
+      dual[row] = inequality[row] ? static_cast<double>(point + 2) * (1 + row % 3) : -3.0;
+    }
+    if (point == 0) {
+      slack[0] = 1.0; dual[0] = 3.0;
+      slack[1] = 1 + 0x1p-26; dual[1] = 1 + 0x1p-27;
+    }
+    const double tau = 2.0 + point, kappa = 8.0 - point;
+    original_checks = 0;
+    const auto original = make_ipm_homogeneous_scaling(
+        columns, inequality, slack, dual, tau, kappa, [&] { ++original_checks; });
+    load(cached);
+    const double narrow_ratio = static_cast<double>(cached.weights[0]);
+    const double narrow_product = static_cast<double>(cached.lambda[1]);
+    int checks = 0;
+    solver::finish_cached_homogeneous_scaling(cached, tau, kappa,
+        static_cast<long double>(tau) * kappa, [&] { ++checks; });
+    require(same(cached, original) && checks == original_checks && checks >= 4,
+        "两个齐次点均应逐项复现原宽精度缩放和预算检查次数");
+    require(cached.weights.data() == weight_buffer && cached.lambda.data() == lambda_buffer &&
+        cached.layout.inequality_rows.data() == row_buffer, "齐次点更新应复用原工作区和行映射");
+    if constexpr (std::numeric_limits<long double>::digits > std::numeric_limits<double>::digits) {
+      if (point == 0) {
+        require(cached.weights[0] != std::sqrt(static_cast<long double>(narrow_ratio)) &&
+            cached.lambda[1] != std::sqrt(static_cast<long double>(narrow_product)),
+            "缩放不得使用窄化后的对角或互补乘积");
+      }
+    }
+  }
+
+  auto raw = cached;
+  load(raw);
+  for (int cutoff = 1; cutoff <= original_checks; ++cutoff) {
+    auto interrupted = raw;
+    int observed = 0;
+    bool expired = false;
+    try {
+      solver::finish_cached_homogeneous_scaling(interrupted, 3.0, 7.0, 21.0L, [&] {
+        if (++observed == cutoff) throw solver::BudgetExpired{};
+      });
+    } catch (const solver::BudgetExpired&) {
+      expired = true;
+    }
+    require(expired && observed == cutoff, "缓存缩放每个原预算检查点都应中断并传播原异常");
+  }
+  auto invalid = raw;
+  invalid.lambda[0] = 0.0L;
+  bool rejected = false;
+  try {
+    solver::finish_cached_homogeneous_scaling(invalid, 3.0, 7.0, 21.0L, {});
+  } catch (const solver::NumericalFailure&) {
+    rejected = true;
+  }
+  require(rejected, "缓存缩放必须拒绝不能构成有限正尺度的互补乘积");
+  ++transaction_cases;
+  details.push_back({"cached_homogeneous_scaling", "transaction"});
+}
+
 void check_product_budget_double_wide() {
   const ProductBudgetData data(2, 3, true);
   const auto check_type = [&]<class Scalar>() {
@@ -8065,6 +8157,7 @@ int main() {
     check_normal_inverse_budget_prefix(); check_normal_inverse_scope_and_fallback(); check_normal_inverse_extreme_recovery();
     check_normal_budget_short_columns(); check_normal_budget_long_boundaries(); check_normal_budget_shared_passes();
     check_normal_budget_all_cutoffs(); check_normal_budget_scope_snapshot(); check_normal_budget_fallback_rejection();
+    check_cached_homogeneous_scaling();
     check_product_budget_double_wide(); check_product_budget_work_boundaries(); check_product_budget_shared_columns();
     check_product_budget_all_cutoffs(); check_product_budget_scope_snapshot(); check_product_budget_kernel_boundaries();
     check_crossover_hsd_actual_handoff(); check_crossover_gate_gap_and_domain(); check_crossover_remaining_deadline();

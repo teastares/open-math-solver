@@ -1,3 +1,4 @@
+#include "solver/detail/ipm_coupled_state.hpp"
 #include "solver/detail/normal_cholesky.hpp"
 #include "solver/detail/normal_gram_pattern.hpp"
 
@@ -582,6 +583,66 @@ bool same_double_bits(const std::vector<double>& left, const std::vector<double>
   return true;
 }
 
+void check_coupled_mapped_recovery() {
+  constexpr auto kernel = NormalCholeskyKernel::cholmod_supernodal_aat;
+  const std::vector<Index> starts{0, 1, 2, 4, 6}, rows{0, 1, 1, 2, 1, 3}, map{5, 0, 6, 2};
+  const std::vector<std::int8_t> signs{1, 1, -1, -1};
+  const std::vector<double> values{4, 8, 2, -4, -1, -8}, scale{0.25, 3, 0.5, 4};
+  const std::vector<double> point{-2, 1, 0.5, -3};
+  const auto rhs = multiply(starts, rows, values, point);
+  std::vector<double> input(8, -999), clean_output(8, 43);
+  for (std::size_t i = 0; i < map.size(); ++i) input[static_cast<std::size_t>(map[i])] = rhs[i] / scale[i];
+  std::vector<long double> prefix(input.begin(), input.begin() + 3);
+  if constexpr (std::numeric_limits<long double>::digits > std::numeric_limits<double>::digits) {
+    prefix[0] += std::ldexp(1.0L, -51);
+  }
+  input[0] = 999; input[2] = 999;
+  const auto saved_input = input;
+  const auto saved_prefix = prefix;
+  const NormalSolveInput mapped_rhs{input, prefix, scale};
+  NormalCholesky reference(4, starts, rows, signs, {}, false, false, 0, kernel, map);
+  require(reference.factor(values), "旧回代应能分解耦合与孤立原始列夹具");
+  auto expected = clean_output;
+  require(reference.solve_into(mapped_rhs, expected), "旧映射回代须提供完整方向对照");
+
+  solver::detail::ipm_coupled_state::Log log;
+  log.enabled = true;
+  const solver::detail::ipm_coupled_state::Scope coupled(&log);
+  NormalCholesky factor(4, starts, rows, signs, {}, false, false, 0, kernel, map);
+  require(factor.factor(values), "耦合 AAT 应能分解含孤立原始列的夹具");
+  auto output = clean_output;
+  int callbacks = 0;
+  require(factor.solve_into(mapped_rhs, output, [&] { ++callbacks; }) && callbacks > 1,
+      "耦合映射应完成回代与全部预算检查");
+  // 两个原始对角为二的幂，旧除法与保留倒数乘法应逐位相同。
+  require(same_double_bits(output, expected), "耦合映射的完整方向须逐位匹配旧回代");
+  std::vector<double> recovered(map.size());
+  for (std::size_t i = 0; i < map.size(); ++i) recovered[i] = output[static_cast<std::size_t>(map[i])] / scale[i];
+  const auto product = multiply(starts, rows, values, recovered);
+  for (std::size_t i = 0; i < product.size(); ++i)
+    require(std::abs(product[i] - rhs[i]) <= 1e-11 * std::max(1.0, std::abs(rhs[i])),
+        "耦合缓存回代仍须满足完整 KKT 残差");
+
+  for (int stop = 1; stop <= callbacks; ++stop) {
+    output = clean_output;
+    int calls = 0;
+    bool interrupted = false;
+    try {
+      factor.solve_into(mapped_rhs, output,
+          [&] { if (++calls == stop) throw std::runtime_error("耦合映射预算前缀"); });
+    } catch (const std::runtime_error& error) {
+      interrupted = std::string(error.what()) == "耦合映射预算前缀";
+    }
+    require(interrupted && calls == stop && input == saved_input && prefix == saved_prefix,
+        "预算中断须原样传播并保留只读输入");
+    for (const auto gap : {1U, 3U, 4U, 7U})
+      require(output[gap] == clean_output[gap], "中断时也须保留未映射输出");
+    require(factor.solve_into(mapped_rhs, output) && same_double_bits(output, expected),
+        "中断后完整回代不得使用先前部分结果");
+  }
+  std::cout << "Normal 耦合映射、孤立原始列和预算前缀检查通过\n";
+}
+
 void exchange_copy_solution(NormalCholesky& copy, NormalCholesky& exchanged,
     const ExchangeLayout& layout, const std::vector<double>& values) {
   for (const auto& point : std::vector<std::vector<double>>{{1, 2, -3}, {-1, 3, 2}}) {
@@ -772,6 +833,7 @@ int main() {
     check_mapped_layouts();
     check_mapped_rounding();
     check_mapped_contract_and_budget();
+    check_coupled_mapped_recovery();
     check_factor_exchange_copy_paths(); check_factor_exchange_budget(); check_factor_exchange_failure_ownership();
     const std::vector<Index> starts{0, 1, 3}, rows{0, 0, 1};
     NormalCholesky reversed(2, starts, rows, std::vector<std::int8_t>{-1, 1});

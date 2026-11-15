@@ -997,6 +997,7 @@ bool NormalCholesky::Impl::solve_worker(const NormalSolveInput& input, std::span
     return true;
   };
   const auto retained = state.dual_coordinates.size();
+  const bool reuse_rounded_input = Mapped && state.inverse_primal_ready;
   std::vector<long double> reduced_rhs(retained);
   for (std::size_t row = 0; row < retained; ++row) {
     double value;
@@ -1012,6 +1013,8 @@ bool NormalCholesky::Impl::solve_worker(const NormalSolveInput& input, std::span
         static_cast<long double>(rounded) * state.inverse_primal_diagonal[col] :
         static_cast<long double>(rounded) / state.input_values[static_cast<std::size_t>(state.primal_diagonal[col])];
     if (!std::isfinite(value)) return false;
+    // 完整方向缓冲尚未提交，原始变量槽可复用已检查的缩放右端。
+    if (reuse_rounded_input) output[static_cast<std::size_t>(state.primal_external_coordinates[col])] = rounded;
     for (const auto& entry : state.columns[col]) {
       if (v105_batched_budget) v105_budget_tick();
       reduced_rhs[static_cast<std::size_t>(entry.row)] += state.input_values[static_cast<std::size_t>(entry.source)] * value;
@@ -1086,7 +1089,8 @@ bool NormalCholesky::Impl::solve_worker(const NormalSolveInput& input, std::span
     if (v105_batched_budget) v105_budget_tick();
     else check(budget_check);
     double rounded;
-    if (!read(state.primal_coordinates[col], state.primal_external_coordinates[col], rounded)) return false;
+    if (reuse_rounded_input) rounded = output[static_cast<std::size_t>(state.primal_external_coordinates[col])];
+    else if (!read(state.primal_coordinates[col], state.primal_external_coordinates[col], rounded)) return false;
     long double value = rounded;
     for (const auto& entry : state.columns[col]) {
       if (v105_batched_budget) v105_budget_tick();

@@ -432,6 +432,65 @@ Model coupled_objective_model() {
   return m;
 }
 
+void test_sparse_dual_pricing() {
+  const auto run_pricing = [&](const Model& model, std::uint64_t cap, bool row) {
+    return cold::run(model, policy(cap), warm::Clock::now() + std::chrono::seconds(10), true, row, true);
+  };
+  auto signed_column = scalar(-1, -inf, 0, 1, inf);
+  signed_column.values[0] = -1;
+  const std::vector<Model> models{
+      scalar(1, 0, inf, 1, inf), signed_column, coupled_objective_model(), independent_ranges(32)};
+  std::uint64_t actual_row_calls = 0, actual_dense_calls = 0;
+  for (const auto& model : models) {
+    for (std::uint64_t cap : {1U, 31U, 64U}) {
+      const auto dense = run_pricing(model, cap, false), row = run_pricing(model, cap, true);
+      const auto& a = dense.stats;
+      const auto& b = row.stats;
+      const auto& da = a.row_pricing;
+      const auto& rb = b.row_pricing;
+      require(dense.status == row.status && same_bits(dense.x, row.x) && same_bits(dense.y, row.y),
+              "稀疏行定价应逐位复现原终点和状态");
+      require(a.steps_completed == b.steps_completed && a.pivots == b.pivots && a.dual_pivots == b.dual_pivots &&
+              a.rebuild_started == b.rebuild_started && a.rebuild_completed == b.rebuild_completed &&
+              a.dual_band_candidates == b.dual_band_candidates && a.feasibility_steps == b.feasibility_steps &&
+              da.calls == rb.calls && da.trace == rb.trace,
+              "稀疏行定价必须复现两遍 Harris、实际换基和原目标更新轨迹");
+      require(da.row_calls == 0 && da.dense_entries == da.legacy_entries &&
+              rb.calls == rb.row_calls + rb.dense_calls && da.legacy_entries == rb.legacy_entries,
+              "定价计数须完整说明原路径、行路径和回退");
+      actual_row_calls += rb.row_calls;
+      actual_dense_calls += rb.dense_calls;
+    }
+  }
+  require(actual_row_calls != 0 && actual_dense_calls != 0, "集成夹具须跨行式和列式两条分支");
+
+  const ObjectiveFixture fixture(independent_ranges(8));
+  warm::Limits limits{32,true,true,true};
+  limits.incremental_objective_dual_update = true;
+  limits.sparse_dual_pricing = true;
+  limits.track_dual_pricing = true;
+  const auto solve = [&](auto&& budget) {
+    return warm::run({fixture.model, fixture.prepared, fixture.basis.variable_status,
+                      fixture.basis.row_status, fixture.basis.structural_seed},
+        warm::Clock::now() + std::chrono::seconds(10), limits, fixture.options.tolerances,
+        fixture.options.simplex.optimality, budget);
+  };
+  std::size_t total = 0;
+  const auto full = solve([&] { ++total; });
+  expect_accepted(fixture.model, full, -16);
+  require(full.stats.row_pricing.row_calls > 0, "预算路径必须触及实际稀疏定价");
+  for (std::size_t stop = 1; stop <= total; ++stop) {
+    std::size_t count = 0;
+    const auto stopped = solve([&] {
+      if (++count == stop) throw warm::Failure(warm::Status::time_limit, "稀疏定价预算前缀");
+    });
+    require(stopped.status == warm::Status::time_limit && stopped.x.empty() && stopped.y.empty() && count == stop,
+            "任何稀疏定价交易中断均应保留原绝对预算并拒绝返回部分解");
+  }
+  std::printf("稀疏定价与原轨迹 12 组逐位等价、预算中断前缀 %zu 个通过\n", total);
+}
+
+
 void test_objective_live_shapes() {
   auto negative=scalar(-1,-inf,0,1,inf); negative.values[0]=-1;
   auto rational=scalar(1,0,inf,1,inf); rational.values[0]=3;
@@ -568,6 +627,7 @@ int main() {
     test_objective_live_transitions(); std::puts("PASS objective_live_stage_transitions");
     test_objective_live_real_fallback(); std::puts("PASS objective_live_true_rounding_fallback");
     test_objective_live_budget_prefixes(); std::puts("PASS objective_live_actual_budget_prefixes");
+    test_sparse_dual_pricing();
     std::puts("cold_simplex_r152_groups_passed=12");
     return 0;
   } catch(const std::exception& error) {std::fprintf(stderr,"FAIL %s\n",error.what());return 1;}

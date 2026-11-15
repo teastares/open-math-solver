@@ -5,6 +5,8 @@
 // 锁定来源为HiGHS 1.15.1的highs/ipm/basiclu；保留原依赖的许可证和归属。
 #include "solver/detail/ipx_crossover.hpp"
 #include "ipm/basiclu/basiclu.h"
+#include "solver/detail/dual_row_price.hpp"
+#include <bit>
 #include <type_traits>
 
 namespace solver::detail::warm_cleanup {
@@ -51,6 +53,8 @@ struct Limits {
   bool feasibility_first = false;
   bool incremental_feasibility_update = false;
   bool incremental_objective_dual_update = false;
+  bool sparse_dual_pricing = false;
+  bool track_dual_pricing = false;
 };
 struct CallStats {
   std::uint64_t started = 0, completed = 0;
@@ -85,6 +89,13 @@ struct ObjectiveUpdateLive {
   LD max_equation_ratio = 0, max_bound_ratio = 0, max_basic_dual_ratio = 0;
   LD max_nonbasic_dual_ratio = 0, max_reduced_residual_ratio = 0;
 };
+struct RowPricingStats {
+  std::uint64_t calls = 0, row_calls = 0, dense_calls = 0, support_rows = 0;
+  std::uint64_t legacy_entries = 0, row_entries = 0, dense_entries = 0;
+  std::uint64_t ratio_columns = 0, index_entries = 0, trace = 0;
+  // 定价计时的子项，汇总总成本时不得重复相加。
+  double setup_seconds = 0;
+};
 struct Stats {
   CallStats init, factor, solve_n, solve_t, ftran, btran, update;
   std::uint64_t steps_started = 0, steps_completed = 0, pivots = 0, bound_flips = 0, zero_steps = 0;
@@ -112,6 +123,7 @@ struct Stats {
   std::uint64_t feasibility_steps = 0;
   FeasibilityUpdateLive feasibility_update_live;
   ObjectiveUpdateLive objective_update_live;
+  RowPricingStats row_pricing;
 };
 struct Result {
   Status status = Status::exception;
@@ -150,6 +162,26 @@ struct FactorOwner {
   FactorOwner(const FactorOwner&) = delete;
   FactorOwner& operator=(const FactorOwner&) = delete;
 };
+inline void price_trace(std::uint64_t& trace, std::uint64_t value) noexcept {
+  trace = (trace ^ value) * UINT64_C(1099511628211) + UINT64_C(14695981039346656037);
+}
+inline void price_trace_float(std::uint64_t& trace, LD value) noexcept {
+  if (!std::isfinite(value)) {
+    price_trace(trace, std::isnan(value) ? 3U : std::signbit(value) ? 2U : 1U);
+    return;
+  }
+  price_trace(trace, std::signbit(value) ? 5U : 4U);
+  int exponent = 0;
+  LD fraction = std::frexp(std::abs(value), &exponent);
+  price_trace(trace, static_cast<std::uint64_t>(exponent));
+  // 以二进制分段编码整个有效数，避免窄化或读取扩展浮点的填充字节。
+  for (int consumed = 0; consumed < std::numeric_limits<LD>::digits; consumed += 32) {
+    fraction = std::ldexp(fraction, 32);
+    const auto part = static_cast<std::uint32_t>(fraction);
+    price_trace(trace, part);
+    fraction -= part;
+  }
+}
 inline double narrow(LD value) {
   const double result = static_cast<double>(value);
   if (!std::isfinite(value) || !std::isfinite(result) || (value != 0 && result == 0))
@@ -235,26 +267,39 @@ Result run(const Input& input, Clock::time_point absolute_deadline, const Limits
           throw Failure(Status::invalid_input, "暖基范围辅助行映射无效");
         auxiliary[original] = true;
       }
-      for (std::size_t col = 0; col < n; ++col) {
-        work.tick();
-        if (!std::isfinite(p.costs[col]) || !detail::valid_bounds(p.lower[col], p.upper[col]) ||
-            p.column_start[col] < 0 || p.column_start[col] > p.column_start[col + 1] ||
-            p.column_start[col + 1] > static_cast<Index>(p.values.size()))
-          throw Failure(Status::invalid_input, "暖基结构列、界或CSC指针无效");
-        Index previous = -1;
-        for (Index k = p.column_start[col]; k < p.column_start[col + 1]; ++k) {
+      std::vector<std::size_t> pricing_row_degrees;
+      if (limits.sparse_dual_pricing) pricing_row_degrees.resize(m);
+      const auto validate_columns = [&]<bool CollectDegrees> {
+        for (std::size_t col = 0; col < n; ++col) {
           work.tick();
-          const auto pos = static_cast<std::size_t>(k);
-          if (p.row_index[pos] <= previous || p.row_index[pos] >= static_cast<Index>(m) || !std::isfinite(p.values[pos]))
-            throw Failure(Status::invalid_input, "暖基CSC索引、排序或数值无效");
-          previous = p.row_index[pos];
+          if (!std::isfinite(p.costs[col]) || !detail::valid_bounds(p.lower[col], p.upper[col]) ||
+              p.column_start[col] < 0 || p.column_start[col] > p.column_start[col + 1] ||
+              p.column_start[col + 1] > static_cast<Index>(p.values.size()))
+            throw Failure(Status::invalid_input, "暖基结构列、界或CSC指针无效");
+          Index previous = -1;
+          for (Index k = p.column_start[col]; k < p.column_start[col + 1]; ++k) {
+            work.tick();
+            const auto pos = static_cast<std::size_t>(k);
+            if (p.row_index[pos] <= previous || p.row_index[pos] >= static_cast<Index>(m) || !std::isfinite(p.values[pos]))
+              throw Failure(Status::invalid_input, "暖基CSC索引、排序或数值无效");
+            previous = p.row_index[pos];
+            if constexpr (CollectDegrees) ++pricing_row_degrees[static_cast<std::size_t>(previous)];
+          }
         }
-      }
+      };
+      if (limits.sparse_dual_pricing) validate_columns.template operator()<true>();
+      else validate_columns.template operator()<false>();
       const std::size_t total = n + m;
       const double inf = std::numeric_limits<double>::infinity();
       std::vector<double> lower(total), upper(total), costs(total), nonbasic(total, 0), values(total, 0), pi(m);
       std::vector<Index> basis, position(total, -1);
       basis.reserve(m);
+      const bool count_pricing = limits.sparse_dual_pricing || limits.track_dual_pricing;
+      const auto price_entries = [&](std::size_t col) -> std::size_t {
+        if (lower[col] == upper[col]) return 0;
+        return col < n ? static_cast<std::size_t>(p.column_start[col + 1] - p.column_start[col]) : 1;
+      };
+      std::size_t legacy_price_entries = 0;
       for (std::size_t col = 0; col < total; ++col) {
         work.tick();
         Index state;
@@ -285,6 +330,7 @@ Result run(const Input& input, Clock::time_point absolute_deadline, const Limits
           if (!std::isfinite(nonbasic[col]) || nonbasic[col] < lower[col] || nonbasic[col] > upper[col])
             throw Failure(Status::invalid_input, "超基列种子非有限或越界");
         } else throw Failure(Status::invalid_input, "暖基结构列状态无效");
+        if (count_pricing && position[col] < 0) legacy_price_entries += price_entries(col);
       }
       if (basis.size() != m) throw Failure(Status::invalid_input, "暖基基本列数不等于行数");
       // 逻辑+I列按需访问，不生成整块扩展矩阵，也不转换为旧行基。
@@ -466,6 +512,13 @@ Result run(const Input& input, Clock::time_point absolute_deadline, const Limits
       // 对偶路线才分配行定价空间，关闭时不增加原始路线的扫描或分配。
       std::vector<double> dual_unit, dual_row;
       std::vector<LD> dual_tableau;
+      dual_row_price::RowPrice<Index> row_price;
+      std::vector<std::size_t> dual_support;
+      bool price_index_ready = false, use_row_price = false;
+      auto& row_stats = stats.row_pricing;
+      const auto tableau_value = [&](std::size_t col) {
+        return use_row_price ? row_price.value(col) : dual_tableau[col];
+      };
       std::vector<double> predicted_basic;
       auto& live = stats.feasibility_update_live;
       bool incremental_since_rebuild = false;
@@ -616,7 +669,7 @@ Result run(const Input& input, Clock::time_point absolute_deadline, const Limits
             // 旧基本列的表行是单位行，出基位置对应一。
             predicted_reduced[col] = reduced[col] -
                 (static_cast<std::size_t>(position[col]) == leaving ? multiplier_step : 0);
-          } else if (lower[col] != upper[col]) predicted_reduced[col] = reduced[col] - multiplier_step * dual_tableau[col];
+          } else if (lower[col] != upper[col]) predicted_reduced[col] = reduced[col] - multiplier_step * tableau_value(col);
           else continue;
           if (!std::isfinite(predicted_reduced[col])) return false;
         }
@@ -793,9 +846,28 @@ Result run(const Input& input, Clock::time_point absolute_deadline, const Limits
           require_ok(native(stats.dual_row_solve, "dual_row_solve", [&] {
             return basiclu_obj_solve_dense(&lu, dual_unit.data(), dual_row.data(), 'T');
           }));
-          for (double value : dual_row) {
+          std::size_t row_entries = 0, support_rows = 0;
+          const auto check_dual_value = [&](double value) {
             work.tick();
             if (!std::isfinite(value)) throw Failure(Status::numerical_error, "暖基对偶行定价的BTRAN非有限");
+          };
+          if (limits.sparse_dual_pricing) {
+            dual_support.clear();
+            for (std::size_t row = 0; row < m; ++row) {
+              const auto value = dual_row[row];
+              check_dual_value(value);
+              if (value == 0) continue;
+              dual_support.push_back(row);
+              row_entries += pricing_row_degrees[row] + 1;
+            }
+            support_rows = dual_support.size();
+          } else if (limits.track_dual_pricing) {
+            for (double value : dual_row) {
+              check_dual_value(value);
+              support_rows += value != 0;
+            }
+          } else {
+            for (double value : dual_row) check_dual_value(value);
           }
           stats.stage = "dual_pricing";
           std::optional<Index> entering;
@@ -803,19 +875,44 @@ Result run(const Input& input, Clock::time_point absolute_deadline, const Limits
           int entering_sigma = 0;
           {
             detail::Timed timer(stats.dual_pricing_seconds);
-            work.check(); dual_tableau.resize(total);
-            stats.dual_tableau_entries_peak = std::max(stats.dual_tableau_entries_peak, static_cast<std::uint64_t>(dual_tableau.size()));
+            work.check();
+            use_row_price = false;
+            if (limits.sparse_dual_pricing && !dual_support.empty() && support_rows < m) {
+              // 行访问包含当前无法入基的列。候选列数上界用于计入两遍比值、排序和清除。
+              const auto touched_upper = std::min(row_entries, total);
+              const LD row_work = static_cast<LD>(row_entries) + support_rows + row_price.columns().size() +
+                  static_cast<LD>(touched_upper) * (2 + std::bit_width(touched_upper));
+              const LD dense_work = static_cast<LD>(legacy_price_entries) + 2 * static_cast<LD>(total);
+              use_row_price = row_work < dense_work;
+            }
+            if (limits.track_dual_pricing) {
+              ++row_stats.calls;
+              row_stats.support_rows += support_rows;
+              row_stats.legacy_entries += legacy_price_entries;
+              if (use_row_price) ++row_stats.row_calls;
+              else ++row_stats.dense_calls;
+            }
+            const auto eligible = [&](std::size_t col) { return position[col] < 0 && lower[col] != upper[col]; };
+            const auto tick = [&] { work.tick(); };
+            if (use_row_price) {
+              if (!price_index_ready) {
+                detail::Timed setup(row_stats.setup_seconds);
+                row_price.build(m, p.column_start, p.row_index, tick);
+                price_index_ready = true;
+                row_stats.index_entries = p.values.size();
+              }
+              row_price.calculate(p.values, dual_row, dual_support, eligible, detail::add, tick);
+              if (limits.track_dual_pricing) row_stats.row_entries += row_entries;
+            } else {
+              dual_tableau.resize(total);
+            }
+            stats.dual_tableau_entries_peak = std::max(stats.dual_tableau_entries_peak, static_cast<std::uint64_t>(total));
             work.check();
             // Harris首遍以当前pi对应的原dual容差给出可选区间；只计算一次表行。
             stats.stage = "dual_ratio_relaxed";
             ++stats.dual_ratio_passes_started;
             LD relaxed_theta = std::numeric_limits<LD>::infinity();
-            for (std::size_t col = 0; col < total; ++col) {
-              work.tick();
-              if (position[col] >= 0 || lower[col] == upper[col]) continue;
-              LD row_value = 0;
-              column(col, [&](std::size_t row, double a) { detail::add(row_value, static_cast<LD>(a) * dual_row[row]); });
-              dual_tableau[col] = row_value;
+            const auto relax = [&](std::size_t col, LD row_value) {
               const LD allowed = static_cast<LD>(optimality_options.dual_absolute) +
                   static_cast<LD>(optimality_options.dual_relative) * std::max(std::abs(static_cast<LD>(costs[col])), std::abs(products[col]));
               for (int sigma : {1, -1}) {
@@ -825,7 +922,25 @@ Result run(const Input& input, Clock::time_point absolute_deadline, const Limits
                 const LD relaxed = std::max<LD>(0, static_cast<LD>(sigma) * reduced[col] + allowed) / alpha;
                 relaxed_theta = std::min(relaxed_theta, relaxed);
               }
+            };
+            if (use_row_price) {
+              for (const auto col : row_price.columns()) {
+                work.tick();
+                relax(col, row_price.value(col));
+              }
+            } else {
+              for (std::size_t col = 0; col < total; ++col) {
+                work.tick();
+                if (!eligible(col)) continue;
+                LD row_value = 0;
+                column(col, [&](std::size_t row, double a) { detail::add(row_value, static_cast<LD>(a) * dual_row[row]); });
+                dual_tableau[col] = row_value;
+                relax(col, row_value);
+              }
+              if (limits.track_dual_pricing) row_stats.dense_entries += legacy_price_entries;
             }
+            const auto ratio_columns = use_row_price ? row_price.columns().size() : total;
+            if (limits.track_dual_pricing) row_stats.ratio_columns += ratio_columns;
             stats.last_dual_relaxed_theta = relaxed_theta;
             ++stats.dual_ratio_passes; work.check();
             // 第二遍只读缓存；区间内选最大alpha=|表行系数|，精确相等按全局列序。
@@ -833,12 +948,10 @@ Result run(const Input& input, Clock::time_point absolute_deadline, const Limits
             stats.stage = "dual_ratio_select";
             ++stats.dual_ratio_passes_started;
             LD selected_alpha = 0;
-            for (std::size_t col = 0; col < total; ++col) {
-              work.tick();
-              if (position[col] >= 0 || lower[col] == upper[col]) continue;
+            const auto select = [&](std::size_t col, LD row_value) {
               for (int sigma : {1, -1}) {
                 if (sigma > 0 ? values[col] >= upper[col] : values[col] <= lower[col]) continue;
-                const LD alpha = -static_cast<LD>(delta) * sigma * dual_tableau[col];
+                const LD alpha = -static_cast<LD>(delta) * sigma * row_value;
                 if (!(alpha > 0)) continue;
                 // tol内负约化成本仅在比值中视零，不移动成本或修改r。
                 const LD possible = std::max<LD>(0, static_cast<LD>(sigma) * reduced[col]) / alpha;
@@ -850,6 +963,27 @@ Result run(const Input& input, Clock::time_point absolute_deadline, const Limits
                   entering = static_cast<Index>(col); entering_sigma = sigma;
                 }
               }
+            };
+            if (use_row_price) {
+              for (const auto col : row_price.columns()) {
+                work.tick();
+                select(col, row_price.value(col));
+              }
+            } else {
+              for (std::size_t col = 0; col < total; ++col) {
+                work.tick();
+                if (eligible(col)) select(col, dual_tableau[col]);
+              }
+            }
+            if (limits.track_dual_pricing) {
+              row_stats.ratio_columns += ratio_columns;
+              detail::price_trace(row_stats.trace, 1);
+              detail::price_trace(row_stats.trace, static_cast<std::uint64_t>(*stats.last_leaving));
+              detail::price_trace(row_stats.trace, entering ? static_cast<std::uint64_t>(*entering) : UINT64_MAX);
+              detail::price_trace(row_stats.trace, static_cast<std::uint64_t>(entering_sigma + 1));
+              detail::price_trace_float(row_stats.trace, relaxed_theta);
+              detail::price_trace_float(row_stats.trace, selected_alpha);
+              detail::price_trace_float(row_stats.trace, theta_dual);
             }
             if (entering) stats.last_dual_selected_alpha = selected_alpha;
             ++stats.dual_ratio_passes; ++stats.dual_pricing_passes; work.check();
@@ -894,6 +1028,11 @@ Result run(const Input& input, Clock::time_point absolute_deadline, const Limits
             throw Failure(Status::numerical_error, "暖基对偶换基的原始移动量非有限");
           stats.last_pivot = pivot;
           stats.last_theta = primal_step; stats.last_dual_primal_step = primal_step;
+          if (limits.track_dual_pricing) {
+            detail::price_trace(row_stats.trace, 2);
+            detail::price_trace_float(row_stats.trace, pivot);
+            detail::price_trace_float(row_stats.trace, primal_step);
+          }
           const bool live_pivot = live.enabled && feasibility_active && live_predicate;
           const bool objective_pivot = objective.enabled && !feasibility_active;
           const bool predicted = live_pivot &&
@@ -906,6 +1045,10 @@ Result run(const Input& input, Clock::time_point absolute_deadline, const Limits
           // 不做BFRT：入基量可越过自身另一界，下一轮对偶换基继续修复。
           basis[static_cast<std::size_t>(out_position)] = static_cast<Index>(in);
           position[in] = out_position; position[out] = -1; nonbasic[out] = leaving_bound;
+          if (count_pricing) {
+            legacy_price_entries -= price_entries(in);
+            legacy_price_entries += price_entries(out);
+          }
           ++stats.pivots; ++stats.dual_pivots; ++updates_since_factor;
           if (primal_step == 0) ++stats.zero_steps;
           if (theta_dual == 0) ++stats.dual_zero_steps;
@@ -1005,6 +1148,10 @@ Result run(const Input& input, Clock::time_point absolute_deadline, const Limits
           // 更新已成功，先记录新基；后续若失败只弃整次，不能声称回滚到旧因子。
           basis[static_cast<std::size_t>(out_position)] = static_cast<Index>(in);
           position[in] = out_position; position[out] = -1; nonbasic[out] = leaving_bound;
+          if (count_pricing) {
+            legacy_price_entries -= price_entries(in);
+            legacy_price_entries += price_entries(out);
+          }
           ++stats.pivots; ++updates_since_factor;
         }
         if (theta == 0) ++stats.zero_steps;

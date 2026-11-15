@@ -95,7 +95,8 @@ inline cross::Prepared prepare_structure(const Model& model, Clock::time_point d
 // 此处共用原绝对期限，返回现有引擎的真实状态、候选及原模型验算结果。
 // 初始符号阻塞只请求零目标可行化，不能据此宣告整个LP不可行或无界。
 inline warm::Result run(const Model& model, const SolveOptions& options,
-    Clock::time_point absolute_deadline, bool incremental_objective_dual_update = true) {
+    Clock::time_point absolute_deadline, bool incremental_objective_dual_update = true,
+    bool sparse_dual_pricing = true, bool track_dual_pricing = false) {
   const auto budget = [&] { cross::detail::check(absolute_deadline); };
   budget();
   std::size_t rows = 0;
@@ -134,6 +135,8 @@ inline warm::Result run(const Model& model, const SolveOptions& options,
   limits.feasibility_first = sign_blocked;
   limits.incremental_feasibility_update = true;
   limits.incremental_objective_dual_update = incremental_objective_dual_update;
+  limits.sparse_dual_pricing = sparse_dual_pricing;
+  limits.track_dual_pricing = track_dual_pricing;
   return warm::run({model, prepared, basis.variable_status, basis.row_status, basis.structural_seed},
       absolute_deadline, limits, options.tolerances, options.simplex.optimality);
 }

@@ -392,48 +392,57 @@ ConeModel canonicalize(const Model& original, const SolveOptions& options,
   if (presolved_fixed.empty()) model.costs = original.costs;
   const double sense = original.sense == ObjectiveSense::minimize ? 1 : -1;
   for (double& cost : model.costs) cost *= sense;
-  using SignedRow = std::pair<Index, double>;
-  std::vector<std::vector<SignedRow>> row_map(original.row_lower.size());
-  std::vector<std::vector<SignedRow>> column_bounds(original.costs.size());
-  const auto append_bounds = [&](double lower, double upper, Index source,
-                                 std::vector<SignedRow>& entries) {
+  struct ConeRows {
+    Index lower = -1;
+    Index upper = -1;
+  };
+  std::vector<ConeRows> row_map(original.row_lower.size());
+  std::vector<ConeRows> column_bounds(original.costs.size());
+  const auto append_bounds = [&](double lower, double upper, Index source) {
+    ConeRows entries;
     if (lower == upper) {
-      entries.emplace_back(model.append_row(lower, false, source, -1), 1);
+      entries.upper = model.append_row(lower, false, source, -1);
     } else {
-      if (std::isfinite(lower)) entries.emplace_back(model.append_row(-lower, true, source, 1), -1);
-      if (std::isfinite(upper)) entries.emplace_back(model.append_row(upper, true, source, -1), 1);
+      if (std::isfinite(lower)) entries.lower = model.append_row(-lower, true, source, 1);
+      if (std::isfinite(upper)) entries.upper = model.append_row(upper, true, source, -1);
     }
+    return entries;
+  };
+  const auto visit_bounds = [](const ConeRows& entries, const auto& visitor) {
+    if (entries.lower >= 0) visitor(entries.lower, -1.0);
+    if (entries.upper >= 0) visitor(entries.upper, 1.0);
   };
   for (std::size_t row = 0; row < row_map.size(); ++row) {
     if (presolved && presolved->removed[row]) continue;
-    append_bounds(shifted_lower.empty() ? original.row_lower[row] : shifted_lower[row],
-        shifted_upper.empty() ? original.row_upper[row] : shifted_upper[row],
-        static_cast<Index>(row), row_map[row]);
+    row_map[row] = append_bounds(shifted_lower.empty() ? original.row_lower[row] : shifted_lower[row],
+        shifted_upper.empty() ? original.row_upper[row] : shifted_upper[row], static_cast<Index>(row));
   }
   for (std::size_t col = 0; col < original.costs.size(); ++col) {
     if (!presolved_fixed.empty() && presolved_fixed[col]) continue;
     if (!presolved) {
-      append_bounds(original.column_lower[col], original.column_upper[col], -1, column_bounds[col]);
+      column_bounds[col] = append_bounds(original.column_lower[col], original.column_upper[col], -1);
     } else {
-      append_bounds(presolved->lower[col], presolved->upper[col], -1, column_bounds[col]);
+      column_bounds[col] = append_bounds(presolved->lower[col], presolved->upper[col], -1);
       if (presolved->lower_source[col].row >= 0 || presolved->upper_source[col].row >= 0) {
-        for (const auto& [row, sign] : column_bounds[col]) {
+        visit_bounds(column_bounds[col], [&](Index row, double sign) {
           model.presolved_bounds.push_back({row, -sign,
               presolved->lower_source[col], presolved->upper_source[col]});
-        }
+        });
       }
     }
   }
   model.starts.push_back(0);
+  std::vector<std::pair<Index, double>> entries;
   for (std::size_t col = 0; col < original.costs.size(); ++col) {
     check_budget(options, start);
     if (!presolved_fixed.empty() && presolved_fixed[col]) continue;
-    std::vector<SignedRow> entries = column_bounds[col];
+    entries.clear();
+    visit_bounds(column_bounds[col], [&](Index row, double sign) { entries.emplace_back(row, sign); });
     for (Index k = original.column_start[col]; k < original.column_start[col + 1]; ++k) {
       const auto position = static_cast<std::size_t>(k);
-      for (const auto& [row, sign] : row_map[static_cast<std::size_t>(original.row_index[position])]) {
+      visit_bounds(row_map[static_cast<std::size_t>(original.row_index[position])], [&](Index row, double sign) {
         entries.emplace_back(row, sign * original.values[position]);
-      }
+      });
     }
     std::sort(entries.begin(), entries.end(), [](const auto& left, const auto& right) {
       return left.first < right.first;
@@ -525,41 +534,58 @@ class KktFactor {
     solver::detail::ipm_profile::Scope v112_kkt_setup_scope(solver::detail::ipm_profile::Stage::kkt_setup);
     check_budget(options, start);
     const auto n = model.costs.size();
-    std::vector<Index> starts(n + 1, 0);
+    const auto m = model.rhs.size();
+    std::vector<Index> starts(n + 1);
     std::vector<Index> rows;
-    std::vector<std::vector<Index>> cross(model.rhs.size());
-    for (std::size_t col = 0; col < n; ++col) {
-      for (Index k = model.starts[col]; k < model.starts[col + 1]; ++k) {
-        cross[static_cast<std::size_t>(model.rows[static_cast<std::size_t>(k)])].push_back(static_cast<Index>(col));
+    {
+      std::vector<Index> row_cursor(m, 0);
+      for (Index row : model.rows) ++row_cursor[static_cast<std::size_t>(row)];
+      if (options.ipm.linear_accuracy == "backward") {
+        for (std::size_t col = 0; col < n; ++col) {
+          backward_error_nonzeros_ = std::max(backward_error_nonzeros_,
+              static_cast<std::size_t>(model.starts[col + 1] - model.starts[col]));
+        }
+        for (Index degree : row_cursor) {
+          backward_error_nonzeros_ = std::max(backward_error_nonzeros_, static_cast<std::size_t>(degree) + 1);
+        }
       }
-    }
-    if (options.ipm.linear_accuracy == "backward") {
+      if (options.ipm.inexact_prefilter) {
+        inexact_prefilter_ = detail::make_ipm_inexact_prefilter(model.starts, model.values,
+            [&options, &start] { check_budget(options, start); });
+      }
+      retained_index_.resize(m, -1);
+      singleton_column_.resize(m, -1);
+      singleton_value_.resize(m);
+      for (std::size_t col = 0; col < n; ++col) starts[col + 1] = static_cast<Index>(col + 1);
+      for (std::size_t row = 0; row < m; ++row) {
+        check_budget(options, start);
+        const Index degree = row_cursor[row];
+        if (options.ipm.eliminate_singletons && model.inequality[row] && degree == 1) {
+          row_cursor[row] = -1;
+          eliminated_rows_.push_back(row);
+        } else {
+          retained_index_[row] = static_cast<Index>(factor_dimension_++);
+          row_cursor[row] = starts.back();
+          starts.push_back(row_cursor[row] + degree + 1);
+        }
+      }
+      rows.resize(static_cast<std::size_t>(starts.back()));
+      for (std::size_t col = 0; col < factor_dimension_; ++col) {
+        rows[static_cast<std::size_t>(starts[col + 1] - 1)] = static_cast<Index>(col);
+      }
+      // 保留行邻接直接写入 AMD 输入，按原始列顺序填满各行的对角项前缀。
       for (std::size_t col = 0; col < n; ++col) {
-        backward_error_nonzeros_ = std::max(backward_error_nonzeros_,
-            static_cast<std::size_t>(model.starts[col + 1] - model.starts[col]));
-      }
-      for (const auto& row : cross) backward_error_nonzeros_ = std::max(backward_error_nonzeros_, row.size() + 1);
-    }
-    if (options.ipm.inexact_prefilter) {
-      inexact_prefilter_ = detail::make_ipm_inexact_prefilter(model.starts, model.values,
-          [&options, &start] { check_budget(options, start); });
-    }
-    retained_index_.resize(model.rhs.size(), -1);
-    singleton_column_.resize(model.rhs.size(), -1);
-    singleton_value_.resize(model.rhs.size(), 0);
-    for (std::size_t col = 0; col < n; ++col) {
-      rows.push_back(static_cast<Index>(col));
-      starts[col + 1] = static_cast<Index>(rows.size());
-    }
-    for (std::size_t row = 0; row < model.rhs.size(); ++row) {
-      check_budget(options, start);
-      if (options.ipm.eliminate_singletons && model.inequality[row] && cross[row].size() == 1) {
-        singleton_column_[row] = cross[row][0];
-      } else {
-        retained_index_[row] = static_cast<Index>(factor_dimension_);
-        rows.insert(rows.end(), cross[row].begin(), cross[row].end());
-        rows.push_back(static_cast<Index>(factor_dimension_++));
-        starts.push_back(static_cast<Index>(rows.size()));
+        for (Index k = model.starts[col]; k < model.starts[col + 1]; ++k) {
+          const auto position = static_cast<std::size_t>(k);
+          const auto row = static_cast<std::size_t>(model.rows[position]);
+          auto& cursor = row_cursor[row];
+          if (cursor < 0) {
+            singleton_column_[row] = static_cast<Index>(col);
+            singleton_value_[row] = model.values[position];
+          } else {
+            rows[static_cast<std::size_t>(cursor++)] = static_cast<Index>(col);
+          }
+        }
       }
     }
     std::vector<Index> permutation(factor_dimension_);
@@ -583,10 +609,7 @@ class KktFactor {
       for (Index k = model.starts[col]; k < model.starts[col + 1]; ++k) {
         const auto position = static_cast<std::size_t>(k);
         const auto row = static_cast<std::size_t>(model.rows[position]);
-        if (singleton_column_[row] >= 0) {
-          singleton_value_[row] = model.values[position];
-          continue;
-        }
+        if (retained_index_[row] < 0) continue;
         const auto a = inverse_[col];
         const auto b = inverse_[static_cast<std::size_t>(retained_index_[row])];
         entries.push_back({static_cast<Index>(std::min(a, b)), static_cast<Index>(std::max(a, b)), model.values[position], -1});
@@ -1300,13 +1323,11 @@ class KktFactor {
     if (normal_cholesky_) {
       const auto n = model_.costs.size();
       std::vector<long double> primal_rhs;
-      if (factor_dimension_ != dimension_) {
+      if (!eliminated_rows_.empty()) {
         primal_rhs.assign(rhs.begin(), rhs.begin() + static_cast<std::ptrdiff_t>(n));
-        for (std::size_t row = 0; row < model_.rhs.size(); ++row) {
-          if (singleton_column_[row] >= 0) {
-            const auto col = static_cast<std::size_t>(singleton_column_[row]);
-            primal_rhs[col] += static_cast<long double>(singleton_value_[row]) * rhs[n + row] / regularized_h_[row];
-          }
+        for (const auto row : eliminated_rows_) {
+          const auto col = static_cast<std::size_t>(singleton_column_[row]);
+          primal_rhs[col] += static_cast<long double>(singleton_value_[row]) * rhs[n + row] / regularized_h_[row];
         }
       }
       // 输出仅是尚未发布的完整候选，失败或预算中断不会改动输入。
@@ -1318,13 +1339,11 @@ class KktFactor {
               [&options, &start] { check_budget(options, start); });
         }, options, start, result);
       }
-      for (std::size_t row = 0; row < model_.rhs.size(); ++row) {
-        if (singleton_column_[row] >= 0) {
-          const auto col = static_cast<std::size_t>(singleton_column_[row]);
-          // 原LD分子和除法保持，最终仍恢复完整KKT方向供原物理方程验算。
-          answer[n + row] = finite((static_cast<long double>(singleton_value_[row]) * answer[col] -
-                                      rhs[n + row]) / regularized_h_[row]);
-        }
+      for (const auto row : eliminated_rows_) {
+        const auto col = static_cast<std::size_t>(singleton_column_[row]);
+        // 按原行顺序和宽精度除法恢复完整 KKT 方向。
+        answer[n + row] = finite((static_cast<long double>(singleton_value_[row]) * answer[col] -
+                                    rhs[n + row]) / regularized_h_[row]);
       }
       return answer;
     }
@@ -1464,6 +1483,7 @@ class KktFactor {
   std::size_t backward_error_nonzeros_ = 0;
   std::vector<std::size_t> inverse_, diagonal_;
   std::vector<Index> retained_index_, singleton_column_;
+  std::vector<std::size_t> eliminated_rows_;
   std::vector<std::int8_t> pivot_signs_;
   std::vector<QDLDL_int> ap_, ai_, lp_, li_, etree_, lnz_, iwork_;
   std::vector<QDLDL_bool> bwork_;
@@ -2571,6 +2591,33 @@ double homogeneous_step(const ConeModel& model, const Point& point, double tau, 
       [&] { check_budget(options, start); });
 }
 
+void finish_cached_homogeneous_scaling(detail::IpmHomogeneousScaling& scaling,
+    double tau, double kappa, long double scalar_product, const std::function<void()>& budget) {
+  if (budget) budget();
+  if (!(tau > 0) || !(kappa > 0) || !std::isfinite(tau) || !std::isfinite(kappa))
+    throw NumericalFailure("齐次缩放要求有限正 tau、kappa");
+  const auto count = scaling.layout.inequality_rows.size();
+  if (scaling.layout.dimension() > std::numeric_limits<std::size_t>::max() - 2)
+    throw std::invalid_argument("齐次五块系统维数溢出");
+  if (scaling.weights.size() != count || scaling.lambda.size() != count)
+    throw std::invalid_argument("齐次缩放的缓存维数不一致");
+  const auto valid_scale = [](long double value) { return value > 0 && std::isfinite(value); };
+  scaling.d = std::sqrt(static_cast<long double>(kappa) / tau);
+  scaling.lambda_tau = std::sqrt(scalar_product);
+  if (!valid_scale(scaling.d) || !valid_scale(scaling.lambda_tau))
+    throw NumericalFailure("齐次标量缩放超出有限正数范围");
+  for (std::size_t i = 0; i < count; ++i) {
+    if ((i & 4095) == 0 && budget) budget();
+    const long double weight = std::sqrt(scaling.weights[i]);
+    const long double lambda = std::sqrt(scaling.lambda[i]);
+    if (!valid_scale(weight) || !valid_scale(lambda))
+      throw NumericalFailure("齐次锥缩放超出有限正数范围");
+    scaling.weights[i] = weight;
+    scaling.lambda[i] = lambda;
+  }
+  if (budget) budget();
+}
+
 void run_homogeneous_ipm(const ConeModel& model, const SolveOptions& options,
     Clock::time_point start, SolveResult& result) {
   solver::detail::ipm_profile::Scope v112_run_homogeneous_scope(solver::detail::ipm_profile::Stage::run_homogeneous);
@@ -2611,12 +2658,23 @@ void run_homogeneous_ipm(const ConeModel& model, const SolveOptions& options,
   for (std::size_t col = 0; col < n; ++col) constant_rhs[col] = -model.costs[col];
   std::copy(model.rhs.begin(), model.rhs.end(), constant_rhs.begin() + static_cast<std::ptrdiff_t>(n));
   const bool scaled_direction = options.ipm.linear_accuracy == "homogeneous_scaled" || solver::detail::ipm_coupled_state::enabled();
+  const bool cache_scaling = scaled_direction && detail::ipm_coupled::wide_supported &&
+      std::numeric_limits<long double>::is_iec559;
+  detail::IpmHomogeneousScaling scaling;
   auto* reuse = options.ipm.factor_reuse ? detail::factor_reuse::current() : nullptr;
   if (options.ipm.factor_reuse && (!reuse || !detail::ipm_coupled_state::enabled() || !detail::ipm_energy_state::enabled()))
     throw std::invalid_argument("因子复用要求本次求解的联立、能量与探测账本作用域");
   if (reuse) {
     check_budget(options, start);
     reuse->events.reserve(static_cast<std::size_t>(std::max<Index>(0, options.ipm.max_iterations - 1)));
+    check_budget(options, start);
+  }
+  if (cache_scaling && options.ipm.max_iterations > 0) {
+    check_budget(options, start);
+    scaling.layout = detail::make_ipm_full_newton_layout(n, model.inequality);
+    const auto count = scaling.layout.inequality_rows.size();
+    scaling.weights.resize(count);
+    scaling.lambda.resize(count);
     check_budget(options, start);
   }
   // 初始化因子不作为可复用世代；第一外层仍按原流程重新分解。
@@ -2629,7 +2687,9 @@ void run_homogeneous_ipm(const ConeModel& model, const SolveOptions& options,
     model.transpose(point.z, dual_residual);
     check_budget(options, start);
     long double gap_residual = kappa;
-    long double complementarity = static_cast<long double>(tau) * kappa;
+    const long double scalar_product = static_cast<long double>(tau) * kappa;
+    long double complementarity = scalar_product;
+    std::size_t cone_index = 0;
     for (std::size_t col = 0; col < n; ++col) {
       if ((col & 4095) == 0) check_budget(options, start);
       dual_residual[col] = finite(static_cast<long double>(dual_residual[col]) +
@@ -2643,9 +2703,18 @@ void run_homogeneous_ipm(const ConeModel& model, const SolveOptions& options,
       gap_residual += static_cast<long double>(model.rhs[row]) * point.z[row];
       if (model.inequality[row]) {
         if (!(point.s[row] > 0) || !(point.z[row] > 0)) throw NumericalFailure("齐次候选离开正锥内部");
-        diagonal[row] = finite(static_cast<long double>(point.s[row]) / point.z[row]);
+        const long double ratio = static_cast<long double>(point.s[row]) / point.z[row];
+        diagonal[row] = finite(ratio);
         h[row] = finite(-static_cast<long double>(point.s[row]) * point.z[row]);
-        complementarity += static_cast<long double>(point.s[row]) * point.z[row];
+        if (cache_scaling) {
+          const long double product = static_cast<long double>(point.s[row]) * point.z[row];
+          complementarity += product;
+          // 先保留宽精度原值，因子或旧因子准备完成后再在原位置开平方。
+          scaling.weights[cone_index] = ratio;
+          scaling.lambda[cone_index++] = product;
+        } else {
+          complementarity += static_cast<long double>(point.s[row]) * point.z[row];
+        }
       } else {
         diagonal[row] = 0;
         h[row] = 0;
@@ -2653,6 +2722,9 @@ void run_homogeneous_ipm(const ConeModel& model, const SolveOptions& options,
     }
     if (!std::isfinite(gap_residual)) throw NumericalFailure("齐次间隙残差非有限");
     const double mu = finite(complementarity / (static_cast<long double>(model.barrier_rows) + 1));
+    // 同一内点的两次尝试共享完整缩放，局部失败的缓存不能再次开平方。
+    bool raw_scaling = cache_scaling;
+    bool scaling_ready = false;
     // 新旧路径共用整组预测/校正数学；探测拒绝后从同一点和原h重新执行。
     const auto pair = [&](bool reuse_probe) {
       const std::size_t krylov_budget = reuse_probe ? detail::factor_reuse::reuse_krylov_budget :
@@ -2676,11 +2748,19 @@ void run_homogeneous_ipm(const ConeModel& model, const SolveOptions& options,
             factor.nominal_primal_regularization(), factor_epoch, &factor, diagonal_cache, *transport, budget);
       }
       std::vector<double> constant;
-      detail::IpmHomogeneousScaling scaling;
       long double denominator = 0;
       if (scaled_direction) {
         const auto budget = [&] { check_budget(options, start); };
-        scaling = detail::make_ipm_homogeneous_scaling(n, model.inequality, point.s, point.z, tau, kappa, budget);
+        if (scaling_ready) {
+          budget();
+        } else {
+          if (std::exchange(raw_scaling, false)) {
+            finish_cached_homogeneous_scaling(scaling, tau, kappa, scalar_product, budget);
+          } else {
+            scaling = detail::make_ipm_homogeneous_scaling(n, model.inequality, point.s, point.z, tau, kappa, budget);
+          }
+          scaling_ready = cache_scaling;
+        }
         const auto scaled_rhs = detail::ipm_homogeneous_scaled_constant_rhs(scaling, model.costs, model.rhs, budget);
         const auto apply_constant = [&] {
           return current_view ? v124_apply_current(*current_view, scaled_rhs, factor, options,
