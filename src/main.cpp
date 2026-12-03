@@ -28,7 +28,7 @@
 namespace {
 
 constexpr std::string_view version = SOLVER_VERSION;
-constexpr std::string_view usage = "solver solve <模型.mps|模型.lp> [--backend highs|pdlp|ipm|simplex] [--time-limit 秒] [--threads 数量] [--seed 种子] [--mip-gap 比例] [--iteration-limit 迭代次数] [--scaling-passes 缩放轮数] [--pdlp-mode baseline|adaptive|subspace|halpern|halpern_reflected] [--pdlp-history-size 历史数量] [--highs-solver choose|simplex|ipm] [--highs-crossover on|off] [--highs-presolve choose|on|off] [--ipm-method mehrotra|homogeneous] [--ipm-singleton-elimination on|off] [--ipm-dynamic-regularization on|off] [--ipm-kkt-equilibration on|off] [--ipm-objective-scaling on|off] [--ipm-linear-accuracy strict|backward|inexact|blockwise|blockwise_weighted|blockwise_forcing|blockwise_forcing_weighted|adaptive_regularization|primal_dual_regularization|curvature_regularization|full_newton|bounded_newton|homogeneous_scaled|homogeneous_repair] [--ipm-central-corrections 0|1] [--ipm-direction-retries 0..8] [--ipm-krylov-history-size 0..8] [--ipm-linear-solver qdldl|sparselu|normal|qdldl_extended|factorhighs|normal_augmented|normal_multifrontal|normal_extended|normal_refined|normal_cholmod|normal_cholmod_aat] [--ipm-inexact-prefilter on|off] [--ipm-fixed-variable-elimination on|off] [--ipm-singleton-presolve on|off] [--ipm-presolve-fixed-elimination on|off] [--ipm-presolve on|off] [--ipm-crossover on|off] [--ipm-diagnostics on|off] [--ipm-profile on|off] [--ipm-warm-dual-cleanup on|off] [--ipm-factor-reuse on|off] [--output 报告.json]；homogeneous_scaled 仅用于 homogeneous，以有限精化保留最佳有限方向，未达内层精度仍须通过原模型终验；homogeneous_repair 仅用于 homogeneous，在有限非正标量分母时每轮至多按块严格重算一次常数方向";
+constexpr std::string_view usage = "solver solve <模型.mps|模型.lp> [--backend highs|pdlp|ipm|simplex] [--time-limit 秒] [--threads 数量] [--seed 种子] [--mip-gap 比例] [--iteration-limit 迭代次数] [--scaling-passes 缩放轮数] [--pdlp-mode baseline|adaptive|subspace|halpern|halpern_reflected] [--pdlp-history-size 历史数量] [--highs-solver choose|simplex|ipm] [--highs-crossover on|off] [--highs-presolve choose|on|off] [--ipm-method mehrotra|homogeneous] [--ipm-singleton-elimination on|off] [--ipm-dynamic-regularization on|off] [--ipm-kkt-equilibration on|off] [--ipm-objective-scaling on|off] [--ipm-linear-accuracy strict|backward|inexact|blockwise|blockwise_weighted|blockwise_forcing|blockwise_forcing_weighted|adaptive_regularization|primal_dual_regularization|curvature_regularization|full_newton|bounded_newton|homogeneous_scaled|homogeneous_repair] [--ipm-central-corrections 0|1] [--ipm-direction-retries 0..8] [--ipm-krylov-history-size 0..8] [--ipm-linear-solver qdldl|sparselu|normal|qdldl_extended|factorhighs|normal_augmented|normal_multifrontal|normal_extended|normal_refined|normal_cholmod|normal_cholmod_aat] [--ipm-inexact-prefilter on|off] [--ipm-fixed-variable-elimination on|off] [--ipm-singleton-presolve on|off] [--ipm-presolve-fixed-elimination on|off] [--ipm-presolve on|off] [--ipm-crossover on|off] [--ipm-diagnostics on|off] [--ipm-profile on|off] [--ipm-warm-dual-cleanup on|off] [--ipm-factor-reuse on|off] [--ipm-small-primal-schur on|off] [--ipm-leaf-normal-elimination on|off] [--output 报告.json]；homogeneous_scaled 仅用于 homogeneous，以有限精化保留最佳有限方向，未达内层精度仍须通过原模型终验；homogeneous_repair 仅用于 homogeneous，在有限非正标量分母时每轮至多按块严格重算一次常数方向";
 
 // 部分第三方解析诊断直接写入 stdout，在命令行边界将它们转发至 stderr。
 class DiagnosticRedirect {
@@ -195,7 +195,9 @@ std::string ipm_options(const solver::IpmOptions& options) {
          ",\"diagnostics\":" + boolean(options.diagnostics) +
          ",\"profile\":" + boolean(options.profile) +
          ",\"warm_dual_cleanup\":" + boolean(options.warm_dual_cleanup) +
-         ",\"factor_reuse\":" + boolean(options.factor_reuse) + "}";
+         ",\"factor_reuse\":" + boolean(options.factor_reuse) +
+         ",\"small_primal_schur\":" + boolean(options.small_primal_schur) +
+         ",\"leaf_normal_elimination\":" + boolean(options.leaf_normal_elimination) + "}";
 }
 
 std::string simplex_options(const solver::SimplexOptions& options) {
@@ -268,6 +270,7 @@ Arguments parse(const std::vector<std::string>& args) {
         option != "--ipm-presolve" && option != "--ipm-crossover" &&
         option != "--ipm-diagnostics" && option != "--ipm-profile" &&
         option != "--ipm-warm-dual-cleanup" && option != "--ipm-factor-reuse" &&
+        option != "--ipm-small-primal-schur" && option != "--ipm-leaf-normal-elimination" &&
         option != "--ipm-method" && option != "--ipm-linear-accuracy" && option != "--ipm-central-corrections" &&
         option != "--ipm-direction-retries" && option != "--ipm-krylov-history-size" &&
         option != "--ipm-linear-solver" && option != "--ipm-inexact-prefilter" &&
@@ -317,7 +320,7 @@ Arguments parse(const std::vector<std::string>& args) {
       parsed.options.highs.presolve = value;
     } else if (option == "--ipm-presolve" || option == "--ipm-crossover" ||
                option == "--ipm-diagnostics" || option == "--ipm-profile" || option == "--ipm-warm-dual-cleanup" ||
-               option == "--ipm-factor-reuse") {
+               option == "--ipm-factor-reuse" || option == "--ipm-small-primal-schur" || option == "--ipm-leaf-normal-elimination") {
       if (value != "on" && value != "off")
         throw std::invalid_argument(option + " 仅支持 on 或 off");
       if (option == "--ipm-presolve") parsed.options.ipm.presolve = value == "on";
@@ -325,7 +328,9 @@ Arguments parse(const std::vector<std::string>& args) {
       else if (option == "--ipm-diagnostics") parsed.options.ipm.diagnostics = value == "on";
       else if (option == "--ipm-profile") parsed.options.ipm.profile = value == "on";
       else if (option == "--ipm-warm-dual-cleanup") parsed.options.ipm.warm_dual_cleanup = value == "on";
-      else parsed.options.ipm.factor_reuse = value == "on";
+      else if (option == "--ipm-factor-reuse") parsed.options.ipm.factor_reuse = value == "on";
+      else if (option == "--ipm-small-primal-schur") parsed.options.ipm.small_primal_schur = value == "on";
+      else parsed.options.ipm.leaf_normal_elimination = value == "on";
     } else if (option == "--ipm-method") {
       if (value != "mehrotra" && value != "homogeneous")
         throw std::invalid_argument("--ipm-method 仅支持 mehrotra 或 homogeneous");
@@ -389,7 +394,7 @@ Arguments parse(const std::vector<std::string>& args) {
   if (scaling_passes && parsed.options.backend != "pdlp" && parsed.options.backend != "ipm")
     throw std::invalid_argument("--scaling-passes 仅适用于 pdlp 或 ipm 后端");
   if (parsed.options.backend != "ipm") {
-    for (const auto option : {"--ipm-presolve", "--ipm-crossover", "--ipm-diagnostics", "--ipm-profile", "--ipm-warm-dual-cleanup", "--ipm-factor-reuse"})
+    for (const auto option : {"--ipm-presolve", "--ipm-crossover", "--ipm-diagnostics", "--ipm-profile", "--ipm-warm-dual-cleanup", "--ipm-factor-reuse", "--ipm-small-primal-schur", "--ipm-leaf-normal-elimination"})
       if (std::find(seen.begin(), seen.end(), option) != seen.end())
         throw std::invalid_argument(std::string(option) + " 仅适用于 ipm 后端");
   }
@@ -449,6 +454,14 @@ Arguments parse(const std::vector<std::string>& args) {
   if (parsed.options.backend == "ipm" && parsed.options.ipm.warm_dual_cleanup &&
       (!parsed.options.ipm.crossover || parsed.options.ipm.method != "homogeneous"))
     throw std::invalid_argument("--ipm-warm-dual-cleanup on 要求 --ipm-crossover on 和 --ipm-method homogeneous");
+  if (parsed.options.backend == "ipm" && parsed.options.ipm.leaf_normal_elimination &&
+      (parsed.options.ipm.method != "homogeneous" ||
+       parsed.options.ipm.linear_solver != "normal_cholmod_aat" || parsed.options.ipm.factor_reuse))
+    throw std::invalid_argument("--ipm-leaf-normal-elimination on 要求 --ipm-method homogeneous、--ipm-linear-solver normal_cholmod_aat 且关闭 --ipm-factor-reuse");
+  if (parsed.options.backend == "ipm" && parsed.options.ipm.small_primal_schur &&
+      (parsed.options.ipm.method != "homogeneous" ||
+       parsed.options.ipm.linear_solver != "normal_cholmod_aat" || parsed.options.ipm.factor_reuse))
+    throw std::invalid_argument("--ipm-small-primal-schur on 要求 --ipm-method homogeneous、--ipm-linear-solver normal_cholmod_aat 且关闭 --ipm-factor-reuse");
   if (parsed.options.backend == "ipm" && parsed.options.ipm.factor_reuse &&
       (!parsed.options.ipm.presolve || parsed.options.ipm.method != "homogeneous" ||
        parsed.options.ipm.linear_accuracy != "homogeneous_repair" || (iteration_limit && *iteration_limit > 200)))

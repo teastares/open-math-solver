@@ -4,6 +4,9 @@
 #include <cstdint>
 #include <functional>
 #include <memory>
+#include <optional>
+
+#include "solver/detail/cholmod_aat_shared_structure.hpp"
 #include <span>
 #include <stdexcept>
 #include <vector>
@@ -19,6 +22,12 @@ struct NormalRefinementStatistics {
   std::int64_t residual_products = 0;
   std::int64_t refinement_steps = 0;
   std::int64_t refinement_acceptances = 0;
+};
+
+// 显式观测调用才扫描符号结构；xsize 为当前实际 CHOLMOD 超节点存储项数。
+struct NormalAatStructureStats {
+  std::uint64_t xsize = 0;
+  cholmod_aat::SharedStructureStats sharing;
 };
 
 enum class NormalCholeskyKernel { eigen, cholmod_supernodal, cholmod_supernodal_aat };
@@ -60,6 +69,9 @@ class NormalCholesky {
   // 未映射的输出位置保持原值。旧 solve 始终使用原 Normal 坐标，不受外部映射影响。
   bool solve_into(const NormalSolveInput& input, std::span<double> output,
                   const std::function<void()>& budget_check = {}) const;
+  // 默认构造、分解和回代不调用；非矩形 CHOLMOD 路径返回空值。
+  std::optional<NormalAatStructureStats> inspect_aat_structure(
+      const std::function<void()>& budget_check = {}) const;
   // CHOLMOD 报告 xsize，即含超节点占位的实际存储项数，不等于数学非零数。
   std::int64_t factor_nonzeros() const;
   std::int64_t factor_dimension() const;

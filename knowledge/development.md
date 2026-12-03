@@ -4,9 +4,9 @@
 
 ## 当前实现
 
-当前有三个 CPU 求解路径：默认 `highs` 支持 LP/MILP；实验性 `pdlp` 使用自主 PDHG 内核，实验性 `ipm` 使用自主稀疏内点法求解连续 LP。自主部分还包括稀疏模型表示、候选解与对偶数值复核、后端接口、命令行和基准运行器。已有默认关闭的自主有界单纯形暖基PhaseII模块；分支割、GPU、跨机器通信及芯片仍处于规划阶段。
+正常 CMake 构建包含四个 CPU 求解路径。默认 `highs` 支持 LP/MILP。`pdlp`、`ipm` 和 `simplex` 分别使用自主 PDHG、稀疏内点法和有界单纯形求解连续 LP。自主后端仍在持续验证。自主部分还包括稀疏模型表示、候选解与对偶数值复核、后端接口、命令行和基准运行器。已有默认关闭的自主有界原始/对偶单纯形暖基PhaseII模块；分支割、GPU、跨机器通信及芯片仍处于规划阶段。
 
-`pdlp` 支持 `baseline`、`adaptive`、`subspace`、`halpern` 与 `halpern_reflected`，默认仍为 `adaptive`。当前自主内点法已验证并保留的版本为 `ipm-cpu-0.53.0`；直接维护实验候选的源码标识以 [ipm_version()](../src/experimental/ipm.cpp) 为准，它不是主程序的项目版本号。具体算法取舍见[自主原始对偶设计](decisions/2026-10-12-自主CPU原始对偶原型.md)；`ipm` 的数值方案、信息复用及未实现能力见[自主内点法设计](decisions/2026-10-12-自主稀疏内点法.md)。历次实际构建与测量见[实验索引](experiments/readme.md)，源码版本不代表已经通过新一轮验证。
+`pdlp` 支持 `baseline`、`adaptive`、`subspace`、`halpern` 与 `halpern_reflected`，默认仍为 `adaptive`。已保留的内点法改进现已统一迁入正常生产源码；当前源码标识以 [ipm_version()](../src/ipm.cpp) 为准，它不是主程序的项目版本号。具体算法取舍见[自主原始对偶设计](decisions/2026-10-12-自主CPU原始对偶原型.md)；`ipm` 的数值方案、信息复用及未实现能力见[自主内点法设计](decisions/2026-10-12-自主稀疏内点法.md)。历次实际构建与测量见[实验索引](experiments/readme.md)，最近可比成绩见[项目 README](../readme.md#做到了什么)。
 
 | 入口或模块 | 权威实现 |
 | --- | --- |
@@ -17,6 +17,7 @@
 | 原始/对偶数值最优检查 | [lp_optimality.hpp](../include/solver/lp_optimality.hpp)、[lp_optimality.cpp](../src/lp_optimality.cpp) |
 | 自主 LP 算法与预算 | [pdlp.hpp](../include/solver/pdlp.hpp)、[pdlp_options.hpp](../include/solver/pdlp_options.hpp)、[pdlp.cpp](../src/pdlp.cpp) |
 | 自主内点法与预算 | [ipm.hpp](../include/solver/ipm.hpp)、[ipm_options.hpp](../include/solver/ipm_options.hpp)、[ipm.cpp](../src/ipm.cpp) |
+| 自主冷启动单纯形与预算 | [simplex.hpp](../include/solver/simplex.hpp)、[simplex_options.hpp](../include/solver/simplex_options.hpp)、[simplex.cpp](../src/simplex.cpp) |
 | HiGHS 固定算法与 crossover 对照 | [highs_options.hpp](../include/solver/highs_options.hpp) |
 | 求解选项、结果与可替换接口 | [backend.hpp](../include/solver/backend.hpp) |
 | HiGHS 适配、状态和界处理 | [highs_backend.cpp](../src/highs_backend.cpp) |
@@ -24,37 +25,75 @@
 | 基准参数、统计口径与原始记录 | [benchmark.py](../scripts/benchmark.py) |
 | 共同精度的交替重复 LP 对照 | [compare_lp.py](../scripts/compare_lp.py)、[公开输入索引](../benchmarks/readme.md) |
 
-## 直接维护的内点法实验源码
+## 统一维护的内点法生产源码
 
-当前实验算法直接维护在 [experimental/ipm.cpp](../src/experimental/ipm.cpp)、[Normal实验实现](../src/experimental/normal_cholesky.cpp)、[预处理状态](../src/experimental/presolve_state.hpp)、[联立状态](../src/experimental/coupled_state.hpp)、[共享诊断状态](../src/experimental/diagnostic_state.hpp)、[联立数值内核](../include/solver/experimental/coupled.hpp)和[能量归约](../include/solver/experimental/energy.hpp)；[可关闭分层计时](../include/solver/experimental/profile.hpp)维护实验诊断。[IPM组件测试](../tests/experimental/ipm_self_test.cpp)、[数值内核测试](../tests/experimental/coupled_self_test.cpp)及其[旧核对照](../include/solver/experimental/legacy_coupled.hpp)一起维护。后续数值实现直接修改这些C++文件。
+后续数值修改直接进入 [src/ipm.cpp](../src/ipm.cpp) 和 [src/normal_cholesky.cpp](../src/normal_cholesky.cpp)，通过正常 CMake 目标 `solver_ipm`、`solver_normal_cholesky` 编入 `solver.exe`，不依赖实验构建器或 `.tools` 内的源码快照。最新交付状态以[第 187 轮显式观察的生产收口](experiments/2026-11-01-实验改动同步生产.md#第-187-轮显式数值分解观察的生产收口)为准；此前的暂停、候选隔离及恢复记录保留。
 
-[构建入口](../scripts/build_experimental.py)逐字快照当前源码后编译，保存真实命令、编译依赖、组件输出和程序身份。每次使用尚不存在的新目录，例如：
+预处理与原模型停止检查维护在 [ipm_presolve_state.hpp](../include/solver/detail/ipm_presolve_state.hpp)，完整宽方向与能量计算维护在 [ipm_coupled.hpp](../include/solver/detail/ipm_coupled.hpp)、[ipm_energy.hpp](../include/solver/detail/ipm_energy.hpp)，向量更新、诊断输出和分层计时分别维护在 [fma_axpy.hpp](../include/solver/detail/fma_axpy.hpp)、[ipm_diagnostics.hpp](../include/solver/detail/ipm_diagnostics.hpp)、[ipm_profile.hpp](../include/solver/detail/ipm_profile.hpp)。可选的 [IPX 适配](../include/solver/detail/ipx_crossover.hpp)、[自主暖基清理](../include/solver/detail/warm_cleanup.hpp)与[衔接状态](../include/solver/detail/ipm_crossover_state.hpp)也进入正式构建，默认关闭。
+
+正规方程的外部坐标接口定义在 [normal_cholesky.hpp](../include/solver/detail/normal_cholesky.hpp)。构造时的 `external_coordinates` 组合 Normal 输入坐标与完整右端坐标；`NormalSolveInput` 提供原始 `values`、可选扩展精度 `extended_prefix` 及当前分解对应的 `scaling`。结构映射在建立对象时保存，均衡数值随本次分解传入，不跨分解缓存。生产 KKT 直接通过 `solve_into` 写入尚未提交的完整候选，输入与输出不得重叠，失败或预算中断时该临时输出可能部分写入；旧 `solve(vector&)` 仍使用原 Normal 坐标，只有完整成功且末次预算检查通过才替换右端，不受外部映射影响。
+
+映射融合保留原舍入边界：单例约化按原行序在扩展精度中累加，前缀先舍入为 `double`，再执行原均衡缩放；Normal 恢复先通过原可表示性检查，再按当前均衡恢复，最后仍以原分子和除法恢复被消去的单例。前缀转换与非零缩放下溢沿用各自原规则，预算策略在首个回调前快照。CHOLMOD 继续复用已有 `solve2` 工作区；内部仅在同次方向恢复中借用已检查的解视图，不跨下一次求解或重新分解保留，空 Schur 不解引用该视图。接口与实施边界见[第121轮设计](experiments/data/2026-11-01-normal-mapping/design.json)，实际效果以[本轮分析](experiments/data/2026-11-01-normal-mapping/analysis.json)为准，不由减少向量构造直接推断提速。
+
+小型原始 Schur 现在由正式 C++ 维护：[独立数值核](../include/solver/detail/small_primal_schur.hpp)、[整组恢复状态](../include/solver/detail/small_primal_schur_live.hpp)与 [IPM 接线](../src/ipm.cpp)直接进入正常构建。`IpmOptions.small_primal_schur` 和 `--ipm-small-primal-schur on|off` 默认关闭；开启要求 `--backend ipm --ipm-method homogeneous --ipm-linear-solver normal_cholmod_aat --ipm-singleton-elimination on`，并与 `factor_reuse` 互斥。只有原 AAT 分析实际触发结构预算回退后，才按当前矩阵配对工作量与存储预算尝试缩小分解。数值拒绝在同一点、同一级正则量恢复增广分解；恢复失败才继续原剩余正则网格，原绝对期限、真残差和终验继续执行。
+
+请求选项由公共 JSON 如实回显；实际使用小型分解时，`ipm_factor_backend` 为 `small_primal_schur`，维数和因子项数报告实际缩小后的系统。能力版本带 `-small-schur` 后缀，表示请求已开启，不代表每个输入都会触发。只有 `--ipm-diagnostics on` 且实际尝试结构回退时才输出 `SMALL_PRIMAL_SCHUR` 账本，算法开启与日志开启分别控制。正式 benchmark 和 compare 支持候选与参考各自的选项，完整性检查保留尚未完成分解的合法超时记录。历史私有环境变量不再控制该能力。
+
+本次是显式能力的生产迁移。此前第 176 轮的局部省时可重复，但全套配对区间仍跨过 1，尚未通过默认性能采用门；该结论和原评分保留。[既有性能证据](experiments/data/2026-11-20-small-schur-validation/evidence/report.md) · [本次生产同步与验证](experiments/2026-11-01-实验改动同步生产.md#2026-11-20-小型-schur-生产同步)
+
+另有默认关闭的正式研究选项 `IpmOptions.leaf_normal_elimination` / `--ipm-leaf-normal-elimination on|off`，要求齐次法、AAT 和原单例消元选项，并与因子复用互斥。[叶消元核](../include/solver/detail/leaf_normal_cholesky.hpp)在原 Normal 分析前按有符号二部图的零度、一度节点消元，拓扑跨世代复用，数值主元每代刷新；剩余核心继续使用原正规方程。与小型原始 Schur 同开时，叶消元不适用仍继续原 Normal 及其结构回退路径。分解、方向或完整候选拒绝后，在原预算与同点同级上恢复完整增广分解，不跳过原方程验收。
+
+正式请求带 `-leaf-normal` 能力版本后缀；最终实际后端仍如实报告 `leaf_normal_cholmod_aat`、原 AAT 或恢复后的 `factorhighs`。只有开启正式诊断才输出 `LEAF_NORMAL` 账本。第 178 轮相同模型与预算下三组均为 91/91，但叶路径的墙钟 SGM10 增加 0.53%，未通过采用门；该选项继续默认关闭。配置关闭兼容、原有小型 Schur 与两个选项的组合均由正常 CMake 回归覆盖。[本轮代码与结果](../changelog/2026-11-20.md#第-178-轮-双侧叶消元正规方程)
+
+第 179 轮将同一映射入口接到正式叶核：构造期深拷贝固定外部坐标，`solve_into(NormalSolveInput, span<double>)` 直接使用完整右端、扩展前缀和本次缩放，并写入未提交的候选。未使用叶消元的结构不复制或排序映射；映射和排序临时副本有显式存储预算。输入与输出不得重叠，预算或失败可以留下部分临时输出；旧 `solve(vector&)` 保持原坐标及完整成功后原子写回。前缀与恢复保留原 double 舍入和缩放边界，外层单行恢复顺序不变；小型原始 Schur 与同点同级恢复合同继续生效。本轮 182 条历史非计时结果和工作账本完全相同，整体速度未通过采用门，默认关闭不变。[实现与固定对照](experiments/data/2026-11-20-leaf-rhs-mapping/evidence/report.md)
+
+正式 Normal 另提供显式只读查询 `inspect_aat_structure(Budget)`，仅调用者主动请求时读取当前矩形 C 与同次 CHOLMOD 的 Super/pi；主生产构造、数值分解和回代均不调用。它统计共享后缀规模，不构建数值缓存，也不认证局部 Map/Lx 目标。独立工具 `observe_aat_shared_structure` 是 `EXCLUDE_FROM_ALL` 目标，可用 `cmake --build build/release --target observe_aat_shared_structure` 显式构建；它复用正式 C++ 读取、参数解析、预处理和 KKT 符号构造，命令格式为 `observe_aat_shared_structure inspect <模型> <正式 IPM 选项>`。该工具不执行 Newton 初始化、数值分解或优化迭代，输出独立观察状态；空约化可能发生的原生 postsolve 按实记录，不报告求解达标。只读 API、冻结输入及全部观察结果见[第 181 轮](experiments/data/2026-11-20-aat-shared-structure-observation/evidence/report.md)。
+
+另有仅 LLVM-MinGW/UCRT 认证的显式工具 `observe_normal_storage`，同样为 `EXCLUDE_FROM_ALL`。它直接重编正式 CLI 和 Normal 源码并执行完整 LP 求解，保留两类临时存储的三个声明探针（含扩展分支）。命令格式为 `observe_normal_storage solve <模型> <正式选项>`；运行前设置 `SOLVER_NORMAL_STORAGE_OBSERVATION_FILE` 为一个不存在的侧文件路径，仅控制诊断输出。侧文件以 `CREATE_NEW` 独占创建，保持原 stdout/stderr，记录整数 QPC、实际 malloc/free 绑定及求解后 257 个原顺序校准样本；缺失、创建失败或覆盖不完整均不能当成有效观察。[原存储合同](experiments/data/2026-11-20-normal-storage-observation/evidence/report.md)
+
+第 185 轮侧文件升为 schema 2，保留原存储账本，另记录 `whole_worker`、`dual_rhs_init`、`primal_reduce`、`permuted_convert`、`linear_solve`、`dual_write`、`primal_recover` 七个阶段。`whole_worker` 从 worker 首个局部对象到最后析构，包含内部检查、原存储探针及临时对象释放；其余六个完整循环窗口互斥，不能再与 whole 相加。阶段只在整段边界读钟，不逐列或逐项计时；显式结束、普通提前返回和异常退出分别记录，已结束窗口不因后续异常改账。输入行列数是进入时规模，不是已经完成的工作量，校准也不能从观测时间扣除。[阶段协议与实际成本](experiments/data/2026-11-20-normal-phase-observation/evidence/analyze-phases.md)
+
+正常生产目标不定义观察宏，不链接分配包装。默认 Normal 对象和重建程序除已解析时间戳外与可信 C80 原件一致，标准入口仍为 C80；四份正式源只增加显式条件探针，没有默认执行成本。91 次诊断保持原质量和四份历史非计时轨迹，研究投影只用于选择后续方向，不是新的速度成绩或性能采用。第 185 轮没有实施逐行约化、持久 workspace、未初始化 scratch 或其它数值策略。[默认机器码证明](experiments/data/2026-11-20-normal-phase-observation/evidence/machine-zero-default-proof.json)
+
+第 187 轮另提供独立工具 `observe_normal_factor`，为 `EXCLUDE_FROM_ALL` 目标，可显式构建后执行 `observe_normal_factor solve <模型> <正式选项>`。运行前将 `SOLVER_NORMAL_FACTOR_OBSERVATION_FILE` 设为不存在的侧文件路径；它只选择诊断输出，不改变算法，保留原 stdout/stderr 并以 CREATE_NEW 拒绝覆盖。工具直接重编正式 Normal，链接独立符号和目录的私有 AAT 观察变体，不修改旧存储观察 schema 2。[观察接口](../include/solver/detail/normal_factor_observation.hpp) · [运行时](../scripts/observe_normal_factor.cpp)
+
+分解观察记录 `factor_total`、`input_prepare`、`assembly`、`cholmod_adapter`、`cholmod_numeric`、`factor_check` 六段整数 QPC 窗口。总窗包含子窗，adapter 又包含 numeric 和有限因子检查，不能直接相加；assembly 是形成 Normal 输入矩阵，不等于私有 worker 内部的 C 到 L 散写。四类 SYRK、GEMM、POTRF、TRSM 窗口按原 BLAS 参数槽及宏调用尝试记账，保留失败和重试；只有本次 worker 清零后的计数有效。实际默认 SUITESPARSE_TIME 为 0，Common TIME 不用于计费；BLAS_DUMP 禁止启用，私有变体的 QPC 和全部探针成本均保留。numeric 减四核的余项不能归为纯散写，65 个规模桶只是调用次数分布，不能推断各桶耗时。[阶段、实际时钟与解释](experiments/data/2026-11-20-normal-factor-observation/evidence/analysis.md)
+
+该能力由六份正式文件维护，当前 151 份来源与正常构建绑定，没有新增数值策略。默认 solver 不定义观察宏，也不链接观察运行时或观察 AAT 符号；默认 Normal 对象与程序除已解析时间戳外等同可信父版，标准入口仍为 C80。唯一 91 次诊断全部质量通过并保持六份历史非计时轨迹；factor_total 全免费投影仅用于研究筛查，不是已实现的净收益或性能采用。[固定结果](experiments/data/2026-11-20-normal-factor-observation/evidence/report.md) · [默认机器码证明](experiments/data/2026-11-20-normal-factor-observation/evidence/machine-zero-proof.json)
+
+第 186 轮曾直接在正式 Normal 中实现借用已有转置 F 的逐行约化，并保留同因子的列式参考接口；显式影子程序始终用原列式结果推进真实 LP。唯一 91 次影子检查的局部窗口减少 9.151%，随后完整 546 次同期对照全部质量达标，但候选墙钟和数值 SGM10 分别增加 0.4888% 和 0.4474%，未通过采用门。第 186 轮末撤回该候选、参考接口与 RHS 回放目标，当时的 148 份正式来源恢复到第 185 轮父版，标准程序为 C80，本轮没有保留新数值策略；不把局部计时当作整套 LP 提速。[局部影子证据](experiments/data/2026-11-20-normal-row-gather/evidence/report.md) · [完整性能结果](experiments/data/2026-11-20-normal-row-gather/evidence/full-lp/report.md) · [恢复证明](experiments/data/2026-11-20-normal-row-gather/evidence/restoration-proof.json)
+
+Normal 另保留显式内部接口 `factor_exchange(vector&)`，与原 `factor(span)` 共用分解实现。其所有权、失败与重试合同由[第127轮设计边界](decisions/2026-10-12-自主稀疏内点法.md#第127轮显式normal输入交接与生产链接隔离)维护。现有微测未通过预定收益门槛，生产 KKT 已撤回自动交接调用，继续调用原 `factor(span)`；没有新增求解选项或更快默认配置。复现工具 [normal_input_exchange_benchmark.cpp](../scripts/normal_input_exchange_benchmark.cpp) 和 [analyze_normal_input_exchange.py](../scripts/analyze_normal_input_exchange.py)单独维护，CMake 的 `benchmark_normal_input_exchange` 为 `EXCLUDE_FROM_ALL`，不进入默认产品构建或 CTest。
+
+私有 FactorHiGHS 串行内核及其唯一消费层通过两处 CMake 的私有命名空间宏隔离，避免静态链接选入上游同名并行实现；具体范围见[构建定义](../third_party/factorhighs/build.cmake)和[本地说明](../third_party/factorhighs/NOTICE.txt)。该修复属于链接正确性，不构成数值算法提速结论，下载源码及上游 HiGHS 目标保持原样。
+
+正式 [IpmOptions](../include/solver/ipm_options.hpp) 与 CLI 提供 `--ipm-presolve`、`--ipm-crossover`、`--ipm-diagnostics`、`--ipm-profile`，取值均为 `on|off`，默认均关闭。预处理与交叉不再由 `SOLVER_V*` 环境变量控制；关闭诊断只关闭输出，保留显式启用的求解算法。纯内点法继续自主实现数值迭代；预处理使用 HiGHS，交叉使用 IPX，暖基换基使用 BASICLU，不能把包含这些组件的路径称为完整自主。
+
+默认 LP/MILP 使用 HiGHS。以下命令演示如何显式运行齐次 IPM。公开六阶段评测另启用暖基对偶清理等选项，逐阶段完整命令见[第 162 轮冻结计划](experiments/data/2026-11-15-hsd-scaling-reuse/evidence/official-plan.json.gz)。
 
 ```powershell
-./.tools/python-3.14.8/python.exe scripts/build_experimental.py --output .tools/experimental-local-01
+./build/release/solver.exe solve .deps/netlib/afiro.mps --backend ipm --threads 1 --time-limit 5 --ipm-method homogeneous --ipm-linear-solver normal_cholmod_aat --ipm-linear-accuracy homogeneous_repair --ipm-singleton-elimination on --ipm-kkt-equilibration on --ipm-fixed-variable-elimination on --ipm-objective-scaling off --ipm-presolve on --ipm-crossover on
 ```
 
-输出程序为该目录下的`solver-experimental.exe`。当前保持原实验开关`SOLVER_V100_PRESOLVE=1`及既有homogeneous/normal_cholmod_aat/homogeneous_repair参数；完整固定配置见[迁移计划引用的数值协议](experiments/data/2026-10-12-halpern-ipm/v100-plan.json)。当前15源可用通用入口构建；复现历史候选须先恢复对应source快照，并使用匹配的计划与包装；`--plan`不自动恢复C++。本机入口复用现有Windows/Clang依赖和已锁定命令模板。
+另有正式选项 `--ipm-warm-dual-cleanup on|off`，默认关闭，要求同时启用齐次法和交叉。它只在完整非基对偶资格通过后复用同一暖基 LU 做有界对偶 Phase II，不能把基本变量检查当作完整对偶可行；选列采用两遍 Harris，首遍计算原对偶容差带，第二遍复用缓存表行选带内最大主元。共用原步数与期限，换基后复查完整对偶资格，最终仍须原模型终验。该能力尚无整体速度达标结论，实际得失见[迭代记录](experiments/2026-10-12-Halpern与稀疏内点法迭代.md)及[第120轮分析](experiments/data/2026-11-01-warm-harris/analysis.json)。
 
-源码清单包含Normal实验实现时，构建入口会额外编译可选的第四个翻译单元。它在`solver-experimental.exe`和IPM组件测试两条链接中，分别以新normal对象替换原`libsolver_normal_cholesky.a`，其余依赖沿原顺序链接。第99轮以[正式计划v102-plan-attempt2.json](experiments/data/2026-10-12-halpern-ipm/v102-plan-attempt2.json)为准，实际构建工作目录为`.tools/v102-normal-inverse-attempt2`；复现时显式传入该计划的`--plan`路径，并为`--output`另选尚不存在的新目录。
+生产程序提供研究选项 `--ipm-factor-reuse on|off`，对应 `IpmOptions.factor_reuse`，默认 `false`；当前方案与适用边界见[设计记录](decisions/2026-10-12-自主稀疏内点法.md)。开启要求 `--ipm-method homogeneous`、`--ipm-linear-accuracy homogeneous_repair`、`--ipm-presolve on`，外层迭代上限不得超过200；不要求启用交叉。第一外层仍重新分解，此后每外层最多尝试一次旧因子的完整预测/校正组。旧因子及其均衡、正则、Normal和单例数据保持同一成功世代；当前候选独立形成Rcur，在旧Schur作用前后乘本点对角尺度T，再按当前R恢复z。常量和两方向共用T、Rcur、scaling、d和经向外区间认证的有符号自然分母N；原正近似能量D及只读标量观察继续单独记录。认证只保证已存储量的标量表达式可靠非零，不保证旧近似核心解准确。每方向仍最多一步右预条件FG，fresh/default仍96/32/3并使用原正分母，原五块LD严格及forcing门槛不变。认证或方向未通过时恢复原h，在同点新分解并重做整组；预算、非法输入和分配异常仍传播。
 
-第100轮[正式计划v103-plan.json](experiments/data/2026-10-12-halpern-ipm/v103-plan.json)对应已封存、未采用的候选，历史工作目录`.tools/v103-schur-side`保留；当轮结项时把活动源码恢复为v102，v103不作为后续算法父。该候选的Normal在构造时固定消去侧，后续factor或solve的Scope改变不重新选择方向。复现冻结计划前，须先把该计划对应的source快照恢复到活动源码路径，再以该计划的`--plan`路径和新的`--output`目录构建；`--plan`不会自动恢复历史C++。实际验证、性能与取舍统一见[实验正文](experiments/2026-10-12-Halpern与稀疏内点法迭代.md)。
+诊断开启时，该模式增加 `V122_FACTOR_REUSE` 标记，定义见 [factor_reuse_state.hpp](../include/solver/detail/factor_reuse_state.hpp)；当前schema5保留 `current_diagonal_congruence/current_positive_approximation`，追加 `scalar_model=natural_schur_enclosed` 和[自然分母核](../include/solver/detail/natural_schur.hpp)的区间、决策及实际费用。cap1、七项公共增量、结构、[对角缩放](../include/solver/detail/schur_diagonal_transport.hpp)和原观察账本保持。额外Gt/G、缩放、构造、扫描及向外步均另账本并进入全量时间，公共scaled_products仍只计完整HSD乘积。原报告与评分不减失败费用，`reused_steps` 不保证点更新已提交。开启身份为 `ipm-ipx-crossover-cpu-0.11.0` 或 `ipm-factor-reuse-cpu-0.5.0`，关闭身份不变，无新CLI开关。实施见[第126轮设计](experiments/data/2026-11-01-natural-schur/design.json)，[正式结果](experiments/data/2026-11-01-natural-schur/analysis.json)为4885次认证返回、2次预测forcing通过、完整组采用0次及零分解节省；最终双方91/91，墙钟SGM10仍慢同期HiGHS90.88%。当前路线不推荐作为更快配置，默认继续关闭；历轮得失见[实验记录](experiments/2026-10-12-Halpern与稀疏内点法迭代.md)。
 
-第101轮从v102继续的候选已封存、未采用，保留[正式计划v104-plan-attempt3.json](experiments/data/2026-10-12-halpern-ipm/v104-plan-attempt3.json)和历史构建工作目录`.tools/v104-singleton-inverse-attempt3`。该候选在C++的KktFactor中缓存singleton实际已舍入R的LD倒数，供同一成功因子的右端消元与完整方向恢复复用；第101轮结项后源码恢复v102，v104未继承为下一轮算法父。实际验证、性能与未采用依据统一见[实验正文](experiments/2026-10-12-Halpern与稀疏内点法迭代.md)。
+`--ipm-crossover on` 仅支持 `homogeneous`，其它方法组合会被拒绝；`--ipm-crossover off` 可保留纯内点迭代；`--ipm-diagnostics on` 输出既有结构化诊断，`--ipm-profile on` 独立启用分层计时。参数的合法组合和平台资格以生产实现的校验为准；本机验证使用 Clang/MinGW 的扩展精度 `long double`，不把关闭功能时的可编译性视为其它平台已验证。
 
-第102轮从v102独立评估Normal回代的预算检查频率，当轮保留v105并由下一轮继承，以[正式计划v105-plan.json](experiments/data/2026-10-12-halpern-ipm/v105-plan.json)为准，历史构建工作目录为`.tools/v105-budget-batch`。100组IPM组件与51组独立数值核组件已实际验证。本轮属于预算检查组织的工程消融，数值表达式、顺序与精度保持；结果与保留依据统一由[实验正文](experiments/2026-10-12-Halpern与稀疏内点法迭代.md)维护。
+[生产内核组件](../tests/test_ipm_kernel.cpp)直接包含同一份生产 `src/ipm.cpp` 检查内部不变量；[独立数值核组件](../tests/test_ipm_coupled.cpp)检查正式头文件。二者与既有公共 API、Normal 分解、CLI 测试一起注册到正常 CTest；包含 Windows 文件描述符测试的完整内部组件当前仅在 Windows 构建。旧 `src/experimental`、相关实验头与测试入口仅保留转发，后续不维护第二份有效实现。
 
-第103轮从v105继续，仅直接修改C++的v94_hsd_product模板预算组织，保留v106数值算法。纯父实现使用[正式计划v106-plan.json](experiments/data/2026-10-12-halpern-ipm/v106-plan.json)，构建目录为`.tools/v106-product-budget`；该轮106组IPM与51组独立核组件已通过。完整固定评测与保留依据统一见[实验正文](experiments/2026-10-12-Halpern与稀疏内点法迭代.md)。
+此前按“继续实验前先同步生产”完成[第123轮构建与组件验证](experiments/data/2026-11-01-factor-reuse-krylov/build-result.json)：Release正常增量构建29项目标，CTest首次20/20通过、18.39秒，内核146组与独立核63组共209组，CLI保持69项；该生产收口阶段没有启动新公开 LP。其后在数学源码、脚本和构建均不变的条件下，另冻[正式计划](experiments/data/2026-11-01-factor-reuse-krylov-public/plan.json)，首次完成500条公开验证且全部过程有效，未重跑择优。两个阶段的实际结果及不同计划边界见[第123轮记录](experiments/2026-10-12-Halpern与稀疏内点法迭代.md)。
 
-第104轮的v107宽指数单遍范数候选已封存、未采用，当轮源码精确恢复v106；正式计划为[v107-plan.json](experiments/data/2026-10-12-halpern-ipm/v107-plan.json)，历史构建目录为`.tools/v107-wide-norm`。候选的106组IPM与57组独立核组件及固定500条评测已完成；实际取舍见[实验正文](experiments/2026-10-12-Halpern与稀疏内点法迭代.md)。复现时先恢复该目录的source快照，再显式传计划并另选新构建目录；`--plan`不自动恢复历史C++。
+历史[第126轮构建结果](experiments/data/2026-11-01-natural-schur/build-result.json)为首次24目标构建、CTest20/20通过、18.45秒；当时内核165组加独立核63组共228组，CLI69项。[原159项内核明细](experiments/data/2026-11-01-natural-schur/test-id-verification.json)全部保留。当轮451项协议自检、历史500条读取及固定500条首次公开运行均通过对应检查，7次协议调用全部退出0、17个关闭兼容对子通过，无额外LP或重跑，全部实际费用保留。自然分母认证当前限已检查浮点环境的GNU/Clang x86_64扩展精度平台，不支持的环境有类型数值拒绝；具体资格见设计记录。
 
-第105轮v108 direct工作区候选也未采用，当轮活动源码恢复v106。历史计划为[v108-plan.json](experiments/data/2026-10-12-halpern-ipm/v108-plan.json)，构建目录`.tools/v108-direct-workspace`。候选112+51组组件通过，500次预定运行均有原件；其中同期HiGHS阶段出现一次程序身份不一致，只有前五阶段318次通过严格复核，不能称500次有效对照或目标达成。身份异常、当前读取诊断、恢复和取舍统一见[实验正文](experiments/2026-10-12-Halpern与稀疏内点法迭代.md)。
+第 127 轮历史[生产收口构建结果](experiments/data/2026-11-01-normal-input-exchange/final-build-result.json)为撤回自动交接后的 Release 增量构建9项成功，完整 CTest 20/20通过、17.82秒；内核167组与独立核63组共230组，Normal 增加3组、CLI仍69项。新增 KKT 组件使用 `normal_kkt_input_epochs`、`normal_kkt_regularization_retry`，验证当前输入的完整覆盖、均衡切换及正则重试。[编译来源核验](experiments/data/2026-11-01-normal-input-exchange/migration-audit.json)检查生产编译入口及15个旧转发入口。本次同步没有启动新微测或公开 LP 性能运行；此前第127轮的失败、诊断、修正及既有微测取舍见[迭代记录](experiments/2026-10-12-Halpern与稀疏内点法迭代.md)，不将最终全绿写成首次全绿，也不重复第126轮公开评分作为本轮成绩。
 
-第109轮保留可关闭的v112 C++诊断功能，已评测基线的12源为v106数值算法加计时及其测试，历史基线状态见[来源记录](experiments/data/2026-10-12-halpern-ipm/v112-canonical-state.json)。用[正式计划](experiments/data/2026-10-12-halpern-ipm/v112-plan.json)和通用构建器生成新目录；已建诊断程序为`.tools/v112-profile/solver-experimental.exe`。`SOLVER_V100_PRESOLVE=1`保持既有算法激活，额外`SOLVER_V112_PROFILE=1`才开启分层计时，默认关闭。固定诊断入口为[v112-profile.py](../.tools/v112-profile.py)，实际216次及分析见[实验正文](experiments/2026-10-12-Halpern与稀疏内点法迭代.md)。此轮不属于性能胜出；后续性能候选的源码父为112、数值算法父仍106，关闭计时的分支成本也须计入新评测，不能继承纯106耗时。
+历史固定实验的来源、构建脚本、版本散列和取舍保留在[迭代记录](experiments/2026-10-12-Halpern与稀疏内点法迭代.md)及对应证据包。历史计划引用的源码散列不适用于现已转发的入口；复现历史必须使用该版本冻结快照，不通过覆盖生产源码复现。生产迁移的实际验证见[迁移记录](experiments/2026-11-01-实验改动同步生产.md)。
 
-Python负责构建、评测与核验记录，求解循环和数值运算来自上述C++，运行求解程序不需要经过Python。早期实验曾在Python脚本中生成或修改C++；后续数值实现已改为直接维护实验源码，通用构建入口仅逐字快照并编译。历史身份保护每次构建的不可变快照，活动源码可以继续修改。默认CMake构建仍使用原[生产源](../src/ipm.cpp)，生产保留v66；因此近期实验修改不会出现在该生产文件中。工程调整的等价验证与边界统一见[实验记录](experiments/2026-10-12-Halpern与稀疏内点法迭代.md)。
-
-当前活动实验还包含[受控FMA向量更新](../include/solver/experimental/fma_axpy.hpp)。无计划构建会自动收集三个实验目录的C++源和头；固定评测使用[通用评测入口](../scripts/benchmark_experimental.py)和明确的`--plan`，支持兼容聚合、原扩集门槛及`--archive-only`只读核验。[第98轮计划](experiments/data/2026-10-12-halpern-ipm/v101-plan.json)固定136/条件500条，实际结果统一由实验正文维护。内部开关与marker仍用V100名称，候选身份由源码快照和计划确定。
+以下带轮次的说明记录对应历史候选；当前维护和构建入口以上述生产源码段为准。
 
 ## Windows 安装与构建
 
@@ -79,13 +118,16 @@ OpenBLAS 必须先于主项目配置完成安装，因为 SuiteSparse 在配置�
 ./build/release/solver.exe --help
 ./build/release/solver.exe --version
 ./build/release/solver.exe solve tests/fixtures/lp_min.mps
+./build/release/solver.exe solve tests/fixtures/lp_min.lp --backend simplex --time-limit 5 --iteration-limit 64
 ./build/release/solver.exe solve tests/fixtures/milp_min.lp --time-limit 30 --threads 1 --seed 0 --mip-gap 0.0001
 ./build/release/solver.exe solve tests/fixtures/lp_min.lp --backend pdlp --time-limit 5 --iteration-limit 200000
 ./build/release/solver.exe solve tests/fixtures/lp_min.lp --backend pdlp --pdlp-mode baseline
 ./build/release/solver.exe solve tests/fixtures/lp_min.lp --backend pdlp --pdlp-mode subspace --pdlp-history-size 8
 ```
 
-参数默认值以[求解选项](../include/solver/backend.hpp)及 `--help` 为准。`--iteration-limit`、`--scaling-passes` 用于 `pdlp` 或 `ipm`，按最终后端归属，与参数顺序无关。`--pdlp-mode`、`--pdlp-history-size` 只用于 `pdlp`；历史容量为 0 时关闭子空间搜索，其他模式不使用历史容量。`--highs-solver`、`--highs-crossover`、`--highs-presolve` 只用于 `highs`，MILP 拒绝非默认配置。自主路径目前只支持 `--threads 1`，随机种子不改变其确定性迭代；`--mip-gap` 不控制连续 LP 的停止条件。
+参数默认值以[求解选项](../include/solver/backend.hpp)及 `--help` 为准。`--iteration-limit` 用于 `pdlp`、`ipm` 和 `simplex`，`--scaling-passes` 用于 `pdlp` 和 `ipm`。参数按最终后端归属，与顺序无关。`--pdlp-mode`、`--pdlp-history-size` 只用于 `pdlp`；历史容量为 0 时关闭子空间搜索，其他模式不使用历史容量。`--highs-solver`、`--highs-crossover`、`--highs-presolve` 只用于 `highs`，MILP 拒绝非默认配置。自主路径目前只支持 `--threads 1`，随机种子不改变其确定性迭代；`--mip-gap` 不控制连续 LP 的停止条件。
+
+`simplex` 使用逻辑初始基，在必要时用零目标建立原始可行基，并在同一基上恢复原目标。零目标换基复用已有入基方向，原目标对偶换基同时复用已有表行和带符号主元。两种增量均按原容差核对完整方程，拒绝时使用 BASICLU 因子重建。原目标还核对基本与非基对偶数值，在离开对偶阶段前重建确认。对偶换基按 BTRAN 非零行和实际稀疏结构估算遍历量，在行式定价与 CSC 定价之间选择，并沿用两遍 Harris。该行为随显式 `simplex` 后端自动启用。两个阶段共用绝对时限和步数预算。默认 64 步，完成步数见 `simplex_iterations`，实际配置见 `options.simplex`。没有证书的基状态或无换基步返回 `unresolved`。 [生产定价入口](../include/solver/detail/cold_simplex.hpp) · [生产同步记录](experiments/2026-11-01-实验改动同步生产.md#第-167-轮发行后的生产同步复核)
 
 `--ipm-objective-scaling on|off` 仅用于 `ipm`，默认 `on`。它独立控制行列缩放结束后的目标标量归一化：开启时沿用最大绝对成本与1的较大值，关闭时保留当前成本、目标恢复系数为1；行列均衡、原模型和终验不变。报告 `options.ipm.objective_scaling` 为实际布尔值。基准工具支持同名候选选项及独立的 `--reference-ipm-objective-scaling`；仅关闭侧标签追加 `:objective_scaling=off`，默认与显式开启等价，显式请求与实际布尔回报不符计失败。此开关不是依据输入身份的自动策略，测量与是否推广由[第五十一轮实验](experiments/2026-10-12-Halpern与稀疏内点法迭代.md)维护。
 
@@ -291,7 +333,7 @@ $pythonExecutable = Join-Path (Join-Path '.tools' $pythonDirectory) 'python.exe'
 
 自主路径拒绝整数模型且不会回退 HiGHS。IPM 有显式固定变量代入实验；尚未实现一般不可行/无界证书、其他通用预求解、外部热启动或构基；不收敛时返回未完成或数值错误。
 
-HiGHS 使用进程级线程调度器，其后端求解在同一进程内串行进入，避免不同线程配置冲突；单次求解可配置后端线程数。自主文件路径复用受保护的解析阶段，随后释放后端锁，进入不依赖 HiGHS 的数值内核。当前没有并行或集群扩展性结论。
+HiGHS 使用进程级线程调度器，其后端求解在同一进程内串行进入，避免不同线程配置冲突；单次求解可配置后端线程数。自主文件路径复用受保护的解析阶段，随后释放后端锁；纯数值路线自主迭代，显式预处理及交叉路线还使用上述外部组件。当前没有并行或集群扩展性结论。
 
 ## 回归入口与下一步
 
@@ -441,3 +483,5 @@ HiGHS 使用进程级线程调度器，其后端求解在同一进程内串行�
 第118轮保留C++诊断输出缓冲实现：当前15来源、数值算法120、纯HSD106及backend版本0.3.0/schema3保持。共享[diagnostic_state.hpp](../src/experimental/diagnostic_state.hpp)为每条标记建立独立缓冲副本，四个Report沿原条件调用；不在已使用的全局stderr上设置缓冲，不改序列化字段或数值。原流仍由调用者持有，所有写出、刷新和关闭保留在原端到端计时中。已实测Windows/UCRT；POSIX分支尚未实测。
 
 复现正式候选先恢复[v121计划](experiments/data/2026-10-12-halpern-ipm/v121-plan.json)对应的15源，再用既有[构建入口](../scripts/build_experimental.py)、该计划及新目录。历史目录为.tools/v121-buffered-diagnostics。[v121身份桥](../.tools/v121-benchmark.py)复用锁定120校验和118运输层，根provenance保存三份包装；数值版本相同的实现用candidate_version、来源及exe SHA区分。原型可用[v121-prototype-build.ps1](../.tools/v121-prototype-build.ps1)和[原型计划](experiments/data/2026-10-12-halpern-ipm/v121-prototype-plan.json)在新目录仅编译链接，再按计划顺序运行三种模式；每次stdout与原始stderr字节分别保存。原型18次及正式182组件/500LP的结果统一见[实验正文](experiments/2026-10-12-Halpern与稀疏内点法迭代.md)，未达到HiGHS目标。
+
+矩形 AAT 的生产装配会在构造时记录固定转置结构及32位源槽。私有 CHOLMOD 数值入口从已排序原列的当前槽开始遍历，直接读取当前矩形数值，继续使用原超节点和有效乘加顺序。此路径需要有序、无重复的矩形 CSC，原结构预算、数值验收和对称入口沿用。正常构建从锁定 SuiteSparse 源码生成私有入口。 [第136轮生产记录](experiments/data/2026-11-15-aat-suffix/evidence/report.md)

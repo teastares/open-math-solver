@@ -1,4 +1,71 @@
+// 测试翻译单元独占的故障与快照；正式 IPM 目标不定义该宏，也不包含这些状态。
+#include <cstdint>
+#include <string>
+#include <vector>
+
+namespace solver_ipm_test_hooks {
+struct Snapshot {
+  std::vector<double> x, s, z, h;
+  double tau = 0, kappa = 0;
+  bool partial = false;
+  int level = 0;
+  std::int64_t factorizations = 0;
+};
+inline bool recording = false;
+inline std::string target;
+inline int fault = 0, fired = 0;
+inline std::vector<Snapshot> initialization, iterations;
+inline std::vector<std::vector<double>> corrector_h;
+
+struct Recording {
+  Recording(const std::string& destination, int requested) {
+    target = destination; fault = requested; fired = 0; recording = true;
+    initialization.clear(); iterations.clear(); corrector_h.clear();
+  }
+  ~Recording() { recording = false; }
+};
+
+template<class Point>
+void initial_entry(const Point& point, bool partial, int level, std::int64_t factors) {
+  if (recording) initialization.push_back({point.x, point.s, point.z, {}, 0, 0, partial, level, factors});
+}
+
+template<class Point>
+void iteration_entry(const Point& point, const std::vector<double>& h, double tau, double kappa,
+    bool partial, int level, std::int64_t factors) {
+  if (recording) iterations.push_back({point.x, point.s, point.z, h, tau, kappa, partial, level, factors});
+}
+inline void corrector_scratch(const std::vector<double>& h) {
+  if (recording) corrector_h.push_back(h);
+}
+inline int inject(const char* where, bool partial) {
+  if (!recording || fired || !partial || target != where) return 0;
+  ++fired;
+  return fault;
+}
+// 映射回代的预算回调只在该测试翻译单元记录；正式编译不包含本状态。
+inline bool mapped_budget_enabled = false;
+inline std::size_t mapped_budget_calls = 0, mapped_budget_stop = 0;
+struct MappedBudget {
+  bool prior_enabled = mapped_budget_enabled;
+  std::size_t prior_calls = mapped_budget_calls, prior_stop = mapped_budget_stop;
+  explicit MappedBudget(std::size_t stop = 0) {
+    mapped_budget_enabled = true; mapped_budget_calls = 0; mapped_budget_stop = stop;
+  }
+  ~MappedBudget() {
+    mapped_budget_enabled = prior_enabled; mapped_budget_calls = prior_calls; mapped_budget_stop = prior_stop;
+  }
+};
+inline bool mapped_budget_check() {
+  if (!mapped_budget_enabled) return false;
+  ++mapped_budget_calls;
+  return mapped_budget_stop && mapped_budget_calls == mapped_budget_stop;
+}
+}  // 命名空间 solver_ipm_test_hooks
+
+#define SOLVER_IPM_TEST_HOOKS 1
 #include "../src/ipm.cpp"
+#undef SOLVER_IPM_TEST_HOOKS
 
 #include <algorithm>
 #include <array>
@@ -8102,6 +8169,701 @@ void check_normal_kkt_regularization_retry() {
   ++transaction_cases;
   details.push_back({"normal_kkt_regularization_retry", "transaction"});
 }
+// 小型原始 Schur 的实际 KKT、同点恢复及整组提交组件。
+namespace small_schur_test {
+namespace live = solver::detail::small_primal_schur_live;
+namespace hooks = solver_ipm_test_hooks;
+
+struct Active {
+  live::Log log;
+  live::Log* prior = live::active;
+  Active() { live::active = &log; }
+  ~Active() { live::active = prior; }
+};
+
+solver::SolveOptions options() {
+  solver::SolveOptions result;
+  result.backend = "ipm"; result.threads = 1; result.time_limit = 30;
+  result.ipm.method = "homogeneous";
+  result.ipm.linear_solver = "normal_cholmod_aat";
+  result.ipm.linear_accuracy = "homogeneous_repair";
+  result.ipm.small_primal_schur = true;
+  result.ipm.objective_scaling = false; result.ipm.scaling_passes = 0;
+  // 直接测试 KKT 和齐次内核，保留所有人工构造行；公共入口另验合法选项。
+  result.ipm.eliminate_singletons = false;
+  result.ipm.equilibrate_kkt = true; result.ipm.max_iterations = 2;
+  result.ipm.direction_retries = 0; result.ipm.factor_reuse = false;
+  result.ipm.presolve_singleton_rows = false;
+  result.ipm.eliminate_presolved_fixed_variables = false;
+  return result;
+}
+
+solver::Model star() {
+  constexpr std::size_t degree = 4000;
+  solver::Model model;
+  model.name = "small_schur_sparse_structural_budget_component";
+  model.costs = {-1, -1};
+  model.column_lower = {-infinity, -infinity}; model.column_upper = {infinity, infinity};
+  model.kinds.assign(2, solver::VariableKind::continuous);
+  model.row_lower.assign(degree + 1, -infinity); model.row_upper.assign(degree + 1, 1);
+  model.row_upper.back() = 2;
+  model.column_start = {0, static_cast<std::int64_t>(degree), static_cast<std::int64_t>(degree + 1)};
+  for (std::size_t row = 0; row <= degree; ++row) {
+    model.row_index.push_back(static_cast<std::int64_t>(row)); model.values.push_back(1);
+  }
+  return model;
+}
+
+struct System {
+  solver::SolveOptions policy = options();
+  solver::Clock::time_point start = solver::Clock::now();
+  solver::Model original = star();
+  solver::SolveResult result = solver::detail::ipm_presolve::make_shell(original);
+  solver::ConeModel cone = solver::canonicalize(original, policy, start);
+  std::unique_ptr<solver::KktFactor> factor;
+  explicit System(bool construct = true) {
+    if (construct) factor = std::make_unique<solver::KktFactor>(cone, policy, start, result);
+  }
+};
+
+solver::Point initial_point(const System& system) {
+  solver::Point point;
+  point.x = {7, 8}; point.s.assign(system.cone.rhs.size(), 1); point.z.assign(system.cone.rhs.size(), 1);
+  return point;
+}
+
+void same_point(const hooks::Snapshot& first, const hooks::Snapshot& second) {
+  require(normal_input_same_bits(first.x, second.x) && normal_input_same_bits(first.s, second.s) &&
+      normal_input_same_bits(first.z, second.z), "小型 Schur 整组重试前必须保留逐位相同的物理点");
+  require(first.tau == second.tau && first.kappa == second.kappa && first.level == second.level,
+      "同点恢复不得更改 tau、kappa 或正则级别");
+  require(first.partial && !second.partial && second.factorizations == first.factorizations + 1,
+      "整组重试必须只切换一次到全量因子并支付实际分解计数");
+}
+
+void residual(const System& system, const std::vector<double>& solution, const std::vector<double>& rhs) {
+  const auto n = system.cone.costs.size(), m = system.cone.rhs.size();
+  std::vector<long double> product(n + m);
+  for (std::size_t col = 0; col < n; ++col) {
+    product[col] = static_cast<long double>(system.factor->nominal_primal_regularization()) * solution[col];
+    for (auto entry = system.cone.starts[col]; entry < system.cone.starts[col + 1]; ++entry) {
+      const auto at = static_cast<std::size_t>(entry), row = static_cast<std::size_t>(system.cone.rows[at]);
+      product[col] += static_cast<long double>(system.cone.values[at]) * solution[n + row];
+      product[n + row] += static_cast<long double>(system.cone.values[at]) * solution[col];
+    }
+  }
+  const auto diagonal = system.factor->v93_regularized_h();
+  for (std::size_t row = 0; row < m; ++row)
+    product[n + row] -= static_cast<long double>(diagonal[row]) * solution[n + row];
+  for (std::size_t i = 0; i < rhs.size(); ++i)
+    require(std::abs(product[i] - rhs[i]) <= 2e-8L * std::max(1.0L, std::abs(static_cast<long double>(rhs[i]))),
+        "小型 Schur 和同级全量恢复都必须满足原始名义 KKT 残差");
+}
+}  // 命名空间 small_schur_test
+
+void check_small_schur_public_options() {
+  namespace live = solver::detail::small_primal_schur_live;
+  auto options = small_schur_test::options();
+  options.ipm.eliminate_singletons = true;
+  solver::validate_options(options);
+  const solver::SolveOptions defaults;
+  require(!defaults.ipm.small_primal_schur && solver::ipm_version() == "ipm-cpu-0.54.0" &&
+      solver::ipm_version(options) == "ipm-cpu-0.54.0-small-schur", "小型 Schur 必须默认关闭且只在开启时标识能力后缀");
+  for (int kind = 0; kind < 3; ++kind) {
+    auto rejected = options;
+    if (kind == 0) rejected.ipm.method = "mehrotra";
+    if (kind == 1) rejected.ipm.linear_solver = "factorhighs";
+    if (kind == 2) rejected.ipm.factor_reuse = true;
+    bool caught = false;
+    try { solver::validate_options(rejected); }
+    catch (const std::invalid_argument& error) {
+      caught = std::string_view(error.what()).find("小型原始 Schur") != std::string_view::npos;
+    }
+    require(caught, "小型 Schur 必须拒绝非齐次、非矩形 AAT 和因子复用组合");
+  }
+  auto* prior = live::active;
+  {
+    live::Scope enabled(true, false);
+    auto* owner = live::active;
+    require(owner && solver::ipm_version() == "ipm-cpu-0.54.0-small-schur",
+        "开启的官方作用域必须激活候选并标记版本");
+    {
+      live::Scope disabled(false, true);
+      require(!live::active && solver::ipm_version() == "ipm-cpu-0.54.0",
+          "关闭作用域必须隔离外层候选，且不改变旧版本");
+    }
+    require(live::active == owner, "关闭内层作用域退出后必须恢复原 owner");
+  }
+  require(live::active == prior, "官方小型 Schur 作用域必须恢复外层 TLS");
+  {
+    small_schur_test::Active active;
+    small_schur_test::System system(false);
+    system.policy.ipm.small_primal_schur = false;
+    system.factor = std::make_unique<solver::KktFactor>(system.cone, system.policy, system.start, system.result);
+    require(active.log.setups == 0 && !system.factor->partial_active() &&
+        system.result.ipm_factor_backend == "factorhighs" && system.result.ipm_kkt_dimension == 4003,
+        "关闭类型化选项时，即使外层有日志也必须保留实际旧全量路径");
+  }
+  ++wrapper_cases;
+  details.push_back({"small_schur_public_options_and_scope", "wrapper"});
+}
+
+void check_small_schur_same_level_sticky() {
+  small_schur_test::Active active;
+  small_schur_test::System system;
+  require(*system.result.ipm_structural_fallbacks == 1 && active.log.eligible == 1 &&
+      active.log.original_dimension == 4003 && active.log.reduced_dimension == 1 &&
+      system.result.ipm_factor_backend == "small_primal_schur" && system.result.ipm_kkt_dimension == 1,
+      "人工稀疏结构必须触发真实 Normal 结构回退并如实报告一维小型 Schur");
+  require(system.factor->partial_active(), "结构合格的小型 Schur 必须实际安装");
+  const std::vector<double> h(system.cone.rhs.size(), 1);
+  system.factor->factor(h, system.policy, system.start, system.result, 7);
+  require(system.factor->partial_active() && active.log.factors_succeeded == 1,
+      "已知合法的小型 Schur 分解必须成功");
+  const auto level = system.factor->regularization_level();
+  const auto preg = system.factor->nominal_primal_regularization();
+  const auto dreg = system.factor->nominal_dual_regularization();
+  std::vector<double> rhs(4003, .25); rhs[0] = 1; rhs[1] = -2;
+  const auto before = system.factor->solve_homogeneous_direct(rhs, system.policy, system.start, system.result, false);
+  small_schur_test::residual(system, before, rhs);
+  const auto factors = *system.result.ipm_factorizations;
+  require(system.factor->restore_full_same_level(system.policy, system.start, system.result),
+      "显式同级恢复必须成功");
+  require(!system.factor->partial_active() && system.factor->regularization_level() == level &&
+      system.factor->nominal_primal_regularization() == preg && system.factor->nominal_dual_regularization() == dreg,
+      "同级恢复不得更改名义矩阵或正则化参数");
+  require(*system.result.ipm_factorizations == factors + 1 && active.log.full_attempted == 1 &&
+      active.log.full_succeeded == 1 && system.result.ipm_factor_backend == "factorhighs" &&
+      system.result.ipm_kkt_dimension == 4003, "全量恢复必须只付一次分解并如实更新实际后端和维数");
+  const auto after = system.factor->solve_homogeneous_direct(rhs, system.policy, system.start, system.result, false);
+  small_schur_test::residual(system, after, rhs);
+  for (std::size_t i = 0; i < after.size(); ++i)
+    require(std::abs(before[i] - after[i]) < 2e-8 * std::max(1.0, std::abs(before[i])),
+        "小型 Schur 与原始全量 KKT 的恢复解必须一致");
+  require(!system.factor->restore_full_same_level(system.policy, system.start, system.result),
+      "同一对象不得二次尝试小型 Schur 恢复");
+  system.factor->factor(h, system.policy, system.start, system.result, 7);
+  require(!system.factor->partial_active() && active.log.factors == 1 && active.log.full_attempted == 1,
+      "后续分解不得重新启用已拒绝的小型 Schur");
+  ++transaction_cases;
+  details.push_back({"small_schur_real_structural_fallback_same_level_sticky", "transaction"});
+}
+
+void check_small_schur_restore_deadline() {
+  small_schur_test::Active active;
+  small_schur_test::System system;
+  system.factor->factor(std::vector<double>(system.cone.rhs.size(), 1), system.policy, system.start, system.result, 7);
+  const auto factors = *system.result.ipm_factorizations;
+  auto expired = system.policy; expired.time_limit = 0;
+  bool caught = false;
+  try { system.factor->restore_full_same_level(expired, system.start, system.result); }
+  catch (const solver::BudgetExpired&) { caught = true; }
+  require(caught && !system.factor->partial_active() && *system.result.ipm_factorizations == factors &&
+      active.log.full_attempted == 0, "绝对截止后不得尝试全量分解，也不得复活已禁用的小型 Schur");
+  ++budget_cases;
+  details.push_back({"small_schur_real_restore_deadline_no_factor_retry", "budget"});
+}
+
+void check_small_schur_initialization_retry(int fault) {
+  namespace hooks = solver_ipm_test_hooks;
+  small_schur_test::Active active;
+  small_schur_test::System system;
+  auto point = small_schur_test::initial_point(system);
+  const auto original = point;
+  hooks::Recording recording("initialization_second", fault);
+  bool budget = false;
+  try { solver::initialize(system.cone, point, *system.factor, system.policy, system.start, system.result); }
+  catch (const solver::BudgetExpired&) { budget = true; }
+  require(hooks::fired == 1, "故障必须发生在实际小型 Schur 的初始化第二个右端");
+  if (fault == 1) {
+    require(!budget && hooks::initialization.size() == 2, "数值拒绝后必须重算整组初始化投影");
+    small_schur_test::same_point(hooks::initialization[0], hooks::initialization[1]);
+    require(active.log.initialization.retried == 1 && active.log.initialization.restored == 1 &&
+        active.log.full_attempted == 1 && !system.factor->partial_active(), "初始化恢复必须只切换一次并保持禁用");
+    ++transaction_cases;
+    details.push_back({"small_schur_actual_initialization_whole_pair_retry", "transaction"});
+  } else {
+    require(budget && hooks::initialization.size() == 1 && active.log.full_attempted == 0 &&
+        active.log.initialization.retried == 0, "初始化预算异常不得启动恢复或整组重试");
+    require(normal_input_same_bits(point.x, original.x) && normal_input_same_bits(point.s, original.s) &&
+        normal_input_same_bits(point.z, original.z), "初始化第二个右端超时前不得提交第一个投影");
+    ++budget_cases;
+    details.push_back({"small_schur_actual_initialization_deadline_no_retry", "budget"});
+  }
+}
+
+void check_small_schur_homogeneous_retry(int fault) {
+  namespace hooks = solver_ipm_test_hooks;
+  small_schur_test::Active active;
+  small_schur_test::System system(false);
+  hooks::Recording recording("iteration_corrector", fault);
+  bool budget = false;
+  ++synthetic_core_calls;
+  try { solver::run_homogeneous_ipm(system.cone, system.policy, system.start, system.result); }
+  catch (const solver::BudgetExpired&) { budget = true; }
+  require(hooks::fired == 1, "故障必须发生在实际小型 Schur 的齐次校正方向");
+  if (fault == 1) {
+    require(!budget && hooks::iterations.size() >= 2, "校正方向数值拒绝后必须重算完整方向组");
+    small_schur_test::same_point(hooks::iterations[0], hooks::iterations[1]);
+    require(normal_input_same_bits(hooks::iterations[0].h, hooks::iterations[1].h),
+        "校正方向暂存数据不得污染重试的仿射右端");
+    require(!hooks::corrector_h.empty() && !normal_input_same_bits(hooks::iterations[0].h, hooks::corrector_h[0]),
+        "故障夹具必须先实际更改二阶暂存数据");
+    require(active.log.iterations.retried == 1 && active.log.iterations.restored == 1 && active.log.full_attempted == 1,
+        "齐次整组重试和原始全量分解必须各计一次");
+    for (std::size_t i = 1; i < hooks::iterations.size(); ++i)
+      require(!hooks::iterations[i].partial, "之后的齐次迭代不得复活小型 Schur");
+    require(*system.result.ipm_iterations > 0, "整组恢复后必须实际提交通过检查的齐次更新");
+    ++transaction_cases;
+    details.push_back({"small_schur_actual_homogeneous_complete_pair_same_point_retry", "transaction"});
+  } else {
+    require(budget && hooks::iterations.size() == 1 && active.log.full_attempted == 0 &&
+        active.log.iterations.retried == 0, "齐次预算异常不得启动全量恢复");
+    require(*system.result.ipm_iterations == 0 && system.result.ipm_homogeneous_tau == 1 &&
+        system.result.ipm_homogeneous_kappa == 1, "齐次预算异常不得提交未经检查的物理更新");
+    ++budget_cases;
+    details.push_back({"small_schur_actual_homogeneous_deadline_no_retry", "budget"});
+  }
+}
+// 叶消元复用同一人工 KKT 夹具和原始矩阵残差检验，不复制 IPM 实现。
+namespace leaf_normal_test {
+namespace live = solver::detail::leaf_normal_live;
+
+struct Active {
+  live::Log log;
+  live::Log* prior = live::active;
+  Active() { live::active = &log; }
+  ~Active() { live::active = prior; }
+};
+
+struct System : small_schur_test::System {
+  explicit System(bool construct = true) : small_schur_test::System(false) {
+    policy.ipm.small_primal_schur = false;
+    policy.ipm.leaf_normal_elimination = true;
+    if (construct) factor = std::make_unique<solver::KktFactor>(cone, policy, start, result);
+  }
+};
+using small_schur_test::initial_point;
+using small_schur_test::same_point;
+using small_schur_test::residual;
+}  // 命名空间 leaf_normal_test
+
+void check_leaf_normal_public_options() {
+  namespace leaf = solver::detail::leaf_normal_live;
+  namespace small = solver::detail::small_primal_schur_live;
+  auto options = small_schur_test::options();
+  options.ipm.small_primal_schur = false;
+  options.ipm.leaf_normal_elimination = true;
+  options.ipm.eliminate_singletons = true;
+  solver::validate_options(options);
+  const solver::SolveOptions defaults;
+  require(!defaults.ipm.leaf_normal_elimination && solver::ipm_version() == "ipm-cpu-0.54.0" &&
+      solver::ipm_version(options) == "ipm-cpu-0.54.0-leaf-normal", "叶消元必须默认关闭且只在开启时标记能力后缀");
+  for (int kind = 0; kind < 3; ++kind) {
+    auto rejected = options;
+    if (kind == 0) rejected.ipm.method = "mehrotra";
+    if (kind == 1) rejected.ipm.linear_solver = "factorhighs";
+    if (kind == 2) rejected.ipm.factor_reuse = true;
+    bool caught = false;
+    try { solver::validate_options(rejected); }
+    catch (const std::invalid_argument& error) {
+      caught = std::string_view(error.what()).find("叶消元正规方程") != std::string_view::npos;
+    }
+    require(caught, "叶消元必须拒绝非齐次、非矩形 AAT 和因子复用组合");
+  }
+  options.ipm.small_primal_schur = true;
+  solver::validate_options(options);
+  require(solver::ipm_version(options) == "ipm-cpu-0.54.0-small-schur-leaf-normal",
+      "两种显式能力可同时开启，版本必须按固定顺序保留两个标识");
+  auto* prior_leaf = leaf::active;
+  auto* prior_small = small::active;
+  {
+    small::Scope small_scope(true, false);
+    auto* small_owner = small::active;
+    {
+      leaf::Scope leaf_scope(true, false);
+      auto* leaf_owner = leaf::active;
+      require(leaf_owner && small::active == small_owner &&
+          solver::ipm_version() == "ipm-cpu-0.54.0-small-schur-leaf-normal", "叶消元作用域不得覆盖小型 Schur 的 owner");
+      {
+        leaf::Scope disabled(false, true);
+        require(!leaf::active && small::active == small_owner &&
+            solver::ipm_version() == "ipm-cpu-0.54.0-small-schur", "关闭叶消元必须保留已开启的小型 Schur 路径和身份");
+      }
+      require(leaf::active == leaf_owner, "关闭内层叶消元作用域退出必须恢复原 owner");
+    }
+    require(leaf::active == prior_leaf && small::active == small_owner, "叶消元退出不得影响小型 Schur 的作用域");
+  }
+  require(leaf::active == prior_leaf && small::active == prior_small, "两个正式作用域必须各自完整恢复 TLS");
+  {
+    leaf_normal_test::Active active;
+    leaf_normal_test::System system(false);
+    system.policy.ipm.leaf_normal_elimination = false;
+    system.factor = std::make_unique<solver::KktFactor>(system.cone, system.policy, system.start, system.result);
+    require(active.log.setups == 0 && !system.factor->partial_active() && !system.factor->leaf_active() &&
+        system.result.ipm_factor_backend == "factorhighs" && system.result.ipm_kkt_dimension == 4003,
+        "关闭叶消元选项时，外层日志不得激活候选，必须保留旧全量路径");
+  }
+  ++wrapper_cases;
+  details.push_back({"leaf_normal_public_options_and_scope", "wrapper"});
+}
+
+void check_leaf_normal_small_combination() {
+  {
+    small_schur_test::Active small;
+    leaf_normal_test::Active leaf;
+    leaf_normal_test::System system(false);
+    system.policy.ipm.small_primal_schur = true;
+    system.factor = std::make_unique<solver::KktFactor>(system.cone, system.policy, system.start, system.result);
+    require(system.factor->leaf_active() && system.factor->partial_active() && leaf.log.eligible == 1 &&
+        small.log.setups == 0 && *system.result.ipm_structural_fallbacks == 0 &&
+        system.result.ipm_factor_backend == "leaf_normal_cholmod_aat", "两种能力开启时，合格叶消元必须优先且不能冒计 Normal 回退或小型 Schur");
+    system.factor->factor(std::vector<double>(system.cone.rhs.size(), 1), system.policy, system.start, system.result, 7);
+    require(leaf.log.factors_succeeded == 1 && small.log.factors == 0,
+        "同时开启能力后，实际叶消元分解只能计入自己的账本");
+  }
+  {
+    // 两个长原始列共享四千行：没有对偶叶，原对偶 Gram 超预算，而二维原始 Schur 合格。
+    constexpr std::size_t rows = 4000;
+    auto model = small_schur_test::star();
+    model.name = "leaf_declines_small_schur_structural_fallback_component";
+    model.row_lower.assign(rows, -infinity); model.row_upper.assign(rows, 1);
+    model.column_start = {0, static_cast<std::int64_t>(rows), static_cast<std::int64_t>(2 * rows)};
+    model.row_index.clear(); model.values.clear();
+    for (std::size_t col = 0; col < 2; ++col)
+      for (std::size_t row = 0; row < rows; ++row) {
+        model.row_index.push_back(static_cast<std::int64_t>(row));
+        model.values.push_back(col == 0 || row % 2 == 0 ? 1 : -1);
+      }
+    small_schur_test::Active small;
+    leaf_normal_test::Active leaf;
+    auto policy = small_schur_test::options();
+    policy.ipm.leaf_normal_elimination = true;
+    const auto start = solver::Clock::now();
+    auto result = solver::detail::ipm_presolve::make_shell(model);
+    const auto cone = solver::canonicalize(model, policy, start);
+    solver::KktFactor factor(cone, policy, start, result);
+    require(!factor.leaf_active() && factor.partial_active() && leaf.log.setups == 1 && leaf.log.eligible == 0 &&
+        small.log.setups == 1 && small.log.eligible == 1 && *result.ipm_structural_fallbacks == 1 &&
+        result.ipm_factor_backend == "small_primal_schur" && result.ipm_kkt_dimension == 2,
+        "叶消元不合格后必须继续原 Normal，结构拒绝后仍可进入已开启的小型 Schur");
+    factor.factor(std::vector<double>(cone.rhs.size(), 1), policy, start, result, 7);
+    require(small.log.factors_succeeded == 1 && leaf.log.factors == 0,
+        "叶消元结构拒绝不得污染实际小型 Schur 的分解计数");
+  }
+  ++transaction_cases;
+  details.push_back({"leaf_normal_and_small_schur_combination", "transaction"});
+}
+
+void check_leaf_normal_same_level_sticky() {
+  leaf_normal_test::Active active;
+  leaf_normal_test::System system;
+  require(*system.result.ipm_structural_fallbacks == 0 && active.log.eligible == 1 &&
+      active.log.original_dimension == 4003 && active.log.reduced_dimension == 0 &&
+      system.result.ipm_factor_backend == "leaf_normal_cholmod_aat" && system.result.ipm_kkt_dimension == 0,
+      "人工稀疏结构必须在原 Normal 前实际叶消元并如实报告空核");
+  require(system.factor->partial_active(), "结构合格的叶消元必须实际安装");
+  const std::vector<double> h(system.cone.rhs.size(), 1);
+  system.factor->factor(h, system.policy, system.start, system.result, 7);
+  require(system.factor->partial_active() && active.log.factors_succeeded == 1,
+      "已知合法的叶消元分解必须成功");
+  const auto level = system.factor->regularization_level();
+  const auto preg = system.factor->nominal_primal_regularization();
+  const auto dreg = system.factor->nominal_dual_regularization();
+  std::vector<double> rhs(4003, .25); rhs[0] = 1; rhs[1] = -2;
+  const auto before = system.factor->solve_homogeneous_direct(rhs, system.policy, system.start, system.result, false);
+  leaf_normal_test::residual(system, before, rhs);
+  const auto factors = *system.result.ipm_factorizations;
+  require(system.factor->restore_full_same_level(system.policy, system.start, system.result),
+      "显式同级恢复必须成功");
+  require(!system.factor->partial_active() && system.factor->regularization_level() == level &&
+      system.factor->nominal_primal_regularization() == preg && system.factor->nominal_dual_regularization() == dreg,
+      "同级恢复不得更改名义矩阵或正则化参数");
+  require(*system.result.ipm_factorizations == factors + 1 && active.log.full_attempted == 1 &&
+      active.log.full_succeeded == 1 && system.result.ipm_factor_backend == "factorhighs" &&
+      system.result.ipm_kkt_dimension == 4003, "全量恢复必须只付一次分解并如实更新实际后端和维数");
+  const auto after = system.factor->solve_homogeneous_direct(rhs, system.policy, system.start, system.result, false);
+  leaf_normal_test::residual(system, after, rhs);
+  for (std::size_t i = 0; i < after.size(); ++i)
+    require(std::abs(before[i] - after[i]) < 2e-8 * std::max(1.0, std::abs(before[i])),
+        "叶消元与原始全量 KKT 的恢复解必须一致");
+  require(!system.factor->restore_full_same_level(system.policy, system.start, system.result),
+      "同一对象不得二次尝试叶消元恢复");
+  system.factor->factor(h, system.policy, system.start, system.result, 7);
+  require(!system.factor->partial_active() && active.log.factors == 1 && active.log.full_attempted == 1,
+      "后续分解不得重新启用已拒绝的叶消元");
+  ++transaction_cases;
+  details.push_back({"leaf_normal_real_preempt_same_level_sticky", "transaction"});
+}
+
+void check_leaf_normal_restore_deadline() {
+  leaf_normal_test::Active active;
+  leaf_normal_test::System system;
+  system.factor->factor(std::vector<double>(system.cone.rhs.size(), 1), system.policy, system.start, system.result, 7);
+  const auto factors = *system.result.ipm_factorizations;
+  auto expired = system.policy; expired.time_limit = 0;
+  bool caught = false;
+  try { system.factor->restore_full_same_level(expired, system.start, system.result); }
+  catch (const solver::BudgetExpired&) { caught = true; }
+  require(caught && !system.factor->partial_active() && *system.result.ipm_factorizations == factors &&
+      active.log.full_attempted == 0, "绝对截止后不得尝试全量分解，也不得复活已禁用的叶消元");
+  ++budget_cases;
+  details.push_back({"leaf_normal_real_restore_deadline_no_factor_retry", "budget"});
+}
+
+void check_leaf_normal_initialization_retry(int fault) {
+  namespace hooks = solver_ipm_test_hooks;
+  leaf_normal_test::Active active;
+  leaf_normal_test::System system;
+  auto point = leaf_normal_test::initial_point(system);
+  const auto original = point;
+  hooks::Recording recording("initialization_second", fault);
+  bool budget = false;
+  try { solver::initialize(system.cone, point, *system.factor, system.policy, system.start, system.result); }
+  catch (const solver::BudgetExpired&) { budget = true; }
+  require(hooks::fired == 1, "故障必须发生在实际叶消元的初始化第二个右端");
+  if (fault == 1) {
+    require(!budget && hooks::initialization.size() == 2, "数值拒绝后必须重算整组初始化投影");
+    leaf_normal_test::same_point(hooks::initialization[0], hooks::initialization[1]);
+    require(active.log.initialization.retried == 1 && active.log.initialization.restored == 1 &&
+        active.log.full_attempted == 1 && !system.factor->partial_active(), "初始化恢复必须只切换一次并保持禁用");
+    ++transaction_cases;
+    details.push_back({"leaf_normal_actual_initialization_whole_pair_retry", "transaction"});
+  } else {
+    require(budget && hooks::initialization.size() == 1 && active.log.full_attempted == 0 &&
+        active.log.initialization.retried == 0, "初始化预算异常不得启动恢复或整组重试");
+    require(normal_input_same_bits(point.x, original.x) && normal_input_same_bits(point.s, original.s) &&
+        normal_input_same_bits(point.z, original.z), "初始化第二个右端超时前不得提交第一个投影");
+    ++budget_cases;
+    details.push_back({"leaf_normal_actual_initialization_deadline_no_retry", "budget"});
+  }
+}
+
+void check_leaf_normal_homogeneous_retry(int fault) {
+  namespace hooks = solver_ipm_test_hooks;
+  leaf_normal_test::Active active;
+  leaf_normal_test::System system(false);
+  hooks::Recording recording("iteration_corrector", fault);
+  bool budget = false;
+  ++synthetic_core_calls;
+  try { solver::run_homogeneous_ipm(system.cone, system.policy, system.start, system.result); }
+  catch (const solver::BudgetExpired&) { budget = true; }
+  require(hooks::fired == 1, "故障必须发生在实际叶消元的齐次校正方向");
+  if (fault == 1) {
+    require(!budget && hooks::iterations.size() >= 2, "校正方向数值拒绝后必须重算完整方向组");
+    leaf_normal_test::same_point(hooks::iterations[0], hooks::iterations[1]);
+    require(normal_input_same_bits(hooks::iterations[0].h, hooks::iterations[1].h),
+        "校正方向暂存数据不得污染重试的仿射右端");
+    require(!hooks::corrector_h.empty() && !normal_input_same_bits(hooks::iterations[0].h, hooks::corrector_h[0]),
+        "故障夹具必须先实际更改二阶暂存数据");
+    require(active.log.iterations.retried == 1 && active.log.iterations.restored == 1 && active.log.full_attempted == 1,
+        "齐次整组重试和原始全量分解必须各计一次");
+    for (std::size_t i = 1; i < hooks::iterations.size(); ++i)
+      require(!hooks::iterations[i].partial, "之后的齐次迭代不得复活叶消元");
+    require(*system.result.ipm_iterations > 0, "整组恢复后必须实际提交通过检查的齐次更新");
+    ++transaction_cases;
+    details.push_back({"leaf_normal_actual_homogeneous_complete_pair_same_point_retry", "transaction"});
+  } else {
+    require(budget && hooks::iterations.size() == 1 && active.log.full_attempted == 0 &&
+        active.log.iterations.retried == 0, "齐次预算异常不得启动全量恢复");
+    require(*system.result.ipm_iterations == 0 && system.result.ipm_homogeneous_tau == 1 &&
+        system.result.ipm_homogeneous_kappa == 1, "齐次预算异常不得提交未经检查的物理更新");
+    ++budget_cases;
+    details.push_back({"leaf_normal_actual_homogeneous_deadline_no_retry", "budget"});
+  }
+}
+// 正式叶映射接线的完整 KKT、外层单行消元和失败提交边界。
+namespace leaf_mapped_test {
+solver::SolveOptions options(bool singleton_rows, bool equilibrate, bool small = false) {
+  auto result = small_schur_test::options();
+  result.ipm.small_primal_schur = small;
+  result.ipm.leaf_normal_elimination = true;
+  result.ipm.eliminate_singletons = singleton_rows;
+  result.ipm.equilibrate_kkt = equilibrate;
+  return result;
+}
+
+solver::Model model(bool core, bool singleton_rows) {
+  std::vector<std::vector<double>> matrix = core
+      ? std::vector<std::vector<double>>{{1, 2, 0, 0}, {3, -1, 0, 0}, {0, .75, -1.5, 0}, {0, 0, .5, 2.25}}
+      : std::vector<std::vector<double>>{{1.25, -.75, 0}, {0, 1.5, 2.5}};
+  const auto n = matrix.front().size();
+  if (singleton_rows) {
+    matrix.push_back(std::vector<double>(n)); matrix.back()[0] = 1.25;
+    matrix.push_back(std::vector<double>(n)); matrix.back()[n - 1] = -.75;
+  }
+  solver::Model result;
+  result.name = "leaf_mapped_original_kkt_component";
+  result.costs.resize(n);
+  for (std::size_t col = 0; col < n; ++col) result.costs[col] = col % 2 ? -.75 : 1.25;
+  result.column_lower.assign(n, -infinity); result.column_upper.assign(n, infinity);
+  result.kinds.assign(n, solver::VariableKind::continuous);
+  result.row_lower.assign(matrix.size(), 2); result.row_upper.assign(matrix.size(), 2);
+  if (singleton_rows) {
+    result.row_lower[result.row_lower.size() - 2] = -infinity;
+    result.row_lower[result.row_lower.size() - 1] = -infinity;
+  }
+  result.column_start = {0};
+  for (std::size_t col = 0; col < n; ++col) {
+    for (std::size_t row = 0; row < matrix.size(); ++row) {
+      if (matrix[row][col] == 0) continue;
+      result.row_index.push_back(static_cast<solver::Index>(row)); result.values.push_back(matrix[row][col]);
+    }
+    result.column_start.push_back(static_cast<solver::Index>(result.values.size()));
+  }
+  require(solver::validate_model(result).empty(), "映射 KKT 夹具必须先满足完整公开稀疏模型合同");
+  return result;
+}
+
+struct System {
+  solver::SolveOptions policy;
+  solver::Clock::time_point start = solver::Clock::now();
+  solver::Model original;
+  solver::SolveResult result;
+  solver::ConeModel cone;
+  std::unique_ptr<solver::KktFactor> factor;
+  System(bool core, bool singleton_rows, bool equilibrate, bool small = false)
+      : policy(options(singleton_rows, equilibrate, small)), original(model(core, singleton_rows)),
+        result(solver::detail::ipm_presolve::make_shell(original)),
+        cone(solver::canonicalize(original, policy, start)),
+        factor(std::make_unique<solver::KktFactor>(cone, policy, start, result)) {
+    const bool expected_fixture = factor->leaf_active() && result.ipm_factor_backend == "leaf_normal_cholmod_aat" &&
+        result.ipm_kkt_dimension == (core ? 2 : 0) && result.ipm_eliminated_singletons == (singleton_rows ? 2 : 0);
+    if (!expected_fixture) {
+      std::fprintf(stderr, "LEAF_MAPPED_FIXTURE core=%d singletons=%d equilibrate=%d leaf_active=%d "
+          "backend=%s kkt_dimension=%lld eliminated_singletons=%lld cone_columns=%zu cone_rows=%zu\n",
+          core, singleton_rows, equilibrate, factor->leaf_active(),
+          result.ipm_factor_backend.value_or("none").c_str(),
+          static_cast<long long>(result.ipm_kkt_dimension.value_or(-1)),
+          static_cast<long long>(result.ipm_eliminated_singletons.value_or(-1)), cone.costs.size(), cone.rhs.size());
+    }
+    require(expected_fixture, "真实 KKT 夹具必须进入叶映射，并覆盖指定的核心和外层单行消元");
+    std::vector<double> diagonal(cone.rhs.size());
+    for (std::size_t row = 0; row < diagonal.size(); ++row) diagonal[row] = .75 + .125 * row;
+    factor->factor(diagonal, policy, start, result, 7);
+  }
+};
+
+std::vector<double> rhs(const System& system, int variant = 0) {
+  std::vector<double> result(system.cone.costs.size() + system.cone.rhs.size());
+  for (std::size_t i = 0; i < result.size(); ++i)
+    result[i] = (i % 3 == static_cast<std::size_t>(variant) ? -.375 : .625) * (i + 1);
+  return result;
+}
+
+void residual(const System& system, const std::vector<double>& answer, const std::vector<double>& rhs) {
+  const auto n = system.cone.costs.size(), m = system.cone.rhs.size();
+  require(answer.size() == n + m, "映射回代必须返回完整外部 KKT 坐标");
+  std::vector<long double> product(n + m);
+  for (std::size_t col = 0; col < n; ++col) {
+    product[col] = static_cast<long double>(system.factor->nominal_primal_regularization()) * answer[col];
+    for (auto k = system.cone.starts[col]; k < system.cone.starts[col + 1]; ++k) {
+      const auto at = static_cast<std::size_t>(k), row = static_cast<std::size_t>(system.cone.rows[at]);
+      product[col] += static_cast<long double>(system.cone.values[at]) * answer[n + row];
+      product[n + row] += static_cast<long double>(system.cone.values[at]) * answer[col];
+    }
+  }
+  const auto diagonal = system.factor->v93_regularized_h();
+  for (std::size_t row = 0; row < m; ++row) product[n + row] -= static_cast<long double>(diagonal[row]) * answer[n + row];
+  for (std::size_t i = 0; i < rhs.size(); ++i)
+    require(std::abs(product[i] - rhs[i]) <= 2e-8L * std::max(1.0L, std::abs(static_cast<long double>(rhs[i]))),
+        "叶映射、缩放和外层单行恢复必须满足独立原始名义 KKT 残差");
+}
+}  // 命名空间 leaf_mapped_test
+
+void check_leaf_mapped_original_kkt(bool singleton_rows) {
+  for (bool core : {false, true}) for (bool equilibrate : {false, true}) {
+    leaf_normal_test::Active active;
+    leaf_mapped_test::System system(core, singleton_rows, equilibrate);
+    for (int variant = 0; variant < 3; ++variant) {
+      const auto rhs = leaf_mapped_test::rhs(system, variant);
+      const auto input = rhs;
+      const auto calls = active.log.solves;
+      const auto before = *system.result.ipm_factorizations;
+      const auto first = system.factor->solve_homogeneous_direct(rhs, system.policy, system.start, system.result, false);
+      leaf_mapped_test::residual(system, first, rhs);
+      const auto second = system.factor->solve_homogeneous_direct(rhs, system.policy, system.start, system.result, false);
+      require(normal_input_same_bits(first, second) && normal_input_same_bits(rhs, input) &&
+          active.log.solves == calls + 2 && active.log.solves_succeeded == active.log.solves &&
+          active.log.full_attempted == 0 && *system.result.ipm_factorizations == before,
+          "真实映射重复回代必须逐位复现、保留输入且只支付实际叶回代计数");
+    }
+  }
+  ++mapping_cases;
+  details.push_back({singleton_rows ? "leaf_mapped_kkt_outer_singletons" : "leaf_mapped_kkt_no_outer_singletons", "mapping"});
+}
+
+void check_leaf_mapped_budget_transaction() {
+  namespace hooks = solver_ipm_test_hooks;
+  for (bool core : {false, true}) for (bool equilibrate : {false, true}) {
+    leaf_normal_test::Active active;
+    leaf_mapped_test::System system(core, true, equilibrate);
+    const auto rhs = leaf_mapped_test::rhs(system);
+    const auto original_rhs = rhs;
+    std::size_t checks = 0;
+    std::vector<double> reference;
+    {
+      hooks::MappedBudget record;
+      reference = system.factor->solve_homogeneous_direct(rhs, system.policy, system.start, system.result, false);
+      checks = hooks::mapped_budget_calls;
+    }
+    require(checks > 2, "真实映射回代必须覆盖内部和输出恢复的多个预算边界");
+    const auto factors = *system.result.ipm_factorizations;
+    for (std::size_t cutoff = 1; cutoff <= checks; ++cutoff) {
+      const auto calls = active.log.solves, succeeded = active.log.solves_succeeded;
+      std::vector<double> published(rhs.size(), -701);
+      const auto untouched = published;
+      bool caught = false;
+      {
+        hooks::MappedBudget fail(cutoff);
+        try {
+          auto candidate = system.factor->solve_homogeneous_direct(rhs, system.policy, system.start, system.result, false);
+          published = std::move(candidate);
+        } catch (const solver::BudgetExpired&) { caught = true; }
+        require(hooks::mapped_budget_calls == cutoff, "预算异常必须发生于指定的真实映射回调前缀");
+      }
+      require(caught && normal_input_same_bits(published, untouched) && normal_input_same_bits(rhs, original_rhs) &&
+          active.log.solves == calls + 1 && active.log.solves_succeeded == succeeded &&
+          active.log.full_attempted == 0 && system.factor->leaf_active() &&
+          *system.result.ipm_factorizations == factors, "映射中途预算必须传播，不发布临时输出、不恢复因子且保留实付尝试");
+      const auto recovered = system.factor->solve_homogeneous_direct(rhs, system.policy, system.start, system.result, false);
+      require(normal_input_same_bits(recovered, reference), "预算中断的映射暂存数据不得污染下一次完整回代");
+      leaf_mapped_test::residual(system, recovered, rhs);
+    }
+  }
+  ++budget_cases;
+  details.push_back({"leaf_mapped_real_kkt_budget_all_prefixes", "budget"});
+}
+
+void check_leaf_mapped_restore_and_small() {
+  for (bool core : {false, true}) for (bool equilibrate : {false, true}) {
+    small_schur_test::Active small;
+    leaf_normal_test::Active active;
+    leaf_mapped_test::System system(core, true, equilibrate, true);
+    const auto rhs = leaf_mapped_test::rhs(system);
+    const auto before = system.factor->solve_homogeneous_direct(rhs, system.policy, system.start, system.result, false);
+    leaf_mapped_test::residual(system, before, rhs);
+    const auto factors = *system.result.ipm_factorizations;
+    const auto level = system.factor->regularization_level();
+    require(active.log.solves == 1 && active.log.solves_succeeded == 1 && small.log.setups == 0 &&
+        small.log.solves == 0, "两种能力同时开启时，实际映射回代必须仅计入叶账本");
+    require(system.factor->restore_full_same_level(system.policy, system.start, system.result),
+        "真实叶映射之后必须支持同级全量恢复");
+    require(!system.factor->leaf_active() && !system.factor->partial_active() &&
+        active.log.full_attempted == 1 && active.log.full_succeeded == 1 &&
+        *system.result.ipm_factorizations == factors + 1 && system.factor->regularization_level() == level &&
+        system.result.ipm_factor_backend == "factorhighs", "映射后的全量恢复必须保留原级别、真实后端和实付工作");
+    const auto after = system.factor->solve_homogeneous_direct(rhs, system.policy, system.start, system.result, false);
+    leaf_mapped_test::residual(system, after, rhs);
+    for (std::size_t i = 0; i < before.size(); ++i)
+      require(std::abs(before[i] - after[i]) <= 2e-8 * std::max(1.0, std::abs(before[i])),
+          "映射叶解与原全量 KKT 同级恢复解必须一致");
+    require(active.log.solves == 1 && small.log.setups == 0 && small.log.solves == 0,
+        "恢复后的原全量回代不得再进入叶或小型 Schur");
+  }
+  ++transaction_cases;
+  details.push_back({"leaf_mapped_restore_and_small_combination", "transaction"});
+}
 }  // 匿名命名空间
 
 int main() {
@@ -8196,6 +8958,16 @@ int main() {
     check_natural_schur_real_normal(); check_natural_schur_pair_transaction();
     check_normal_kkt_input_epochs();
     check_normal_kkt_regularization_retry();
+    check_small_schur_public_options();
+    check_small_schur_same_level_sticky(); check_small_schur_restore_deadline();
+    check_small_schur_initialization_retry(1); check_small_schur_initialization_retry(2);
+    check_small_schur_homogeneous_retry(1); check_small_schur_homogeneous_retry(2);
+    check_leaf_normal_public_options(); check_leaf_normal_small_combination();
+    check_leaf_normal_same_level_sticky(); check_leaf_normal_restore_deadline();
+    check_leaf_normal_initialization_retry(1); check_leaf_normal_initialization_retry(2);
+    check_leaf_normal_homogeneous_retry(1); check_leaf_normal_homogeneous_retry(2);
+    check_leaf_mapped_original_kkt(false); check_leaf_mapped_original_kkt(true);
+    check_leaf_mapped_budget_transaction(); check_leaf_mapped_restore_and_small();
     require(details.size() == static_cast<std::size_t>(wrapper_cases + mapping_cases + transaction_cases +
         budget_cases + exception_cases) && component_ipm_calls > 0 && synthetic_core_calls > 0,
         "实际小例与合成边界计数必须守恒且不能冒称零全部求解");

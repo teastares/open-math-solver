@@ -4,6 +4,13 @@
 #include "solver/detail/ipm_coupled_state.hpp"
 #include "solver/detail/ipm_profile.hpp"
 #include "cholmod_aat_pattern.hpp"
+#ifdef SOLVER_NORMAL_FACTOR_OBSERVATION
+#include "solver/detail/normal_factor_observation.hpp"
+#define solver_cholmod_aat_numeric solver_cholmod_aat_factor_observation_numeric
+#endif
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+#include "solver/detail/normal_storage_observation.hpp"
+#endif
 
 #include <Eigen/SparseCholesky>
 #include <amd.h>
@@ -49,6 +56,10 @@ class CheckedCholesky : public Eigen::SimplicialLLT<Eigen::SparseMatrix<Scalar, 
  public:
   Index stored_nonzeros() const { return this->m_matrix.nonZeros(); }
   bool finite_factor(const std::function<void()>& budget_check) const {
+#ifdef SOLVER_NORMAL_FACTOR_OBSERVATION
+    normal_factor_observation::PhaseScope factor_check_observation(
+        normal_factor_observation::Phase::factor_check);
+#endif
     solver::detail::ipm_profile::Scope v112_eigen_factor_check_scope(solver::detail::ipm_profile::Stage::factor_check);
     // Eigen 的 info() 不保证捕获分解中间产生的 NaN，独立核对存储因子。
     for (Index col = 0; col < this->m_matrix.cols(); ++col) {
@@ -230,6 +241,10 @@ class CholmodFactor {
   }
 
   bool finite_factor(const std::function<void()>& budget_check) const {
+#ifdef SOLVER_NORMAL_FACTOR_OBSERVATION
+    normal_factor_observation::PhaseScope factor_check_observation(
+        normal_factor_observation::Phase::factor_check);
+#endif
     solver::detail::ipm_profile::Scope v112_cholmod_factor_check_scope(solver::detail::ipm_profile::Stage::factor_check);
     const auto& factor = *resources_.factor;
     if (!factor.is_super || !factor.is_ll || factor.itype != CHOLMOD_LONG ||
@@ -300,6 +315,10 @@ class CholmodFactor {
   }
 
   bool factor(std::span<const double> values, const std::function<void()>& budget_check) {
+#ifdef SOLVER_NORMAL_FACTOR_OBSERVATION
+    normal_factor_observation::PhaseScope cholmod_adapter_observation(
+        normal_factor_observation::Phase::cholmod_adapter);
+#endif
     solver::detail::ipm_profile::Scope v112_cholmod_adapter_scope(solver::detail::ipm_profile::Stage::cholmod_factor_adapter);
     valid_ = false;
     check(budget_check);
@@ -317,6 +336,10 @@ class CholmodFactor {
       }
     }
     check(budget_check);
+#ifdef SOLVER_NORMAL_FACTOR_OBSERVATION
+    normal_factor_observation::PhaseScope cholmod_numeric_observation(
+        normal_factor_observation::Phase::cholmod_numeric);
+#endif
     const int success = solver::detail::ipm_profile::call(solver::detail::ipm_profile::Stage::cholmod_numeric, [&] {
       if (matrix_.stype == 0) {
         double beta[2]{};
@@ -325,6 +348,18 @@ class CholmodFactor {
       }
       return cholmod_l_factorize(&lower_matrix_, resources_.factor, &resources_.common);
     });
+#ifdef SOLVER_NORMAL_FACTOR_OBSERVATION
+    cholmod_numeric_observation.finish();
+    const auto* observed_factor = resources_.factor;
+    normal_factor_observation::numeric_result(success, resources_.common.status,
+        observed_factor ? static_cast<std::uint64_t>(observed_factor->minor) : 0,
+        observed_factor ? static_cast<std::uint64_t>(observed_factor->n) : 0,
+        resources_.common.blas_ok,
+        {static_cast<std::uint64_t>(resources_.common.CHOLMOD_CPU_SYRK_CALLS),
+         static_cast<std::uint64_t>(resources_.common.CHOLMOD_CPU_GEMM_CALLS),
+         static_cast<std::uint64_t>(resources_.common.CHOLMOD_CPU_POTRF_CALLS),
+         static_cast<std::uint64_t>(resources_.common.CHOLMOD_CPU_TRSM_CALLS)});
+#endif
     check(budget_check);
     check_status();
     // 非正定时上游可能返回真；状态、minor 和存储数值都必须独立通过。
@@ -362,6 +397,29 @@ class CholmodFactor {
     // 仅在本次 Normal 恢复期间借用；下次 solve2 或 factor 可以改写该存储。
     output = std::span<const double>(values, matrix_.nrow);
     return true;
+  }
+
+  std::optional<NormalAatStructureStats> inspect_aat_structure(
+      const std::function<void()>& budget_check) const {
+    check(budget_check);
+    if (matrix_.stype != 0) return std::nullopt;
+    NormalAatStructureStats result;
+    const auto* factor = resources_.factor;
+    if (!factor) return result;
+    result.xsize = static_cast<std::uint64_t>(factor->xsize);
+    if (!factor->is_super || factor->itype != CHOLMOD_LONG || factor->n != matrix_.nrow ||
+        matrix_.itype != CHOLMOD_LONG || !matrix_.packed || !matrix_.sorted ||
+        matrix_.ncol == std::numeric_limits<std::size_t>::max() ||
+        factor->nsuper > matrix_.nrow || !matrix_.p || (matrix_.nzmax && !matrix_.i) ||
+        !factor->super || !factor->pi) return result;
+    result.sharing = cholmod_aat::analyze_shared_structure({
+        matrix_.nrow, matrix_.ncol,
+        {static_cast<const Index*>(matrix_.p), matrix_.ncol + 1},
+        {static_cast<const Index*>(matrix_.i), matrix_.nzmax},
+        {static_cast<const Index*>(factor->super), factor->nsuper + 1},
+        {static_cast<const Index*>(factor->pi), factor->nsuper + 1}}, budget_check);
+    check(budget_check);
+    return result;
   }
 
   Index stored_nonzeros() const { return static_cast<Index>(resources_.factor->xsize); }
@@ -765,6 +823,18 @@ bool NormalCholesky::factor_exchange(std::vector<double>& values,
 
 bool NormalCholesky::factor_impl(std::span<const double> values, std::vector<double>* exchange,
     const std::function<void()>& budget_check) {
+#ifdef SOLVER_NORMAL_FACTOR_OBSERVATION
+  normal_factor_observation::FactorScope factor_observation(
+      impl_->rectangular ? normal_factor_observation::Route::rectangular_aat :
+      impl_->cholmod ? normal_factor_observation::Route::cholmod_symmetric :
+      impl_->multifrontal ? normal_factor_observation::Route::multifrontal :
+      impl_->extended ? normal_factor_observation::Route::extended : normal_factor_observation::Route::eigen,
+      impl_->dimension, impl_->dual_coordinates.size(), impl_->columns.size(), &impl_->valid);
+#endif
+#ifdef SOLVER_NORMAL_FACTOR_OBSERVATION
+  normal_factor_observation::PhaseScope input_prepare_observation(
+      normal_factor_observation::Phase::input_prepare);
+#endif
   solver::detail::ipm_profile::Scope v112_normal_factor_scope(solver::detail::ipm_profile::Stage::normal_factor);
   auto& state = *impl_;
   state.valid = false;
@@ -787,8 +857,15 @@ bool NormalCholesky::factor_impl(std::span<const double> values, std::vector<dou
   const bool cache_inverse_primal = bounded_gram_arithmetic && state.rectangular &&
       !state.dual_coordinates.empty() && solver::detail::ipm_coupled_state::enabled();
   if (cache_inverse_primal) state.inverse_primal_diagonal.resize(state.columns.size());
+#ifdef SOLVER_NORMAL_FACTOR_OBSERVATION
+  input_prepare_observation.finish();
+#endif
   if (state.rectangular) {
     if (!state.dual_coordinates.empty()) {
+#ifdef SOLVER_NORMAL_FACTOR_OBSERVATION
+      normal_factor_observation::PhaseScope assembly_observation(
+          normal_factor_observation::Phase::assembly);
+#endif
       { // v112矩形装配计时块
       solver::detail::ipm_profile::Scope v112_rectangular_assembly_scope(solver::detail::ipm_profile::Stage::rectangular_assembly);
       // C=[G D^(-1/2),sqrt(R)]，R 是逐行正对角，不能替换为统一的标量偏移。
@@ -819,6 +896,9 @@ bool NormalCholesky::factor_impl(std::span<const double> values, std::vector<dou
       }
       } // v112矩形装配计时块结束
       check(budget_check);
+#ifdef SOLVER_NORMAL_FACTOR_OBSERVATION
+      assembly_observation.finish();
+#endif
       if (!state.cholmod->factor(std::span<const double>(state.rectangular_matrix.valuePtr(),
           static_cast<std::size_t>(state.rectangular_matrix.nonZeros())), budget_check)) return false;
       state.factor_nnz = state.cholmod->stored_nonzeros();
@@ -828,6 +908,10 @@ bool NormalCholesky::factor_impl(std::span<const double> values, std::vector<dou
     state.valid = true;
     return true;
   }
+#ifdef SOLVER_NORMAL_FACTOR_OBSERVATION
+  normal_factor_observation::PhaseScope assembly_observation(
+      normal_factor_observation::Phase::assembly);
+#endif
   { // v112显式Gram装配计时块
   solver::detail::ipm_profile::Scope v112_explicit_gram_assembly_scope(solver::detail::ipm_profile::Stage::explicit_gram_assembly);
   std::fill(state.sums.begin(), state.sums.end(), 0);
@@ -873,6 +957,9 @@ bool NormalCholesky::factor_impl(std::span<const double> values, std::vector<dou
   }
   } // v112显式Gram装配计时块结束
   check(budget_check);
+#ifdef SOLVER_NORMAL_FACTOR_OBSERVATION
+  assembly_observation.finish();
+#endif
   if (!state.dual_coordinates.empty()) {
     if (state.cholmod) {
       if (!state.cholmod->factor(std::span<const double>(state.matrix.valuePtr(), state.sums.size()), budget_check)) return false;
@@ -944,6 +1031,10 @@ bool NormalCholesky::solve_into(const NormalSolveInput& input, std::span<double>
 template <bool Mapped>
 bool NormalCholesky::Impl::solve_worker(const NormalSolveInput& input, std::span<double> output,
     const std::function<void()>& budget_check, bool batched_budget) const {
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+  normal_storage_observation::PhaseScope whole_worker_observation(
+      normal_storage_observation::Phase::whole_worker, Mapped, dual_coordinates.size(), columns.size());
+#endif
   const auto& state = *this;
   // 策略由公开入口在首个预算回调前快照，回调修改TLS不改变本次检查节奏。
   const bool v105_batched_budget = batched_budget;
@@ -998,12 +1089,30 @@ bool NormalCholesky::Impl::solve_worker(const NormalSolveInput& input, std::span
   };
   const auto retained = state.dual_coordinates.size();
   const bool reuse_rounded_input = Mapped && state.inverse_primal_ready;
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+  normal_storage_observation::ConstructionScope reduced_rhs_observation(
+      normal_storage_observation::Site::reduced_rhs, retained, sizeof(long double), Mapped);
+#endif
   std::vector<long double> reduced_rhs(retained);
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+  reduced_rhs_observation.finish(reduced_rhs.data());
+#endif
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+  normal_storage_observation::PhaseScope dual_rhs_init_observation(
+      normal_storage_observation::Phase::dual_rhs_init, Mapped, dual_coordinates.size(), columns.size());
+#endif
   for (std::size_t row = 0; row < retained; ++row) {
     double value;
     if (!read(state.dual_coordinates[row], state.dual_external_coordinates[row], value)) return false;
     reduced_rhs[row] = -static_cast<long double>(value);
   }
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+  dual_rhs_init_observation.finish();
+#endif
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+  normal_storage_observation::PhaseScope primal_reduce_observation(
+      normal_storage_observation::Phase::primal_reduce, Mapped, dual_coordinates.size(), columns.size());
+#endif
   for (std::size_t col = 0; col < state.columns.size(); ++col) {
     if (v105_batched_budget) v105_budget_tick();
     else check(budget_check);
@@ -1020,12 +1129,33 @@ bool NormalCholesky::Impl::solve_worker(const NormalSolveInput& input, std::span
       reduced_rhs[static_cast<std::size_t>(entry.row)] += state.input_values[static_cast<std::size_t>(entry.source)] * value;
     }
   }
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+  primal_reduce_observation.finish();
+#endif
   if (state.extended || state.max_refinement_steps > 0) {
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+    normal_storage_observation::ConstructionScope permuted_observation(
+        normal_storage_observation::Site::permuted_extended, retained, sizeof(long double), Mapped);
+#endif
     Eigen::Matrix<long double, Eigen::Dynamic, 1> permuted(static_cast<Eigen::Index>(retained));
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+    permuted_observation.finish(permuted.data());
+#endif
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+    normal_storage_observation::PhaseScope permuted_convert_observation(
+        normal_storage_observation::Phase::permuted_convert, Mapped, dual_coordinates.size(), columns.size());
+#endif
     for (std::size_t row = 0; row < retained; ++row) {
       if (!std::isfinite(reduced_rhs[row])) return false;
       permuted[state.inverse[row]] = reduced_rhs[row];
     }
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+    permuted_convert_observation.finish();
+#endif
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+    normal_storage_observation::PhaseScope linear_solve_observation(
+        normal_storage_observation::Phase::linear_solve, Mapped, dual_coordinates.size(), columns.size());
+#endif
     if (retained != 0) {
       check(budget_check);
       if (state.extended) {
@@ -1035,9 +1165,23 @@ bool NormalCholesky::Impl::solve_worker(const NormalSolveInput& input, std::span
         permuted = solved;
       } else if (!state.refined_solve(permuted, budget_check)) return false;
     }
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+    linear_solve_observation.finish();
+#endif
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+    normal_storage_observation::PhaseScope dual_write_observation(
+        normal_storage_observation::Phase::dual_write, Mapped, dual_coordinates.size(), columns.size());
+#endif
     for (std::size_t row = 0; row < retained; ++row) {
       if (!write(state.dual_coordinates[row], state.dual_external_coordinates[row], permuted[state.inverse[row]])) return false;
     }
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+    dual_write_observation.finish();
+#endif
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+    normal_storage_observation::PhaseScope primal_recover_observation(
+        normal_storage_observation::Phase::primal_recover, Mapped, dual_coordinates.size(), columns.size());
+#endif
     for (std::size_t col = 0; col < state.columns.size(); ++col) {
       if (v105_batched_budget) v105_budget_tick();
       else check(budget_check);
@@ -1053,15 +1197,36 @@ bool NormalCholesky::Impl::solve_worker(const NormalSolveInput& input, std::span
       value /= state.input_values[static_cast<std::size_t>(state.primal_diagonal[col])];
       if (!write(state.primal_coordinates[col], state.primal_external_coordinates[col], value)) return false;
     }
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+    primal_recover_observation.finish();
+#endif
     check(budget_check);
     return true;
   }
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+  normal_storage_observation::ConstructionScope permuted_observation(
+      normal_storage_observation::Site::permuted_double, retained, sizeof(double), Mapped);
+#endif
   Eigen::VectorXd permuted(static_cast<Eigen::Index>(retained));
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+  permuted_observation.finish(permuted.data());
+#endif
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+  normal_storage_observation::PhaseScope permuted_convert_observation(
+      normal_storage_observation::Phase::permuted_convert, Mapped, dual_coordinates.size(), columns.size());
+#endif
   for (std::size_t row = 0; row < retained; ++row) {
     const long double value = state.multifrontal ? reduced_rhs[row] *
         state.factor_scaling[static_cast<std::size_t>(state.inverse[row])] : reduced_rhs[row];
     if (!representable(value, permuted[state.inverse[row]])) return false;
   }
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+  permuted_convert_observation.finish();
+#endif
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+  normal_storage_observation::PhaseScope linear_solve_observation(
+      normal_storage_observation::Phase::linear_solve, Mapped, dual_coordinates.size(), columns.size());
+#endif
   std::span<const double> schur_solution(permuted.data(), retained);
   if (retained != 0) {
     check(budget_check);
@@ -1082,9 +1247,23 @@ bool NormalCholesky::Impl::solve_worker(const NormalSolveInput& input, std::span
     }
   }
   if (!state.cholmod) schur_solution = std::span<const double>(permuted.data(), retained);
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+  linear_solve_observation.finish();
+#endif
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+  normal_storage_observation::PhaseScope dual_write_observation(
+      normal_storage_observation::Phase::dual_write, Mapped, dual_coordinates.size(), columns.size());
+#endif
   for (std::size_t row = 0; row < retained; ++row) {
     if (!write(state.dual_coordinates[row], state.dual_external_coordinates[row], schur_solution[static_cast<std::size_t>(state.inverse[row])])) return false;
   }
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+  dual_write_observation.finish();
+#endif
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+  normal_storage_observation::PhaseScope primal_recover_observation(
+      normal_storage_observation::Phase::primal_recover, Mapped, dual_coordinates.size(), columns.size());
+#endif
   for (std::size_t col = 0; col < state.columns.size(); ++col) {
     if (v105_batched_budget) v105_budget_tick();
     else check(budget_check);
@@ -1100,8 +1279,18 @@ bool NormalCholesky::Impl::solve_worker(const NormalSolveInput& input, std::span
     else value /= state.input_values[static_cast<std::size_t>(state.primal_diagonal[col])];
     if (!write(state.primal_coordinates[col], state.primal_external_coordinates[col], value)) return false;
   }
+#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+  primal_recover_observation.finish();
+#endif
   check(budget_check);
   return true;
+}
+
+std::optional<NormalAatStructureStats> NormalCholesky::inspect_aat_structure(
+    const std::function<void()>& budget_check) const {
+  check(budget_check);
+  if (!impl_->rectangular || !impl_->cholmod) return std::nullopt;
+  return impl_->cholmod->inspect_aat_structure(budget_check);
 }
 
 Index NormalCholesky::factor_nonzeros() const { return impl_->factor_nnz; }

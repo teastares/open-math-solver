@@ -1989,6 +1989,32 @@ void check_normal_budget_fallback() {
       require(solver::solve_ipm(model, invalid).status == "error", "CHOLMOD 不允许静默接受未定义的动态正则组合");
     }
   }
+  require(!solver::IpmOptions{}.small_primal_schur, "小型原始 Schur 必须默认关闭");
+  solver::SolveOptions small;
+  small.ipm.method = "homogeneous";
+  small.ipm.linear_solver = "normal_cholmod_aat";
+  small.ipm.eliminate_singletons = true;
+  small.ipm.equilibrate_kkt = true;
+  small.ipm.small_primal_schur = true;
+  for (const std::string accuracy : {"strict", "homogeneous_scaled", "homogeneous_repair"}) {
+    small.ipm.linear_accuracy = accuracy;
+    const auto reduced = solver::solve_ipm(model, small);
+    require(reduced.status == "optimal" && reduced.ipm_factor_backend == "small_primal_schur" &&
+                reduced.ipm_kkt_dimension == 1 && reduced.ipm_factor_nonzeros == 1 &&
+                reduced.ipm_structural_fallbacks == 1 && reduced.ipm_factorizations > 0,
+            "显式小型原始 Schur 应报告真实维数与后端：" + reduced.status + "；" + reduced.message);
+    const auto checked = solver::verify_lp_solution(model, reduced.solution, reduced.row_dual,
+        small.tolerances, small.pdlp.optimality);
+    require(checked.primal.feasible && checked.optimality.numerically_optimal &&
+                reduced.row_dual.size() == rows, "小型原始 Schur 必须恢复全部原行并通过共同 LP 终验");
+  }
+  for (int invalid_kind : {0, 1, 2}) {
+    auto invalid = small;
+    if (invalid_kind == 0) { invalid.ipm.method = "mehrotra"; invalid.ipm.linear_accuracy = "strict"; }
+    if (invalid_kind == 1) invalid.ipm.linear_solver = "factorhighs";
+    if (invalid_kind == 2) { invalid.ipm.factor_reuse = true; invalid.ipm.presolve = true; }
+    require(solver::solve_ipm(model, invalid).status == "error", "直接 API 不能绕过小型原始 Schur 组合约束");
+  }
 }
 
 void check_fixed_variables() {

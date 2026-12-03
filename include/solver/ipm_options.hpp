@@ -51,6 +51,10 @@ struct IpmOptions {
   bool warm_dual_cleanup = false;
   // 仅显式启用时，按新旧Schur对角两侧缩放并认证自然有符号分母，保当前R与完整真验。
   bool factor_reuse = false;
+  // 仅显式启用时，在齐次 AAT 结构回退处尝试小型原始 Schur 分解；默认关闭。
+  bool small_primal_schur = false;
+  // 在齐次 AAT 前尝试双侧无填充叶消元，剩余核心沿用原正规方程。
+  bool leaf_normal_elimination = false;
 };
 
 }  // 命名空间 solver

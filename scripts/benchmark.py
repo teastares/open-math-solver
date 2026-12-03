@@ -162,6 +162,17 @@ def validate_ipm_linear_solver(parser, args, prefix=""):
         parser.error(flag + "ipm-linear-solver " + linear_solver + " 不支持 " + flag + "ipm-dynamic-regularization on")
 
 
+def validate_ipm_small_primal_schur(parser, args, prefix=""):
+    if getattr(args, prefix + "ipm_small_primal_schur", None) != "on":
+        return
+    flag = "--" + prefix.replace("_", "-")
+    if ((getattr(args, prefix + "ipm_method") or "mehrotra") != "homogeneous" or
+            getattr(args, prefix + "ipm_linear_solver") != "normal_cholmod_aat" or
+            getattr(args, prefix + "ipm_factor_reuse", None) == "on"):
+        parser.error(flag + "ipm-small-primal-schur on 要求 " + flag +
+                     "ipm-method homogeneous、" + flag + "ipm-linear-solver normal_cholmod_aat 且关闭因子复用")
+
+
 def valid_lp_optimality(report):
     optimality = report.get("lp_optimality")
     dual = report.get("row_dual")
@@ -179,11 +190,42 @@ def valid_lp_optimality(report):
         type(model.get("rows")) is int and model["rows"] >= 0
         and len(dual) == model["rows"] and all(finite_real(value) for value in dual)
     )
+def valid_small_primal_schur_work(report):
+    # 使用真实后端的公开维数、存储和计数合同，不依赖实验标记。
+    if report.get("ipm_factor_backend") != "small_primal_schur":
+        return True
+    options = report.get("options")
+    ipm = options.get("ipm") if isinstance(options, dict) else None
+    if report.get("backend") != "ipm" or not isinstance(ipm, dict) or not (
+        ipm.get("small_primal_schur") is True and ipm.get("factor_reuse") is False
+        and ipm.get("method") == "homogeneous" and ipm.get("linear_solver") == "normal_cholmod_aat"
+        and ipm.get("eliminate_singletons") is True and ipm.get("dynamic_regularization") is False
+    ):
+        return False
+    fields = ("ipm_kkt_dimension", "ipm_factor_nonzeros", "ipm_factorizations",
+              "ipm_structural_fallbacks", "ipm_regularized_pivots")
+    if not all(type(report.get(field)) is int and 0 <= report[field] <= 9223372036854775807
+               for field in fields):
+        return False
+    dimension, stored, factors, fallbacks, pivots = (report[field] for field in fields)
+    triangle = dimension * (dimension + 1) // 2
+    if dimension ** 3 > 8_000_000 or stored not in (0, triangle) or fallbacks <= 0 or pivots != 0:
+        return False
+    if not (valid_homogeneous_scaled_work(report) and valid_homogeneous_repair_work(report)):
+        return False
+    if report.get("status") not in {"optimal", "empty"}:
+        # 未完成的构造或分解允许零工作量，仍由原状态分类计入失败费用。
+        return True
+    return stored == triangle and factors > 0 and valid_homogeneous_work(report)
+
+
 def classify(returncode, report):
     if not isinstance(report, dict) or type(report.get("schema_version")) is not int or report["schema_version"] != 1:
         return "invalid_report"
     status = report.get("status")
     if not isinstance(status, str):
+        return "invalid_report"
+    if not valid_small_primal_schur_work(report):
         return "invalid_report"
     if status == "verification_failed":
         return "verification_failed"
@@ -250,6 +292,7 @@ def run_one(args, model, seed, run_index):
                             ("ipm_direction_retries", "--ipm-direction-retries"),
                             ("ipm_krylov_history_size", "--ipm-krylov-history-size"),
                             ("ipm_linear_solver", "--ipm-linear-solver"),
+                            ("ipm_small_primal_schur", "--ipm-small-primal-schur"),
                             ("ipm_inexact_prefilter", "--ipm-inexact-prefilter"),
                             ("ipm_fixed_variable_elimination", "--ipm-fixed-variable-elimination"),
                             ("ipm_singleton_presolve", "--ipm-singleton-presolve"),
@@ -321,6 +364,7 @@ def run_one(args, model, seed, run_index):
                                          ("ipm_dynamic_regularization", "dynamic_regularization"),
                                          ("ipm_kkt_equilibration", "equilibrate_kkt"),
                                          ("ipm_objective_scaling", "objective_scaling"),
+                                         ("ipm_small_primal_schur", "small_primal_schur"),
                                          ("ipm_inexact_prefilter", "inexact_prefilter"),
                                          ("ipm_fixed_variable_elimination", "eliminate_fixed_variables"),
                                          ("ipm_singleton_presolve", "presolve_singleton_rows"),
@@ -420,6 +464,8 @@ def main():
                         help="仅用于 IPM；同一 KKT 的 Krylov 历史维数，0 到 8，默认 0；正值仅支持 strict、blockwise")
     parser.add_argument("--ipm-linear-solver", choices=IPM_LINEAR_SOLVERS,
                         help="仅用于 IPM；稀疏线性系统分解，默认 qdldl；normal_cholmod 保持原 Gram 和 AMD，使用 CHOLMOD 超节点分解；normal_cholmod_aat 保持相同 AMD 和结构预算，使用 CHOLMOD 矩形输入数值乘积")
+    parser.add_argument("--ipm-small-primal-schur", choices=("on", "off"),
+                        help="仅用于 IPM；齐次 AAT 结构回退时尝试小型原始 Schur，默认关闭，与因子复用互斥")
     parser.add_argument("--ipm-inexact-prefilter", choices=("on", "off"),
                         help="仅用于 IPM；复用残差的非精确方向预筛选，默认关闭")
     parser.add_argument("--ipm-fixed-variable-elimination", choices=("on", "off"),
@@ -465,6 +511,9 @@ def main():
     if args.backend != "ipm" and args.ipm_linear_solver is not None:
         parser.error("--ipm-linear-solver 仅适用于 ipm 后端")
     validate_ipm_linear_solver(parser, args)
+    if args.backend != "ipm" and args.ipm_small_primal_schur is not None:
+        parser.error("--ipm-small-primal-schur 仅适用于 ipm 后端")
+    validate_ipm_small_primal_schur(parser, args)
     if args.backend != "ipm" and args.ipm_fixed_variable_elimination is not None:
         parser.error("--ipm-fixed-variable-elimination 仅适用于 ipm 后端")
     if args.backend != "ipm" and args.ipm_singleton_presolve is not None:
@@ -518,6 +567,7 @@ def main():
                                   "direction_retries": args.ipm_direction_retries,
                                   "krylov_history_size": args.ipm_krylov_history_size,
                                   "linear_solver": args.ipm_linear_solver,
+                                  "small_primal_schur": None if args.ipm_small_primal_schur is None else args.ipm_small_primal_schur == "on",
                                   "eliminate_fixed_variables": None if args.ipm_fixed_variable_elimination is None
                                   else args.ipm_fixed_variable_elimination == "on",
                                   "presolve_singleton_rows": None if args.ipm_singleton_presolve is None

@@ -13,6 +13,10 @@
 #include "solver/detail/ipm_residual.hpp"
 #include "solver/detail/normal_cholesky.hpp"
 #include "solver/detail/multifrontal_ldl.hpp"
+#include "solver/detail/small_primal_schur.hpp"
+#include "solver/detail/small_primal_schur_live.hpp"
+#include "solver/detail/leaf_normal_cholesky.hpp"
+#include "solver/detail/leaf_normal_live.hpp"
 #include "solver/detail/regularized_ldl.hpp"
 #include "solver/detail/sparse_lu.hpp"
 
@@ -660,32 +664,83 @@ class KktFactor {
         std::vector<std::int8_t> signs(factor_dimension_);
         for (std::size_t i = 0; i < factor_dimension_; ++i) signs[inverse_[i]] = i < n ? 1 : -1;
         if (options.ipm.linear_solver != "factorhighs") {
-          try {
-            // 一次组合外层AMD和完整坐标；当前均衡数值仍在每次回代传入。
-            std::vector<Index> external_coordinates(factor_dimension_);
-            for (std::size_t col = 0; col < n; ++col) external_coordinates[inverse_[col]] = static_cast<Index>(col);
-            for (std::size_t row = 0; row < model.rhs.size(); ++row) {
-              if (retained_index_[row] >= 0)
-                external_coordinates[inverse_[static_cast<std::size_t>(retained_index_[row])]] = static_cast<Index>(n + row);
+          // 一次组合外层AMD和完整坐标；当前均衡数值仍在每次回代传入。
+          std::vector<Index> external_coordinates(factor_dimension_);
+          for (std::size_t col = 0; col < n; ++col) external_coordinates[inverse_[col]] = static_cast<Index>(col);
+          for (std::size_t row = 0; row < model.rhs.size(); ++row) {
+            if (retained_index_[row] >= 0)
+              external_coordinates[inverse_[static_cast<std::size_t>(retained_index_[row])]] = static_cast<Index>(n + row);
+          }
+          check_budget(options, start);
+          if (normal_cholmod_aat && options.ipm.method == "homogeneous" &&
+              options.ipm.leaf_normal_elimination && !options.ipm.factor_reuse &&
+              detail::leaf_normal_live::enabled()) {
+            auto& log = *detail::leaf_normal_live::active;
+            ++log.setups;
+            leaf_factor_ = detail::LeafNormalCholesky::create(factor_dimension_, starts, rows, signs,
+                [&options, &start] { check_budget(options, start); }, external_coordinates);
+            if (leaf_factor_) {
+              partial_full_signs_ = signs;
+              ++log.eligible;
+              log.original_dimension += static_cast<Index>(factor_dimension_);
+              log.reduced_dimension += leaf_factor_->dimension();
+              log.core_dimension += leaf_factor_->core_dimension();
+              log.core_primal_columns += leaf_factor_->core_primal();
+              log.core_dual_rows += leaf_factor_->core_dual();
+              log.primal_removed += leaf_factor_->removed_primal();
+              log.dual_removed += leaf_factor_->removed_dual();
+              log.initial_primal_short += leaf_factor_->initial_primal_short();
+              log.additional_dual_removed += leaf_factor_->removed_dual();
             }
-            check_budget(options, start);
-            normal_cholesky_ = std::make_unique<detail::NormalCholesky>(factor_dimension_, starts, rows, signs,
-                [&options, &start] { check_budget(options, start); }, normal_multifrontal, normal_extended, normal_refined ? 2 : 0,
-                normal_cholmod_aat ? detail::NormalCholeskyKernel::cholmod_supernodal_aat :
-                normal_cholmod ? detail::NormalCholeskyKernel::cholmod_supernodal : detail::NormalCholeskyKernel::eigen,
-                external_coordinates);
-          } catch (const detail::NormalCholeskyBudgetExceeded&) {
-            if (!normal_augmented) throw;
-            // 仅结构预算触发一次切换；已消耗的分析时间不重置，其他异常继续传播。
-            check_budget(options, start);
-            ++*result.ipm_structural_fallbacks;
+          }
+          // 叶消元不适用时继续原 Normal；其结构拒绝仍可使用显式开启的小型 Schur。
+          if (!leaf_factor_) {
+            try {
+              normal_cholesky_ = std::make_unique<detail::NormalCholesky>(factor_dimension_, starts, rows, signs,
+                  [&options, &start] { check_budget(options, start); }, normal_multifrontal, normal_extended, normal_refined ? 2 : 0,
+                  normal_cholmod_aat ? detail::NormalCholeskyKernel::cholmod_supernodal_aat :
+                  normal_cholmod ? detail::NormalCholeskyKernel::cholmod_supernodal : detail::NormalCholeskyKernel::eigen,
+                  external_coordinates);
+            } catch (const detail::NormalCholeskyBudgetExceeded&) {
+              if (!normal_augmented) throw;
+              // 仅结构预算触发一次切换；已消耗的分析时间不重置，其他异常继续传播。
+              check_budget(options, start);
+              ++*result.ipm_structural_fallbacks;
+              // 仅在矩形正规方程实际触发结构回退时尝试消去对偶对角。
+              if (normal_cholmod_aat && options.ipm.method == "homogeneous" &&
+                  options.ipm.small_primal_schur && !options.ipm.factor_reuse &&
+                  detail::small_primal_schur_live::enabled()) {
+                auto& log = *detail::small_primal_schur_live::active;
+                ++log.setups;
+                partial_factor_ = detail::SmallPrimalSchur::create(factor_dimension_, starts, rows, signs,
+                    [&options, &start] { check_budget(options, start); });
+                if (partial_factor_) {
+                  partial_full_signs_ = signs;
+                  ++log.eligible;
+                  log.original_dimension += static_cast<Index>(factor_dimension_);
+                  log.reduced_dimension += partial_factor_->dimension();
+                  log.retained_rows += partial_factor_->retained_rows();
+                  log.short_columns += partial_factor_->short_columns();
+                  log.long_columns += partial_factor_->long_columns();
+                  log.assembly_pairs += partial_factor_->assembly_pairs();
+                }
+              }
+            }
           }
         }
         if (!normal_cholesky_) {
-          multifrontal_ldl_ = std::make_unique<detail::MultifrontalLdl>(factor_dimension_, starts, rows, signs,
-              [&options, &start] { check_budget(options, start); });
-          result.ipm_kkt_dimension = static_cast<Index>(factor_dimension_);
-          result.ipm_factor_backend = "factorhighs";
+          if (leaf_factor_) {
+            result.ipm_kkt_dimension = leaf_factor_->dimension();
+            result.ipm_factor_backend = "leaf_normal_cholmod_aat";
+          } else if (partial_factor_) {
+            result.ipm_kkt_dimension = partial_factor_->dimension();
+            result.ipm_factor_backend = "small_primal_schur";
+          } else {
+            multifrontal_ldl_ = std::make_unique<detail::MultifrontalLdl>(factor_dimension_, starts, rows, signs,
+                [&options, &start] { check_budget(options, start); });
+            result.ipm_kkt_dimension = static_cast<Index>(factor_dimension_);
+            result.ipm_factor_backend = "factorhighs";
+          }
         } else {
           // factor_dimension_ 仍是输入向量的维数；报告字段使用实际 Cholesky 分解维数。
           result.ipm_kkt_dimension = normal_cholesky_->factor_dimension();
@@ -737,6 +792,7 @@ class KktFactor {
     }
     diagonal_h_ = h;
     regularized_h_.resize(h.size());
+    if (partial_active()) partial_values_ready_ = false;
     const bool use_curvature = allow_curvature && options.ipm.linear_accuracy == "curvature_regularization";
     for (int trial = use_curvature ? -1 : starting_level; trial < 8; ++trial) {
       check_budget(options, start);
@@ -784,12 +840,50 @@ class KktFactor {
         }
         factor_values = factor_values_.data();
       }
-      if (sparse_lu_ || normal_cholesky_ || multifrontal_ldl_) check_budget(options, start);
+      if (sparse_lu_ || normal_cholesky_ || multifrontal_ldl_ || partial_active()) check_budget(options, start);
       ++*result.ipm_factorizations;
       if (unshifted) ++*result.ipm_unshifted_factorizations;
       last_unshifted_ = unshifted;
       result.ipm_primal_regularization = regularization;
       result.ipm_dual_regularization = dual_regularization;
+      if (leaf_active()) {
+        partial_values_ready_ = true;
+        auto& log = *detail::leaf_normal_live::active;
+        ++log.factors;
+        const bool success = leaf_factor_->factor(std::span<const double>(factor_values, ax_.size()),
+            [&options, &start] { check_budget(options, start); });
+        check_budget(options, start);
+        *result.ipm_regularized_pivots += leaf_factor_->regularized_pivots();
+        if (success) {
+          ++log.factors_succeeded;
+          log.factor_nonzeros = leaf_factor_->factor_nonzeros();
+          result.ipm_factor_nonzeros = log.factor_nonzeros;
+          primal_regularization_ = regularization;
+          dual_regularization_ = dual_regularization;
+          return;
+        }
+        if (restore_full_same_level(options, start, result)) return;
+        continue;
+      }
+      if (partial_active()) {
+        // 始终保留已形成的当前代 KKT，遇到数值拒绝时可以原样回到同一级分解。
+        partial_values_ready_ = true;
+        auto& log = *detail::small_primal_schur_live::active;
+        ++log.factors;
+        const bool success = partial_factor_->factor(std::span<const double>(factor_values, ax_.size()),
+            [&options, &start] { check_budget(options, start); });
+        check_budget(options, start);
+        if (success) {
+          ++log.factors_succeeded;
+          log.factor_nonzeros = partial_factor_->stored_nonzeros();
+          result.ipm_factor_nonzeros = log.factor_nonzeros;
+          primal_regularization_ = regularization;
+          dual_regularization_ = dual_regularization;
+          return;
+        }
+        if (restore_full_same_level(options, start, result)) return;
+        continue;
+      }
       if (multifrontal_ldl_) {
         const bool success = multifrontal_ldl_->factor(std::span<const double>(factor_values, ax_.size()),
             [&options, &start] { check_budget(options, start); });
@@ -883,7 +977,56 @@ class KktFactor {
         "正则化 KKT 分解未得到可靠惯性");
   }
 
+  // 仅显式结构观测工具使用，不参与正常求解路径。
+  std::optional<detail::NormalAatStructureStats> inspect_aat_structure(
+      const std::function<void()>& budget_check = {}) const {
+    return normal_cholesky_ ? normal_cholesky_->inspect_aat_structure(budget_check) : std::nullopt;
+  }
+
   std::span<const double> v93_regularized_h() const noexcept { return regularized_h_; }
+  bool leaf_active() const noexcept { return leaf_factor_ && !partial_disabled_; }
+  bool partial_active() const noexcept { return (leaf_factor_ || partial_factor_) && !partial_disabled_; }
+
+  bool restore_full_same_level(const SolveOptions& options, Clock::time_point start, SolveResult& result) {
+    if (!partial_active()) return false;
+    // 即使后续构造或预算中断，该对象也不能再次使用候选；不吞掉预算及分配异常。
+    partial_disabled_ = true;
+    check_budget(options, start);
+    if (!partial_values_ready_) return false;
+    result.ipm_factor_backend = "factorhighs";
+    result.ipm_kkt_dimension = static_cast<Index>(factor_dimension_);
+    result.ipm_factor_nonzeros = 0;
+    if (!multifrontal_ldl_) {
+      std::vector<Index> starts(ap_.begin(), ap_.end());
+      std::vector<Index> rows(ai_.begin(), ai_.end());
+      check_budget(options, start);
+      multifrontal_ldl_ = std::make_unique<detail::MultifrontalLdl>(factor_dimension_, starts, rows,
+          partial_full_signs_, [&options, &start] { check_budget(options, start); });
+    }
+    const auto values = options.ipm.equilibrate_kkt ? std::span<const double>(factor_values_) :
+        std::span<const double>(ax_);
+    check_budget(options, start);
+    // 新原生分解确实启动才记工作；沿用原绝对截止时间和本世代正则化参数。
+    ++*result.ipm_factorizations;
+    if (last_unshifted_) ++*result.ipm_unshifted_factorizations;
+    auto& full_attempted = leaf_factor_ ? detail::leaf_normal_live::active->full_attempted :
+        detail::small_primal_schur_live::active->full_attempted;
+    ++full_attempted;
+    const bool success = multifrontal_ldl_->factor(values,
+        [&options, &start] { check_budget(options, start); });
+    *result.ipm_regularized_pivots += multifrontal_ldl_->regularized_pivots();
+    check_budget(options, start);
+    if (success) {
+      auto& full_succeeded = leaf_factor_ ? detail::leaf_normal_live::active->full_succeeded :
+          detail::small_primal_schur_live::active->full_succeeded;
+      ++full_succeeded;
+      result.ipm_factor_nonzeros = multifrontal_ldl_->factor_nonzeros();
+      primal_regularization_ = *result.ipm_primal_regularization;
+      dual_regularization_ = *result.ipm_dual_regularization;
+    }
+    return success;
+  }
+
   double nominal_primal_regularization() const noexcept { return primal_regularization_; }
   double nominal_dual_regularization() const noexcept { return dual_regularization_; }
   int regularization_level() const { return regularization_level_; }
@@ -1287,7 +1430,23 @@ class KktFactor {
   void solve_factored(std::vector<double>& rhs, const SolveOptions& options,
       Clock::time_point start, SolveResult& result) const {
     solver::detail::ipm_profile::Scope v112_solve_factored_scope(solver::detail::ipm_profile::Stage::solve_factored);
-    if (multifrontal_ldl_) {
+    if (leaf_active()) {
+      auto& log = *detail::leaf_normal_live::active;
+      ++log.solves;
+      const bool success = leaf_factor_->solve(rhs,
+          [&options, &start] { check_budget(options, start); });
+      check_budget(options, start);
+      if (!success) throw NumericalFailure("叶消元正规方程回代失败");
+      ++log.solves_succeeded;
+    } else if (partial_active()) {
+      auto& log = *detail::small_primal_schur_live::active;
+      ++log.solves;
+      const bool success = partial_factor_->solve(rhs,
+          [&options, &start] { check_budget(options, start); });
+      check_budget(options, start);
+      if (!success) throw NumericalFailure("小型原始 Schur 回代失败");
+      ++log.solves_succeeded;
+    } else if (multifrontal_ldl_) {
       const bool success = multifrontal_ldl_->solve(rhs,
           [&options, &start] { check_budget(options, start); });
       if (!success) throw NumericalFailure("分块 LDL 三角求解失败");
@@ -1320,7 +1479,7 @@ class KktFactor {
   std::vector<double> direct(const std::vector<double>& rhs, const SolveOptions& options,
       Clock::time_point start, SolveResult& result) const {
     solver::detail::ipm_profile::Scope v112_direct_scope(solver::detail::ipm_profile::Stage::direct);
-    if (normal_cholesky_) {
+    if (normal_cholesky_ || leaf_active()) {
       const auto n = model_.costs.size();
       std::vector<long double> primal_rhs;
       if (!eliminated_rows_.empty()) {
@@ -1334,10 +1493,24 @@ class KktFactor {
       std::vector<double> answer(dimension_);
       {
         solver::detail::ipm_profile::Scope scope(solver::detail::ipm_profile::Stage::solve_factored);
-        apply_normal_solve([&] {
-          return normal_cholesky_->solve_into({rhs, primal_rhs, equilibration_}, answer,
-              [&options, &start] { check_budget(options, start); });
-        }, options, start, result);
+        if (leaf_active()) {
+          auto& log = *detail::leaf_normal_live::active;
+          ++log.solves;
+          const bool success = leaf_factor_->solve_into({rhs, primal_rhs, equilibration_}, answer, [&] {
+#ifdef SOLVER_IPM_TEST_HOOKS
+            if (::solver_ipm_test_hooks::mapped_budget_check()) throw BudgetExpired{};
+#endif
+            check_budget(options, start);
+          });
+          check_budget(options, start);
+          if (!success) throw NumericalFailure("叶消元正规方程回代失败");
+          ++log.solves_succeeded;
+        } else {
+          apply_normal_solve([&] {
+            return normal_cholesky_->solve_into({rhs, primal_rhs, equilibration_}, answer,
+                [&options, &start] { check_budget(options, start); });
+          }, options, start, result);
+        }
       }
       for (const auto row : eliminated_rows_) {
         const auto col = static_cast<std::size_t>(singleton_column_[row]);
@@ -1499,6 +1672,11 @@ class KktFactor {
   std::unique_ptr<detail::SparseLu> sparse_lu_;
   std::unique_ptr<detail::NormalCholesky> normal_cholesky_;
   std::unique_ptr<detail::MultifrontalLdl> multifrontal_ldl_;
+  std::unique_ptr<detail::SmallPrimalSchur> partial_factor_;
+  std::unique_ptr<detail::LeafNormalCholesky> leaf_factor_;
+  std::vector<std::int8_t> partial_full_signs_;
+  bool partial_disabled_ = false;
+  bool partial_values_ready_ = false;
   detail::IpmInexactPrefilter inexact_prefilter_;
 };
 
@@ -1777,6 +1955,29 @@ bool retry_direction_factor(const std::vector<double>& diagonal, KktFactor& fact
   return true;
 }
 
+bool restore_partial_for_same_point(const std::vector<double>& diagonal, KktFactor& factor,
+    const SolveOptions& options, Clock::time_point start, SolveResult& result) {
+  if (factor.restore_full_same_level(options, start, result)) return true;
+  const int next_level = factor.next_regularization_level();
+  if (next_level >= 8) return false;
+  // 原因子本层不可用时，沿用原分解的剩余正则网格。
+  factor.factor(diagonal, options, start, result, next_level, false);
+  return true;
+}
+
+template<class State, class Work, class Restore>
+void run_partial_pair(KktFactor& factor, State& scratch, bool initialization, Work&& group, Restore&& restore) {
+  if (factor.leaf_active()) {
+    detail::leaf_normal_live::run_pair<NumericalFailure>(scratch, initialization
+        ? detail::leaf_normal_live::PairKind::initialization : detail::leaf_normal_live::PairKind::iteration,
+        std::forward<Work>(group), std::forward<Restore>(restore));
+  } else {
+    detail::small_primal_schur_live::run_pair<NumericalFailure>(scratch, initialization
+        ? detail::small_primal_schur_live::PairKind::initialization : detail::small_primal_schur_live::PairKind::iteration,
+        std::forward<Work>(group), std::forward<Restore>(restore));
+  }
+}
+
 void initialize(const ConeModel& model, Point& point, KktFactor& factor,
                   const SolveOptions& options, Clock::time_point start, SolveResult& result) {
   solver::detail::ipm_profile::Scope v112_initialize_scope(solver::detail::ipm_profile::Stage::initialize);
@@ -1788,18 +1989,39 @@ void initialize(const ConeModel& model, Point& point, KktFactor& factor,
   std::vector<double> rhs(n + m, 0);
   std::vector<double> primal, dual;
   int retries = 0;
+  const auto projections = [&](bool commit_primal) {
+#ifdef SOLVER_IPM_TEST_HOOKS
+    ::solver_ipm_test_hooks::initial_entry(point, factor.partial_active(), factor.regularization_level(),
+        *result.ipm_factorizations);
+#endif
+    std::copy(model.rhs.begin(), model.rhs.end(), rhs.begin() + static_cast<std::ptrdiff_t>(n));
+    // 两个辅助投影都沿用原 strict 门槛；重试时必须重求两者。
+    primal = factor.solve(rhs, options, start, result, nullptr, true);
+    if (commit_primal) {
+      // 保留关闭重试时的旧失败轨迹；启用后不在双求解完成前修改初始点。
+      std::copy(primal.begin(), primal.begin() + static_cast<std::ptrdiff_t>(n), point.x.begin());
+    }
+    std::fill(rhs.begin(), rhs.end(), 0);
+    for (std::size_t col = 0; col < n; ++col) rhs[col] = -model.costs[col];
+#ifdef SOLVER_IPM_TEST_HOOKS
+    if (const int fault = ::solver_ipm_test_hooks::inject("initialization_second", factor.partial_active()); fault == 1)
+      throw NumericalFailure("组件测试：初始化第二个右端数值拒绝");
+    else if (fault == 2) throw BudgetExpired{};
+#endif
+    dual = factor.solve(rhs, options, start, result, nullptr, true);
+  };
   for (;;) {
     try {
-      std::copy(model.rhs.begin(), model.rhs.end(), rhs.begin() + static_cast<std::ptrdiff_t>(n));
-      // 两个辅助投影都沿用原 strict 门槛；重试时必须重求两者。
-      primal = factor.solve(rhs, options, start, result, nullptr, true);
-      if (options.ipm.direction_retries == 0) {
-        // 保留关闭重试时的旧失败轨迹；启用后不在双求解完成前修改初始点。
-        std::copy(primal.begin(), primal.begin() + static_cast<std::ptrdiff_t>(n), point.x.begin());
+      if (factor.partial_active()) {
+        run_partial_pair(factor, rhs, true,
+            [&] { projections(false); },
+            [&] { return restore_partial_for_same_point(diagonal, factor, options, start, result); });
+        if (options.ipm.direction_retries == 0) {
+          std::copy(primal.begin(), primal.begin() + static_cast<std::ptrdiff_t>(n), point.x.begin());
+        }
+      } else {
+        projections(options.ipm.direction_retries == 0);
       }
-      std::fill(rhs.begin(), rhs.end(), 0);
-      for (std::size_t col = 0; col < n; ++col) rhs[col] = -model.costs[col];
-      dual = factor.solve(rhs, options, start, result, nullptr, true);
       break;
     } catch (const NumericalFailure&) {
       if (!retry_direction_factor(diagonal, factor, options, start, result, retries)) throw;
@@ -2727,6 +2949,10 @@ void run_homogeneous_ipm(const ConeModel& model, const SolveOptions& options,
     bool scaling_ready = false;
     // 新旧路径共用整组预测/校正数学；探测拒绝后从同一点和原h重新执行。
     const auto pair = [&](bool reuse_probe) {
+#ifdef SOLVER_IPM_TEST_HOOKS
+      ::solver_ipm_test_hooks::iteration_entry(point, h, tau, kappa, factor.partial_active(),
+          factor.regularization_level(), *result.ipm_factorizations);
+#endif
       const std::size_t krylov_budget = reuse_probe ? detail::factor_reuse::reuse_krylov_budget :
           ::solver::detail::ipm_coupled::max_window * ::solver::detail::ipm_coupled::max_cycles;
       std::vector<double> current_rows;
@@ -2816,12 +3042,55 @@ void run_homogeneous_ipm(const ConeModel& model, const SolveOptions& options,
         h_tau = affine_h_tau + static_cast<long double>(sigma) * mu -
             static_cast<long double>(affine.scalars.tau) * affine.scalars.kappa;
       }
+#ifdef SOLVER_IPM_TEST_HOOKS
+      ::solver_ipm_test_hooks::corrector_scratch(h);
+      if (const int fault = ::solver_ipm_test_hooks::inject("iteration_corrector", factor.partial_active()); fault == 1)
+        throw NumericalFailure("组件测试：校正方向数值拒绝");
+      else if (fault == 2) throw BudgetExpired{};
+#endif
       return scaled_direction ? homogeneous_scaled_direction(model, point, tau, kappa, primal_residual,
           dual_residual, gap_residual, 1 - sigma, h, h_tau, constant, scaling, denominator, factor, options, start, result,
           "corrector", iteration, false, krylov_budget, current_view ? &*current_view : nullptr, current_work,
           current_scales, transport) :
           homogeneous_direction(model, point, tau, kappa, primal_residual,
               dual_residual, gap_residual, 1 - sigma, h, h_tau, constant, factor, options, start, result, repair);
+    };
+    const auto apply_direction = [&](const HomogeneousDirection& corrected) {
+      const double step = 0.995 * homogeneous_step(model, point, tau, kappa, corrected, options, start);
+      if (!(step > 0) || !std::isfinite(step)) throw NumericalFailure("齐次共同步长不是有限正数");
+      if (corrected.v94_wide) {
+        auto updated = v94_update_point(model, point, tau, kappa, corrected, step,
+            [&] { check_budget(options, start); });
+        check_budget(options, start);
+        point = std::move(updated.point);
+        tau = updated.tau; kappa = updated.kappa;
+      } else {
+        Point candidate;
+        candidate.x.resize(n);
+        candidate.s.resize(m);
+        candidate.z.resize(m);
+        for (std::size_t col = 0; col < n; ++col) {
+          if ((col & 4095) == 0) check_budget(options, start);
+          candidate.x[col] = finite(static_cast<long double>(point.x[col]) +
+              static_cast<long double>(step) * corrected.point.x[col]);
+        }
+        for (std::size_t row = 0; row < m; ++row) {
+          if ((row & 4095) == 0) check_budget(options, start);
+          candidate.s[row] = finite(static_cast<long double>(point.s[row]) +
+              static_cast<long double>(step) * corrected.point.s[row]);
+          candidate.z[row] = finite(static_cast<long double>(point.z[row]) +
+              static_cast<long double>(step) * corrected.point.z[row]);
+          if (model.inequality[row] && (!(candidate.s[row] > 0) || !(candidate.z[row] > 0)))
+            throw NumericalFailure("齐次更新不能保持严格内点");
+        }
+        const double next_tau = finite(static_cast<long double>(tau) + static_cast<long double>(step) * corrected.scalars.tau);
+        const double next_kappa = finite(static_cast<long double>(kappa) + static_cast<long double>(step) * corrected.scalars.kappa);
+        if (!(next_tau > 0) || !(next_kappa > 0)) throw NumericalFailure("齐次更新的 tau、kappa 不再严格为正");
+        check_budget(options, start);
+        point = std::move(candidate);
+        tau = next_tau;
+        kappa = next_kappa;
+      }
     };
     std::optional<HomogeneousDirection> chosen;
     if (reuse && iteration > 1)
@@ -2833,44 +3102,15 @@ void run_homogeneous_ipm(const ConeModel& model, const SolveOptions& options,
       factor.factor(diagonal, options, start, result, v100_regularization_seed(factor));
       if (reuse) { ++reuse->fresh_completed; factor_epoch = iteration; }
       check_budget(options, start);
-      chosen = pair(false);
+      if (factor.partial_active()) {
+        run_partial_pair(factor, h, false,
+            [&] { apply_direction(pair(false)); },
+            [&] { return restore_partial_for_same_point(diagonal, factor, options, start, result); });
+      } else {
+        chosen = pair(false);
+      }
     }
-    const auto& corrected = *chosen;
-    const double step = 0.995 * homogeneous_step(model, point, tau, kappa, corrected, options, start);
-    if (!(step > 0) || !std::isfinite(step)) throw NumericalFailure("齐次共同步长不是有限正数");
-    if (corrected.v94_wide) {
-      auto updated = v94_update_point(model, point, tau, kappa, corrected, step,
-          [&] { check_budget(options, start); });
-      check_budget(options, start);
-      point = std::move(updated.point);
-      tau = updated.tau; kappa = updated.kappa;
-    } else {
-    Point candidate;
-    candidate.x.resize(n);
-    candidate.s.resize(m);
-    candidate.z.resize(m);
-    for (std::size_t col = 0; col < n; ++col) {
-      if ((col & 4095) == 0) check_budget(options, start);
-      candidate.x[col] = finite(static_cast<long double>(point.x[col]) +
-          static_cast<long double>(step) * corrected.point.x[col]);
-    }
-    for (std::size_t row = 0; row < m; ++row) {
-      if ((row & 4095) == 0) check_budget(options, start);
-      candidate.s[row] = finite(static_cast<long double>(point.s[row]) +
-          static_cast<long double>(step) * corrected.point.s[row]);
-      candidate.z[row] = finite(static_cast<long double>(point.z[row]) +
-          static_cast<long double>(step) * corrected.point.z[row]);
-      if (model.inequality[row] && (!(candidate.s[row] > 0) || !(candidate.z[row] > 0)))
-        throw NumericalFailure("齐次更新不能保持严格内点");
-    }
-    const double next_tau = finite(static_cast<long double>(tau) + static_cast<long double>(step) * corrected.scalars.tau);
-    const double next_kappa = finite(static_cast<long double>(kappa) + static_cast<long double>(step) * corrected.scalars.kappa);
-    if (!(next_tau > 0) || !(next_kappa > 0)) throw NumericalFailure("齐次更新的 tau、kappa 不再严格为正");
-    check_budget(options, start);
-    point = std::move(candidate);
-    tau = next_tau;
-    kappa = next_kappa;
-    }
+    if (chosen) apply_direction(*chosen);
     result.ipm_homogeneous_tau = tau;
     result.ipm_homogeneous_kappa = kappa;
     result.ipm_iterations = iteration;
@@ -2888,6 +3128,14 @@ void validate_options(const SolveOptions& options) {
   }
   if (options.ipm.warm_dual_cleanup && !solver::detail::ipm_crossover::requested()) {
     throw std::invalid_argument("对偶暖基清理要求显式启用 IPX交叉");
+  }
+  if (options.ipm.leaf_normal_elimination && (options.ipm.method != "homogeneous" ||
+      options.ipm.linear_solver != "normal_cholmod_aat" || options.ipm.factor_reuse)) {
+    throw std::invalid_argument("叶消元正规方程要求 homogeneous、normal_cholmod_aat 且关闭因子复用");
+  }
+  if (options.ipm.small_primal_schur && (options.ipm.method != "homogeneous" ||
+      options.ipm.linear_solver != "normal_cholmod_aat" || options.ipm.factor_reuse)) {
+    throw std::invalid_argument("小型原始 Schur 要求 homogeneous、normal_cholmod_aat 且关闭因子复用");
   }
   if (options.ipm.factor_reuse && (options.ipm.method != "homogeneous" ||
       options.ipm.linear_accuracy != "homogeneous_repair" || !options.ipm.presolve ||
@@ -4145,29 +4393,40 @@ double detail::ipm_homogeneous_step_limit(double cone_limit, double tau, double 
 }
 
 std::string ipm_version() {
-  if (solver::detail::factor_reuse::enabled())
+  std::string version = [] {
+    if (solver::detail::factor_reuse::enabled())
+      return solver::detail::ipm_crossover::requested()
+          ? "ipm-ipx-crossover-cpu-0.11.0" : "ipm-factor-reuse-cpu-0.5.0";
     return solver::detail::ipm_crossover::requested()
-        ? "ipm-ipx-crossover-cpu-0.11.0" : "ipm-factor-reuse-cpu-0.5.0";
-  return solver::detail::ipm_crossover::requested()
-      ? (solver::detail::ipm_crossover::dual_requested()
-          ? "ipm-ipx-crossover-cpu-0.6.0" : "ipm-ipx-crossover-cpu-0.4.0")
-      : "ipm-cpu-0.54.0";
+        ? (solver::detail::ipm_crossover::dual_requested()
+            ? "ipm-ipx-crossover-cpu-0.6.0" : "ipm-ipx-crossover-cpu-0.4.0")
+        : "ipm-cpu-0.54.0";
+  }();
+  if (detail::small_primal_schur_live::enabled()) version += "-small-schur";
+  if (detail::leaf_normal_live::enabled()) version += "-leaf-normal";
+  return version;
 }
 
 std::string ipm_version(const SolveOptions& options) {
-  if (options.ipm.factor_reuse)
+  std::string version = [&] {
+    if (options.ipm.factor_reuse)
+      return solver::detail::ipm_crossover::requested(options.ipm.crossover)
+          ? "ipm-ipx-crossover-cpu-0.11.0" : "ipm-factor-reuse-cpu-0.5.0";
     return solver::detail::ipm_crossover::requested(options.ipm.crossover)
-        ? "ipm-ipx-crossover-cpu-0.11.0" : "ipm-factor-reuse-cpu-0.5.0";
-  return solver::detail::ipm_crossover::requested(options.ipm.crossover)
-      ? (options.ipm.warm_dual_cleanup
-          ? "ipm-ipx-crossover-cpu-0.6.0" : "ipm-ipx-crossover-cpu-0.4.0")
-      : "ipm-cpu-0.54.0";
+        ? (options.ipm.warm_dual_cleanup
+            ? "ipm-ipx-crossover-cpu-0.6.0" : "ipm-ipx-crossover-cpu-0.4.0")
+        : "ipm-cpu-0.54.0";
+  }();
+  if (options.ipm.small_primal_schur) version += "-small-schur";
+  if (options.ipm.leaf_normal_elimination) version += "-leaf-normal";
+  return version;
 }
 
 SolveResult solve_ipm_core(const Model& model, const SolveOptions& options, Clock::time_point start) {
   SolveResult result;
   result.backend = "ipm";
-  result.backend_version = options.ipm.factor_reuse ? ipm_version(options) : ipm_version();
+  result.backend_version = options.ipm.factor_reuse || options.ipm.small_primal_schur || options.ipm.leaf_normal_elimination
+      ? ipm_version(options) : ipm_version();
   result.model = model;
   result.ipm_iterations = 0;
   result.ipm_factorizations = 0;
@@ -4264,6 +4523,10 @@ SolveResult solve_ipm(const Model& model, const SolveOptions& options) {
   reuse.enabled = options.ipm.factor_reuse;
   solver::detail::factor_reuse::Report reuse_report(reuse);
   solver::detail::factor_reuse::Scope reuse_scope(&reuse);
+  const detail::small_primal_schur_live::Scope partial_scope(
+      options.ipm.small_primal_schur, options.ipm.diagnostics);
+  const detail::leaf_normal_live::Scope leaf_scope(
+      options.ipm.leaf_normal_elimination, options.ipm.diagnostics);
   solver::detail::ipm_presolve::Log log(stats);
   solver::detail::ipm_presolve::ScopedOracle isolation(nullptr);
   solver::detail::ipm_coupled_state::Scope coupled_isolation(nullptr);

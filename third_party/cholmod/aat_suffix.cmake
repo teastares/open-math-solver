@@ -166,3 +166,89 @@ function(solver_add_cholmod_aat_suffix)
 endfunction()
 
 solver_add_cholmod_aat_suffix()
+
+# 显式分解观察使用独立目录与数值符号；原3个生成源不回写。
+function(solver_add_cholmod_aat_factor_observation)
+  if(NOT MINGW)
+    return()
+  endif()
+  set(base "${CMAKE_CURRENT_BINARY_DIR}/solver-cholmod-aat")
+  set(observed "${CMAKE_CURRENT_BINARY_DIR}/solver-cholmod-aat-factor-observation")
+  file(MAKE_DIRECTORY "${observed}")
+  file(READ "${base}/cholmod_super_numeric.c" observed_numeric)
+  file(READ "${base}/t_cholmod_super_numeric_worker.c" observed_worker)
+  solver_cholmod_replace_once(observed_numeric
+    "int solver_cholmod_aat_numeric\n("
+    "int solver_cholmod_aat_factor_observation_numeric\n(")
+
+  # 维数槽逐字沿用上游BLAS_DUMP参数含义，未使用的stride槽保持0。
+  # BLAS_DUMP本身绝不开启，以免改变公共Common布局。
+  set(bridge [=[#ifdef BLAS_DUMP
+#error "分解观察禁止BLAS_DUMP，不能改变公共Common布局"
+#endif
+#ifndef SOLVER_NORMAL_FACTOR_BRIDGE_DECLARED
+#define SOLVER_NORMAL_FACTOR_BRIDGE_DECLARED
+void solver_normal_factor_observation_worker_enter(void);
+void solver_normal_factor_observation_blas_begin(int kernel,
+    long long m, long long n, long long k, long long lda, long long ldb, long long ldc);
+void solver_normal_factor_observation_blas_end(int kernel);
+#endif
+]=])
+  string(PREPEND observed_worker "${bridge}")
+  set(reset_before [=[    Common->CHOLMOD_ASSEMBLE_TIME2  = 0 ;
+    #endif]=])
+  set(reset_after [=[    Common->CHOLMOD_ASSEMBLE_TIME2  = 0 ;
+    solver_normal_factor_observation_worker_enter();
+    #endif]=])
+  solver_cholmod_replace_once(observed_worker "${reset_before}" "${reset_after}")
+
+  set(syrk_begin_before [=[                Common->CHOLMOD_CPU_SYRK_CALLS++ ;
+                tstart = SUITESPARSE_TIME ;]=])
+  set(syrk_begin_after [=[                Common->CHOLMOD_CPU_SYRK_CALLS++ ;
+                solver_normal_factor_observation_blas_begin(0, ndrow1, ndcol, 0, ndrow, ndrow2, 0);
+                tstart = SUITESPARSE_TIME ;]=])
+  solver_cholmod_replace_once(observed_worker "${syrk_begin_before}" "${syrk_begin_after}")
+  set(gemm_begin_before [=[                    Common->CHOLMOD_CPU_GEMM_CALLS++ ;
+                    tstart = SUITESPARSE_TIME ;]=])
+  set(gemm_begin_after [=[                    Common->CHOLMOD_CPU_GEMM_CALLS++ ;
+                    solver_normal_factor_observation_blas_begin(4, ndrow3, ndrow1, ndcol, ndrow, ndrow, ndrow2);
+                    tstart = SUITESPARSE_TIME ;]=])
+  solver_cholmod_replace_once(observed_worker "${gemm_begin_before}" "${gemm_begin_after}")
+  set(potrf_begin_before [=[            Common->CHOLMOD_CPU_POTRF_CALLS++ ;
+            tstart = SUITESPARSE_TIME ;]=])
+  set(potrf_begin_after [=[            Common->CHOLMOD_CPU_POTRF_CALLS++ ;
+            solver_normal_factor_observation_blas_begin(8, nscol2, 0, 0, nsrow, 0, 0);
+            tstart = SUITESPARSE_TIME ;]=])
+  solver_cholmod_replace_once(observed_worker "${potrf_begin_before}" "${potrf_begin_after}")
+  set(trsm_begin_before [=[                Common->CHOLMOD_CPU_TRSM_CALLS++ ;
+                tstart = SUITESPARSE_TIME ;]=])
+  set(trsm_begin_after [=[                Common->CHOLMOD_CPU_TRSM_CALLS++ ;
+                solver_normal_factor_observation_blas_begin(12, nsrow2, nscol2, 0, nsrow, nsrow, 0);
+                tstart = SUITESPARSE_TIME ;]=])
+  solver_cholmod_replace_once(observed_worker "${trsm_begin_before}" "${trsm_begin_after}")
+  # 原SUITESPARSE_TIME与Common TIME语句保留；实际QPC整数账本另存，不把零时间当费用。
+  foreach(pair "SYRK,0" "GEMM,4" "POTRF,8" "TRSM,12")
+    string(REPLACE "," ";" fields "${pair}")
+    list(GET fields 0 kind)
+    list(GET fields 1 identifier)
+    set(end_before "Common->CHOLMOD_CPU_${kind}_TIME += blas_time ;")
+    set(end_after "Common->CHOLMOD_CPU_${kind}_TIME += blas_time ;\n                solver_normal_factor_observation_blas_end(${identifier});")
+    solver_cholmod_replace_once(observed_worker "${end_before}" "${end_after}")
+  endforeach()
+
+  configure_file("${base}/cholmod_l_super_numeric.c" "${observed}/cholmod_l_super_numeric.c" COPYONLY)
+  file(CONFIGURE OUTPUT "${observed}/cholmod_super_numeric.c" CONTENT "${observed_numeric}" @ONLY NEWLINE_STYLE LF)
+  file(CONFIGURE OUTPUT "${observed}/t_cholmod_super_numeric_worker.c" CONTENT "${observed_worker}" @ONLY NEWLINE_STYLE LF)
+  add_library(solver_cholmod_aat_factor_observation STATIC EXCLUDE_FROM_ALL "${observed}/cholmod_l_super_numeric.c")
+  set_target_properties(solver_cholmod_aat_factor_observation PROPERTIES
+    C_STANDARD 11 C_STANDARD_REQUIRED ON C_EXTENSIONS ON)
+  target_compile_definitions(solver_cholmod_aat_factor_observation PRIVATE
+    "$<TARGET_PROPERTY:CHOLMOD_static,COMPILE_DEFINITIONS>" BLAS_TIMER=1)
+  target_compile_options(solver_cholmod_aat_factor_observation PRIVATE
+    "$<TARGET_PROPERTY:CHOLMOD_static,COMPILE_OPTIONS>")
+  target_include_directories(solver_cholmod_aat_factor_observation PRIVATE
+    "$<TARGET_PROPERTY:CHOLMOD_static,INCLUDE_DIRECTORIES>")
+  target_link_libraries(solver_cholmod_aat_factor_observation PRIVATE SuiteSparse::CHOLMOD_static)
+endfunction()
+
+solver_add_cholmod_aat_factor_observation()

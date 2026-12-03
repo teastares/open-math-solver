@@ -27,6 +27,7 @@ def report(backend):
                         "ipm": {"method": "mehrotra", "max_iterations": 200, "scaling_passes": 5, "eliminate_singletons": False,
                                 "dynamic_regularization": False, "equilibrate_kkt": False, "objective_scaling": True,
                                 "linear_accuracy": "strict", "central_corrections": 0, "direction_retries": 0, "krylov_history_size": 0, "linear_solver": "qdldl",
+                                "small_primal_schur": False, "factor_reuse": False,
                                 "inexact_prefilter": False, "eliminate_fixed_variables": False,
                                 "presolve_singleton_rows": False, "eliminate_presolved_fixed_variables": False} if backend == "ipm" else None,
                         "highs": {"solver": "choose", "run_crossover": "on", "presolve": "choose"} if backend == "highs" else None},
@@ -94,6 +95,7 @@ class CompareTests(unittest.TestCase):
                                 ("--ipm-dynamic-regularization", "dynamic_regularization"),
                                 ("--ipm-kkt-equilibration", "equilibrate_kkt"),
                                 ("--ipm-objective-scaling", "objective_scaling"),
+                                ("--ipm-small-primal-schur", "small_primal_schur"),
                                 ("--ipm-inexact-prefilter", "inexact_prefilter"),
                                 ("--ipm-fixed-variable-elimination", "eliminate_fixed_variables"),
                                 ("--ipm-singleton-presolve", "presolve_singleton_rows"),
@@ -158,6 +160,111 @@ class CompareTests(unittest.TestCase):
         records = [json.loads(line) for line in (self.output / "runs.jsonl").read_text(encoding="utf-8").splitlines()]
         summary = json.loads((self.output / "summary.json").read_text(encoding="utf-8"))
         return status, records, summary
+
+    def test_small_primal_schur_has_independent_candidate_and_reference_options(self):
+        for index, (candidate, reference) in enumerate((("on", None), (None, "on"), ("on", "off"), ("off", "on"))):
+            self.output = self.root / f"small-independent-{index}"
+            flags = ["--candidate-backend", "ipm", "--reference-backend", "ipm"]
+            for prefix in ("--", "--reference-"):
+                flags += [prefix + "ipm-method", "homogeneous", prefix + "ipm-linear-solver", "normal_cholmod_aat",
+                          prefix + "ipm-singleton-elimination", "on"]
+            for prefix, choice in (("--", candidate), ("--reference-", reference)):
+                if choice is not None:
+                    flags += [prefix + "ipm-small-primal-schur", choice]
+            status, records, summary = self.run_comparison(default_pdlp=False, repeats=1, extra_args=flags)
+            self.assertEqual(status, 0)
+            manifest = json.loads((self.output / "manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["ipm_small_primal_schur"], candidate)
+            self.assertEqual(manifest["reference_ipm_small_primal_schur"], reference)
+            for record in records:
+                requested = candidate if record["requested_variant"] == summary["candidate_variant"] else reference
+                self.assertEqual("--ipm-small-primal-schur" in record["command"], requested is not None)
+                self.assertIs(record["report"]["options"]["ipm"]["small_primal_schur"], requested == "on")
+                self.assertEqual(manifest["variants"][record["requested_variant"]]["ipm_small_primal_schur"], requested)
+
+    def test_small_primal_schur_rejects_bad_configuration_before_running(self):
+        cases = [("ipm", ["--ipm-small-primal-schur", "on"]),
+                 ("ipm", ["--ipm-small-primal-schur", "on", "--ipm-method", "homogeneous"]),
+                 ("ipm", ["--ipm-small-primal-schur", "true"])]
+        cases += [(backend, ["--ipm-small-primal-schur", choice])
+                  for backend in ("highs", "pdlp") for choice in ("on", "off")]
+        for backend, flags in cases:
+            arguments = [str(COMPARISON.benchmark.__file__), str(self.models[0]), "--solver", str(self.solver),
+                         "--backend", backend, "--output-dir", str(self.output), *flags]
+            with mock.patch.object(sys, "argv", arguments), \
+                    mock.patch.object(COMPARISON.benchmark.subprocess, "run") as process, \
+                    self.assertRaises(SystemExit) as error, contextlib.redirect_stderr(io.StringIO()):
+                COMPARISON.benchmark.main()
+            self.assertEqual(error.exception.code, 2)
+            process.assert_not_called()
+            self.assertFalse(self.output.exists())
+            for side in ("candidate", "reference"):
+                prefix = "--" if side == "candidate" else "--reference-"
+                side_flags = [prefix + item[2:] if item.startswith("--") else item for item in flags]
+                self.commands.clear()
+                with self.assertRaises(SystemExit) as error, contextlib.redirect_stderr(io.StringIO()):
+                    self.run_comparison(default_pdlp=False, extra_args=["--" + side + "-backend", backend, *side_flags])
+                self.assertEqual(error.exception.code, 2)
+                self.assertEqual(self.commands, [])
+                self.assertFalse(self.output.exists())
+
+    def test_small_primal_schur_report_requires_matching_boolean(self):
+        flags = ["--candidate-backend", "ipm", "--ipm-small-primal-schur", "on", "--ipm-method", "homogeneous",
+                 "--ipm-linear-solver", "normal_cholmod_aat", "--ipm-singleton-elimination", "on"]
+        for index, incorrect in enumerate((None, 1, "on", False)):
+            self.output = self.root / f"small-echo-{index}"
+            def responder(command, **kwargs):
+                process = self.fake_process(command, **kwargs)
+                value = json.loads(process.stdout)
+                if value["backend"] == "ipm":
+                    if incorrect is None:
+                        del value["options"]["ipm"]["small_primal_schur"]
+                    else:
+                        value["options"]["ipm"]["small_primal_schur"] = incorrect
+                    process.stdout = json.dumps(value).encode()
+                return process
+            status, records, summary = self.run_comparison(responder, default_pdlp=False, repeats=1, extra_args=flags)
+            self.assertEqual(status, 1)
+            self.assertEqual(summary["variants"][summary["candidate_variant"]]["quality_failure_counts"],
+                             {"ipm_small_primal_schur_mismatch": 2})
+
+    def test_small_primal_schur_actual_backend_contract_and_quality_are_independent(self):
+        value = report("ipm")
+        value["options"]["ipm"].update(method="homogeneous", linear_solver="normal_cholmod_aat",
+                                      small_primal_schur=True, eliminate_singletons=True)
+        value.update(ipm_factor_backend="small_primal_schur", ipm_kkt_dimension=2, ipm_factor_nonzeros=3,
+                     ipm_factorizations=4, ipm_structural_fallbacks=1, ipm_regularized_pivots=0,
+                     ipm_homogeneous_constant_solves=3, ipm_homogeneous_direction_solves=6,
+                     ipm_homogeneous_tau=1.5, ipm_homogeneous_kappa=1e-8)
+        self.assertEqual(COMPARISON.benchmark.classify(0, value), "resolved")
+        partial = json.loads(json.dumps(value))
+        partial.update(status="time_limit", ipm_factorizations=0, ipm_factor_nonzeros=0,
+                       ipm_homogeneous_constant_solves=0, ipm_homogeneous_direction_solves=0,
+                       ipm_homogeneous_tau=None, ipm_homogeneous_kappa=None)
+        self.assertEqual(COMPARISON.benchmark.classify(4, partial), "incomplete")
+        for field in ("ipm_kkt_dimension", "ipm_factorizations", "ipm_factor_nonzeros"):
+            for invalid in (True, -1):
+                bad_partial = dict(partial, **{field: invalid})
+                self.assertEqual(COMPARISON.benchmark.classify(4, bad_partial), "invalid_report")
+        mutations = [("options.ipm.small_primal_schur", choice) for choice in (False, None, 1)]
+        mutations += [("options.ipm.factor_reuse", True), ("options.ipm.method", "mehrotra"),
+                      ("options.ipm.linear_solver", "factorhighs"), ("options.ipm.eliminate_singletons", False),
+                      ("options.ipm.dynamic_regularization", True), ("backend", "highs"),
+                      ("ipm_factorizations", 0), ("ipm_structural_fallbacks", 0), ("ipm_regularized_pivots", 1),
+                      ("ipm_kkt_dimension", 201), ("ipm_factor_nonzeros", 4),
+                      ("lp_optimality.numerically_optimal", False)]
+        mutations += [(field, invalid) for field in ("ipm_kkt_dimension", "ipm_factor_nonzeros", "ipm_factorizations",
+                                                     "ipm_structural_fallbacks", "ipm_regularized_pivots")
+                      for invalid in (True, -1, None)]
+        for field, incorrect in mutations:
+            with self.subTest(field=field, incorrect=incorrect):
+                bad = json.loads(json.dumps(value))
+                target = bad
+                *parents, leaf = field.split(".")
+                for parent in parents:
+                    target = target[parent]
+                target[leaf] = incorrect
+                self.assertEqual(COMPARISON.benchmark.classify(0, bad), "invalid_report")
 
     def test_independent_binaries_alternate_with_identical_options(self):
         reference_solver = self.root / "reference solver.exe"
@@ -439,6 +546,7 @@ class CompareTests(unittest.TestCase):
                                  {"method": "mehrotra", "max_iterations": 123, "scaling_passes": 0, "eliminate_singletons": False,
                                   "dynamic_regularization": False, "equilibrate_kkt": False, "objective_scaling": True, "linear_accuracy": "strict",
                                   "central_corrections": 0, "direction_retries": 0, "krylov_history_size": 0, "linear_solver": "qdldl", "inexact_prefilter": False,
+                                  "small_primal_schur": False, "factor_reuse": False,
                                   "eliminate_fixed_variables": False, "presolve_singleton_rows": False, "eliminate_presolved_fixed_variables": False})
                 self.assertNotIn("--ipm-singleton-elimination", command)
                 self.assertNotIn("--ipm-direction-retries", command)
@@ -1995,6 +2103,8 @@ class CompareTests(unittest.TestCase):
 
     def test_benchmark_singleton_and_highs_presolve_flags_are_recorded(self):
         cases = [("ipm", ["--ipm-singleton-elimination", "off"], "ipm_requested_options", "eliminate_singletons", False),
+                 ("ipm", ["--ipm-small-primal-schur", "off"], "ipm_requested_options", "small_primal_schur", False),
+                 ("ipm", ["--ipm-small-primal-schur", "on", "--ipm-method", "homogeneous", "--ipm-linear-solver", "normal_cholmod_aat", "--ipm-singleton-elimination", "on"], "ipm_requested_options", "small_primal_schur", True),
                  ("ipm", ["--ipm-dynamic-regularization", "on"], "ipm_requested_options", "dynamic_regularization", True),
                  ("ipm", ["--ipm-kkt-equilibration", "on"], "ipm_requested_options", "equilibrate_kkt", True),
                  ("ipm", ["--ipm-objective-scaling", "on"], "ipm_requested_options", "objective_scaling", True),

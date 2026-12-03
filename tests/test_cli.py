@@ -97,6 +97,10 @@ class CliTests(unittest.TestCase):
         self.assertIn("--ipm-warm-dual-cleanup on|off", help_report["usage"])
         self.assertIs(help_report["defaults"]["ipm"]["factor_reuse"], False)
         self.assertIn("--ipm-factor-reuse on|off", help_report["usage"])
+        self.assertIs(help_report["defaults"]["ipm"]["small_primal_schur"], False)
+        self.assertIs(help_report["defaults"]["ipm"]["leaf_normal_elimination"], False)
+        self.assertIn("--ipm-leaf-normal-elimination on|off", help_report["usage"])
+        self.assertIn("--ipm-small-primal-schur on|off", help_report["usage"])
 
     def test_simplex_solves_and_reports_shared_iteration_budget(self):
         process, report = self.cli("solve", self.minimum, "--backend", "simplex")
@@ -142,7 +146,7 @@ class CliTests(unittest.TestCase):
                 self.assertEqual("V112_PROFILE " in process.stderr, requested["profile"])
 
     def test_ipm_runtime_controls_reject_invalid_or_ignored_arguments(self):
-        for name in ("presolve", "crossover", "diagnostics", "profile", "warm-dual-cleanup", "factor-reuse"):
+        for name in ("presolve", "crossover", "diagnostics", "profile", "warm-dual-cleanup", "factor-reuse", "small-primal-schur"):
             flag = f"--ipm-{name}"
             cases = [("--backend", "ipm", flag, value) for value in ("true", "1", "invalid")]
             cases += [("--backend", "ipm", flag), ("--backend", "ipm", flag, "on", flag, "off")]
@@ -197,7 +201,7 @@ class CliTests(unittest.TestCase):
         environment.update(SOLVER_V100_PRESOLVE="1", SOLVER_V117_CROSSOVER="1", SOLVER_V112_PROFILE="1")
         process, result = self.cli("solve", self.minimum, "--backend", "ipm", env=environment)
         self.assertEqual(process.returncode, 0, result)
-        for name in ("presolve", "crossover", "diagnostics", "profile", "warm_dual_cleanup", "factor_reuse"):
+        for name in ("presolve", "crossover", "diagnostics", "profile", "warm_dual_cleanup", "factor_reuse", "small_primal_schur", "leaf_normal_elimination"):
             self.assertIs(result["options"]["ipm"][name], False)
         self.assertNotIn("ipx-crossover", result["backend_version"])
         self.assertEqual(process.stderr, "")
@@ -219,6 +223,125 @@ class CliTests(unittest.TestCase):
         process, result = self.cli("solve", self.minimum, "--backend", "ipm", flag, "off")
         self.assertEqual(process.returncode, 0, result)
         self.assertIs(result["options"]["ipm"]["factor_reuse"], False)
+
+    def test_ipm_leaf_normal_options_and_off_identity(self):
+        flag = "--ipm-leaf-normal-elimination"
+        for backend, extra in (("highs", ()), ("ipm", ()),
+                               ("ipm", ("--ipm-method", "homogeneous")),
+                               ("ipm", ("--ipm-method", "homogeneous", "--ipm-linear-solver", "factorhighs"))):
+            with self.subTest(backend=backend, extra=extra):
+                process, report = self.cli("solve", self.minimum, "--backend", backend, flag, "on", *extra)
+                self.assertEqual(process.returncode, 2, report)
+                self.assertIn(flag, report["message"])
+        a, ar = self.cli("solve", self.minimum, "--backend", "ipm")
+        b, br = self.cli("solve", self.minimum, "--backend", "ipm", flag, "off",
+                         env=dict(os.environ, SOLVER_R178_LEAF="live"))
+        self.assertEqual(a.returncode, b.returncode)
+        ar.pop("timings"); br.pop("timings")
+        self.assertEqual(ar, br)
+        self.assertEqual(a.stderr + b.stderr, "")
+        self.assertIs(ar["options"]["ipm"]["leaf_normal_elimination"], False)
+
+    def test_ipm_leaf_normal_actual_core_and_diagnostic_control(self):
+        fixture = self.root / "leaf core.lp"
+        fixture.write_text("Minimize\n obj: x + 2 y\nSubject To\n r1: x + y = 3\n r2: x + y = 3\n r3: y + z = 0\nBounds\n 0 <= x <= 2\n y >= 0\n z free\nEnd\n", encoding="utf-8")
+        common = ("--backend", "ipm", "--ipm-method", "homogeneous", "--ipm-linear-solver", "normal_cholmod_aat",
+                  "--ipm-singleton-elimination", "on", "--ipm-kkt-equilibration", "on",
+                  "--ipm-linear-accuracy", "homogeneous_repair", "--ipm-leaf-normal-elimination", "on")
+        for diagnostics in ("off", "on"):
+            with self.subTest(diagnostics=diagnostics):
+                process, report = self.cli("solve", fixture, *common, "--ipm-diagnostics", diagnostics)
+                self.assertEqual(process.returncode, 0, report)
+                self.assertEqual(report["status"], "optimal")
+                self.assertAlmostEqual(report["objective"], 4, places=6)
+                self.assertTrue(report["lp_optimality"]["numerically_optimal"])
+                self.assertEqual(report["ipm_factor_backend"], "leaf_normal_cholmod_aat")
+                self.assertEqual(report["ipm_kkt_dimension"], 2)
+                self.assertIs(report["options"]["ipm"]["leaf_normal_elimination"], True)
+                self.assertEqual("LEAF_NORMAL " in process.stderr, diagnostics == "on")
+                self.assertNotIn("R178_LEAF ", process.stderr)
+
+    def test_ipm_leaf_normal_permuted_rows_preserve_safe_recovery(self):
+        fixture = self.root / "permuted leaf core.lp"
+        fixture.write_text("Minimize\n obj: x + 2 y\nSubject To\n r1: x + y = 3\n r2: y + z = 0\n r3: x + y = 3\nBounds\n 0 <= x <= 2\n y >= 0\n z free\nEnd\n", encoding="utf-8")
+        process, report = self.cli("solve", fixture, "--backend", "ipm", "--ipm-method", "homogeneous",
+                                   "--ipm-linear-solver", "normal_cholmod_aat", "--ipm-singleton-elimination", "on",
+                                   "--ipm-kkt-equilibration", "on", "--ipm-linear-accuracy", "homogeneous_repair",
+                                   "--ipm-leaf-normal-elimination", "on", "--ipm-diagnostics", "on")
+        self.assertEqual(process.returncode, 0, report)
+        self.assertEqual(report["status"], "optimal")
+        self.assertAlmostEqual(report["objective"], 4, places=6)
+        self.assertTrue(report["verification"]["feasible"])
+        self.assertTrue(report["lp_optimality"]["numerically_optimal"])
+        markers = [json.loads(line[len("LEAF_NORMAL "):]) for line in process.stderr.splitlines()
+                   if line.startswith("LEAF_NORMAL ")]
+        self.assertEqual(len(markers), 1)
+        work = markers[0]
+        self.assertEqual(work["eligible"], 1)
+        self.assertGreater(work["factors"], 0)
+        self.assertIn(report["ipm_factor_backend"], ("leaf_normal_cholmod_aat", "factorhighs"))
+        if report["ipm_factor_backend"] == "factorhighs":
+            self.assertEqual(work["full_attempted"], 1)
+            self.assertEqual(work["full_succeeded"], 1)
+            self.assertTrue(work["factors"] > work["factors_succeeded"] or
+                            any(work[phase]["restored"] == 1 for phase in ("initialization", "iterations")))
+        else:
+            self.assertEqual(work["full_attempted"], 0)
+
+    def test_ipm_small_primal_schur_rejects_invalid_combinations(self):
+        flag = "--ipm-small-primal-schur"
+        cases = [(), ("--ipm-method", "homogeneous"),
+                 ("--ipm-method", "homogeneous", "--ipm-linear-solver", "factorhighs"),
+                 ("--ipm-method", "homogeneous", "--ipm-linear-solver", "normal_cholmod_aat",
+                  "--ipm-singleton-elimination", "on", "--ipm-factor-reuse", "on",
+                  "--ipm-presolve", "on", "--ipm-linear-accuracy", "homogeneous_repair")]
+        for arguments in cases:
+            with self.subTest(arguments=arguments):
+                process, result = self.cli("solve", self.minimum, "--backend", "ipm", flag, "on", *arguments)
+                self.assertEqual(process.returncode, 2, result)
+                self.assertIn(flag, result["message"])
+        for value in ("on", "off"):
+            process, result = self.cli("solve", self.minimum, "--backend", "simplex", flag, value)
+            self.assertEqual(process.returncode, 2, result)
+            self.assertIn(flag, result["message"])
+
+    def test_ipm_small_primal_schur_off_preserves_default_and_no_hidden_logs(self):
+        environment = dict(os.environ, SOLVER_R175_SMALL_SCHUR="live")
+        default_process, default = self.cli("solve", self.minimum, "--backend", "ipm", env=environment)
+        process, explicit = self.cli("solve", self.minimum, "--backend", "ipm",
+                                     "--ipm-small-primal-schur", "off", env=environment)
+        self.assertEqual(default_process.returncode, 0, default)
+        self.assertEqual(process.returncode, 0, explicit)
+        self.assertIs(default["options"]["ipm"]["small_primal_schur"], False)
+        default.pop("timings")
+        explicit.pop("timings")
+        self.assertEqual(default, explicit)
+        self.assertEqual(default_process.stderr, "")
+        self.assertEqual(process.stderr, "")
+
+    def test_ipm_small_primal_schur_true_backend_and_original_lp_quality(self):
+        # 临时生成通用稀疏长列，避免提交数千行的结构预算样例。
+        model = self.root / "small primal structural fallback.lp"
+        model.write_text("Minimize\n obj: - x - y\nSubject To\n" +
+                         "".join(f" r{index}: x + y <= 3\n" for index in range(4000)) +
+                         " last: y = 2\nBounds\n x free\n y free\nEnd\n", encoding="utf-8")
+        common = ("--backend", "ipm", "--ipm-method", "homogeneous",
+                  "--ipm-linear-solver", "normal_cholmod_aat", "--ipm-singleton-elimination", "on",
+                  "--ipm-kkt-equilibration", "on", "--ipm-small-primal-schur", "on", "--time-limit", "5")
+        for accuracy in ("strict", "homogeneous_scaled", "homogeneous_repair"):
+            with self.subTest(accuracy=accuracy):
+                process, result = self.cli("solve", model, *common, "--ipm-linear-accuracy", accuracy)
+                self.assertEqual(process.returncode, 0, result)
+                self.assertIs(result["options"]["ipm"]["small_primal_schur"], True)
+                self.assertEqual(result["ipm_factor_backend"], "small_primal_schur")
+                self.assertEqual(result["ipm_kkt_dimension"], 2)
+                self.assertEqual(result["ipm_factor_nonzeros"], 3)
+                self.assertGreater(result["ipm_structural_fallbacks"], 0)
+                self.assertGreater(result["ipm_factorizations"], 0)
+                self.assertAlmostEqual(result["objective"], -3, delta=1e-6)
+                self.assertTrue(self.benchmark.valid_lp_optimality(result))
+                self.assertEqual(self.benchmark.classify(process.returncode, result), "resolved")
+                self.assertEqual(process.stderr, "")
 
     def test_ipm_factor_reuse_reports_typed_choice_version_and_diagnostics(self):
         common = ("--backend", "ipm", "--ipm-method", "homogeneous", "--ipm-presolve", "on",
@@ -1245,6 +1368,7 @@ class CliTests(unittest.TestCase):
                                                                             "direction_retries": None,
                                                                             "krylov_history_size": None,
                                                                             "linear_solver": None,
+                                                                            "small_primal_schur": None,
                                                                             "inexact_prefilter": None, "eliminate_fixed_variables": None,
                                                                             "presolve_singleton_rows": None,
                                                                             "eliminate_presolved_fixed_variables": None})

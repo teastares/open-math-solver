@@ -179,8 +179,85 @@ if(MINGW)
   target_link_options(solver PRIVATE -municode)
 endif()
 
+# 显式构建的只符号观测工具；直接复用正式CPP，不进入默认构建或CTest。
+add_executable(observe_aat_shared_structure EXCLUDE_FROM_ALL
+  scripts/observe_aat_shared_structure.cpp src/regularized_ldl.cpp)
+target_link_libraries(observe_aat_shared_structure PRIVATE solver_core solver_pdlp solver_simplex
+  ${solver_ipm_private_dependencies})
+target_compile_definitions(observe_aat_shared_structure PRIVATE SOLVER_VERSION="${PROJECT_VERSION}")
+solver_target_defaults(observe_aat_shared_structure)
+if(MINGW)
+  target_link_options(observe_aat_shared_structure PRIVATE -municode)
+endif()
+
+# 仅显式观测目标重编正式Normal；默认产品不定义观察宏，也不包装分配器。
+# 当前使用已验证的MinGW函数名wrap，不替换原vector/Eigen类型或求解入口。
+if(MINGW)
+  add_executable(observe_normal_storage EXCLUDE_FROM_ALL
+    src/main.cpp src/normal_cholesky.cpp scripts/observe_normal_storage.cpp)
+  target_include_directories(observe_normal_storage PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+  target_include_directories(observe_normal_storage SYSTEM PRIVATE "${eigen_SOURCE_DIR}")
+  target_compile_definitions(observe_normal_storage PRIVATE SOLVER_NORMAL_STORAGE_OBSERVATION=1
+    SOLVER_VERSION="${PROJECT_VERSION}" EIGEN_MPL2_ONLY EIGEN_DONT_PARALLELIZE)
+  target_link_libraries(observe_normal_storage PRIVATE solver_highs qdldlstatic SuiteSparse::AMD_static
+    solver_cholmod_aat_suffix SuiteSparse::CHOLMOD_static solver_multifrontal_ldl)
+  target_link_options(observe_normal_storage PRIVATE -municode -Wl,--wrap=malloc,--wrap=free
+    "-Wl,-Map,${CMAKE_CURRENT_BINARY_DIR}/observe_normal_storage.map")
+  solver_target_defaults(observe_normal_storage)
+endif()
+
+# 独立显式分解观察器：不启用旧存储schema，也不包装原分配器。
+if(MINGW)
+  add_executable(observe_normal_factor EXCLUDE_FROM_ALL
+    src/main.cpp src/normal_cholesky.cpp scripts/observe_normal_factor.cpp)
+  target_include_directories(observe_normal_factor PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+  target_include_directories(observe_normal_factor SYSTEM PRIVATE "${eigen_SOURCE_DIR}")
+  target_compile_definitions(observe_normal_factor PRIVATE SOLVER_NORMAL_FACTOR_OBSERVATION=1
+    SOLVER_VERSION="${PROJECT_VERSION}" EIGEN_MPL2_ONLY EIGEN_DONT_PARALLELIZE)
+  target_link_libraries(observe_normal_factor PRIVATE solver_highs qdldlstatic SuiteSparse::AMD_static
+    solver_cholmod_aat_factor_observation SuiteSparse::CHOLMOD_static solver_multifrontal_ldl)
+  target_link_options(observe_normal_factor PRIVATE -municode
+    "-Wl,-Map,${CMAKE_CURRENT_BINARY_DIR}/observe_normal_factor.map")
+  solver_target_defaults(observe_normal_factor)
+endif()
+
 if(SOLVER_BUILD_TESTS)
   enable_testing()
+  if(MINGW)
+    add_executable(test_normal_factor_observation tests/test_normal_factor_observation.cpp
+      src/normal_cholesky.cpp scripts/observe_normal_factor.cpp)
+    target_include_directories(test_normal_factor_observation PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+    target_include_directories(test_normal_factor_observation SYSTEM PRIVATE "${eigen_SOURCE_DIR}")
+    target_compile_definitions(test_normal_factor_observation PRIVATE SOLVER_NORMAL_FACTOR_OBSERVATION=1
+      SOLVER_NORMAL_FACTOR_OBSERVATION_TEST=1 EIGEN_MPL2_ONLY EIGEN_DONT_PARALLELIZE)
+    target_link_libraries(test_normal_factor_observation PRIVATE solver_core qdldlstatic SuiteSparse::AMD_static
+      solver_cholmod_aat_factor_observation SuiteSparse::CHOLMOD_static solver_multifrontal_ldl)
+    target_link_options(test_normal_factor_observation PRIVATE
+      "-Wl,-Map,${CMAKE_CURRENT_BINARY_DIR}/test_normal_factor_observation.map")
+    solver_target_defaults(test_normal_factor_observation)
+    add_test(NAME normal_factor_observation COMMAND test_normal_factor_observation)
+    set_tests_properties(normal_factor_observation PROPERTIES TIMEOUT 120)
+  endif()
+  if(MINGW)
+    add_executable(test_normal_storage_observation tests/test_normal_storage_observation.cpp
+      src/normal_cholesky.cpp scripts/observe_normal_storage.cpp)
+    target_include_directories(test_normal_storage_observation PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+    target_include_directories(test_normal_storage_observation SYSTEM PRIVATE "${eigen_SOURCE_DIR}")
+    target_compile_definitions(test_normal_storage_observation PRIVATE SOLVER_NORMAL_STORAGE_OBSERVATION=1
+      SOLVER_NORMAL_STORAGE_OBSERVATION_TEST=1 EIGEN_MPL2_ONLY EIGEN_DONT_PARALLELIZE)
+    target_link_libraries(test_normal_storage_observation PRIVATE solver_core qdldlstatic SuiteSparse::AMD_static
+      solver_cholmod_aat_suffix SuiteSparse::CHOLMOD_static solver_multifrontal_ldl)
+    target_link_options(test_normal_storage_observation PRIVATE -Wl,--wrap=malloc,--wrap=free
+      "-Wl,-Map,${CMAKE_CURRENT_BINARY_DIR}/test_normal_storage_observation.map")
+    solver_target_defaults(test_normal_storage_observation)
+    add_test(NAME normal_storage_observation COMMAND test_normal_storage_observation)
+    set_tests_properties(normal_storage_observation PROPERTIES TIMEOUT 120)
+  endif()
+  add_executable(test_cholmod_aat_shared_structure tests/test_cholmod_aat_shared_structure.cpp)
+  target_include_directories(test_cholmod_aat_shared_structure PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+  solver_target_defaults(test_cholmod_aat_shared_structure)
+  add_test(NAME cholmod_aat_shared_structure COMMAND test_cholmod_aat_shared_structure)
+  set_tests_properties(cholmod_aat_shared_structure PROPERTIES TIMEOUT 120)
   add_executable(test_openblas tests/test_openblas.cpp)
   target_link_libraries(test_openblas PRIVATE solver_openblas)
   solver_target_defaults(test_openblas)
@@ -242,6 +319,18 @@ if(SOLVER_BUILD_TESTS)
   solver_target_defaults(test_ipm_coupled)
   add_test(NAME ipm_coupled COMMAND test_ipm_coupled)
   set_tests_properties(ipm_coupled PROPERTIES TIMEOUT 120)
+
+  add_executable(test_leaf_normal tests/test_leaf_normal.cpp)
+  target_link_libraries(test_leaf_normal PRIVATE solver_normal_cholesky)
+  solver_target_defaults(test_leaf_normal)
+  add_test(NAME leaf_normal COMMAND test_leaf_normal)
+  set_tests_properties(leaf_normal PROPERTIES TIMEOUT 120)
+
+  add_executable(test_small_primal_schur tests/test_small_primal_schur.cpp)
+  target_include_directories(test_small_primal_schur PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+  solver_target_defaults(test_small_primal_schur)
+  add_test(NAME small_primal_schur COMMAND test_small_primal_schur)
+  set_tests_properties(small_primal_schur PROPERTIES TIMEOUT 120)
 
   add_executable(test_regularized_ldl tests/test_regularized_ldl.cpp)
   target_link_libraries(test_regularized_ldl PRIVATE solver_ipm qdldlstatic)

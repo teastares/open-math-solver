@@ -216,6 +216,10 @@ def main(argv=None):
                         help="待测 IPM 的稀疏分解实现，可选 qdldl、sparselu、normal、qdldl_extended、factorhighs、normal_augmented、normal_multifrontal、normal_extended、normal_refined、normal_cholmod、normal_cholmod_aat；省略时 qdldl；normal_cholmod 保持原 Gram 和 AMD，使用 CHOLMOD 超节点分解；normal_cholmod_aat 保持相同 AMD 和结构预算，使用 CHOLMOD 矩形输入数值乘积")
     parser.add_argument("--reference-ipm-linear-solver", choices=benchmark.IPM_LINEAR_SOLVERS,
                         help="参考 IPM 的稀疏分解实现；始终独立于待测配置，省略时 qdldl")
+    parser.add_argument("--ipm-small-primal-schur", choices=("on", "off"),
+                        help="待测 IPM 的小型原始 Schur；要求齐次 AAT，与因子复用互斥，省略时关闭")
+    parser.add_argument("--reference-ipm-small-primal-schur", choices=("on", "off"),
+                        help="参考 IPM 的小型原始 Schur；独立于待测配置，省略时关闭")
     parser.add_argument("--ipm-inexact-prefilter", choices=("on", "off"),
                         help="待测 IPM 的非精确方向预筛选；省略时关闭")
     parser.add_argument("--reference-ipm-inexact-prefilter", choices=("on", "off"),
@@ -310,6 +314,12 @@ def main(argv=None):
         parser.error("--ipm-linear-solver 要求 --candidate-backend ipm")
     if args.reference_backend != "ipm" and args.reference_ipm_linear_solver is not None:
         parser.error("--reference-ipm-linear-solver 要求 --reference-backend ipm")
+    if args.candidate_backend != "ipm" and args.ipm_small_primal_schur is not None:
+        parser.error("--ipm-small-primal-schur 仅适用于 ipm 后端")
+    if args.reference_backend != "ipm" and args.reference_ipm_small_primal_schur is not None:
+        parser.error("--reference-ipm-small-primal-schur 仅适用于 ipm 后端")
+    benchmark.validate_ipm_small_primal_schur(parser, args)
+    benchmark.validate_ipm_small_primal_schur(parser, args, "reference_")
     benchmark.validate_ipm_linear_solver(parser, args)
     benchmark.validate_ipm_linear_solver(parser, args, "reference_")
     if args.candidate_backend != "ipm" and args.ipm_fixed_variable_elimination is not None:
@@ -358,6 +368,7 @@ def main(argv=None):
                  "ipm_direction_retries": args.reference_ipm_direction_retries,
                  "ipm_krylov_history_size": args.reference_ipm_krylov_history_size,
                  "ipm_linear_solver": args.reference_ipm_linear_solver,
+                 "ipm_small_primal_schur": args.reference_ipm_small_primal_schur,
                  "ipm_inexact_prefilter": args.reference_ipm_inexact_prefilter,
                  "ipm_fixed_variable_elimination": args.reference_ipm_fixed_variable_elimination,
                  "ipm_singleton_presolve": args.reference_ipm_singleton_presolve,
@@ -377,6 +388,7 @@ def main(argv=None):
                  "ipm_direction_retries": args.ipm_direction_retries,
                  "ipm_krylov_history_size": args.ipm_krylov_history_size,
                  "ipm_linear_solver": args.ipm_linear_solver,
+                 "ipm_small_primal_schur": args.ipm_small_primal_schur,
                  "ipm_inexact_prefilter": args.ipm_inexact_prefilter,
                  "ipm_fixed_variable_elimination": args.ipm_fixed_variable_elimination,
                  "ipm_singleton_presolve": args.ipm_singleton_presolve,
@@ -421,6 +433,8 @@ def main(argv=None):
             label += ":presolve_fixed=on"
         if configuration["backend"] == "ipm" and configuration["ipm_krylov_history_size"]:
             label += ":krylov_history=" + str(configuration["ipm_krylov_history_size"])
+        if configuration["backend"] == "ipm" and configuration["ipm_small_primal_schur"] == "on":
+            label += ":small_primal_schur=on"
         if configuration["backend"] == "ipm" and configuration["ipm_method"] == "homogeneous":
             label += ":method=homogeneous"
         if configuration["backend"] == "ipm" and configuration["ipm_objective_scaling"] == "off":
@@ -490,6 +504,8 @@ def main(argv=None):
                 "reference_ipm_krylov_history_size": args.reference_ipm_krylov_history_size,
                 "ipm_linear_solver": args.ipm_linear_solver,
                 "reference_ipm_linear_solver": args.reference_ipm_linear_solver,
+                "ipm_small_primal_schur": args.ipm_small_primal_schur,
+                "reference_ipm_small_primal_schur": args.reference_ipm_small_primal_schur,
                 "ipm_inexact_prefilter": args.ipm_inexact_prefilter,
                 "reference_ipm_inexact_prefilter": args.reference_ipm_inexact_prefilter,
                 "ipm_fixed_variable_elimination": args.ipm_fixed_variable_elimination,
@@ -529,6 +545,7 @@ def main(argv=None):
                                              ipm_direction_retries=configuration["ipm_direction_retries"],
                                              ipm_krylov_history_size=configuration["ipm_krylov_history_size"],
                                              ipm_linear_solver=configuration["ipm_linear_solver"],
+                                             ipm_small_primal_schur=configuration["ipm_small_primal_schur"],
                                              ipm_inexact_prefilter=configuration["ipm_inexact_prefilter"],
                                              ipm_fixed_variable_elimination=configuration["ipm_fixed_variable_elimination"],
                                              ipm_singleton_presolve=configuration["ipm_singleton_presolve"],
