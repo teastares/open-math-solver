@@ -1,0 +1,1665 @@
+{
+  "runs": 182,
+  "valid": 182,
+  "equivalent_path_pairs": 91,
+  "pairs_with_dynamic_budget_differences": 91,
+  "off": {
+    "valid": 91,
+    "passed": 91,
+    "wall_sgm10": 0.11300848826137842,
+    "numerical_sgm10": 0.09684395010682956
+  },
+  "on": {
+    "valid": 91,
+    "passed": 91,
+    "wall_sgm10": 0.11602724691071103,
+    "numerical_sgm10": 0.09734330209544466
+  },
+  "all_profiles": {
+    "models": 91,
+    "total_ns": 9273251700,
+    "stages": {
+      "total": {
+        "completed": 91,
+        "exclusive_ns": 2318400,
+        "inclusive_ns": 9273251700,
+        "started": 91,
+        "unwound": 0,
+        "percent_of_profile": 0.025000938991012182
+      },
+      "canonicalize": {
+        "completed": 91,
+        "exclusive_ns": 88000300,
+        "inclusive_ns": 88000300,
+        "started": 91,
+        "unwound": 0,
+        "percent_of_profile": 0.9489691733483304
+      },
+      "kkt_setup": {
+        "completed": 91,
+        "exclusive_ns": 173904100,
+        "inclusive_ns": 411582900,
+        "started": 91,
+        "unwound": 0,
+        "percent_of_profile": 1.8753303115885445
+      },
+      "normal_setup": {
+        "completed": 90,
+        "exclusive_ns": 182740400,
+        "inclusive_ns": 237678800,
+        "started": 91,
+        "unwound": 1,
+        "percent_of_profile": 1.970618353861785
+      },
+      "symbolic_analysis": {
+        "completed": 270,
+        "exclusive_ns": 54938400,
+        "inclusive_ns": 54938400,
+        "started": 270,
+        "unwound": 0,
+        "percent_of_profile": 0.5924394352414698
+      },
+      "factor": {
+        "completed": 1930,
+        "exclusive_ns": 548647700,
+        "inclusive_ns": 3190535200,
+        "started": 1930,
+        "unwound": 0,
+        "percent_of_profile": 5.916454311274652
+      },
+      "normal_factor": {
+        "completed": 1950,
+        "exclusive_ns": 12485000,
+        "inclusive_ns": 2641887500,
+        "started": 1950,
+        "unwound": 0,
+        "percent_of_profile": 0.13463454248739953
+      },
+      "rectangular_assembly": {
+        "completed": 1950,
+        "exclusive_ns": 257607000,
+        "inclusive_ns": 257607000,
+        "started": 1950,
+        "unwound": 0,
+        "percent_of_profile": 2.77795759603937
+      },
+      "explicit_gram_assembly": {
+        "completed": 0,
+        "exclusive_ns": 0,
+        "inclusive_ns": 0,
+        "started": 0,
+        "unwound": 0,
+        "percent_of_profile": 0.0
+      },
+      "cholmod_numeric": {
+        "completed": 1950,
+        "exclusive_ns": 2282672100,
+        "inclusive_ns": 2282672100,
+        "started": 1950,
+        "unwound": 0,
+        "percent_of_profile": 24.615659898458272
+      },
+      "factor_check": {
+        "completed": 1908,
+        "exclusive_ns": 88638100,
+        "inclusive_ns": 88638100,
+        "started": 1908,
+        "unwound": 0,
+        "percent_of_profile": 0.9558470196597812
+      },
+      "hsd_constant_direct": {
+        "completed": 1839,
+        "exclusive_ns": 203900,
+        "inclusive_ns": 333079900,
+        "started": 1839,
+        "unwound": 0,
+        "percent_of_profile": 0.0021987972137109146
+      },
+      "hsd_direction_direct": {
+        "completed": 4405,
+        "exclusive_ns": 459700,
+        "inclusive_ns": 1027810500,
+        "started": 4405,
+        "unwound": 0,
+        "percent_of_profile": 0.0049572686569048915
+      },
+      "direct": {
+        "completed": 6455,
+        "exclusive_ns": 142918200,
+        "inclusive_ns": 1389085900,
+        "started": 6455,
+        "unwound": 0,
+        "percent_of_profile": 1.5411875426610064
+      },
+      "normal_solve": {
+        "completed": 6390,
+        "exclusive_ns": 902543700,
+        "inclusive_ns": 1205474000,
+        "started": 6390,
+        "unwound": 0,
+        "percent_of_profile": 9.732763966710836
+      },
+      "cholmod_solve": {
+        "completed": 6390,
+        "exclusive_ns": 302930300,
+        "inclusive_ns": 302930300,
+        "started": 6390,
+        "unwound": 0,
+        "percent_of_profile": 3.2667106404542
+      },
+      "preconditioner": {
+        "completed": 4405,
+        "exclusive_ns": 210473400,
+        "inclusive_ns": 1238283900,
+        "started": 4405,
+        "unwound": 0,
+        "percent_of_profile": 2.269682812556463
+      },
+      "hsd_column_product": {
+        "completed": 727,
+        "exclusive_ns": 169752600,
+        "inclusive_ns": 169752600,
+        "started": 727,
+        "unwound": 0,
+        "percent_of_profile": 1.8305617650818213
+      },
+      "hsd_true_product": {
+        "completed": 3867,
+        "exclusive_ns": 418943200,
+        "inclusive_ns": 418943200,
+        "started": 3867,
+        "unwound": 0,
+        "percent_of_profile": 4.51775939609188
+      },
+      "coupled": {
+        "completed": 3678,
+        "exclusive_ns": 634594200,
+        "inclusive_ns": 3020804400,
+        "started": 3678,
+        "unwound": 0,
+        "percent_of_profile": 6.843275913668989
+      },
+      "point_update": {
+        "completed": 1839,
+        "exclusive_ns": 62743400,
+        "inclusive_ns": 62743400,
+        "started": 1839,
+        "unwound": 0,
+        "percent_of_profile": 0.6766062437408012
+      },
+      "assess_homogeneous": {
+        "completed": 2021,
+        "exclusive_ns": 453958200,
+        "inclusive_ns": 872336200,
+        "started": 2021,
+        "unwound": 0,
+        "percent_of_profile": 4.895350786175684
+      },
+      "verify_local": {
+        "completed": 2021,
+        "exclusive_ns": 418378000,
+        "inclusive_ns": 418378000,
+        "started": 2021,
+        "unwound": 0,
+        "percent_of_profile": 4.511664446679475
+      },
+      "initialize": {
+        "completed": 91,
+        "exclusive_ns": 13664200,
+        "inclusive_ns": 151101300,
+        "started": 91,
+        "unwound": 0,
+        "percent_of_profile": 0.14735068605977772
+      },
+      "run_homogeneous": {
+        "completed": 91,
+        "exclusive_ns": 654202800,
+        "inclusive_ns": 8721424800,
+        "started": 91,
+        "unwound": 0,
+        "percent_of_profile": 7.054729248856687
+      },
+      "corrector_rhs": {
+        "completed": 1839,
+        "exclusive_ns": 18361000,
+        "inclusive_ns": 18361000,
+        "started": 1839,
+        "unwound": 0,
+        "percent_of_profile": 0.19799958627241834
+      },
+      "homogeneous_step": {
+        "completed": 3678,
+        "exclusive_ns": 80902200,
+        "inclusive_ns": 80902200,
+        "started": 3678,
+        "unwound": 0,
+        "percent_of_profile": 0.8724253650960428
+      },
+      "cone_multiply": {
+        "completed": 1930,
+        "exclusive_ns": 18461100,
+        "inclusive_ns": 18461100,
+        "started": 1930,
+        "unwound": 0,
+        "percent_of_profile": 0.19907903502716312
+      },
+      "cone_transpose_multiply": {
+        "completed": 1839,
+        "exclusive_ns": 15892400,
+        "inclusive_ns": 15892400,
+        "started": 1839,
+        "unwound": 0,
+        "percent_of_profile": 0.17137893496409679
+      },
+      "cholmod_factor_adapter": {
+        "completed": 1950,
+        "exclusive_ns": 485300,
+        "inclusive_ns": 2371795500,
+        "started": 1950,
+        "unwound": 0,
+        "percent_of_profile": 0.005233331475301161
+      },
+      "solve_factored": {
+        "completed": 6455,
+        "exclusive_ns": 40693700,
+        "inclusive_ns": 1246167700,
+        "started": 6455,
+        "unwound": 0,
+        "percent_of_profile": 0.43882880910047983
+      },
+      "presolve_control": {
+        "completed": 91,
+        "exclusive_ns": 461508200,
+        "inclusive_ns": 9270933300,
+        "started": 91,
+        "unwound": 0,
+        "percent_of_profile": 4.976767750194896
+      },
+      "dot": {
+        "completed": 13770,
+        "exclusive_ns": 435743700,
+        "inclusive_ns": 435743700,
+        "started": 13770,
+        "unwound": 0,
+        "percent_of_profile": 4.698931012516354
+      },
+      "norm": {
+        "completed": 916,
+        "exclusive_ns": 76088900,
+        "inclusive_ns": 76088900,
+        "started": 916,
+        "unwound": 0,
+        "percent_of_profile": 0.8205201633856223
+      },
+      "axpy": {
+        "completed": 13770,
+        "exclusive_ns": 47397900,
+        "inclusive_ns": 47397900,
+        "started": 13770,
+        "unwound": 0,
+        "percent_of_profile": 0.5111249164087717
+      }
+    },
+    "exclusive_partitions_ns": {
+      "numeric_and_assembly": 3190535200,
+      "direct_and_recovery": 1389749500,
+      "direction_search": 1992993900,
+      "kkt_setup": 411582900
+    }
+  },
+  "equivalent_path_profiles": {
+    "models": 91,
+    "total_ns": 9273251700,
+    "stages": {
+      "total": {
+        "completed": 91,
+        "exclusive_ns": 2318400,
+        "inclusive_ns": 9273251700,
+        "started": 91,
+        "unwound": 0,
+        "percent_of_profile": 0.025000938991012182
+      },
+      "canonicalize": {
+        "completed": 91,
+        "exclusive_ns": 88000300,
+        "inclusive_ns": 88000300,
+        "started": 91,
+        "unwound": 0,
+        "percent_of_profile": 0.9489691733483304
+      },
+      "kkt_setup": {
+        "completed": 91,
+        "exclusive_ns": 173904100,
+        "inclusive_ns": 411582900,
+        "started": 91,
+        "unwound": 0,
+        "percent_of_profile": 1.8753303115885445
+      },
+      "normal_setup": {
+        "completed": 90,
+        "exclusive_ns": 182740400,
+        "inclusive_ns": 237678800,
+        "started": 91,
+        "unwound": 1,
+        "percent_of_profile": 1.970618353861785
+      },
+      "symbolic_analysis": {
+        "completed": 270,
+        "exclusive_ns": 54938400,
+        "inclusive_ns": 54938400,
+        "started": 270,
+        "unwound": 0,
+        "percent_of_profile": 0.5924394352414698
+      },
+      "factor": {
+        "completed": 1930,
+        "exclusive_ns": 548647700,
+        "inclusive_ns": 3190535200,
+        "started": 1930,
+        "unwound": 0,
+        "percent_of_profile": 5.916454311274652
+      },
+      "normal_factor": {
+        "completed": 1950,
+        "exclusive_ns": 12485000,
+        "inclusive_ns": 2641887500,
+        "started": 1950,
+        "unwound": 0,
+        "percent_of_profile": 0.13463454248739953
+      },
+      "rectangular_assembly": {
+        "completed": 1950,
+        "exclusive_ns": 257607000,
+        "inclusive_ns": 257607000,
+        "started": 1950,
+        "unwound": 0,
+        "percent_of_profile": 2.77795759603937
+      },
+      "explicit_gram_assembly": {
+        "completed": 0,
+        "exclusive_ns": 0,
+        "inclusive_ns": 0,
+        "started": 0,
+        "unwound": 0,
+        "percent_of_profile": 0.0
+      },
+      "cholmod_numeric": {
+        "completed": 1950,
+        "exclusive_ns": 2282672100,
+        "inclusive_ns": 2282672100,
+        "started": 1950,
+        "unwound": 0,
+        "percent_of_profile": 24.615659898458272
+      },
+      "factor_check": {
+        "completed": 1908,
+        "exclusive_ns": 88638100,
+        "inclusive_ns": 88638100,
+        "started": 1908,
+        "unwound": 0,
+        "percent_of_profile": 0.9558470196597812
+      },
+      "hsd_constant_direct": {
+        "completed": 1839,
+        "exclusive_ns": 203900,
+        "inclusive_ns": 333079900,
+        "started": 1839,
+        "unwound": 0,
+        "percent_of_profile": 0.0021987972137109146
+      },
+      "hsd_direction_direct": {
+        "completed": 4405,
+        "exclusive_ns": 459700,
+        "inclusive_ns": 1027810500,
+        "started": 4405,
+        "unwound": 0,
+        "percent_of_profile": 0.0049572686569048915
+      },
+      "direct": {
+        "completed": 6455,
+        "exclusive_ns": 142918200,
+        "inclusive_ns": 1389085900,
+        "started": 6455,
+        "unwound": 0,
+        "percent_of_profile": 1.5411875426610064
+      },
+      "normal_solve": {
+        "completed": 6390,
+        "exclusive_ns": 902543700,
+        "inclusive_ns": 1205474000,
+        "started": 6390,
+        "unwound": 0,
+        "percent_of_profile": 9.732763966710836
+      },
+      "cholmod_solve": {
+        "completed": 6390,
+        "exclusive_ns": 302930300,
+        "inclusive_ns": 302930300,
+        "started": 6390,
+        "unwound": 0,
+        "percent_of_profile": 3.2667106404542
+      },
+      "preconditioner": {
+        "completed": 4405,
+        "exclusive_ns": 210473400,
+        "inclusive_ns": 1238283900,
+        "started": 4405,
+        "unwound": 0,
+        "percent_of_profile": 2.269682812556463
+      },
+      "hsd_column_product": {
+        "completed": 727,
+        "exclusive_ns": 169752600,
+        "inclusive_ns": 169752600,
+        "started": 727,
+        "unwound": 0,
+        "percent_of_profile": 1.8305617650818213
+      },
+      "hsd_true_product": {
+        "completed": 3867,
+        "exclusive_ns": 418943200,
+        "inclusive_ns": 418943200,
+        "started": 3867,
+        "unwound": 0,
+        "percent_of_profile": 4.51775939609188
+      },
+      "coupled": {
+        "completed": 3678,
+        "exclusive_ns": 634594200,
+        "inclusive_ns": 3020804400,
+        "started": 3678,
+        "unwound": 0,
+        "percent_of_profile": 6.843275913668989
+      },
+      "point_update": {
+        "completed": 1839,
+        "exclusive_ns": 62743400,
+        "inclusive_ns": 62743400,
+        "started": 1839,
+        "unwound": 0,
+        "percent_of_profile": 0.6766062437408012
+      },
+      "assess_homogeneous": {
+        "completed": 2021,
+        "exclusive_ns": 453958200,
+        "inclusive_ns": 872336200,
+        "started": 2021,
+        "unwound": 0,
+        "percent_of_profile": 4.895350786175684
+      },
+      "verify_local": {
+        "completed": 2021,
+        "exclusive_ns": 418378000,
+        "inclusive_ns": 418378000,
+        "started": 2021,
+        "unwound": 0,
+        "percent_of_profile": 4.511664446679475
+      },
+      "initialize": {
+        "completed": 91,
+        "exclusive_ns": 13664200,
+        "inclusive_ns": 151101300,
+        "started": 91,
+        "unwound": 0,
+        "percent_of_profile": 0.14735068605977772
+      },
+      "run_homogeneous": {
+        "completed": 91,
+        "exclusive_ns": 654202800,
+        "inclusive_ns": 8721424800,
+        "started": 91,
+        "unwound": 0,
+        "percent_of_profile": 7.054729248856687
+      },
+      "corrector_rhs": {
+        "completed": 1839,
+        "exclusive_ns": 18361000,
+        "inclusive_ns": 18361000,
+        "started": 1839,
+        "unwound": 0,
+        "percent_of_profile": 0.19799958627241834
+      },
+      "homogeneous_step": {
+        "completed": 3678,
+        "exclusive_ns": 80902200,
+        "inclusive_ns": 80902200,
+        "started": 3678,
+        "unwound": 0,
+        "percent_of_profile": 0.8724253650960428
+      },
+      "cone_multiply": {
+        "completed": 1930,
+        "exclusive_ns": 18461100,
+        "inclusive_ns": 18461100,
+        "started": 1930,
+        "unwound": 0,
+        "percent_of_profile": 0.19907903502716312
+      },
+      "cone_transpose_multiply": {
+        "completed": 1839,
+        "exclusive_ns": 15892400,
+        "inclusive_ns": 15892400,
+        "started": 1839,
+        "unwound": 0,
+        "percent_of_profile": 0.17137893496409679
+      },
+      "cholmod_factor_adapter": {
+        "completed": 1950,
+        "exclusive_ns": 485300,
+        "inclusive_ns": 2371795500,
+        "started": 1950,
+        "unwound": 0,
+        "percent_of_profile": 0.005233331475301161
+      },
+      "solve_factored": {
+        "completed": 6455,
+        "exclusive_ns": 40693700,
+        "inclusive_ns": 1246167700,
+        "started": 6455,
+        "unwound": 0,
+        "percent_of_profile": 0.43882880910047983
+      },
+      "presolve_control": {
+        "completed": 91,
+        "exclusive_ns": 461508200,
+        "inclusive_ns": 9270933300,
+        "started": 91,
+        "unwound": 0,
+        "percent_of_profile": 4.976767750194896
+      },
+      "dot": {
+        "completed": 13770,
+        "exclusive_ns": 435743700,
+        "inclusive_ns": 435743700,
+        "started": 13770,
+        "unwound": 0,
+        "percent_of_profile": 4.698931012516354
+      },
+      "norm": {
+        "completed": 916,
+        "exclusive_ns": 76088900,
+        "inclusive_ns": 76088900,
+        "started": 916,
+        "unwound": 0,
+        "percent_of_profile": 0.8205201633856223
+      },
+      "axpy": {
+        "completed": 13770,
+        "exclusive_ns": 47397900,
+        "inclusive_ns": 47397900,
+        "started": 13770,
+        "unwound": 0,
+        "percent_of_profile": 0.5111249164087717
+      }
+    },
+    "exclusive_partitions_ns": {
+      "numeric_and_assembly": 3190535200,
+      "direct_and_recovery": 1389749500,
+      "direction_search": 1992993900,
+      "kkt_setup": 411582900
+    }
+  },
+  "pairs": [
+    {
+      "model_index": 0,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\25fv47.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 1,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\80bau3b.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 2,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\adlittle.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 3,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\afiro.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 4,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\agg.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 5,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\agg2.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 6,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\agg3.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 7,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\bandm.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 8,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\beaconfd.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 9,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\blend.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 10,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\bnl1.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 11,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\bnl2.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 12,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\boeing1.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 13,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\boeing2.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 14,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\bore3d.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 15,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\brandy.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 16,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\capri.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 17,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\cycle.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 18,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\czprob.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 19,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\d2q06c.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 20,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\d6cube.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 21,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\degen2.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 22,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\degen3.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 23,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\dfl001.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 24,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\e226.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 25,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\etamacro.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 26,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fffff800.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 27,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\finnis.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 28,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit1d.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 29,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit1p.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 30,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit2d.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 31,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit2p.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 32,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\forplan.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 33,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ganges.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 34,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\gfrd-pnc.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 35,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\greenbea.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 36,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\greenbeb.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 37,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\grow15.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 38,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\grow22.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 39,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\grow7.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 40,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\israel.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 41,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\kb2.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 42,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\lotfi.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 43,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\maros-r7.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 44,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\maros.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 45,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\modszk1.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 46,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\nesm.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 47,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\perold.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 48,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\pilot.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 49,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\pilot4.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 50,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\pilot87.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 51,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\pilotnov.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 52,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\recipe.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 53,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sc105.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 54,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sc205.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 55,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sc50a.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 56,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sc50b.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 57,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scagr25.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 58,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scagr7.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 59,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scfxm1.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 60,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scfxm2.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 61,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scfxm3.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 62,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scorpion.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 63,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scrs8.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 64,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scsd1.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 65,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scsd6.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 66,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scsd8.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 67,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sctap1.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 68,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sctap2.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 69,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sctap3.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 70,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\seba.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 71,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\share1b.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 72,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\share2b.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 73,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\shell.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 74,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship04l.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 75,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship04s.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 76,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship08l.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 77,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship08s.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 78,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship12l.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 79,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship12s.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 80,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sierra.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 81,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\stair.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 82,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\standata.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 83,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\standgub.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 84,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\standmps.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 85,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\stocfor1.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 86,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\stocfor2.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 87,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\tuff.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 88,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\vtpbase.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 89,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\wood1p.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    },
+    {
+      "model_index": 90,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\woodw.mps",
+      "public_differences": [],
+      "private_differences": [],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit"
+      ],
+      "process_differences": [],
+      "equivalent_path": true
+    }
+  ],
+  "plan_sha256": "09b43925013d6f7e1bdd8b7ece1e3df35889f42722e0fc7cc6858ea540f18786",
+  "raw_sha256": "362c95d14f64dfbf7073d5b719953f8fba93f81041f8e14a75ffa88b27e8dfd2"
+}

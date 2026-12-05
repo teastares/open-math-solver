@@ -1,0 +1,75 @@
+{
+  "round": 216,
+  "reference_complete_snapshots": 236,
+  "reference_complete_within_1e_minus_9": 205,
+  "policies": {
+    "2": {
+      "reference_only_pass_componentwise": 46,
+      "over_limit_schur_residual_scaled": 68,
+      "over_limit_full_primal_residual_scaled": 69,
+      "both_pass_componentwise": 159,
+      "candidate_only_pass_componentwise": 1,
+      "neither_pass_componentwise": 30,
+      "over_limit_full_dual_residual_scaled": 30,
+      "qualified_individual_epoch_faster": 2
+    },
+    "3": {
+      "reference_only_pass_componentwise": 44,
+      "over_limit_schur_residual_scaled": 66,
+      "over_limit_full_primal_residual_scaled": 66,
+      "both_pass_componentwise": 161,
+      "candidate_only_pass_componentwise": 2,
+      "neither_pass_componentwise": 29,
+      "over_limit_full_dual_residual_scaled": 29,
+      "qualified_individual_epoch_faster": 2
+    }
+  },
+  "stable_faster_cases": {
+    "2": [
+      {
+        "model": "fit1p.mps",
+        "epoch": 2,
+        "ratio": 0.3218806859974449,
+        "reference_pass": true
+      },
+      {
+        "model": "fit1p.mps",
+        "epoch": 8,
+        "ratio": 0.3279867367117432,
+        "reference_pass": true
+      }
+    ],
+    "3": [
+      {
+        "model": "fit1p.mps",
+        "epoch": 2,
+        "ratio": 0.31282180325964926,
+        "reference_pass": true
+      },
+      {
+        "model": "fit1p.mps",
+        "epoch": 8,
+        "ratio": 0.3214549667419052,
+        "reference_pass": true
+      }
+    ]
+  },
+  "diagnostic_stage_medians": {
+    "2": {
+      "factor": 4.17443564492752,
+      "triangular": 1.0160718371082131,
+      "matrix": 0.17899073728641762,
+      "rhs": 0.007391734616033433,
+      "recovery": 0.10994845173703126,
+      "total": 5.671239499530493
+    },
+    "3": {
+      "factor": 3.5946995273463878,
+      "triangular": 0.839811542991755,
+      "matrix": 0.17170228445099484,
+      "rhs": 0.007174887892376682,
+      "recovery": 0.11931818181818182,
+      "total": 4.970780336885528
+    }
+  }
+}

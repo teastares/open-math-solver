@@ -1,0 +1,27 @@
+{
+  "round": 185,
+  "stage": "测前初稿静态修正前",
+  "builds": 0,
+  "tests_run": 0,
+  "solver_runs": 0,
+  "files": {
+    "src/normal_cholesky.cpp": "21f715e6cbfba09001f5a3bb2be6950d9368c0b3fa0f0c82ce389732e36152cd",
+    "include/solver/detail/normal_storage_observation.hpp": "d661f6f0415409dee11d4abe9b529751db60dbac6ae442a5d326b3d9586a7d04",
+    "scripts/observe_normal_storage.cpp": "703c51fdbae135fdfa2b061ba4578e48f681a586b36e03945270fc1db9f87a06",
+    "tests/test_normal_storage_observation.cpp": "caec7bd4e183f8ff3949e8724f18e272e5fad73be9f7d882f1a4a12ef53ecdc2"
+  },
+  "attempts": [
+    {
+      "type": "Python外层编辑脚本解析失败",
+      "files_written": 0,
+      "error": "SyntaxError: invalid character U+3001; caused by nested triple-single-quote termination",
+      "original_stdout_preserved": false,
+      "record_kind": "工具结果的事实转录，非原始stdout文件"
+    },
+    {
+      "type": "首版四源静态审查",
+      "runtime_issue": "close先提交closed再检查LIFO，根要求先验证活动栈且错序不关闭",
+      "original_runtime_sha256": "703c51fdbae135fdfa2b061ba4578e48f681a586b36e03945270fc1db9f87a06"
+    }
+  ]
+}

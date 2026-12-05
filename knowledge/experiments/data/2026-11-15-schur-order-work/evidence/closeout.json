@@ -1,0 +1,365 @@
+{
+  "round": 173,
+  "previous_goal_turn": "progress",
+  "production_published": false,
+  "public_runs": 546,
+  "standard_executable": "76ea3fc02f9d6f4e5c17d3e5c625594553eea42b7d585eefae091723e067126c",
+  "ipm_baseline_executable": "cb6318158a3b207448a75a67c2739fd326ccf2c6c9d3b200680987a591d396c9",
+  "candidate_executable": "eb24301e03c6c50e2e631205c1f588aa5b05a69b35a6c90427a9c2e85436989d",
+  "previous_sources": {
+    "src/normal_cholesky.cpp": "dd5d88877ee96f9529b0d62fe53f86c9f6d3bcb389e7b87f7dfd37d722523b25"
+  },
+  "candidate_sources": {
+    "src/normal_cholesky.cpp": "f78868a05abd32fc3c2732a98e297f6d61c11c1a22aab2dd661a8e5490be9dfc",
+    "include/solver/detail/normal_order_work.hpp": "63d9a729c85048c2ae004adbf4b1d0f89e7dafa77dcc164bbe4dc2fe8f74f26e",
+    "include/solver/detail/normal_rcm_ordering.hpp": "5fbab542fb22f1d4df4886997c50b961023a762b2861d071697f5527f58f45de"
+  },
+  "result_sha256": "8ec817d41ac60292464f6ddaa8994d65a63bbd454748d03719f1a2a1aee15d44",
+  "batches": [
+    {
+      "label": "首批",
+      "result_sha256": "8ec817d41ac60292464f6ddaa8994d65a63bbd454748d03719f1a2a1aee15d44",
+      "results": {
+        "round": 173,
+        "processes": 546,
+        "arms": {
+          "baseline": {
+            "valid": 182,
+            "quality": 181,
+            "models_all_repeats_quality": 90,
+            "wall_sgm10": 0.18835170252006386,
+            "numerical_sgm10": 0.11203751288753569
+          },
+          "candidate": {
+            "valid": 182,
+            "quality": 182,
+            "models_all_repeats_quality": 91,
+            "wall_sgm10": 0.10458126023117938,
+            "numerical_sgm10": 0.08984454568291295
+          },
+          "highs": {
+            "valid": 182,
+            "quality": 182,
+            "models_all_repeats_quality": 91,
+            "wall_sgm10": 0.09061061616958743,
+            "numerical_sgm10": 0.0755851709196588
+          }
+        },
+        "issues": [
+          {
+            "key": [
+              "baseline",
+              21,
+              1
+            ],
+            "process_valid": true,
+            "classification": "resolved",
+            "source_intact": false,
+            "quality_failure": "solver_changed_or_unavailable"
+          },
+          {
+            "key": [
+              "baseline",
+              21,
+              1
+            ],
+            "error": "非计时轨迹不等价"
+          },
+          {
+            "key": [
+              "baseline",
+              21,
+              1
+            ],
+            "error": "关闭侧未复现第 167 轮生产 IPM 非计时报告"
+          },
+          {
+            "key": [
+              "candidate",
+              21,
+              1
+            ],
+            "error": "未实际换序的候选改变了非计时轨迹"
+          }
+        ],
+        "shift_wall_ci95": [
+          0.9754687750294481,
+          1.0000831007895206
+        ],
+        "aggregate_positive": true,
+        "adoption_gate_pass": false,
+        "final_stage_parity": false,
+        "reverse_confirmation": false,
+        "plan_sha256": "4e33c5a7103554002024a3868d8f772b05f8718af5f1bf1dee01453dd1a611dc",
+        "raw_sha256": "01dfaa36db7f9815a317218bfd143d0aee6cd74c05e02e5376aab0153b7cc4ea",
+        "order_marker_count": 180,
+        "order_missing_marker_count": 2,
+        "order_amd": 142,
+        "order_rcm": 14,
+        "order_alt": 24,
+        "order_fallback": 0,
+        "order_applied": 38,
+        "order_models_applied": 19,
+        "order_models_applied_both": 19,
+        "order_search_ns": 137679200,
+        "order_symbolic_flops_avoided": 88493988,
+        "order_strict_lower_fill_avoided": 148888,
+        "first_evidence": null,
+        "public_wall_parity": false
+      },
+      "work": {
+        "marked": 180,
+        "unmarked": 2,
+        "selected": 38,
+        "models_selected": 19,
+        "models_selected_both": 19,
+        "modes": {
+          "AMD": 142,
+          "RCM": 14,
+          "非激进 AMD": 24
+        },
+        "fallback": 0,
+        "search_ns": {
+          "total": 137679200,
+          "selected": 26061600,
+          "median": 186950.0
+        },
+        "estimated_avoided": {
+          "strict_lower": 148888,
+          "scalar_flops": 88493988
+        },
+        "selected_qualified_counts": {
+          "ipm_iterations": {
+            "pairs": 38,
+            "baseline": 688,
+            "candidate": 688,
+            "delta": 0
+          },
+          "ipm_factorizations": {
+            "pairs": 38,
+            "baseline": 740,
+            "candidate": 744,
+            "delta": 4
+          },
+          "ipm_weighted_krylov_steps": {
+            "pairs": 38,
+            "baseline": 0,
+            "candidate": 0,
+            "delta": 0
+          },
+          "ipm_homogeneous_direction_solves": {
+            "pairs": 38,
+            "baseline": 1424,
+            "candidate": 1420,
+            "delta": -4
+          },
+          "ipm_factor_nonzeros": {
+            "pairs": 38,
+            "baseline": 1907124,
+            "candidate": 1594056,
+            "delta": -313068
+          },
+          "strict_lower": {
+            "pairs": 38,
+            "baseline": 1267174,
+            "candidate": 1118286,
+            "delta": -148888
+          },
+          "symbolic_flops": {
+            "pairs": 38,
+            "baseline": 285608190,
+            "candidate": 197114202,
+            "delta": -88493988
+          }
+        },
+        "largest_model": [
+          {
+            "model_index": 43,
+            "repetition": 0,
+            "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\maros-r7.mps",
+            "order": {
+              "dimension": 2152,
+              "gram_nnz": 163192,
+              "amd_lnz": 510121,
+              "amd_flops": 138614493,
+              "rcm_lnz": 436075,
+              "rcm_flops": 94405399,
+              "alt_lnz": 510121,
+              "alt_flops": 138614493,
+              "selected": 1,
+              "fallback": 0,
+              "elapsed_ns": 7357000
+            },
+            "baseline_quality": true,
+            "candidate_quality": true,
+            "highs_quality": true,
+            "paid_search_ns": 7357000,
+            "wall": {
+              "baseline": 0.3581188999960432,
+              "candidate": 0.32465969999611843,
+              "highs": 0.37529750000248896
+            },
+            "numerical": {
+              "baseline": 0.2910062,
+              "candidate": 0.2580064,
+              "highs": 0.3072334
+            },
+            "counts": {
+              "ipm_iterations": {
+                "baseline": 13,
+                "candidate": 13,
+                "delta": 0
+              },
+              "ipm_factorizations": {
+                "baseline": 14,
+                "candidate": 14,
+                "delta": 0
+              },
+              "ipm_weighted_krylov_steps": {
+                "baseline": 0,
+                "candidate": 0,
+                "delta": 0
+              },
+              "ipm_homogeneous_direction_solves": {
+                "baseline": 26,
+                "candidate": 26,
+                "delta": 0
+              },
+              "ipm_factor_nonzeros": {
+                "baseline": 685482,
+                "candidate": 524554,
+                "delta": -160928
+              },
+              "strict_lower": {
+                "baseline": 510121,
+                "candidate": 436075,
+                "delta": -74046
+              },
+              "symbolic_flops": {
+                "baseline": 138614493,
+                "candidate": 94405399,
+                "delta": -44209094
+              }
+            }
+          },
+          {
+            "model_index": 43,
+            "repetition": 1,
+            "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\maros-r7.mps",
+            "order": {
+              "dimension": 2152,
+              "gram_nnz": 163192,
+              "amd_lnz": 510121,
+              "amd_flops": 138614493,
+              "rcm_lnz": 436075,
+              "rcm_flops": 94405399,
+              "alt_lnz": 510121,
+              "alt_flops": 138614493,
+              "selected": 1,
+              "fallback": 0,
+              "elapsed_ns": 7503100
+            },
+            "baseline_quality": true,
+            "candidate_quality": true,
+            "highs_quality": true,
+            "paid_search_ns": 7503100,
+            "wall": {
+              "baseline": 0.34992110000166576,
+              "candidate": 0.32967420000204584,
+              "highs": 0.37704349999694386
+            },
+            "numerical": {
+              "baseline": 0.2831889,
+              "candidate": 0.2639493,
+              "highs": 0.3095953
+            },
+            "counts": {
+              "ipm_iterations": {
+                "baseline": 13,
+                "candidate": 13,
+                "delta": 0
+              },
+              "ipm_factorizations": {
+                "baseline": 14,
+                "candidate": 14,
+                "delta": 0
+              },
+              "ipm_weighted_krylov_steps": {
+                "baseline": 0,
+                "candidate": 0,
+                "delta": 0
+              },
+              "ipm_homogeneous_direction_solves": {
+                "baseline": 26,
+                "candidate": 26,
+                "delta": 0
+              },
+              "ipm_factor_nonzeros": {
+                "baseline": 685482,
+                "candidate": 524554,
+                "delta": -160928
+              },
+              "strict_lower": {
+                "baseline": 510121,
+                "candidate": 436075,
+                "delta": -74046
+              },
+              "symbolic_flops": {
+                "baseline": 138614493,
+                "candidate": 94405399,
+                "delta": -44209094
+              }
+            }
+          }
+        ],
+        "selected_wall_improved": 19,
+        "selected_numerical_improved": 6,
+        "trace_divergence_records": 40,
+        "integrities": [
+          {
+            "side": "baseline",
+            "model_index": 21,
+            "repetition": 1,
+            "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\degen2.mps",
+            "solver_sha256_expected": "eb24301e03c6c50e2e631205c1f588aa5b05a69b35a6c90427a9c2e85436989d",
+            "solver_sha256_before": "e23eecf26feda5294cbd5fb99d2f931314b84149e1e35c6e0b18e320fd305d5a",
+            "solver_sha256_after": "eb24301e03c6c50e2e631205c1f588aa5b05a69b35a6c90427a9c2e85436989d",
+            "hash_error": null,
+            "paired_public_report_matches_except_timings": true,
+            "paired_process_return_codes": {
+              "baseline": 0,
+              "candidate": 0,
+              "highs": 0
+            },
+            "paired_classifications": {
+              "baseline": "resolved",
+              "candidate": "resolved",
+              "highs": "resolved"
+            },
+            "candidate_selected_order": 0,
+            "derived_issue_errors": [
+              "非计时轨迹不等价",
+              "关闭侧未复现第 167 轮生产 IPM 非计时报告",
+              "未实际换序的候选改变了非计时轨迹"
+            ]
+          }
+        ],
+        "failures": [
+          {
+            "side": "baseline",
+            "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\degen2.mps",
+            "model_index": 21,
+            "repetition": 1,
+            "valid_process": true,
+            "status": "optimal",
+            "quality_failure": "solver_changed_or_unavailable",
+            "search_applied": false,
+            "observed_wall_seconds": 0.022679499998048414,
+            "penalized_wall_seconds": 35,
+            "penalized_numerical_seconds": 5
+          }
+        ]
+      }
+    }
+  ]
+}

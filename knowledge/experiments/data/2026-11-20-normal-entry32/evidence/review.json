@@ -1,0 +1,142 @@
+{
+  "round": 184,
+  "review_only": true,
+  "new_compilations": 0,
+  "new_solver_processes": 0,
+  "production_writes": 0,
+  "result": "未发现新增数值、索引、公开ABI或预算回调缺陷；静态同义不代替实际构建和完整非计时验证。",
+  "sources": {
+    "candidate": {
+      "path": "E:\\Documents\\codes\\solver\\src\\normal_cholesky.cpp",
+      "sha256": "ccacebac77e88528dfb71cb96fda30839c7057da4ffdf726af4245387095fc8d"
+    },
+    "baseline": {
+      "path": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\solver-r184-20261120\\baseline\\src\\normal_cholesky.cpp",
+      "sha256": "dfb1ed19ae576b9af6b837c8d639a2c7fa257f46143cb1615e8ee7451ccab471"
+    },
+    "before_sha256": "0a2abc8785cba3dd81bef48c5644d70605dfd3328fd2f847f1ec5da979532b4f",
+    "unchanged": {
+      "include/solver/detail/normal_cholesky.hpp": "12de6b769bb35f3c564b2c6ba7258a944cf1e066716abdf106dbbb2229bdc2a4",
+      "include/solver/detail/normal_gram_pattern.hpp": "7fb092801eb6d8fb793b570ce537a5c93bd94c1290ccf09e9ef5370c71ab82a2",
+      "src/ipm.cpp": "3f02fffaa1bb27ad13b2be98a93825871e0c7614e185b00c1ff0e18a6cab0f8c",
+      "CMakeLists.txt": "742df87cec64ce82b445b6cf5273a0e8c0c7b494f3edd5b0a7fbcdf204750876",
+      "tests/test_normal_cholesky.cpp": "af0c39953a548a08f91b9394951b46aaa9fa5635e21c82894c35432d693fec92",
+      "tests/test_normal_storage_observation.cpp": "9eaf9eae8a77b23d94f66e3d52cdadd224d28163c733b36a8753e06e1206d110"
+    }
+  },
+  "proof": {
+    "inverse_edits_equal_baseline_text": true,
+    "changed_locations": 2,
+    "budget_call_token_sequence_identical": true,
+    "budget_call_token_count": 86,
+    "candidate_size8_static_assert_present": true,
+    "compile_assert_verified_by_this_review": false
+  },
+  "ranges": {
+    "accepted_dimension_max": 16777216,
+    "accepted_input_nonzeros_max": 16777216,
+    "entry_row_range": [
+      0,
+      16777215
+    ],
+    "entry_source_range": [
+      0,
+      16777215
+    ],
+    "int32_max": 2147483647,
+    "loose_degree_pairs_max": 140737496743936
+  },
+  "findings": [
+    "Impl::columns初始为空；原size与rows.size不超过2^24的检查先于唯一Entry插入；后续ordered仅复制已验证条目。",
+    "CSC列指针先验证非负/单调/上界，行先验证严格升序上三角；source=entry在[0,rows.size)内。local[dual]在完整±1标签分类后为非负对偶局部编号。",
+    "Entry不保存-1哨兵；diagonal、previous和其它负哨兵保留Index64。",
+    "normal_gram_pattern.hpp auto row虽为int32，previous是int64，比较提升64位；数组索引先转size_t再+1，没有32位中间加法。",
+    "degree/pairs/retained/contributions仍Index64，所有CSC/AMD/Gram矩阵索引仍Index64或size_t；不存在新增int32乘法。",
+    "Triplet参数及rectangular_sources无损提升到Index64；比较/排序、Gram项次序、矩形排列和product_slots次序不变。",
+    "正常、扩展、校正、多波前及映射回代全部使用相同非负row/source；浮点表达式逐字不变。",
+    "Index别名及全部公开接口、外部坐标仍64位，required_external_size仍size_t。Entry仅在此CPP的私有Impl中定义，无公开存储或序列化ABI。",
+    "原2^24输入拒绝阈值、8m贡献工作预算和其它结构预算逐字不变；没有新增运行期检查或预算回调。"
+  ],
+  "anchors": {
+    "entry": 403,
+    "budget_check": 539,
+    "coordinate_classification": 559,
+    "csc_pointer_validation": 576,
+    "csc_row_validation": 175,
+    "only_entry_push": 593,
+    "int64_degree_pairs": 607,
+    "rectangular_widening": 720
+  },
+  "entry_member_use_lines": [
+    {
+      "line": 327,
+      "text": "&resources_.common, transpose_pattern_.source_slots.data());"
+    },
+    {
+      "line": 606,
+      "text": "std::sort(column.begin(), column.end(), [](const Entry& a, const Entry& b) { return a.row < b.row; });"
+    },
+    {
+      "line": 627,
+      "text": "for (std::size_t left = 0; left <= right; ++left) entries.emplace_back(column[left].row, column[right].row, 1.0);"
+    },
+    {
+      "line": 713,
+      "text": "return inverse[static_cast<std::size_t>(a.row)] < inverse[static_cast<std::size_t>(b.row)];"
+    },
+    {
+      "line": 719,
+      "text": "inverse[static_cast<std::size_t>(ordered[entry].row)]) = 1;"
+    },
+    {
+      "line": 720,
+      "text": "rectangular_sources.push_back(ordered[entry].source);"
+    },
+    {
+      "line": 772,
+      "text": "product_slots.push_back(slot(inverse[static_cast<std::size_t>(column[left].row)], inverse[static_cast<std::size_t>(column[right].row)]));"
+    },
+    {
+      "line": 876,
+      "text": "const double b = values[static_cast<std::size_t>(column[right].source)];"
+    },
+    {
+      "line": 885,
+      "text": "const double a = values[static_cast<std::size_t>(column[left].source)];"
+    },
+    {
+      "line": 1059,
+      "text": "reduced_rhs[static_cast<std::size_t>(entry.row)] += state.input_values[static_cast<std::size_t>(entry.source)] * value;"
+    },
+    {
+      "line": 1096,
+      "text": "value -= static_cast<long double>(state.input_values[static_cast<std::size_t>(entry.source)]) *"
+    },
+    {
+      "line": 1097,
+      "text": "permuted[state.inverse[static_cast<std::size_t>(entry.row)]];"
+    },
+    {
+      "line": 1150,
+      "text": "value -= static_cast<long double>(state.input_values[static_cast<std::size_t>(entry.source)]) * schur_solution[static_cast<std::size_t>(state.inverse[static_cast<std::size_t>(entry.row)])];"
+    }
+  ],
+  "recommendation": {
+    "new_mirror_tests": false,
+    "existing_coverage": "已有Normal矩形/显式Gram/混合标签/AMD/扩展/多波前/映射/预算前缀，以及3个TinyNormal真实观测夹具。",
+    "next_validation": "根代理统一重建所有正式Normal源的target、既有25CTest及严格公开非计时同轨；本审查不执行。",
+    "large_boundary_fixture": "无需额外2^24大分配镜像测试，输入范围与窄化由前置拒绝和静态证书覆盖。"
+  },
+  "review_generation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false,
+      "reason": "证据生成器手写声明注释整块字面匹配断言失败，未产生输出；非数值发现。"
+    },
+    {
+      "attempt": 2,
+      "passed": true,
+      "method": "从实际Impl块边界读取声明/静态断言，再逆编辑逐字符核对。"
+    }
+  ]
+}

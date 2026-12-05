@@ -1,0 +1,31 @@
+{
+  "round": 125,
+  "primary_sources": [
+    {
+      "url": "https://petsc.org/release/src/ksp/pc/interface/precon.c.html",
+      "fact": "当前PCSetUp检查矩阵状态和nonzerostate；缓存数值和结构更新需要显式归属，不能仅凭迭代号"
+    },
+    {
+      "url": "https://petsc.org/release/src/ksp/pc/impls/jacobi/jacobi.c.html",
+      "fact": "Jacobi对称左右应用使用平方根对角缩放；未实现本项目旧/新对角transport"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ERGO-Code/HiGHS/master/highs/ipm/ipx/kkt_solver_basis.cc",
+      "fact": "访问时当前IPX每次从iterate取得colscale并Prepare算子，保当前缩放；本项目依赖和对照仍锁1.15.1，未升级"
+    },
+    {
+      "url": "https://arxiv.org/html/2312.15594v2",
+      "fact": "Gao/Qu/Udell/Ye作者2024-11-05 v2讨论SPD合同缩放及其构造费用，普通缩放不保证改善条件数；本轮不复现其优化算法或声称最优"
+    }
+  ],
+  "prior": "knowledge/experiments/data/2026-11-01-current-diagonal-reuse/cost-attribution.json",
+  "own_math": [
+    "do=diagSold,dc=diagScur,T=sqrt(do)/sqrt(dc)，核心为T Hold T",
+    "理想Hold=Sold^-1时B=(T Hold T)^-1=T^-1 Sold T^-1且diagB=dc，不是diag(T Hold T)=1/dc",
+    "用最终缩放后的x计算Gx并恢复当前z；常量与所有方向共用本点T和正近似D",
+    "Cache在同owner/epoch内G和旧R不可变的调用方合同下按存储身份和r/尺寸绑定；fresh开始先失效，完整prepare及末预算后才提交"
+  ],
+  "counterexample": "r1,G[[1,1],[1,-1]],Rold(.01,1)/Rcur(1,.01)，对角均102/T=I，广义条件数4489。对角匹配不保证相关结构或1步收敛",
+  "numerical_boundary": "生产canonical虽已LD合并重复坐标，通用helper仍按列touched-row先合并再平方；r0且数学零列拒绝，不能补任意单位；宽平方、T和左右缩放检查有限/可表示；实际old P近似/可变不统一保证SPD，保FGMRES真实验收",
+  "goal_achieved": false
+}

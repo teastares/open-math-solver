@@ -1,0 +1,18 @@
+{
+  "round": 126,
+  "algorithm": "同一当前R和T核心上的自然有符号scalar Schur恢复",
+  "previous_turn_classification": "progress：125生产实现/222组件/首次固定500负结果和标量观察已收口，非等待或仅计划",
+  "change": "仅复用探测从正近似D切到N=1-Σ((c,b)/d)*w；保留原正energy及v125只读scalar记录，追加独立自然N包围/决策/费用。fresh和关闭路径继续原正分母",
+  "own_math": "g=(c,b)/d，固定w和一般核心结果u，N=1-gTw；t=(rhs_tau-rhs_gap+gTu)/N，y=u+w*t。理想算术闭合标量行不代表当前物理核心已解，旧P误差和其它块仍须原真验",
+  "reliability": "消费完整LD中心N；对成本/d、与w相乘和顺序dot，逐步用前后相邻long double向外包围，最终包围1-dot。仅有限区间严格排除零且包含有限非零中心N才使用；正负均合法，其它同点fresh。不使用人工epsilon、调精度或摘要数值作决策",
+  "numeric_domain": "当前认证实现限定GNU/Clang x86_64 binary IEC559 long double 64位精度/16384指数；复用既有fma_axpy控制字资格检查，要求MXCSR渐进下溢、nearest、异常屏蔽及x87 64位精度，并在每次预算回调返回后重读。其它平台保守不认证，不更改外层浮点态。端点或中心非有限、不可表示、零或区间跨零均typed数值拒绝；预算/非法输入/分配异常原样传播。逐步volatile中间防融合重排。有限区间证书只相对于已存储c/b/d/w的实数表达式，不证明这些量无模型或旧P误差",
+  "cost": "新增中心除/乘/累加、端点算术、每项向外步和最终包围/误差观察全部计费且计入原预算与全量时间；abs_products只作LD观测不称严格上界。保留125所有T/G/Gt/缓存与scalar观察费用，不从失败报告减回",
+  "recover": "原恢复接口增加显式positive_energy/signed_schur语义，默认仍正且有限；signed仅用于可靠N探测并要求有限非零，原计算次序、LD分子和最终double方向保持，所有候选仍原五块LD strict/forcing",
+  "invariants": "同一预测/校正组共享w/N/T/R/scaling；cap1不变，fresh96/32/3不变，两个互补块strict及原模型终验不变；任何拒绝恢复h并在同点重做完整fresh组，实际费用不回滚",
+  "identity": "factor_reuse默认false；开启hybrid0.11.0/pure0.5.0与schema5，preconditioner仍current_diagonal_congruence、energy_model仍current_positive_approximation，新增scalar_model=natural_schur_enclosed；旧关闭身份不变，无新CLI开关",
+  "tests": "原159+63数学断言保持，新增正负/空维/零及近消去、LD和实际double输入边界、向外区间/次正规/预算前缀、真实Normal/T/R与完整pair回退；scalar闭合而其它块拒绝的反例必须保留",
+  "evaluation": "组件及新旧协议自检通过后另冻原22/12/66/36/182/182，最多500 CPU1/seed0、数值5秒/墙钟35秒、原精度/gate/罚分/SGM10移位10；不按名称路由、不删失败、不择优重跑",
+  "goal_achieved": false,
+  "work_contract": "new natural_schur对象12个实际计数和6个LD摘要；完整k：divisions/products/accumulations/abs_accumulations各k，final_subtractions1，bound_operations4k+4，enclosure_steps6k+4。environment_checks在成功budget返回后增加；预算抛出可少一次。完整摘要先发布、末budget+环境通过且reliable才completed1；uncertain margin=0。decision为not_started/running/reliable/uncertain/nonfinite/unsupported",
+  "runtime_context": "保留v125只读扫描作为正D对照，再单独执行new compute并消费其完整LD N；两次扫描都计费。原energy日志始终指正近似D；natural不冒充正能量。新证书只控制复用方向的有符号恢复，default/fresh不读它"
+}

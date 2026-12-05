@@ -1,0 +1,29 @@
+{
+  "round": 126,
+  "parent_evidence": "../2026-11-01-diagonal-congruence/next-research.json",
+  "primary_sources": [
+    {
+      "url": "https://www.tuhh.de/ti3/paper/rump/altRu11.pdf",
+      "observed": "作者原稿第二节讨论含次正规结果的浮点运算误差基础；不能省略乘除下溢",
+      "project_use": "本项目逐步向外包围按正确舍入及渐进下溢作区间包含关系归纳，不使用人工非零epsilon；借用既有控制字检查覆盖当前平台资格"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/oxfordcontrol/Clarabel.rs/v0.11.1/src/solver/implementations/default/kktsystem.rs",
+      "observed": "固定版本源码tau_num/tau_den利用常量解点积并恢复方向；LP时二次P项为零。源码未在恢复后再次检查，不直接移植其成功语义",
+      "project_use": "借鉴点积型标量消元；本项目符号和归一化独立推导，旧近似核心不可冒充当前KKT精确逆"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ERGO-Code/HiGHS/master/highs/ipm/ipx/kkt_solver_basis.cc",
+      "observed": "当前一手源码复用basis并按当前列尺度准备预条件Normal及CR求解；这不等同于本项目旧数值因子加T的组合",
+      "project_use": "区分当前basis预条件与复用旧数值逆，不因源码可读而推断相同质量或性能；本轮不新增该算法或更换锁定依赖"
+    },
+    {
+      "url": "https://petsc.org/release/manualpages/KSP/KSPFGMRES/",
+      "observed": "FGMRES支持可变/非线性右预条件器",
+      "project_use": "继续适用既有FG真验；不从旧Schur理想SPD推出完整HSD适用CG"
+    }
+  ],
+  "own_counterexample": "旧/当前相关翻转的125反例中自然N可为负或零；保留有符号非奇异与可靠非零的区别。逐步向外包围属于本项目保守数值实现，不称Clarabel或HiGHS已使用同一方法",
+  "hypothesis_only": "125自然/正D差异是选取独立消融的理由，不是失败原因的已证结论；本轮能否节省因子和回本由原固定同资源公开协议决定",
+  "dependencies_changed": false
+}

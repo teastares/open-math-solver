@@ -1,0 +1,18 @@
+{
+  "round": 193,
+  "date": "2026-12-03",
+  "previous_goal_turn": "progress",
+  "hypothesis": "使用相同宽精度校正方向的较长侧端点，若完整分侧步超出既有检查边界，用固定共同 tau 的可行段换取一部分进展。",
+  "details": [
+    "端点来自第192轮分侧边界与共同 tau 归一化，旧短侧逐位保持。",
+    "绝对间隙与有限范数盒建立线性上界，kappa 和互补积总量不得增加。每项互补积对段比例为仿射，按旧最小积占总和比例给出中心性上界。",
+    "只评估一个裁剪后点，double 收窄后真实回算原有廉价检查和实际残差，至少一个指标严格改善。",
+    "沿用现有绝对预算与原模型验收，拒绝则不修改共同点。无新增模型规则或搜索阈值。"
+  ],
+  "comparison": "同机单线程固定91例×重复2×3路径，既有SGM10、共同精度和失败计分。沿用首批、反序和六阶段接受门。",
+  "references": [
+    "https://github.com/ERGO-Code/HiGHS/blob/v1.15.1/highs/ipm/hipo/ipm/Solver.cpp#L469-L579",
+    "https://webhomes.maths.ed.ac.uk/~gondzio/reports/mcjgMCC.html",
+    "https://docs.mosek.com/whitepapers/homolo.pdf"
+  ]
+}

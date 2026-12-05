@@ -1,0 +1,130 @@
+{
+  "round": 262,
+  "scored": false,
+  "same_hardware_parallel_measurement": false,
+  "model_count": 91,
+  "public_wall_rows_per_arm": 182,
+  "parent_baseline_sgm_ms": 98.30971330724601,
+  "parent_highs_sgm_ms": 91.21947139630318,
+  "windows": {
+    "cholmod_numeric": {
+      "stages": [
+        "cholmod_numeric"
+      ],
+      "mean_per_batch_ms": 2029.4474999999998,
+      "free_projected_wall_sgm_ms": 78.46365360031795,
+      "fraction_required_for_equal_sgm": 0.36326595896812053
+    },
+    "normal_solve": {
+      "stages": [
+        "normal_solve"
+      ],
+      "mean_per_batch_ms": 758.2208,
+      "free_projected_wall_sgm_ms": 90.66099122163057,
+      "fraction_required_for_equal_sgm": 0.9272320137572406
+    },
+    "cholmod_numeric+normal_solve": {
+      "stages": [
+        "cholmod_numeric",
+        "normal_solve"
+      ],
+      "mean_per_batch_ms": 2787.6683,
+      "free_projected_wall_sgm_ms": 70.57161256778264,
+      "fraction_required_for_equal_sgm": 0.26110604298818313
+    },
+    "cholmod_numeric+normal_solve+cholmod_solve+rectangular_assembly": {
+      "stages": [
+        "cholmod_numeric",
+        "normal_solve",
+        "cholmod_solve",
+        "rectangular_assembly"
+      ],
+      "mean_per_batch_ms": 3350.8789,
+      "free_projected_wall_sgm_ms": 64.67860886609144,
+      "fraction_required_for_equal_sgm": 0.21613282107910312
+    }
+  },
+  "tree_only_sensitivity": {
+    "2": {
+      "dense_flop_proxy": {
+        "projected_sgm_ms": 97.36221548895074,
+        "saved_sgm_ms": 0.9474978182952704
+      },
+      "slot_touch_proxy": {
+        "projected_sgm_ms": 96.1947302433005,
+        "saved_sgm_ms": 2.1149830639455165
+      }
+    },
+    "4": {
+      "dense_flop_proxy": {
+        "projected_sgm_ms": 97.13609744839196,
+        "saved_sgm_ms": 1.1736158588540464
+      },
+      "slot_touch_proxy": {
+        "projected_sgm_ms": 95.58589517215806,
+        "saved_sgm_ms": 2.7238181350879573
+      }
+    },
+    "8": {
+      "dense_flop_proxy": {
+        "projected_sgm_ms": 97.10767334574287,
+        "saved_sgm_ms": 1.202039961503143
+      },
+      "slot_touch_proxy": {
+        "projected_sgm_ms": 95.53617770046921,
+        "saved_sgm_ms": 2.773535606776803
+      }
+    },
+    "16": {
+      "dense_flop_proxy": {
+        "projected_sgm_ms": 97.10671256347753,
+        "saved_sgm_ms": 1.203000743768487
+      },
+      "slot_touch_proxy": {
+        "projected_sgm_ms": 95.53502348680593,
+        "saved_sgm_ms": 2.774689820440088
+      }
+    }
+  },
+  "largest_numeric_models": [
+    {
+      "model_index": 23,
+      "name": "dfl001.mps",
+      "average_numeric_ms": 1099.7019500000001,
+      "largest_front_flop_share": 0.9759450160066436
+    },
+    {
+      "model_index": 50,
+      "name": "pilot87.mps",
+      "average_numeric_ms": 401.74405,
+      "largest_front_flop_share": 0.903486056916653
+    },
+    {
+      "model_index": 48,
+      "name": "pilot.mps",
+      "average_numeric_ms": 85.5528,
+      "largest_front_flop_share": 0.9208420963262726
+    },
+    {
+      "model_index": 43,
+      "name": "maros-r7.mps",
+      "average_numeric_ms": 70.53529999999999,
+      "largest_front_flop_share": 0.3176424862192012
+    },
+    {
+      "model_index": 29,
+      "name": "fit1p.mps",
+      "average_numeric_ms": 39.01665,
+      "largest_front_flop_share": 1.0
+    }
+  ],
+  "inputs": {
+    ".tools/solver-r262-20261205/tree/independent-replay.json": "654d2c84653907121206bf795a2344a55e5a2c34c4667e4ddc98008071d209b6",
+    "knowledge/experiments/data/2026-12-05-initial-presolve-activities/evidence/public/runs.jsonl.gz": "5895e98f689b97e824fa7c53d229b54cd15c3dfd333472c126d5506a089daa72",
+    ".tools/solver-r262-20261205/phase/forward-plan.json": "513f12de4bd2e8d373a8d6427aabd3b67d0f7660b82ba6573b4e58b998db5b8c",
+    ".tools/solver-r262-20261205/phase/forward-run/summary.json": "271b6ebfc51c0a62ef7b47d926946b00d75993fd42b147bf0444daf963124484",
+    ".tools/solver-r262-20261205/phase/reverse-plan.json": "b03e9947620e71845fbbb7fa9ccdaa0161d7724ea6c4b1df3b8808a1aed23422",
+    ".tools/solver-r262-20261205/phase/reverse-run/summary.json": "fd4eb1940d290858a94af898088edc1ec603d2c8a29e0652ad06fcbb3e4f2529"
+  },
+  "scope": "Mean of the two measured stock stage windows per model, subtracted from prior total wall. Structural proxies do not charge threading, traffic, assembly, or workspace."
+}

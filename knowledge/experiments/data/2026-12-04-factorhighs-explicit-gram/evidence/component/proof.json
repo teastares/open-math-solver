@@ -1,0 +1,103 @@
+{
+  "round": 244,
+  "passed": true,
+  "commands": {
+    "compile": [
+      "E:\\Documents\\codes\\solver\\.tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-fast-math",
+      "-IE:\\Documents\\codes\\solver\\.tools\\solver-r244-20261204\\adapter\\include",
+      "-IE:\\Documents\\codes\\solver\\.tools\\solver-r244-20261204",
+      "-IE:\\Documents\\codes\\solver\\build\\openblas\\install\\include\\openblas",
+      "E:\\Documents\\codes\\solver\\.tools\\solver-r244-20261204\\component\\fixture.cpp",
+      "E:\\Documents\\codes\\solver\\.tools\\solver-r244-20261204\\native\\multifrontal_ldl_observed.obj",
+      "E:\\Documents\\codes\\solver\\build\\release\\libsolver_factorhighs_kernel.a",
+      "E:\\Documents\\codes\\solver\\build\\release\\_deps\\qdldl-build\\out\\libqdldl.a",
+      "E:\\Documents\\codes\\solver\\build\\release\\bin\\libhighs.a",
+      "E:\\Documents\\codes\\solver\\build\\release\\bin\\libhighs_extras.a",
+      "E:\\Documents\\codes\\solver\\build\\openblas\\install\\lib\\libopenblas.a",
+      "-lpthread",
+      "-static",
+      "-o",
+      "E:\\Documents\\codes\\solver\\.tools\\solver-r244-20261204\\component\\final\\fixture.exe"
+    ],
+    "run": [
+      "E:\\Documents\\codes\\solver\\.tools\\solver-r244-20261204\\component\\final\\fixture.exe"
+    ]
+  },
+  "source_sha256": {
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r244-20261204\\native\\multifrontal_ldl_observed.obj": "8eb370c8c80e038a49d95496fa9268c4f97f5b3df78017b2010d00d0a6cf09f2",
+    "E:\\Documents\\codes\\solver\\.tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r244-20261204\\adapter\\include\\solver\\detail\\multifrontal_ldl.hpp": "4ccd62f8941337c35bcf15c8cce5d58f70d7aa1ca9a29586acb22b45b311381c",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r244-20261204\\adapter\\src\\multifrontal_ldl.cpp": "aad53b6daa812a4074218808a0240c69abe46d611e061979b7f67aacaa8ad042",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r244-20261204\\explicit_lower_gram.hpp": "ce0e072b049325fcf5dc017dbce6281565d008cbd44ef03b7f353b4c16bbd62d",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r243-20261204\\explicit_lower_gram.hpp": "ce0e072b049325fcf5dc017dbce6281565d008cbd44ef03b7f353b4c16bbd62d",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r244-20261204\\component\\fixture.cpp": "28a3a6f7738decf4ae7a6bc8442a5681b1a61f1ac753bb36b20c6091bf7bf01e",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r244-20261204\\component\\run.py": "5170e75ddead2464a719795a2e5ef11b9254130b8d20c0dcbc48c87d1d50a416",
+    "E:\\Documents\\codes\\solver\\build\\release\\libsolver_factorhighs_kernel.a": "825d070c93695b75b37fe72125c0e39bb79eec4ce06680bfcf3c7ee9e8299cb4",
+    "E:\\Documents\\codes\\solver\\build\\release\\_deps\\qdldl-build\\out\\libqdldl.a": "fddbc107cb0b8fbb8987b7252dce1a7f1139e834b45214d01d008728c0492ff1",
+    "E:\\Documents\\codes\\solver\\build\\release\\bin\\libhighs.a": "3ece29c723737e0080a2efde7d3cd6fbd10aec2a99ab808a50db351771d7dbd2",
+    "E:\\Documents\\codes\\solver\\build\\release\\bin\\libhighs_extras.a": "d8cd0d4d7bdb515c8a134a798e771014063c46e978abf26e6c0f5e5d665d9f29",
+    "E:\\Documents\\codes\\solver\\build\\openblas\\install\\lib\\libopenblas.a": "01d0ca12e7bcee0ec1102afafd08156cf5df2d5cb06e39db26c20de08cc4a577"
+  },
+  "adapter_sha256": "8eb370c8c80e038a49d95496fa9268c4f97f5b3df78017b2010d00d0a6cf09f2",
+  "thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "returncodes": {
+    "compile": 0,
+    "run": 0
+  },
+  "cases": [
+    {
+      "case": "blas",
+      "threads": 1,
+      "core": "Cooperlake"
+    },
+    {
+      "case": "gram-physical-spd-recovery",
+      "products": 10,
+      "actual_inverse_order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "negative_shift_rejected": true,
+      "stale_solve_rejected": true,
+      "rhs_before": 3,
+      "rhs_after": 3,
+      "max_residual": 7.549516567451064e-17
+    },
+    {
+      "case": "small-positive-pivot",
+      "pivot_modifications": 1,
+      "next_epoch_modifications": 0
+    },
+    {
+      "case": "positive-diagonal-indefinite",
+      "determinant": -3,
+      "upstream_accepted": true,
+      "upstream_solved": true,
+      "pivot_modifications": 0,
+      "residual": 0,
+      "next_epoch_spd_passed": true
+    }
+  ],
+  "fixtures_executed": 3,
+  "artifacts": {
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r244-20261204\\native\\multifrontal_ldl_observed.obj": "8eb370c8c80e038a49d95496fa9268c4f97f5b3df78017b2010d00d0a6cf09f2",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r244-20261204\\component\\final\\fixture.exe": "18f07f2d0e23e4196c8b1fb9d0ce2390dc9c7f512823dda7becf70e558a63adf",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r244-20261204\\component\\final\\compile.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r244-20261204\\component\\final\\compile.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r244-20261204\\component\\final\\run.stdout": "0a0382b53f98a2bcd17b9dda3d32b5c13621f6469a70fc51105e858ab13ae385",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r244-20261204\\component\\final\\run.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

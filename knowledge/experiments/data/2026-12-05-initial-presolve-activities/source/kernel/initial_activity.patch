@@ -1,0 +1,243 @@
+--- a/highs/presolve/HPresolve.cpp
++++ b/highs/presolve/HPresolve.cpp
+@@ -10,7 +10,13 @@
+ #include <algorithm>
+ #include <atomic>
+ #include <cmath>
++#include <cstdint>
++#include <cstring>
+ #include <limits>
++
++#if defined(__x86_64__) || defined(_M_X64)
++#include <xmmintrin.h>
++#endif
+ 
+ #include "../extern/pdqsort/pdqsort.h"
+ #include "Highs.h"
+@@ -44,6 +50,33 @@
+ 
+ namespace presolve {
+ 
++namespace {
++
++bool defaultActivityEnvironment() {
++#if defined(__x86_64__) || defined(_M_X64)
++  constexpr unsigned denormalsAreZero = 0x0040;
++  constexpr unsigned modeMask =
++      _MM_ROUND_MASK | _MM_MASK_MASK | _MM_FLUSH_ZERO_MASK | denormalsAreZero;
++  return (_mm_getcsr() & modeMask) == (_MM_ROUND_NEAREST | _MM_MASK_MASK);
++#else
++  return false;
++#endif
++}
++
++bool boundsWithoutNaN(const std::vector<double>& bounds) {
++  static_assert(sizeof(double) == sizeof(std::uint64_t) &&
++                    std::numeric_limits<double>::is_iec559,
++                "活动界装载需要 IEEE binary64 边界表示");
++  return std::none_of(bounds.begin(), bounds.end(), [](const double& bound) {
++    std::uint64_t bits;
++    std::memcpy(&bits, &bound, sizeof(bits));
++    return (bits & UINT64_C(0x7fffffffffffffff)) >
++           UINT64_C(0x7ff0000000000000);
++  });
++}
++
++}  // 命名空间
++
+ #ifndef NDEBUG
+ void HPresolve::debugPrintRow(HighsPostsolveStack& postsolve_stack,
+                               HighsInt row) {
+@@ -73,6 +106,16 @@
+   model = &model_;
+   options = &options_;
+   this->timer = timer;
++
++  // resize 可能保留旧隐含界，只有首次装载的默认无穷端点可复用原始活动界。
++  const bool originalActivitiesOnly =
++      mipsolver == nullptr && implColLower.empty() && implColUpper.empty() &&
++      colLowerSource.empty() && colUpperSource.empty() &&
++      rowDualLower.empty() && rowDualUpper.empty() &&
++      implRowDualLower.empty() && implRowDualUpper.empty() &&
++      rowDualLowerSource.empty() && rowDualUpperSource.empty() &&
++      defaultActivityEnvironment() && boundsWithoutNaN(model->col_lower_) &&
++      boundsWithoutNaN(model->col_upper_);
+ 
+   if (!okResize(colLowerSource, model->num_col_, HighsInt{-1})) return false;
+   if (!okResize(colUpperSource, model->num_col_, HighsInt{-1})) return false;
+@@ -104,11 +147,11 @@
+     // Does this even happen?
+     assert(model_.a_matrix_.isColwise());
+     if (!okFromCSR(model->a_matrix_.value_, model->a_matrix_.index_,
+-                   model->a_matrix_.start_))
++                   model->a_matrix_.start_, originalActivitiesOnly))
+       return false;
+   } else {
+     if (!okFromCSC(model->a_matrix_.value_, model->a_matrix_.index_,
+-                   model->a_matrix_.start_))
++                   model->a_matrix_.start_, originalActivitiesOnly))
+       return false;
+   }
+ 
+@@ -449,6 +492,7 @@
+       changeColBounds(col, model->col_lower_[col], model->col_upper_[col]));
+ }
+ 
++template <bool originalActivitiesOnly>
+ void HPresolve::link(HighsInt pos) {
+   Anext[pos] = colhead[Acol[pos]];
+   Aprev[pos] = -1;
+@@ -465,14 +509,21 @@
+   highs_splay_link(pos, rowroot[Arow[pos]], get_row_left, get_row_right,
+                    get_row_key);
+ 
+-  impliedRowBounds.add(Arow[pos], Acol[pos], Avalue[pos]);
+-  impliedDualRowBounds.add(Acol[pos], Arow[pos], Avalue[pos]);
++  if (originalActivitiesOnly) {
++    impliedRowBounds.addOriginal(Arow[pos], Acol[pos], Avalue[pos]);
++    impliedDualRowBounds.addOriginal(Acol[pos], Arow[pos], Avalue[pos]);
++  } else {
++    impliedRowBounds.add(Arow[pos], Acol[pos], Avalue[pos]);
++    impliedDualRowBounds.add(Acol[pos], Arow[pos], Avalue[pos]);
++  }
+   ++rowsize[Arow[pos]];
+   if (model->integrality_[Acol[pos]] == HighsVarType::kInteger)
+     ++rowsizeInteger[Arow[pos]];
+   else if (model->integrality_[Acol[pos]] == HighsVarType::kImplicitInteger)
+     ++rowsizeImplInt[Arow[pos]];
+ }
++
++void HPresolve::link(HighsInt pos) { link<false>(pos); }
+ 
+ void HPresolve::unlink(HighsInt pos) {
+   HighsInt next = Anext[pos];
+@@ -2558,7 +2609,8 @@
+ 
+ bool HPresolve::okFromCSC(const std::vector<double>& Aval,
+                           const std::vector<HighsInt>& Aindex,
+-                          const std::vector<HighsInt>& Astart) {
++                          const std::vector<HighsInt>& Astart,
++                          bool originalActivitiesOnly) {
+   Avalue.clear();
+   Acol.clear();
+   Arow.clear();
+@@ -2602,7 +2654,13 @@
+   if (!okResize(Aprev, nnz)) return false;
+   if (!okResize(ARleft, nnz)) return false;
+   if (!okResize(ARright, nnz)) return false;
+-  for (HighsInt pos = 0; pos != nnz; ++pos) link(pos);
++  if (originalActivitiesOnly) {
++    for (HighsInt pos = 0; pos != nnz; ++pos) link<true>(pos);
++    impliedRowBounds.copyOriginalActivitiesToImplied();
++    impliedDualRowBounds.copyOriginalActivitiesToImplied();
++  } else {
++    for (HighsInt pos = 0; pos != nnz; ++pos) link(pos);
++  }
+ 
+   if (equations.empty()) {
+     try {
+@@ -2621,7 +2679,8 @@
+ 
+ bool HPresolve::okFromCSR(const std::vector<double>& ARval,
+                           const std::vector<HighsInt>& ARindex,
+-                          const std::vector<HighsInt>& ARstart) {
++                          const std::vector<HighsInt>& ARstart,
++                          bool originalActivitiesOnly) {
+   Avalue.clear();
+   Acol.clear();
+   Arow.clear();
+@@ -2665,7 +2724,13 @@
+   if (!okResize(Aprev, nnz)) return false;
+   if (!okResize(ARleft, nnz)) return false;
+   if (!okResize(ARright, nnz)) return false;
+-  for (HighsInt pos = 0; pos != nnz; ++pos) link(pos);
++  if (originalActivitiesOnly) {
++    for (HighsInt pos = 0; pos != nnz; ++pos) link<true>(pos);
++    impliedRowBounds.copyOriginalActivitiesToImplied();
++    impliedDualRowBounds.copyOriginalActivitiesToImplied();
++  } else {
++    for (HighsInt pos = 0; pos != nnz; ++pos) link(pos);
++  }
+ 
+   if (equations.empty()) {
+     try {
+--- a/highs/presolve/HPresolve.h
++++ b/highs/presolve/HPresolve.h
+@@ -166,6 +166,8 @@
+   // private functions for different shared functionality and matrix
+   // modification
+ 
++  template <bool originalActivitiesOnly>
++  void link(HighsInt pos);
+   void link(HighsInt pos);
+ 
+   void unlink(HighsInt pos);
+@@ -260,11 +262,13 @@
+ 
+   bool okFromCSC(const std::vector<double>& Aval,
+                  const std::vector<HighsInt>& Aindex,
+-                 const std::vector<HighsInt>& Astart);
++                 const std::vector<HighsInt>& Astart,
++                 bool originalActivitiesOnly = false);
+ 
+   bool okFromCSR(const std::vector<double>& ARval,
+                  const std::vector<HighsInt>& ARindex,
+-                 const std::vector<HighsInt>& ARstart);
++                 const std::vector<HighsInt>& ARstart,
++                 bool originalActivitiesOnly = false);
+ 
+   void toCSC(std::vector<double>& Aval, std::vector<HighsInt>& Aindex,
+              std::vector<HighsInt>& Astart);
+--- a/highs/util/HighsLinearSumBounds.cpp
++++ b/highs/util/HighsLinearSumBounds.cpp
+@@ -8,12 +8,38 @@
+ #include "util/HighsLinearSumBounds.h"
+ 
+ #include <algorithm>
++#include <cassert>
++#include <cstring>
++#include <type_traits>
+ 
+ void HighsLinearSumBounds::add(HighsInt sum, HighsInt var, double coefficient) {
+   handleVarUpper(sum, coefficient, varUpper[var], HighsInt{1});
+   handleVarLower(sum, coefficient, varLower[var], HighsInt{1});
+   handleImplVarUpper(sum, coefficient, getImplVarUpper(sum, var), HighsInt{1});
+   handleImplVarLower(sum, coefficient, getImplVarLower(sum, var), HighsInt{1});
++}
++
++void HighsLinearSumBounds::addOriginal(HighsInt sum, HighsInt var,
++                                     double coefficient) {
++  handleVarUpper(sum, coefficient, varUpper[var], HighsInt{1});
++  handleVarLower(sum, coefficient, varLower[var], HighsInt{1});
++}
++
++void HighsLinearSumBounds::copyOriginalActivitiesToImplied() {
++  static_assert(std::is_trivially_copyable<HighsCDouble>::value,
++                "活动界需要逐位复制补偿项");
++  const auto size = sumLowerOrig.size();
++  assert(sumUpperOrig.size() == size && sumLower.size() == size &&
++         sumUpper.size() == size && numInfSumLowerOrig.size() == size &&
++         numInfSumUpperOrig.size() == size && numInfSumLower.size() == size &&
++         numInfSumUpper.size() == size);
++  if (size == 0) return;
++  std::memcpy(sumLower.data(), sumLowerOrig.data(), size * sizeof(HighsCDouble));
++  std::memcpy(sumUpper.data(), sumUpperOrig.data(), size * sizeof(HighsCDouble));
++  std::memcpy(numInfSumLower.data(), numInfSumLowerOrig.data(),
++              size * sizeof(HighsInt));
++  std::memcpy(numInfSumUpper.data(), numInfSumUpperOrig.data(),
++              size * sizeof(HighsInt));
+ }
+ 
+ void HighsLinearSumBounds::remove(HighsInt sum, HighsInt var,
+--- a/highs/util/HighsLinearSumBounds.h
++++ b/highs/util/HighsLinearSumBounds.h
+@@ -73,6 +73,9 @@
+   }
+ 
+   void add(HighsInt sum, HighsInt var, double coefficient);
++  // 仅用于首次装载：原始和有效端点逐位一致，查询前提交两套活动界。
++  void addOriginal(HighsInt sum, HighsInt var, double coefficient);
++  void copyOriginalActivitiesToImplied();
+ 
+   void remove(HighsInt sum, HighsInt var, double coefficient);
+ 

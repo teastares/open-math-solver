@@ -1,0 +1,105 @@
+{
+  "round": 231,
+  "passed": true,
+  "source_replay_sha256": "a225c12e1fceb42ef8205b3c2b76cc48eaac3401781201161ce8589e634f4847",
+  "instrumented_source_sha256": "9dbe79e7b1a4ea649ff636ebd61057712de30d2c6cd634895a92c84ee3353d41",
+  "instrumented_binary_sha256": "a903b811ad7bcaa5c31664ed1026725b07772b7b12cb52df50b6a6428c0c9a7e",
+  "original_inputs_proof_sha256": "762d2a95c7c2c6bdc00c6a956420b14246bf2d30b0e9d9f74398135264220ce4",
+  "subject": {
+    "model_index": 0,
+    "model": "25fv47.mps",
+    "epoch": 2,
+    "case_id": "000-002",
+    "expected_natural": {
+      "xsize": 47794,
+      "nsuper": 86,
+      "max_width": 141
+    },
+    "failure_qualification": true,
+    "input": {
+      "path": "E:\\Documents\\codes\\solver\\.tools\\solver-r211-20261204\\capture\\inputs\\000\\factor-0-epoch-2.bin",
+      "sha256": "3cdf38cd5c4ef2754fea7bd8743ed7d82d9d4ef5a0751a7a2abec434e59e1ede",
+      "zip_member": "000/factor-0-epoch-2.bin"
+    },
+    "reference": {
+      "path": "E:\\Documents\\codes\\solver\\.tools\\solver-r211-20261204\\capture\\inputs\\000\\factor-0-epoch-2.ref",
+      "sha256": "05c00afa9bc4f11e1b5993f40dd535005f784519c9dad60a788a13702bfefe27",
+      "zip_member": "000/factor-0-epoch-2.ref"
+    },
+    "nrow": 675,
+    "ncol": 2114,
+    "nnz": 10607
+  },
+  "build_argv": [
+    "E:\\Documents\\codes\\solver\\.tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+    "-std=c++20",
+    "-O3",
+    "-DNDEBUG",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-I",
+    "E:\\Documents\\codes\\solver\\src",
+    "-I",
+    "E:\\Documents\\codes\\solver\\build\\release\\_deps\\suitesparse-src\\CHOLMOD\\Include",
+    "-I",
+    "E:\\Documents\\codes\\solver\\build\\release\\_deps\\suitesparse-src\\SuiteSparse_config",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r231-20261204\\full-replay\\late-failure\\late_failure_replay.cpp",
+    "-o",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r231-20261204\\full-replay\\late-failure\\late_failure_replay.exe",
+    "-static",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r231-20261204\\objects\\aat-baseline.obj",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r231-20261204\\objects\\aat-left-looking.obj",
+    "E:\\Documents\\codes\\solver\\build\\release\\_deps\\suitesparse-build\\CHOLMOD\\libcholmod.a",
+    "E:\\Documents\\codes\\solver\\build\\release\\_deps\\suitesparse-build\\AMD\\libamd.a",
+    "E:\\Documents\\codes\\solver\\build\\release\\_deps\\suitesparse-build\\COLAMD\\libcolamd.a",
+    "E:\\Documents\\codes\\solver\\build\\release\\_deps\\suitesparse-build\\SuiteSparse_config\\libsuitesparseconfig.a",
+    "E:\\Documents\\codes\\solver\\build\\openblas\\install\\lib\\libopenblas.a",
+    "-lpthread"
+  ],
+  "run_argv": [
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r231-20261204\\full-replay\\late-failure\\late_failure_replay.exe",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r211-20261204\\capture\\inputs\\000\\factor-0-epoch-2.bin",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r211-20261204\\capture\\inputs\\000\\factor-0-epoch-2.ref",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r231-20261204\\full-replay\\late-failure\\report.json"
+  ],
+  "build_exit_code": 0,
+  "run_exit_code": 0,
+  "report_sha256": "0b818483b782ddf6c139b6aab5f0b5f86051e4eb7be33cea8137b9a12ca3100f",
+  "result": {
+    "round": 231,
+    "diagnostic_only": true,
+    "scenarios": [
+      {
+        "quick_return": true,
+        "wide_supernode_start": 534,
+        "wide_supernode_width": 141,
+        "failed_local_column_1_based": 65,
+        "modified_nonzero_slots": 26,
+        "baseline_minor": 598,
+        "candidate_minor": 598,
+        "retained_column_count": 534,
+        "retained_inside_failed_node": 0,
+        "failure_factor_bit_changes": 0,
+        "baseline_recovered_reference_exact_rhs": 3,
+        "both_recovered_residual_valid_rhs": 3
+      },
+      {
+        "quick_return": false,
+        "wide_supernode_start": 534,
+        "wide_supernode_width": 141,
+        "failed_local_column_1_based": 65,
+        "modified_nonzero_slots": 26,
+        "baseline_minor": 598,
+        "candidate_minor": 598,
+        "retained_column_count": 598,
+        "retained_inside_failed_node": 64,
+        "failure_factor_bit_changes": 0,
+        "baseline_recovered_reference_exact_rhs": 3,
+        "both_recovered_residual_valid_rhs": 3
+      }
+    ],
+    "passed": true
+  }
+}

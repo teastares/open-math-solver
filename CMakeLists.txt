@@ -6,6 +6,21 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 find_package(Threads REQUIRED)
 option(SOLVER_BUILD_TESTS "构建本项目的回归测试" ON)
+set(SOLVER_PGO_MODE "OFF" CACHE STRING "求解器 Release PGO 模式：OFF、GENERATE、USE")
+set_property(CACHE SOLVER_PGO_MODE PROPERTY STRINGS OFF GENERATE USE)
+set(SOLVER_PGO_PROFILE "" CACHE FILEPATH "USE 模式读取的 LLVM 索引 profile")
+option(SOLVER_BUILD_AAT_UPDATE_OBSERVATION "配置显式 AAT 更新观察目标" OFF)
+option(SOLVER_BUILD_AAT_EPOCH_OBSERVATION "配置显式 AAT 分解世代观察目标" OFF)
+option(SOLVER_BUILD_AAT_BLOCK_OBSERVATION "配置显式 AAT 更新块结构观察目标" OFF)
+if(SOLVER_BUILD_AAT_BLOCK_OBSERVATION AND NOT MINGW)
+  message(FATAL_ERROR "AAT 更新块观察目标当前只支持 MinGW 构建")
+endif()
+if(SOLVER_BUILD_AAT_EPOCH_OBSERVATION AND NOT MINGW)
+  message(FATAL_ERROR "AAT 分解世代观察目标当前只支持 MinGW 构建")
+endif()
+if(SOLVER_BUILD_AAT_UPDATE_OBSERVATION AND NOT MINGW)
+  message(FATAL_ERROR "AAT 更新观察目标当前只支持 MinGW 构建")
+endif()
 
 # 第三方版本和校验值只在依赖锁文件维护。
 file(READ "${CMAKE_CURRENT_SOURCE_DIR}/dependencies.lock.json" dependency_lock)
@@ -159,7 +174,13 @@ solver_target_defaults(solver_multifrontal_ldl)
 
 set(solver_ipm_private_dependencies qdldlstatic solver_qdldl_extended SuiteSparse::AMD_static
   solver_sparse_lu solver_normal_cholesky solver_multifrontal_ldl highs::highs)
-add_library(solver_ipm src/ipm.cpp src/regularized_ldl.cpp)
+add_library(solver_ipm_shared OBJECT src/ipm.cpp)
+target_link_libraries(solver_ipm_shared PRIVATE solver_core ${solver_ipm_private_dependencies})
+target_compile_definitions(solver_ipm_shared PRIVATE SOLVER_HSD_INITIAL_ASSESS=1 SOLVER_HSD_PACKED_DIRECTION=1
+  SOLVER_VERSION="${PROJECT_VERSION}")
+solver_target_defaults(solver_ipm_shared)
+
+add_library(solver_ipm src/regularized_ldl.cpp $<TARGET_OBJECTS:solver_ipm_shared>)
 target_link_libraries(solver_ipm PUBLIC solver_core PRIVATE ${solver_ipm_private_dependencies})
 solver_target_defaults(solver_ipm)
 
@@ -171,12 +192,105 @@ add_library(solver_highs src/highs_backend.cpp)
 target_link_libraries(solver_highs PUBLIC solver_core PRIVATE highs::highs solver_pdlp solver_ipm solver_simplex)
 solver_target_defaults(solver_highs)
 
-add_executable(solver src/main.cpp)
-target_link_libraries(solver PRIVATE solver_highs)
-target_compile_definitions(solver PRIVATE SOLVER_VERSION="${PROJECT_VERSION}")
-solver_target_defaults(solver)
+add_library(solver_cli_main OBJECT src/main.cpp)
+target_compile_definitions(solver_cli_main PRIVATE SOLVER_HSD_INITIAL_ASSESS=1
+  SOLVER_VERSION="${PROJECT_VERSION}")
+target_link_libraries(solver_cli_main PRIVATE solver_highs ${solver_ipm_private_dependencies})
+solver_target_defaults(solver_cli_main)
+
+add_executable(solver $<TARGET_OBJECTS:solver_cli_main> $<TARGET_OBJECTS:solver_ipm_shared>)
+target_link_libraries(solver PRIVATE solver_highs ${solver_ipm_private_dependencies})
 if(MINGW)
-  target_link_options(solver PRIVATE -municode)
+  target_link_options(solver PRIVATE -municode
+    "-Wl,-Map,${CMAKE_CURRENT_BINARY_DIR}/solver.map")
+endif()
+
+# 只给列出的求解器目标应用 PGO，外部静态库保留原配置。
+if(NOT SOLVER_PGO_MODE STREQUAL "OFF")
+  if(NOT (SOLVER_PGO_MODE STREQUAL "GENERATE" OR SOLVER_PGO_MODE STREQUAL "USE"))
+    message(FATAL_ERROR "SOLVER_PGO_MODE 必须为 OFF、GENERATE 或 USE")
+  endif()
+  if(NOT MINGW OR NOT CMAKE_CXX_COMPILER_ID STREQUAL "Clang" OR NOT CMAKE_C_COMPILER_ID STREQUAL "Clang")
+    message(FATAL_ERROR "当前只验证了 Clang MinGW 的求解器 PGO")
+  endif()
+  add_library(solver_build_pgo INTERFACE)
+  if(SOLVER_PGO_MODE STREQUAL "GENERATE")
+    target_compile_options(solver_build_pgo INTERFACE "$<$<CONFIG:Release>:-fprofile-generate>")
+    target_link_options(solver_build_pgo INTERFACE "$<$<CONFIG:Release>:-fprofile-generate>")
+  else()
+    if(NOT IS_ABSOLUTE "${SOLVER_PGO_PROFILE}" OR NOT EXISTS "${SOLVER_PGO_PROFILE}")
+      message(FATAL_ERROR "USE 模式需要已有的 SOLVER_PGO_PROFILE 绝对路径")
+    endif()
+    file(SHA256 "${SOLVER_PGO_PROFILE}" solver_profile_sha256)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${SOLVER_PGO_PROFILE}")
+    # profile 原地变化也改变该编译命令的指纹。
+    target_compile_definitions(solver_build_pgo INTERFACE
+      "$<$<CONFIG:Release>:SOLVER_BUILD_PGO_SHA256=${solver_profile_sha256}>")
+    target_compile_options(solver_build_pgo INTERFACE
+      "$<$<CONFIG:Release>:-fprofile-use=${SOLVER_PGO_PROFILE}>"
+      "$<$<CONFIG:Release>:-Werror=profile-instr-out-of-date>")
+  endif()
+  foreach(target IN ITEMS
+      solver_core solver_pdlp solver_sparse_lu solver_normal_cholesky solver_multifrontal_ldl
+      solver_ipm_shared solver_ipm solver_simplex solver_highs solver_cli_main
+      solver_cholmod_aat_suffix solver)
+    target_link_libraries(${target} PRIVATE solver_build_pgo)
+  endforeach()
+endif()
+
+# 两个显式目标分别观察正式路径和已冻结的算术候选。
+if(SOLVER_BUILD_AAT_UPDATE_OBSERVATION)
+  include(third_party/cholmod/aat_update_observation.cmake)
+  foreach(variant IN ITEMS legacy direct)
+    set(observer observe_aat_update_${variant})
+    add_executable(${observer} EXCLUDE_FROM_ALL
+      src/main.cpp src/normal_cholesky.cpp scripts/observe_aat_update.cpp)
+    target_include_directories(${observer} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+    target_include_directories(${observer} SYSTEM PRIVATE "${eigen_SOURCE_DIR}")
+    target_compile_definitions(${observer} PRIVATE SOLVER_AAT_UPDATE_OBSERVATION=1
+      SOLVER_VERSION="${PROJECT_VERSION}" EIGEN_MPL2_ONLY EIGEN_DONT_PARALLELIZE)
+    if(variant STREQUAL "direct")
+      target_compile_definitions(${observer} PRIVATE SOLVER_AAT_UPDATE_OBSERVATION_DIRECT=1)
+    endif()
+    target_link_libraries(${observer} PRIVATE solver_highs qdldlstatic SuiteSparse::AMD_static
+      solver_cholmod_aat_update_observation_${variant} SuiteSparse::CHOLMOD_static solver_multifrontal_ldl)
+    target_link_options(${observer} PRIVATE -municode
+      "-Wl,-Map,${CMAKE_CURRENT_BINARY_DIR}/${observer}.map")
+    solver_target_defaults(${observer})
+  endforeach()
+endif()
+
+# 观察程序重编同一份 IPM/Normal，正式目标不定义观察宏。
+if(SOLVER_BUILD_AAT_EPOCH_OBSERVATION)
+  add_executable(solver_aat_epoch_observation EXCLUDE_FROM_ALL
+    src/main.cpp src/ipm.cpp src/normal_cholesky.cpp)
+  target_include_directories(solver_aat_epoch_observation PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+  target_include_directories(solver_aat_epoch_observation SYSTEM PRIVATE "${eigen_SOURCE_DIR}")
+  target_compile_definitions(solver_aat_epoch_observation PRIVATE SOLVER_NORMAL_AAT_EPOCH_OBSERVATION=1
+    SOLVER_VERSION="${PROJECT_VERSION}" EIGEN_MPL2_ONLY EIGEN_DONT_PARALLELIZE)
+  target_link_libraries(solver_aat_epoch_observation PRIVATE solver_highs ${solver_ipm_private_dependencies}
+    solver_cholmod_aat_suffix SuiteSparse::CHOLMOD_static)
+  target_link_options(solver_aat_epoch_observation PRIVATE -municode
+    "-Wl,-Map,${CMAKE_CURRENT_BINARY_DIR}/solver_aat_epoch_observation.map")
+  solver_target_defaults(solver_aat_epoch_observation)
+endif()
+
+# 观察器复用默认 IPM 的正常入口，独立重放只调用锁版 CHOLMOD 符号分析。
+if(SOLVER_BUILD_AAT_BLOCK_OBSERVATION)
+  add_executable(solver_aat_block_observation EXCLUDE_FROM_ALL src/main.cpp src/normal_cholesky.cpp)
+  target_include_directories(solver_aat_block_observation PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+  target_include_directories(solver_aat_block_observation SYSTEM PRIVATE "${eigen_SOURCE_DIR}")
+  target_compile_definitions(solver_aat_block_observation PRIVATE SOLVER_NORMAL_AAT_BLOCK_OBSERVATION=1
+    SOLVER_VERSION="${PROJECT_VERSION}" EIGEN_MPL2_ONLY EIGEN_DONT_PARALLELIZE)
+  target_link_libraries(solver_aat_block_observation PRIVATE solver_highs qdldlstatic SuiteSparse::AMD_static
+    solver_cholmod_aat_suffix SuiteSparse::CHOLMOD_static solver_multifrontal_ldl)
+  target_link_options(solver_aat_block_observation PRIVATE -municode
+    "-Wl,-Map,${CMAKE_CURRENT_BINARY_DIR}/solver_aat_block_observation.map")
+  solver_target_defaults(solver_aat_block_observation)
+
+  add_executable(observe_aat_block_symbolic EXCLUDE_FROM_ALL scripts/observe_aat_block_symbolic.cpp)
+  target_link_libraries(observe_aat_block_symbolic PRIVATE SuiteSparse::CHOLMOD_static)
+  solver_target_defaults(observe_aat_block_symbolic)
 endif()
 
 # 显式构建的只符号观测工具；直接复用正式CPP，不进入默认构建或CTest。
@@ -313,6 +427,12 @@ if(SOLVER_BUILD_TESTS)
     add_test(NAME ipm_kernel COMMAND test_ipm_kernel)
     set_tests_properties(ipm_kernel PROPERTIES TIMEOUT 120)
   endif()
+  add_executable(test_hsd_initial_assess tests/test_hsd_initial_assess.cpp src/regularized_ldl.cpp)
+  target_link_libraries(test_hsd_initial_assess PRIVATE solver_core ${solver_ipm_private_dependencies} Threads::Threads)
+  target_compile_definitions(test_hsd_initial_assess PRIVATE SOLVER_HSD_INITIAL_ASSESS=1 SOLVER_HSD_PACKED_DIRECTION=1)
+  solver_target_defaults(test_hsd_initial_assess)
+  add_test(NAME hsd_initial_assess COMMAND test_hsd_initial_assess)
+  set_tests_properties(hsd_initial_assess PROPERTIES SKIP_RETURN_CODE 77)
   add_executable(test_ipm_coupled tests/test_ipm_coupled.cpp)
   target_include_directories(test_ipm_coupled PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
   target_link_libraries(test_ipm_coupled PRIVATE Threads::Threads)

@@ -1,0 +1,23 @@
+{
+  "round": 122,
+  "scope": "生产C++可选跨HSD外层旧因子一次候选检验及有界fresh事务回退",
+  "option": "IpmOptions.factor_reuse=false / --ipm-factor-reuse on|off",
+  "eligibility": "homogeneous+homogeneous_repair+presolve，最多200外层轮次，不按实例路由",
+  "versions": "on hybrid0.7/pure-factor-reuse0.1；off原全部版本保持",
+  "mechanism": "第一轮fresh；之后每外层至多一次旧P整pair候选。新point scaling/currentd重constant，同旧r/R能量；两方向均原strict/初forcing通过才跳fresh，否则同point重分解并重做整pair",
+  "stale_bound": "每方向一次P/一次true五块乘积与真验，无FG/Krylov/candidateforcing；每外层最多1stale+1fresh，总尝试<=2T-1，T<=200",
+  "transaction": "拒绝后恢复原h=-s*z，sigma/affine/h_tau/repair都重做，point/tau/kappa仅完整后更新；失配数值拒绝可回退，BudgetExpired/bad_alloc/invalid_argument等不吞",
+  "epoch": "结构及旧factor/Ruiz/r/R/Normalinput/invD/singleton为同一成功epoch，fresh成功才更新epoch，probe不调用factor",
+  "ledger": "第五marker V122_FACTOR_REUSE schema1。每probe保完整独立coupled/energy及7项公共delta；accepted整pair才合并主；discarded实际费用保公有。主旧3/1schema及200/400前缀合同原样验证，另严验所有probe有界/资格/费用",
+  "validation_partition": "只在验证副本中对已证明discarded费用作主路径分区证书，原始public报告、失败费用、质量、全实际耗时和评分一字不改。全量实际总费=selected+discarded；不是扩大旧上界来忽略失败",
+  "tests": "保原141+57，新增初P-only五块门槛/全部真实预算与异常、old/newpoint/constantd变化/epoch、whole-pair事务及serializer、默认和CLI非法组合、协议正反自检",
+  "public_protocol": "原22/12/66/36/182/182固定500，CPU1/seed0，数值5秒/wall35秒，原gate/原容差/SGM10 shift10/原失败罚分，禁止选择性重跑",
+  "not_added": [
+    "CG/SPD收敛承诺",
+    "固定h变化经验阈值",
+    "按模型身份规则",
+    "旧P上跑96步FG",
+    "任意延长预算或精度放宽"
+  ],
+  "goal_achieved": false
+}

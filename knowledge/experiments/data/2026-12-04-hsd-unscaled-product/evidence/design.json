@@ -1,0 +1,14 @@
+{
+  "round": 205,
+  "scope": "生产联立方向预条件恢复。外层、KKT、原五块残差乘积均保持。",
+  "independent_variable": "把非单位 d 的标量点积先按原坐标次序累加未除项，再统一除 d。单位 d 直接保留原种子与累加顺序。",
+  "safeguards": "启用路径需扩展指数余量与可表示的正 d；其余路径用原逐项除法。保留候选精度、原完整真实残差和最终质量门。新舍入轨迹单独保留。",
+  "work_estimate": "第 200 轮独立标准剖析中约 2973 万次同代 d 的逐项宽除法。实际节省读取次数和性能以冻结原件为准。",
+  "hardening": "Windows 真实执行与评分用三方程序均持有拒绝写入和删除的只读共享句柄。保持原逐条哈希验证、失败罚分与正式时钟。",
+  "references": [
+    "https://github.com/oxfordcontrol/Clarabel.rs/blob/v0.11.1/src/solver/implementations/default/kktsystem.rs",
+    "https://arxiv.org/abs/2006.08814",
+    "https://perso.ens-lyon.fr/jean-michel.muller/DivIEEETC-aug04.pdf",
+    "https://github.com/ERGO-Code/HiGHS/blob/v1.15.1/highs/ipm/hipo/ipm/FactorHiGHSSolver.cpp"
+  ]
+}

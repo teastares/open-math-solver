@@ -1,5 +1,7 @@
 #include "solver/verification.hpp"
 
+#include "solver/detail/bounded_verification.hpp"
+
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
@@ -88,6 +90,7 @@ Verification verify_solution(const Model& model, std::span<const double> values,
   bool arithmetic_ok = true;
   long double objective = model.objective_offset;
   std::vector<long double> activity(model.row_lower.size(), 0.0L);
+  const bool bounded_products = detail::bounded_verification::ordered_product_sums_fit(model.values.size());
   for (std::size_t column = 0; column < values.size(); ++column) {
     if (!add_product(objective, model.costs[column], values[column])) {
       result.errors.emplace_back("重算目标时发生算术溢出");
@@ -108,11 +111,23 @@ Verification verify_solution(const Model& model, std::span<const double> values,
     }
     const auto begin = static_cast<std::size_t>(model.column_start[column]);
     const auto end = static_cast<std::size_t>(model.column_start[column + 1]);
-    for (auto position = begin; position < end; ++position) {
-      const auto row = static_cast<std::size_t>(model.row_index[position]);
-      if (!add_product(activity[row], model.values[position], values[column])) {
-        result.errors.emplace_back("重算行活动值时发生算术溢出：" + std::to_string(row));
-        return result;
+    if (bounded_products) {
+#if defined(__clang__)
+#pragma clang fp contract(off)
+#endif
+      for (auto position = begin; position < end; ++position) {
+        const auto row = static_cast<std::size_t>(model.row_index[position]);
+        const auto product = static_cast<long double>(model.values[position]) *
+                             static_cast<long double>(values[column]);
+        activity[row] += product;
+      }
+    } else {
+      for (auto position = begin; position < end; ++position) {
+        const auto row = static_cast<std::size_t>(model.row_index[position]);
+        if (!add_product(activity[row], model.values[position], values[column])) {
+          result.errors.emplace_back("重算行活动值时发生算术溢出：" + std::to_string(row));
+          return result;
+        }
       }
     }
   }

@@ -1,0 +1,35 @@
+{
+  "round": 182,
+  "public_solves": 0,
+  "first_validation": {
+    "log": "validation-tests-attempt1.log",
+    "exit_code": 0,
+    "checks": 553
+  },
+  "first_campaign": {
+    "log": "campaign-self-test-attempt1.log",
+    "exit_code": 0,
+    "canonical_snapshot": "campaign-self-test-attempt1.json"
+  },
+  "final_campaign": {
+    "log": "campaign-self-test-final.log",
+    "wrapper_session_id": null,
+    "wrapper_exit_code": null,
+    "original_wrapper_exit_code_claimed": false,
+    "canonical": "campaign-self-test.json",
+    "canonical_tool_sha256": {
+      "campaign.py": "498ce5df74ae967d336433022603aeff9613f17d2bc9e5acf08dbb9e0f0b71ba",
+      "validation.py": "1901c40affdc9ab1241626e6813703b69b259b1a221f6153dbb45193e264ec51",
+      "leaf_marker.py": "88fc4ab0d7d14e71ffd928162672cb76ac35b7da51350af0b3d51800aed8417c",
+      "report.py": "5903facd13014370d8faa9bf0deb42c23b35afcae6f9e2be46733c3381135dab"
+    },
+    "canonical_complete": true
+  },
+  "second_final_campaign": {
+    "log": "campaign-self-test-final-attempt2.log",
+    "wrapper_session_id": 65919,
+    "wrapper_exit_code": 1,
+    "reason": "同一末版仿真已通过全部断言；独占x模式写canonical时发现前一仿真已生成，保留FileExistsError，不覆盖或再跑。"
+  },
+  "performance_records_selected_or_rewritten": false
+}

@@ -1,0 +1,23 @@
+{
+  "round": 125,
+  "algorithm": "当前R外消元+新旧Schur对角合同transport",
+  "default": "factor_reuse=false，原off身份保持",
+  "on_versions": "hybrid0.10.0 / pure0.4.0",
+  "prepare": "diagS由完整未均衡G和旧名义r/实际旧R与当前R形成，重复坐标LD先合并平方；T分别sqrt后比值，不额外重复singleton曲率",
+  "cache": "run_homogeneous内局部缓存，键owner+成功外层epoch+r+维度/CSC/oldR存储身份，同epoch数值不可变由owner合同保证；fresh factor开始valid=false；完整prepare和最后budget通过才发布old_diag，部分失败不发布",
+  "apply": "owned [q;0]头n原位乘T，旧完整direct反映射后头n再乘T，然后原Gx/当前R恢复z。旧const/span callback仍兼容，内部scratch不外泄，无额外n+m复制",
+  "acceptance": "原cap1/整组constant1+P4及完整五块LD strict/forcing和原模型终验保持；fresh/default96/32/3，拒绝同点恢复h重分解重做整组，预算/分配/输入异常原样传播",
+  "observer": "新增constant scalar_consistency额外扫n+m，用physical(c,b)/d记录natural=1-gTw、positive D及相对差；不加G/Gt遍历，不参与放行或改变D，不声称测得完整Schur残差范数",
+  "ledger": "schema4 preconditioner=current_diagonal_congruence，energy_model仍current_positive_approximation；保schema1/2/3，新增transport准备/合并/缓存/左右缩放/旧direct/预算与极值、scalar观察真实前缀；旧主200/400和公有七费用不放宽",
+  "cost": "所有准备、scratch初始化、旧diag缓存构造、当次diag/两侧n缩放及scalar n+m观察均计账和全量时间，GT/G额外费用继续schema3子账本；缓存命中不抹旧成本",
+  "tests": "保152+63旧数学组件，新增解析单列/同R/G0、重复项取消、4489非保证反例、真实K/均衡/单例/等式相同旧P对照、cache owner/epoch与所有预算前缀、scalar/完整pair回退；不把raw P误当精确dense逆",
+  "public_protocol": "组件/新旧自检通过后固定原22/12/66/36/182/182最多500，CPU1/seed0、5秒数值/35墙钟、原精度/gate/SGM10移位10及失败罚分，不删失败不按模型路由不择优重跑",
+  "not_added": [
+    "最优缩放/必然改善或scaling law声明",
+    "更多FG预算或更宽门槛",
+    "GPU/对照资源不对称",
+    "指针能够侦测同址内容变化的声明"
+  ],
+  "goal_achieved": false,
+  "rounding_boundary": "保第124 q由LD累加后先转double，再LD乘存储double T转double；旧解再LD乘T转double，非融合LD缩放。q中间不可表示而Tq可表示时仍可能拒绝/fresh，未放宽物理门槛，不声明数值最优"
+}

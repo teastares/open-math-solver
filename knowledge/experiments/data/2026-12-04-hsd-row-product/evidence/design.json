@@ -1,0 +1,13 @@
+{
+  "round": 206,
+  "hypothesis": "真方向乘积用一次压缩行布局复用，每个原始行在宽精度寄存器次序累加，降低旧逐槽写入成本。",
+  "arithmetic": "所有 CSR 行的项按输入 CSC 列顺序与原列内槽顺序稳定生成，重复项与带符号零保留。每行从原 -b*dt 开始，之后仍加同一 ds。对偶和 gap 保持原表达式与各自顺序。",
+  "scope": "只有联立双精度 Krylov 柱和宽精度真方向算子使用。工作坐标双精度残差、原模型验收、五块误差门槛不变。",
+  "data_and_budget": "每次求解构造一次32位压缩行布局与原double系数。x87 64位最近舍入、屏蔽异常与渐进下溢的原环境才使用；尺寸、分配或环境不支持回到 CSC。计入额外构造与两次遍历，保留绝对期限及至少每256项在长行检查。",
+  "references": [
+    "https://people.cs.georgetown.edu/~jfineman/papers/csb.pdf",
+    "https://raw.githubusercontent.com/DrTimothyAldenDavis/SuiteSparse/v7.14.1/CSparse/Source/cs_transpose.c",
+    "https://petsc.org/main/manual/mat/",
+    "https://github.com/ERGO-Code/HiGHS/blob/v1.15.1/highs/util/HighsSparseMatrix.cpp"
+  ]
+}

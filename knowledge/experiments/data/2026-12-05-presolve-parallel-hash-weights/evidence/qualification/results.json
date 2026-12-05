@@ -1,0 +1,133 @@
+{
+  "patch": {
+    "argv": [
+      "git",
+      "-C",
+      "build\\release\\_deps\\highs-src",
+      "apply",
+      "--check",
+      "--whitespace=error-all",
+      "E:\\Documents\\codes\\solver\\.tools\\solver-r257-20261205\\candidate\\HPresolve.patch"
+    ],
+    "stdout": "",
+    "stderr": "",
+    "exit": 0
+  },
+  "syntax": {
+    "argv": [
+      ".tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+      "-DNDEBUG",
+      "-std=c++11",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++11",
+      "-mpopcnt",
+      "-Wno-invalid-offsetof",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/extern",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/highs",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/highs/interfaces",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/highs/io",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/highs/io/filereader",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/highs/ipm",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/highs/ipm/ipx",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/highs/ipm/basiclu",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/highs/lp_data",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/highs/mip",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/highs/model",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/highs/parallel",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/highs/pdlp",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/highs/pdlp/cupdlp",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/highs/pdlp/hipdlp",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/highs/presolve",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/highs/qpsolver",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/highs/simplex",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/highs/test_kkt",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/highs/util",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-build",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/highs/hipo",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/highs/hipo/auxiliary",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/highs/hipo/factorhighs",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-src/highs/hipo/ipm",
+      "-IE:/Documents/codes/solver/build/release/_deps/highs-build/extern",
+      "-fsyntax-only",
+      ".tools\\solver-r257-20261205\\candidate\\HPresolve.cpp"
+    ],
+    "stdout": "",
+    "stderr": "",
+    "exit": 0
+  },
+  "arithmetic32": {
+    "compile": {
+      "argv": [
+        ".tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+        "-std=c++11",
+        "-O3",
+        "-mpopcnt",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-static",
+        "-isystem",
+        "build\\release\\_deps\\highs-src\\highs",
+        "-isystem",
+        "build\\release\\_deps\\highs-build",
+        ".tools\\solver-r257-20261205\\candidate\\arithmetic_fixture.cpp",
+        "-o",
+        ".tools\\solver-r257-20261205\\candidate\\arithmetic32.exe"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit": 0
+    },
+    "run": {
+      "argv": [
+        ".tools\\solver-r257-20261205\\candidate\\arithmetic32.exe"
+      ],
+      "stdout": "index_bytes=4 record_bytes=16 record_alignment=8 field_offset=8 checks=185080 staged_slots=1606 cross_updates=98304 fingerprint=6104575152973988458\n",
+      "stderr": "",
+      "exit": 0
+    }
+  },
+  "arithmetic64": {
+    "compile": {
+      "argv": [
+        ".tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+        "-std=c++11",
+        "-O3",
+        "-mpopcnt",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-static",
+        "-DHIGHSINT64=ON",
+        "-isystem",
+        "build\\release\\_deps\\highs-src\\highs",
+        "-isystem",
+        "build\\release\\_deps\\highs-build",
+        ".tools\\solver-r257-20261205\\candidate\\arithmetic_fixture.cpp",
+        "-o",
+        ".tools\\solver-r257-20261205\\candidate\\arithmetic64.exe"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit": 0
+    },
+    "run": {
+      "argv": [
+        ".tools\\solver-r257-20261205\\candidate\\arithmetic64.exe"
+      ],
+      "stdout": "index_bytes=8 record_bytes=16 record_alignment=8 field_offset=8 checks=185080 staged_slots=1606 cross_updates=98304 fingerprint=11401244874444108535\n",
+      "stderr": "",
+      "exit": 0
+    }
+  },
+  "sha256": {
+    "build\\release\\_deps\\highs-src\\highs\\presolve\\HPresolve.cpp": "2e1439b6bc883dbb4c983724c310945a66ec47ec348c217ec4ed92b15a0e5d79",
+    "build\\release\\_deps\\highs-src\\highs\\util\\HighsHash.h": "369e3e9e56eab300da3c73a21cad802d7981baecd5e65edf04bb48d8176f74ad",
+    ".tools\\solver-r257-20261205\\candidate\\HPresolve.cpp": "b67d1cd1e241851e56a727bb7afa704e285aecbe88367971162b429f6a3bb24b",
+    ".tools\\solver-r257-20261205\\candidate\\HPresolve.patch": "bd90e106e5389cfc675d03db1ac129d7996b56da321d4498d5d27a1d4f5b4edb",
+    ".tools\\solver-r257-20261205\\candidate\\arithmetic_fixture.cpp": "bf15b66d3501e4b7a79736dc8944699b4f6077dff9d82fba25856b2a8c40c570",
+    ".tools\\solver-r257-20261205\\candidate\\arithmetic32.exe": "64acd802c5faa6ef56d6d1ebb536c8ba9976d73a8b702c0dc80ae6fdf2339555",
+    ".tools\\solver-r257-20261205\\candidate\\arithmetic64.exe": "14867971f3805a338bad028dfe604c0583d7d3760ca695e3a16de0e435bd093b"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "round": 213,
+  "passed": true,
+  "identity": {
+    "plan_sha256": "d9d0000c1c52b3fff7067c38f7ecccb79344f11c6ce993e905a4bedadd5e95af",
+    "raw_sha256": "b5e0d964ae6588dca3e58b9af2950c3d2dd95080ddd53ce5dd6cbb9fcee485b4",
+    "field_summary_sha256": "7c79378362d75fb11d28cac51e42039df892caa503b319fece319812a7a13aa0",
+    "replay_summary_sha256": "c18fc0711ccebf0a74f564a4e80617d377032e0b28eda233a40e01c4a23f5660",
+    "report_log_sha256": "755e21c699d1260a6dc9556062b0888fee66d03d47704ff8179654c2ba4c364c",
+    "baseline_sha256": "e4d00a54351d36387fca0301e49d4ef1ae05d134e12208a992a4efcfe1b544ec",
+    "candidate_sha256": "dd85efd14353a602fdf4542091d5ff1f12df15399c5bdfb6b7addf407ff15e85",
+    "highs_sha256": "76ea3fc02f9d6f4e5c17d3e5c625594553eea42b7d585eefae091723e067126c"
+  },
+  "field_adoption_gate_pass": false,
+  "replay_adoption_gate_pass": true,
+  "differing_top_level_fields": [
+    "adoption_gate_pass",
+    "baseline_historical_checks",
+    "baseline_historical_exact_pairs",
+    "issues"
+  ],
+  "field_history_r199_pairs": 181,
+  "replay_history_r199_pairs": 182,
+  "field_issues": [
+    {
+      "key": [
+        "baseline",
+        26,
+        0
+      ],
+      "error": "r199 原基线完整非计时路径不同",
+      "differences": {
+        "model_index": 26,
+        "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fffff800.mps",
+        "public_differences": [],
+        "private_differences": [
+          "crossover_marker/last/warm/raw_quality"
+        ],
+        "dynamic_budget_differences": [
+          "presolve_marker/native/time_limit",
+          "crossover_marker/last/stats/native_time_limit"
+        ],
+        "process_differences": [],
+        "equivalent_path": false,
+        "leaf_differences": [],
+        "repetition": 0
+      }
+    }
+  ],
+  "replay_issues": [],
+  "aggregate_arm_scores_match": true,
+  "candidate_trace_checks_match": true,
+  "wall_ci95_match": true,
+  "production_adopted": false
+}

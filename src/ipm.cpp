@@ -19,6 +19,9 @@
 #include "solver/detail/leaf_normal_live.hpp"
 #include "solver/detail/regularized_ldl.hpp"
 #include "solver/detail/sparse_lu.hpp"
+#ifdef SOLVER_NORMAL_AAT_EPOCH_OBSERVATION
+#include "solver/detail/normal_aat_epoch_observation.hpp"
+#endif
 
 #include <amd.h>
 #include <qdldl.h>
@@ -898,6 +901,10 @@ class KktFactor {
         continue;
       }
       if (normal_cholesky_) {
+#ifdef SOLVER_NORMAL_AAT_EPOCH_OBSERVATION
+        const detail::normal_aat_epoch_observation::EquilibrationScope aat_epoch_equilibration(
+            options.ipm.equilibrate_kkt ? std::span<const double>(equilibration_) : std::span<const double>{});
+#endif
         const bool success = normal_cholesky_->factor(std::span<const double>(factor_values, ax_.size()),
             [&options, &start] { check_budget(options, start); });
         check_budget(options, start);
@@ -2195,10 +2202,26 @@ struct V94WideDirection {
   std::vector<long double> x, s, z;
   long double tau = 0, kappa = 0;
 };
+#ifdef SOLVER_HSD_PACKED_DIRECTION
+struct V94PackedDirection {
+  std::vector<double> values;
+  std::size_t columns, rows;
+};
+#endif
 struct HomogeneousDirection {
   Point point;
   detail::IpmHomogeneousScalarDirection scalars;
   std::optional<V94WideDirection> v94_wide;
+#ifdef SOLVER_HSD_PACKED_DIRECTION
+  std::optional<V94PackedDirection> v94_packed;
+#endif
+
+  bool has_v94_direction() const noexcept {
+#ifdef SOLVER_HSD_PACKED_DIRECTION
+    if (v94_packed) return true;
+#endif
+    return v94_wide.has_value();
+  }
 };
 void v94_wide_shape(const V94WideDirection& wide, std::size_t n, std::size_t m) {
   if (wide.x.size() != n || wide.s.size() != m || wide.z.size() != m ||
@@ -2206,8 +2229,9 @@ void v94_wide_shape(const V94WideDirection& wide, std::size_t n, std::size_t m) 
     throw NumericalFailure("完整LD方向的维数或标量无效");
 }
 
+template<class Scalar = long double>
 HomogeneousDirection v94_deliver_direction(const detail::IpmHomogeneousScaling& scaling,
-    std::vector<long double> solution, const std::function<void()>& budget) {
+    std::vector<Scalar> solution, const std::function<void()>& budget) {
   if (budget) budget();
   if (solution.size() != scaling.dimension()) throw NumericalFailure("完整LD解维数不一致");
   const auto n = scaling.layout.columns, m = scaling.layout.rows;
@@ -2235,23 +2259,113 @@ HomogeneousDirection v94_deliver_direction(const detail::IpmHomogeneousScaling& 
   return direction;
 }
 
+#ifdef SOLVER_HSD_PACKED_DIRECTION
+HomogeneousDirection v94_deliver_packed_direction(const detail::IpmHomogeneousScaling& scaling,
+    std::vector<double> solution, const std::function<void()>& budget) {
+  if (budget) budget();
+  const auto n = scaling.layout.columns, m = scaling.layout.rows;
+  const auto& rows = scaling.layout.inequality_rows;
+  if (solution.size() < 2 || n > solution.size() - 2 || m > solution.size() - 2 - n ||
+      rows.size() != solution.size() - 2 - n - m)
+    throw NumericalFailure("完整LD解维数不一致");
+  const auto check = [&](std::size_t i) {
+    if (!std::isfinite(solution[i])) throw NumericalFailure("完整LD方向非有限");
+  };
+  for (std::size_t col = 0; col < n; ++col) {
+    if ((col & 4095) == 0 && budget) budget();
+    check(col);
+  }
+  for (std::size_t row = 0; row < m; ++row) {
+    if ((row & 4095) == 0 && budget) budget();
+    check(n + row);
+  }
+  for (std::size_t i = 0; i < rows.size(); ++i) {
+    if ((i & 4095) == 0 && budget) budget();
+    check(n + m + i);
+    if (rows[i] >= m || (i != 0 && rows[i - 1] >= rows[i]))
+      throw NumericalFailure("紧凑方向的不等式行顺序无效");
+  }
+  check(solution.size() - 2);
+  check(solution.size() - 1);
+  if (budget) budget();
+  HomogeneousDirection direction;
+  direction.v94_packed.emplace(V94PackedDirection{std::move(solution), n, m});
+  return direction;
+}
+#endif
+
+template<class Scalar, bool CompactSlack>
+struct V94DirectionView {
+  std::span<const Scalar> x, z, s;
+  long double tau, kappa;
+
+  long double slack(std::size_t row, std::size_t& cone_index, bool inequality) const {
+    if constexpr (CompactSlack) {
+      if (!inequality) return 0.0L;
+      if (cone_index >= s.size()) throw NumericalFailure("紧凑方向的不等式维数无效");
+      return static_cast<long double>(s[cone_index++]);
+    } else {
+      return static_cast<long double>(s[row]);
+    }
+  }
+
+  void finish(std::size_t cone_index) const {
+    if constexpr (CompactSlack) {
+      if (cone_index != s.size()) throw NumericalFailure("紧凑方向的不等式维数无效");
+    }
+  }
+};
+
+template<class Consume>
+decltype(auto) v94_consume_direction(const ConeModel& model, const Point& point,
+    const HomogeneousDirection& direction, Consume&& consume) {
+#ifdef SOLVER_HSD_PACKED_DIRECTION
+  if (direction.v94_packed) {
+    const auto& prepared = *direction.v94_packed;
+    const std::span<const double> values(prepared.values);
+    const auto n = point.x.size(), m = point.s.size();
+    if (prepared.columns != n || prepared.rows != m || point.z.size() != m || model.inequality.size() != m ||
+        values.size() < 2 || n > values.size() - 2 || m > values.size() - 2 - n ||
+        model.barrier_rows != values.size() - 2 - n - m ||
+        !std::isfinite(values[values.size() - 2]) || !std::isfinite(values.back()))
+      throw NumericalFailure("紧凑方向的维数或标量无效");
+    // 同一工作模型提供不等式次序；方向只拥有数值，不借用本轮缩放。
+    return consume(V94DirectionView<double, true>{values.first(n), values.subspan(n, m),
+        values.subspan(n + m, model.barrier_rows), static_cast<long double>(values[values.size() - 2]),
+        static_cast<long double>(values.back())});
+  }
+#else
+  static_cast<void>(model);
+#endif
+  const auto& wide = *direction.v94_wide;
+  v94_wide_shape(wide, point.x.size(), point.s.size());
+  return consume(V94DirectionView<long double, false>{wide.x, wide.z, wide.s, wide.tau, wide.kappa});
+}
+
 long double v94_corrector_rhs(const ConeModel& model, const Point& point, double tau, double kappa,
     const HomogeneousDirection& affine, double sigma, double mu, std::vector<double>& h,
     const std::function<void()>& budget) {
   solver::detail::ipm_profile::Scope v112_corrector_rhs_scope(solver::detail::ipm_profile::Stage::corrector_rhs);
   if (budget) budget();
-  if (!affine.v94_wide || h.size() != point.s.size()) throw NumericalFailure("LD校正方向或右端维数无效");
-  const auto& wide = *affine.v94_wide;
-  v94_wide_shape(wide, point.x.size(), point.s.size());
-  for (std::size_t row = 0; row < point.s.size(); ++row) {
-    if ((row & 4095) == 0 && budget) budget();
-    if (model.inequality[row]) h[row] = finite(-static_cast<long double>(point.s[row]) * point.z[row] +
-        static_cast<long double>(sigma) * mu - wide.s[row] * wide.z[row]);
-  }
-  const long double h_tau = -static_cast<long double>(tau) * kappa +
-      static_cast<long double>(sigma) * mu - wide.tau * wide.kappa;
-  if (budget) budget();
-  return h_tau;
+  if (!affine.has_v94_direction() || h.size() != point.s.size())
+    throw NumericalFailure("LD校正方向或右端维数无效");
+  return v94_consume_direction(model, point, affine, [&](const auto& view) {
+    std::size_t cone_index = 0;
+    for (std::size_t row = 0; row < point.s.size(); ++row) {
+      if ((row & 4095) == 0 && budget) budget();
+      if (model.inequality[row]) {
+        const long double ds = view.slack(row, cone_index, true);
+        const long double dz = view.z[row];
+        h[row] = finite(-static_cast<long double>(point.s[row]) * point.z[row] +
+            static_cast<long double>(sigma) * mu - ds * dz);
+      }
+    }
+    view.finish(cone_index);
+    const long double h_tau = -static_cast<long double>(tau) * kappa +
+        static_cast<long double>(sigma) * mu - view.tau * view.kappa;
+    if (budget) budget();
+    return h_tau;
+  });
 }
 
 struct V94UpdatedPoint { Point point; double tau, kappa; };
@@ -2259,27 +2373,31 @@ V94UpdatedPoint v94_update_point(const ConeModel& model, const Point& point, dou
     const HomogeneousDirection& corrected, double step, const std::function<void()>& budget) {
   solver::detail::ipm_profile::Scope v112_point_update_scope(solver::detail::ipm_profile::Stage::point_update);
   if (budget) budget();
-  if (!corrected.v94_wide) throw NumericalFailure("缺少完整LD更新方向");
-  const auto& wide = *corrected.v94_wide;
-  v94_wide_shape(wide, point.x.size(), point.s.size());
-  Point candidate;
-  candidate.x.resize(point.x.size()); candidate.s.resize(point.s.size()); candidate.z.resize(point.z.size());
-  for (std::size_t col = 0; col < point.x.size(); ++col) {
-    if ((col & 4095) == 0 && budget) budget();
-    candidate.x[col] = finite(static_cast<long double>(point.x[col]) + static_cast<long double>(step) * wide.x[col]);
-  }
-  for (std::size_t row = 0; row < point.s.size(); ++row) {
-    if ((row & 4095) == 0 && budget) budget();
-    candidate.s[row] = finite(static_cast<long double>(point.s[row]) + static_cast<long double>(step) * wide.s[row]);
-    candidate.z[row] = finite(static_cast<long double>(point.z[row]) + static_cast<long double>(step) * wide.z[row]);
-    if (model.inequality[row] && (!(candidate.s[row] > 0) || !(candidate.z[row] > 0)))
-      throw NumericalFailure("齐次更新不能保持严格内点");
-  }
-  const double next_tau = finite(static_cast<long double>(tau) + static_cast<long double>(step) * wide.tau);
-  const double next_kappa = finite(static_cast<long double>(kappa) + static_cast<long double>(step) * wide.kappa);
-  if (!(next_tau > 0) || !(next_kappa > 0)) throw NumericalFailure("齐次更新的 tau、kappa 不再严格为正");
-  if (budget) budget();
-  return {std::move(candidate), next_tau, next_kappa};
+  if (!corrected.has_v94_direction()) throw NumericalFailure("缺少完整LD更新方向");
+  return v94_consume_direction(model, point, corrected, [&](const auto& view) {
+    Point candidate;
+    candidate.x.resize(point.x.size()); candidate.s.resize(point.s.size()); candidate.z.resize(point.z.size());
+    for (std::size_t col = 0; col < point.x.size(); ++col) {
+      if ((col & 4095) == 0 && budget) budget();
+      candidate.x[col] = finite(static_cast<long double>(point.x[col]) + static_cast<long double>(step) * view.x[col]);
+    }
+    std::size_t cone_index = 0;
+    for (std::size_t row = 0; row < point.s.size(); ++row) {
+      if ((row & 4095) == 0 && budget) budget();
+      const bool inequality = model.inequality[row];
+      candidate.s[row] = finite(static_cast<long double>(point.s[row]) +
+          static_cast<long double>(step) * view.slack(row, cone_index, inequality));
+      candidate.z[row] = finite(static_cast<long double>(point.z[row]) + static_cast<long double>(step) * view.z[row]);
+      if (inequality && (!(candidate.s[row] > 0) || !(candidate.z[row] > 0)))
+        throw NumericalFailure("齐次更新不能保持严格内点");
+    }
+    view.finish(cone_index);
+    const double next_tau = finite(static_cast<long double>(tau) + static_cast<long double>(step) * view.tau);
+    const double next_kappa = finite(static_cast<long double>(kappa) + static_cast<long double>(step) * view.kappa);
+    if (!(next_tau > 0) || !(next_kappa > 0)) throw NumericalFailure("齐次更新的 tau、kappa 不再严格为正");
+    if (budget) budget();
+    return V94UpdatedPoint{std::move(candidate), next_tau, next_kappa};
+  });
 }
 
 bool assess_homogeneous(const ConeModel& model, const Point& point, double tau,
@@ -2512,14 +2630,14 @@ void v125_scalar_diagnostics(const detail::IpmHomogeneousScaling& scaling,
   ++work.completed;
 }
 
-template<class Scalar>
+template<class Scalar, bool true_product = std::is_same_v<Scalar, long double>>
 void v94_hsd_product(const detail::IpmHomogeneousScaling& scaling,
     std::span<const std::int64_t> starts, std::span<const std::int64_t> rows,
     std::span<const double> values, std::span<const double> costs, std::span<const double> bounds,
     std::span<const double> slack, std::span<const double> dual, double tau, double kappa,
     std::span<const Scalar> direction, std::vector<long double>& product,
     const std::function<void()>& check) {
-  solver::detail::ipm_profile::Scope v112_hsd_product_scope(std::is_same_v<Scalar, double> ? solver::detail::ipm_profile::Stage::hsd_column_product : solver::detail::ipm_profile::Stage::hsd_true_product);
+  solver::detail::ipm_profile::Scope v112_hsd_product_scope(true_product ? solver::detail::ipm_profile::Stage::hsd_true_product : solver::detail::ipm_profile::Stage::hsd_column_product);
   const bool v106_batched_budget = static_cast<bool>(check) && solver::detail::ipm_coupled_state::enabled();
   std::size_t v106_budget_remaining = 256;
   const auto v106_budget_tick = [&] {
@@ -2593,22 +2711,45 @@ V96ToleranceData v100_tolerances_and_rhs_norms(const detail::IpmHomogeneousScali
   return data;
 }
 
+#ifdef SOLVER_HSD_INITIAL_ASSESS
+using V100CoupledDirection = ::solver::detail::ipm_coupled::DeferredDirection;
+#else
+using V100CoupledDirection = std::vector<long double>;
+#endif
+
 HomogeneousDirection v100_deliver_direction(const detail::IpmHomogeneousScaling& scaling,
-    std::vector<long double> solution, bool forced, SolveResult& result,
+    V100CoupledDirection solution, bool forced, SolveResult& result,
     const std::function<void()>& budget = {}) {
+#ifdef SOLVER_HSD_INITIAL_ASSESS
+  auto direction = std::visit([&](auto&& prepared) {
+#ifdef SOLVER_HSD_PACKED_DIRECTION
+    if constexpr (std::is_same_v<std::remove_cvref_t<decltype(prepared)>, std::vector<double>>) {
+      return v94_deliver_packed_direction(scaling, std::move(prepared), budget);
+    } else
+#endif
+    {
+      return v94_deliver_direction(scaling, std::move(prepared), budget);
+    }
+  }, std::move(solution));
+#else
   auto direction = v94_deliver_direction(scaling, std::move(solution), budget);
+#endif
   // 初始或候选forcing均在原pack的最后预算成功后才记公共inexact。
   if (forced) ++*result.ipm_homogeneous_scaled_inexact_returns;
   return direction;
 }
 
-std::vector<long double> v100_solve_coupled(const detail::IpmHomogeneousScaling& scaling,
+V100CoupledDirection v100_solve_coupled(const detail::IpmHomogeneousScaling& scaling,
     std::span<const double> rhs, const detail::IpmHomogeneousScaledPreconditioner& precondition,
     const ::solver::detail::ipm_coupled::ProductDouble& multiply,
     const ::solver::detail::ipm_coupled::ProductWide& multiply_wide, const std::function<void()>& budget,
     const char* role, std::int64_t attempt_iteration, bool* forced = nullptr, bool allow_candidates = false,
     bool forcing_weights = false, bool initial_only = false,
-    std::size_t krylov_budget = ::solver::detail::ipm_coupled::max_window * ::solver::detail::ipm_coupled::max_cycles) {
+    std::size_t krylov_budget = ::solver::detail::ipm_coupled::max_window * ::solver::detail::ipm_coupled::max_cycles
+#ifdef SOLVER_HSD_INITIAL_ASSESS
+    , const ::solver::detail::ipm_coupled::ProductDouble& initial_multiply = {}
+#endif
+    ) {
   if (forced) *forced = false;
   auto* log = solver::detail::ipm_coupled_state::current();
   if (!log || !role || (std::string_view(role) != "affine" && std::string_view(role) != "corrector") ||
@@ -2626,9 +2767,15 @@ std::vector<long double> v100_solve_coupled(const detail::IpmHomogeneousScaling&
   const ::solver::detail::ipm_coupled::Layout layout{scaling.layout.columns, scaling.layout.rows,
       scaling.layout.inequality_rows.size()};
   try {
+#ifdef SOLVER_HSD_INITIAL_ASSESS
+    auto answer = ::solver::detail::ipm_coupled::solve<true>(layout, rhs, data.tolerances, precondition,
+        multiply, multiply_wide, call.work, budget, &forcing, allow_candidates, forcing_weights, true, initial_only,
+        krylov_budget, true, initial_multiply);
+#else
     auto answer = ::solver::detail::ipm_coupled::solve(layout, rhs, data.tolerances, precondition,
         multiply, multiply_wide, call.work, budget, &forcing, allow_candidates, forcing_weights, true, initial_only,
         krylov_budget);
+#endif
     if (forced) *forced = std::string_view(call.work.status) == "forced_initial" ||
         std::string_view(call.work.status) == "forced_candidate";
     ++log->directions_completed;
@@ -2693,10 +2840,11 @@ HomogeneousDirection homogeneous_scaled_direction(const ConeModel& model, const 
     budget();
   };
   if (solver::detail::ipm_coupled_state::enabled()) {
-    const auto product = [&]<class Scalar>(std::span<const Scalar> value, std::vector<long double>& image) {
+    const auto product = [&]<class Scalar, bool true_product = std::is_same_v<Scalar, long double>>(
+        std::span<const Scalar> value, std::vector<long double>& image) {
       budget();
       ++*result.ipm_homogeneous_scaled_products;
-      v94_hsd_product(scaling, model.starts, model.rows, model.values, model.costs, model.rhs,
+      v94_hsd_product<Scalar, true_product>(scaling, model.starts, model.rows, model.values, model.costs, model.rhs,
           point.s, point.z, tau, kappa, value, image, budget);
       budget();
     };
@@ -2704,7 +2852,13 @@ HomogeneousDirection homogeneous_scaled_direction(const ConeModel& model, const 
     auto solution = v100_solve_coupled(scaling, rhs, precondition,
         [&](std::span<const double> value, std::vector<long double>& image) { product(value, image); },
         [&](std::span<const long double> value, std::vector<long double>& image) { product(value, image); },
-        budget, v100_role, v100_iteration, &forced, true, true, initial_only, krylov_budget);
+        budget, v100_role, v100_iteration, &forced, true, true, initial_only, krylov_budget
+#ifdef SOLVER_HSD_INITIAL_ASSESS
+        , [&](std::span<const double> value, std::vector<long double>& image) {
+          product.template operator()<double, true>(value, image);
+        }
+#endif
+        );
     return v100_deliver_direction(scaling, std::move(solution), forced, result, budget);
   }
   detail::IpmBoundedNewtonInfo info;
@@ -2787,25 +2941,29 @@ double homogeneous_step(const ConeModel& model, const Point& point, double tau, 
     const HomogeneousDirection& direction, const SolveOptions& options, Clock::time_point start) {
   solver::detail::ipm_profile::Scope v112_homogeneous_step_scope(solver::detail::ipm_profile::Stage::homogeneous_step);
   check_budget(options, start);
-  if (direction.v94_wide) {
-    const auto& wide = *direction.v94_wide;
-    v94_wide_shape(wide, point.x.size(), point.s.size());
-    if (!(tau > 0) || !(kappa > 0) || !std::isfinite(tau) || !std::isfinite(kappa))
-      throw NumericalFailure("齐次步长边界输入无效");
-    long double limit = 1;
-    for (std::size_t row = 0; row < point.s.size(); ++row) {
-      if ((row & 4095) == 0) check_budget(options, start);
-      if (model.inequality[row]) {
-        if (!std::isfinite(wide.s[row]) || !std::isfinite(wide.z[row])) throw NumericalFailure("LD锥方向非有限");
-        if (wide.s[row] < 0) limit = std::min(limit, -static_cast<long double>(point.s[row]) / wide.s[row]);
-        if (wide.z[row] < 0) limit = std::min(limit, -static_cast<long double>(point.z[row]) / wide.z[row]);
+  if (direction.has_v94_direction()) {
+    return v94_consume_direction(model, point, direction, [&](const auto& view) {
+      if (!(tau > 0) || !(kappa > 0) || !std::isfinite(tau) || !std::isfinite(kappa))
+        throw NumericalFailure("齐次步长边界输入无效");
+      long double limit = 1;
+      std::size_t cone_index = 0;
+      for (std::size_t row = 0; row < point.s.size(); ++row) {
+        if ((row & 4095) == 0) check_budget(options, start);
+        if (model.inequality[row]) {
+          const long double ds = view.slack(row, cone_index, true);
+          const long double dz = view.z[row];
+          if (!std::isfinite(ds) || !std::isfinite(dz)) throw NumericalFailure("LD锥方向非有限");
+          if (ds < 0) limit = std::min(limit, -static_cast<long double>(point.s[row]) / ds);
+          if (dz < 0) limit = std::min(limit, -static_cast<long double>(point.z[row]) / dz);
+        }
       }
-    }
-    if (wide.tau < 0) limit = std::min(limit, -static_cast<long double>(tau) / wide.tau);
-    if (wide.kappa < 0) limit = std::min(limit, -static_cast<long double>(kappa) / wide.kappa);
-    const double result = finite(limit);
-    check_budget(options, start);
-    return result;
+      view.finish(cone_index);
+      if (view.tau < 0) limit = std::min(limit, -static_cast<long double>(tau) / view.tau);
+      if (view.kappa < 0) limit = std::min(limit, -static_cast<long double>(kappa) / view.kappa);
+      const double result = finite(limit);
+      check_budget(options, start);
+      return result;
+    });
   }
   const double cone_limit = std::min(boundary_step(model, point.s, direction.point.s),
       boundary_step(model, point.z, direction.point.z));
@@ -3026,7 +3184,7 @@ void run_homogeneous_ipm(const ConeModel& model, const SolveOptions& options,
       const double remaining = 1 - affine_step;
       const double sigma = remaining * remaining * remaining;
       long double h_tau;
-      if (affine.v94_wide) {
+      if (affine.has_v94_direction()) {
         h_tau = v94_corrector_rhs(model, point, tau, kappa, affine, sigma, mu, h,
             [&] { check_budget(options, start); });
       } else {
@@ -3058,7 +3216,7 @@ void run_homogeneous_ipm(const ConeModel& model, const SolveOptions& options,
     const auto apply_direction = [&](const HomogeneousDirection& corrected) {
       const double step = 0.995 * homogeneous_step(model, point, tau, kappa, corrected, options, start);
       if (!(step > 0) || !std::isfinite(step)) throw NumericalFailure("齐次共同步长不是有限正数");
-      if (corrected.v94_wide) {
+      if (corrected.has_v94_direction()) {
         auto updated = v94_update_point(model, point, tau, kappa, corrected, step,
             [&] { check_budget(options, start); });
         check_budget(options, start);

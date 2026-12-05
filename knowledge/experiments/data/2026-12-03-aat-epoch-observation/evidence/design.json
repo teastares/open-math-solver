@@ -1,0 +1,25 @@
+{
+  "round": 194,
+  "date": "2026-12-03",
+  "prior_goal_turn": "progress",
+  "hypothesis": "在相邻两次成功分解间，以统一权重缩放和少量有符号列修正替代整个矩形 AAT 重新分解可能有收益。",
+  "actual_matrices": "直接从 AMD 后的 C=[G D^(-1/2),sqrt(R)] 观察实际双精度列。另保留去除当前 Ruiz 对偶行尺度后的观测，不把它当作原矩阵或实际谱证明。",
+  "math": "在固定射线且系数严格正时，统一 q 后剩余相对比率区间决定谱扰动 η。实测射线漂移另列；失败的结构、行尺度或支持边界不外推。",
+  "update_ranks": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "effect": "用实际符号消元树路径和超节点存储估计范围，按当前成功分解数值窗汇总。此轮不执行真正更新或改变验收，也不采用含观察器的墙钟。",
+  "protocol": "固定 91 个模型运行一次，沿用标准 LP 参数与资源，在纳入分析前独立核对原模型质量和历史完整非计时轨迹。未观察、失败与漏记录保留。",
+  "references": [
+    "https://people.clas.ufl.edu/hager/files/multirank.pdf",
+    "https://people.clas.ufl.edu/hager/files/cholmod.pdf",
+    "https://github.com/DrTimothyAldenDavis/SuiteSparse/blob/v7.14.1/CHOLMOD/Modify/cholmod_updown.c",
+    "https://arxiv.org/abs/1312.0047",
+    "https://epubs.stfc.ac.uk/work/29557"
+  ]
+}

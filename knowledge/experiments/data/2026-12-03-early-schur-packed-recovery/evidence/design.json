@@ -1,0 +1,46 @@
+{
+  "round": 201,
+  "variant": "early_primal_schur_packed_recovery",
+  "sources": {
+    "src/ipm.cpp": {
+      "round": 199,
+      "sha256": "518c88163b01940557b2420da15a70798d1f7aecaad1c6bddddfc2451b912136",
+      "origin": "knowledge/experiments/data/2026-12-03-early-primal-schur/evidence/source/src/ipm.cpp"
+    },
+    "include/solver/detail/early_primal_schur.hpp": {
+      "round": 199,
+      "sha256": "db3c7f8272f43950dcb68d2cbb3d158250171b77ec98c2d38f07a5505421227f",
+      "origin": "knowledge/experiments/data/2026-12-03-early-primal-schur/evidence/source/include/solver/detail/early_primal_schur.hpp"
+    },
+    "tests/test_early_primal_schur.cpp": {
+      "round": 199,
+      "sha256": "80b2fd1365995b64d8b3af5b4c6469688422c69541c4f4317301b13653bda0b2",
+      "origin": "knowledge/experiments/data/2026-12-03-early-primal-schur/evidence/source/tests/test_early_primal_schur.cpp"
+    },
+    "tests/test_early_primal_schur_fallback.cpp": {
+      "round": 199,
+      "sha256": "13a0fd15d8b8adbe812dc6434e8bd4ec4ee3e1a8685f81bae53940da9e8d64bf",
+      "origin": "knowledge/experiments/data/2026-12-03-early-primal-schur/evidence/source/tests/test_early_primal_schur_fallback.cpp"
+    },
+    "src/normal_cholesky.cpp": {
+      "round": 200,
+      "sha256": "7dea350a32beca764a13d76f89086f289b7b8ff37e9bd940c4e376dadb14c013",
+      "origin": "knowledge/experiments/data/2026-12-03-normal-packed-recovery/evidence/source/src/normal_cholesky.cpp"
+    },
+    "tests/test_normal_packed_recovery.cpp": {
+      "round": 200,
+      "sha256": "9cd11f8605ef62ecdbe1353ba103e4c3d8d6ce439d5ae25f2325cee9750dfd2d",
+      "origin": "knowledge/experiments/data/2026-12-03-normal-packed-recovery/evidence/source/tests/test_normal_packed_recovery.cpp"
+    }
+  },
+  "hypothesis": "提前 Schur 在结构合格的求解中避免 aat，已组装正规方程的同代回代使用连续列，验证两条机制能否叠加。",
+  "allowance": "实际早选的模型必须完整复现第 199 轮候选，其他模型必须逐项复现同批 C80；标准与目标 HiGHS 沿用固定资源、原精度和旧失败罚分。",
+  "component_contract": "第199轮同档恢复测试与第200轮同代回代测试链接到同一个真实连续 Normal 对象；独立实验可执行文件默认关闭。",
+  "benchmark": "91 个公开 LP 两次三臂，固定原采用门与反序条件，当前批次先于所有结果。",
+  "references": [
+    "https://arxiv.org/html/2508.04370v1",
+    "https://github.com/ERGO-Code/HiGHS/blob/v1.15.1/highs/ipm/hipo/ipm/FactorHiGHSSolver.cpp",
+    "https://raw.githubusercontent.com/DrTimothyAldenDavis/SuiteSparse/v7.14.1/CHOLMOD/Cholesky/cholmod_solve.c",
+    "https://seas.ucla.edu/~vandenbe/publications/coneprog.pdf"
+  ]
+}

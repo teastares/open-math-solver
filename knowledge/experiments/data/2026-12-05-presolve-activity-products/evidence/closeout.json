@@ -1,0 +1,54 @@
+{
+  "round": 260,
+  "status": "native_presolve_not_adopted",
+  "scope_pairs": 91,
+  "calls": 3056931,
+  "eligible_calls": 253537,
+  "eligible_endpoints": 265561,
+  "component_cases_per_build": 165508,
+  "component_words_per_build": 5958096,
+  "initial_release_issue_retained": true,
+  "native_pairs_by_order": {
+    "forward": 91,
+    "reverse": 91
+  },
+  "native_presolve_by_order": {
+    "forward": {
+      "baseline_ns": 424323100,
+      "candidate_ns": 446929100,
+      "candidate_minus_baseline_ns": 22606000,
+      "candidate_over_baseline": 1.0532754403425126,
+      "model_bootstrap_ratio_ci95": [
+        1.0344464513577907,
+        1.0762273654547294
+      ],
+      "models_faster": 7,
+      "models_tied": 0,
+      "models_slower": 84
+    },
+    "reverse": {
+      "baseline_ns": 424774600,
+      "candidate_ns": 445570100,
+      "candidate_minus_baseline_ns": 20795500,
+      "candidate_over_baseline": 1.0489565524868953,
+      "model_bootstrap_ratio_ci95": [
+        1.0390498178566416,
+        1.0606842519600361
+      ],
+      "models_faster": 4,
+      "models_tied": 0,
+      "models_slower": 87
+    }
+  },
+  "scored_public_comparison_launched": false,
+  "prior_official_scored_round": 258,
+  "production_adopted": false,
+  "production_sha256": "0f855fea5515161f119d48dcbfbe32cb656a20b5548a2f6ecfac33643a51de06",
+  "reason": "两批无观察的阶段对照均较原版慢，逐项验算仍一致",
+  "artifact_digests": {
+    "evidence/scope/coverage.json": "98f2f6e7f0794b127e618688737f977abba0394cb5a6bf9a217818d52596aa9e",
+    "evidence/kernel/qualification.json": "9e12b3a9ca29622dfb0aef327bf2d131f84131d35434bea4172b8532ba018bee",
+    "evidence/control/forward/summary.json": "363948b6851c0f0c5bfdcaa25ba8e1015b45aa4103bb6dd7952f4275df3fe8f3",
+    "evidence/control/reverse/summary.json": "b72383f22d69640971a20de054114c6b9caf86db403ceb1c866e172180c7a71c"
+  }
+}

@@ -1,5 +1,7 @@
 #include "solver/lp_optimality.hpp"
 
+#include "solver/detail/bounded_verification.hpp"
+
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
@@ -101,6 +103,7 @@ LpVerification verify_lp_solution(const Model& model,
   }
   result.valid_input = inputs_ok;
   if (!inputs_ok || !primal_check.objective) return combined;
+  const bool bounded_products = detail::bounded_verification::ordered_product_sums_fit(model.values.size());
 
   const long double sense = model.sense == ObjectiveSense::minimize ? 1.0L : -1.0L;
   long double primal_contribution = 0.0L;
@@ -131,11 +134,23 @@ LpVerification verify_lp_solution(const Model& model,
     long double transpose_product = 0.0L;
     const auto begin = static_cast<std::size_t>(model.column_start[column]);
     const auto end = static_cast<std::size_t>(model.column_start[column + 1]);
-    for (auto position = begin; position < end; ++position) {
-      const auto row = static_cast<std::size_t>(model.row_index[position]);
-      if (!add_product(transpose_product, model.values[position], row_dual[row])) {
-        arithmetic_failure(result);
-        return combined;
+    if (bounded_products) {
+#if defined(__clang__)
+#pragma clang fp contract(off)
+#endif
+      for (auto position = begin; position < end; ++position) {
+        const auto row = static_cast<std::size_t>(model.row_index[position]);
+        const auto product = static_cast<long double>(model.values[position]) *
+                             static_cast<long double>(row_dual[row]);
+        transpose_product += product;
+      }
+    } else {
+      for (auto position = begin; position < end; ++position) {
+        const auto row = static_cast<std::size_t>(model.row_index[position]);
+        if (!add_product(transpose_product, model.values[position], row_dual[row])) {
+          arithmetic_failure(result);
+          return combined;
+        }
       }
     }
     const auto reduced_cost = cost - transpose_product;

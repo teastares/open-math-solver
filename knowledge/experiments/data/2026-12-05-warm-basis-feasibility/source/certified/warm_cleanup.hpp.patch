@@ -1,0 +1,12 @@
+--- include/solver/detail/warm_cleanup.hpp
++++ observer/warm_cleanup.hpp
+@@ -1158,6 +1158,9 @@
+         rebuild();
+         ++stats.steps_completed; work.check();
+       }
++      // 零目标可行化回到原目标后，以实际最后基补验完整非基对偶资格。
++      if (stats.objective_restored && !stats.last_checks->nonbasic_dual_checked)
++        (void)check_nonbasic_dual();
+       stats.stage = "verification"; work.check();
+       std::vector<double> candidate_x(p.original_columns), candidate_y(p.original_rows, 0);
+       for (std::size_t col = 0; col < candidate_x.size(); ++col) { work.tick(); candidate_x[col] = values[col]; }

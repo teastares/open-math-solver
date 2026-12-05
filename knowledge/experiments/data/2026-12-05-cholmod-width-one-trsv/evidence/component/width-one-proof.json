@@ -1,0 +1,96 @@
+{
+  "round": 248,
+  "passed": true,
+  "timed": false,
+  "blas_core": "Cooperlake",
+  "blas_config": "OpenBLAS 0.3.33 NO_LAPACKE DYNAMIC_ARCH NO_AFFINITY USE_LOCKING Cooperlake SINGLE_THREADED",
+  "blas_threads": 1,
+  "blas_parallel": 0,
+  "blas_int_bytes": 4,
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_CORETYPE": null
+  },
+  "cases_by_rounding": [
+    {
+      "mode": "nearest",
+      "cases": 16200,
+      "exact_bits": 16200,
+      "valid_factor_inputs": 5184,
+      "valid_factor_production_stride": 1152,
+      "nan_pairs": 4176,
+      "nan_payload_differences": 0,
+      "infinities": 2916,
+      "signed_zeros": 2124,
+      "subnormal_inputs": 5832,
+      "subnormal_outputs": 1692,
+      "exact_exception_masks": 16200,
+      "reciprocal_product_differences": 31
+    },
+    {
+      "mode": "downward",
+      "cases": 16200,
+      "exact_bits": 16200,
+      "valid_factor_inputs": 5184,
+      "valid_factor_production_stride": 1152,
+      "nan_pairs": 4176,
+      "nan_payload_differences": 0,
+      "infinities": 2286,
+      "signed_zeros": 1980,
+      "subnormal_inputs": 5832,
+      "subnormal_outputs": 1800,
+      "exact_exception_masks": 16200,
+      "reciprocal_product_differences": 0
+    },
+    {
+      "mode": "upward",
+      "cases": 16200,
+      "exact_bits": 16200,
+      "valid_factor_inputs": 5184,
+      "valid_factor_production_stride": 1152,
+      "nan_pairs": 4176,
+      "nan_payload_differences": 0,
+      "infinities": 2286,
+      "signed_zeros": 1980,
+      "subnormal_inputs": 5832,
+      "subnormal_outputs": 1800,
+      "exact_exception_masks": 16200,
+      "reciprocal_product_differences": 0
+    },
+    {
+      "mode": "toward_zero",
+      "cases": 16200,
+      "exact_bits": 16200,
+      "valid_factor_inputs": 5184,
+      "valid_factor_production_stride": 1152,
+      "nan_pairs": 4176,
+      "nan_payload_differences": 0,
+      "infinities": 1656,
+      "signed_zeros": 2304,
+      "subnormal_inputs": 5832,
+      "subnormal_outputs": 1512,
+      "exact_exception_masks": 16200,
+      "reciprocal_product_differences": 0
+    }
+  ],
+  "compiler_sha256": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+  "openblas_sha256": "01d0ca12e7bcee0ec1102afafd08156cf5df2d5cb06e39db26c20de08cc4a577",
+  "scalar_symbol": "_ZN12_GLOBAL__N_113scalar_divideEdd",
+  "openblas_source_sha256": {
+    "interface/trsv.c": "2d49c5e6676c328ca0b6583388e2076e31e1b0650213e8f470a4ac6f3c71b7f9",
+    "driver/level2/trsv_L.c": "1048ddd8f1b5d186772948a505318380c942ea474b11228fbc2c6cedc7aaf1b9",
+    "driver/level2/trsv_U.c": "4d89b68d6e39bb3b3736642b07b0e26596fe6f6bca837a1c62bbf5e1da9232f2",
+    "interface/gemv.c": "0c53e50dac15087fc51cc14232e63b74c273a763fb25c338120e5208eafcaac6"
+  },
+  "artifacts": {
+    "width_one_trsv.cpp": "35133f4efacfc8f7953f7505a4e93931682e636bcebabae1ececce544f3fa96c",
+    "width_one_trsv.exe": "5007dea4769d7a2608bcf8532d14f5cb5cbe886261c2fb1cb8b34587f5d1b949",
+    "width_one_trsv.map": "64ff2d6337c5f23804a0c9bd1dd8ce22701d43e35fd3c6bd1f89dcba322af081",
+    "width-one-compile-args.txt": "e0b4917feb2ef8ef9bae3fd0f489f2b40d34b87d49adcd1fff080ff9efd96f68",
+    "width-one-result.json": "49c6609f7321115c1c612de9c4503aebdecb4203ec57fb8fbf327a20d04501ae",
+    "width-one-runtime.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "width-one-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "width-one-scalar-disassembly.txt": "fb842d172a964c3e33398a6bdbd14385fc642ba69b6401b3aba392327eb09a4d"
+  }
+}

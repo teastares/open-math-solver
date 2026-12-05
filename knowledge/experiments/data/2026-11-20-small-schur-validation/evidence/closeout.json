@@ -1,0 +1,254 @@
+{
+  "round": 176,
+  "parent_numeric_round": 175,
+  "new_numeric_algorithm": false,
+  "previous_goal_turn": "progress",
+  "production_published": false,
+  "adoption_gate_pass": false,
+  "public_runs": 546,
+  "standard_executable": "76ea3fc02f9d6f4e5c17d3e5c625594553eea42b7d585eefae091723e067126c",
+  "ipm_baseline_executable": "cb6318158a3b207448a75a67c2739fd326ccf2c6c9d3b200680987a591d396c9",
+  "candidate_executable": "cfd39247e08214fc499130fe607debb014bd42dec5736e4d9d7f31f4414672c4",
+  "numeric_source_sha256": {
+    "src/ipm.cpp": "b5817f700d3cb9ca6139aaaf8c530aea231afc4936a779cbeaa35f9357baac49",
+    "include/solver/detail/small_primal_schur.hpp": "138c19c12a1181c7d1e37acbd44f4c0e6e83a5f3ecdadb57cd5febdeb06fb4ed",
+    "include/solver/detail/small_primal_schur_live.hpp": "9dff96c1758dccbf1d96dd9f7ae3d4304d4b851cda7e8d776b94441243c8219f"
+  },
+  "predecessor_archive_manifest_sha256": "021fe539fb6e00216e9cb2f264a69ac37110b8ddeeda6de4e24736f4fe74a0ff",
+  "result_sha256": "6028f60b15ebb411c31b5025bd8669138c0f060a9f3b409a18c84a815e01b3b8",
+  "validation_proof": {
+    "inputs": {
+      "validation.py": "7027ff2c6abaa9af88d34b5429a4e59f00d4bd6240a2dc35c35a5ad7010ffb83",
+      "test_validation.py": "1dd53e0737ab08d0b82616d718d89279c2172621d8a76a4b295457a38d8e742b",
+      "validation-tests.json": "229424f6a1e471cc0b3c08c535a3426fb04f7135d733e2572ad283f1cf939130",
+      "validation-tests.log": "6333c99275305c871a94845db2bb218e1a7aa32871ad459ddb043de0be46b950",
+      "campaign-self-test.py": "604b6c6367b8aa80fb48de4957e4940144ff184559f3cd898b685588c6c226b6",
+      "campaign-self-test.log": "e638a9540837757d6f624c00385688be11c1d4d89fadabf586ac64c2fe63cd82",
+      "hold_executables.py": "cc443c1a3f7899efa44c8ce19bfcec1e8f28b04c0edacec658ea8b09d85b7ee0",
+      "preflight.log": "529f81fab835e0960957ba48daa163cf1429eb983f4230bd55f65560e1e3fcbd"
+    },
+    "results": {
+      "passed": true,
+      "checks": 3307,
+      "new_solves": 0,
+      "historical_records": 546,
+      "raw_sha256": "be386e6db3877d1e938aaee32a7dbb8aba0c96890ec37c5f9434ce99f6fdb138",
+      "changed_record_indexes": [
+        186,
+        191
+      ],
+      "changed_records": [
+        {
+          "model_index": 31,
+          "repetition": 0
+        },
+        {
+          "model_index": 31,
+          "repetition": 1
+        }
+      ],
+      "legacy_records_unchanged": 544,
+      "mutation_cases": [
+        {
+          "name": "highs_cannot_claim_small_schur",
+          "expected_valid_process": false
+        },
+        {
+          "name": "wrong_requested_linear_solver",
+          "expected_valid_process": false
+        },
+        {
+          "name": "wrong_outer_method",
+          "expected_valid_process": false
+        },
+        {
+          "name": "incompatible_factor_reuse",
+          "expected_valid_process": false
+        },
+        {
+          "name": "missing_structural_fallback",
+          "expected_valid_process": false
+        },
+        {
+          "name": "boolean_structural_fallback",
+          "expected_valid_process": false
+        },
+        {
+          "name": "missing_native_marker",
+          "expected_valid_process": false
+        },
+        {
+          "name": "duplicated_native_marker",
+          "expected_valid_process": false
+        },
+        {
+          "name": "wrong_dimension",
+          "expected_valid_process": false
+        },
+        {
+          "name": "wrong_storage",
+          "expected_valid_process": false
+        },
+        {
+          "name": "incomplete_factor_count",
+          "expected_valid_process": false
+        },
+        {
+          "name": "incomplete_solve_count",
+          "expected_valid_process": false
+        },
+        {
+          "name": "no_actual_eligible_factor",
+          "expected_valid_process": false
+        },
+        {
+          "name": "restored_factor_with_small_backend_label",
+          "expected_valid_process": false
+        },
+        {
+          "name": "old_raw_marker_disagrees",
+          "expected_valid_process": false
+        },
+        {
+          "name": "wrong_scope_environment",
+          "expected_valid_process": false
+        },
+        {
+          "name": "negative_wall_time",
+          "expected_valid_process": false
+        },
+        {
+          "name": "negative_numeric_time",
+          "expected_valid_process": false
+        },
+        {
+          "name": "negative_report_time",
+          "expected_valid_process": false
+        },
+        {
+          "name": "wrong_exit_code",
+          "expected_valid_process": false
+        },
+        {
+          "name": "wrong_process_classification",
+          "expected_valid_process": false
+        },
+        {
+          "name": "wrong_configuration",
+          "expected_valid_process": false
+        },
+        {
+          "name": "unexpected_energy_marker_error",
+          "expected_valid_process": false
+        },
+        {
+          "name": "boolean_iteration_count",
+          "expected_valid_process": false
+        },
+        {
+          "name": "coupled_public_count_conflict",
+          "expected_valid_process": false
+        },
+        {
+          "name": "before_campaign_observation",
+          "expected_valid_process": true
+        },
+        {
+          "name": "lp_quality_preserves_original_classification_contract",
+          "expected_valid_process": false
+        }
+      ],
+      "parent_validator_sha256": "ecd1f8eff16d24a74474817864d8fb86499d9174a82339beb3ea5ada134f8ccc",
+      "marker_contract_sha256": "116b819b629e50385994e1213d655bea94e54e8a5fec5b58e1ba651507a63e4c"
+    }
+  },
+  "batches": [
+    {
+      "label": "首批",
+      "result_sha256": "6028f60b15ebb411c31b5025bd8669138c0f060a9f3b409a18c84a815e01b3b8",
+      "guard_sha256": "ab78b54245a9cc61270341119c4f2756531753257f0b4bf823c39ba3078ded89",
+      "problems": [],
+      "results": {
+        "round": 176,
+        "processes": 546,
+        "arms": {
+          "baseline": {
+            "valid": 182,
+            "quality": 182,
+            "models_all_repeats_quality": 91,
+            "wall_sgm10": 0.11252880824386172,
+            "numerical_sgm10": 0.0966616049700322
+          },
+          "candidate": {
+            "valid": 182,
+            "quality": 182,
+            "models_all_repeats_quality": 91,
+            "wall_sgm10": 0.10721978415313363,
+            "numerical_sgm10": 0.09088121557698361
+          },
+          "highs": {
+            "valid": 182,
+            "quality": 182,
+            "models_all_repeats_quality": 91,
+            "wall_sgm10": 0.09581479175146991,
+            "numerical_sgm10": 0.08020005421987561
+          }
+        },
+        "issues": [],
+        "shift_wall_ci95": [
+          0.9985196513382829,
+          1.0000136919976252
+        ],
+        "aggregate_positive": true,
+        "adoption_gate_pass": false,
+        "final_stage_parity": false,
+        "reverse_confirmation": false,
+        "plan_sha256": "e1b39bd2a2da4690129a5194e6173310e5ae5d66a40f688d1fa8bf7dcac9c8c8",
+        "raw_sha256": "8cf7745fc1ebdecbbf1d8484e2b072a09cc57923f67d81aeb8dfd30430ee8994",
+        "small_schur_applied_runs": 2,
+        "small_schur_early_both_models": 1,
+        "small_schur_unaffected_pairs": 180,
+        "small_schur_exact_unaffected_pairs": 180,
+        "small_schur_totals": {
+          "assembly_pairs": 499878,
+          "eligible": 2,
+          "factor_nonzeros": 650,
+          "factors": 44,
+          "factors_succeeded": 44,
+          "full_attempted": 0,
+          "full_succeeded": 0,
+          "long_columns": 50,
+          "original_dimension": 33050,
+          "reduced_dimension": 50,
+          "retained_rows": 6000,
+          "setups": 2,
+          "short_columns": 27000,
+          "solves": 130,
+          "solves_succeeded": 130
+        },
+        "small_schur_group_totals": {
+          "initialization": {
+            "accepted": 2,
+            "rejected": 0,
+            "restored": 0,
+            "retried": 0,
+            "started": 2
+          },
+          "iterations": {
+            "accepted": 42,
+            "rejected": 0,
+            "restored": 0,
+            "retried": 0,
+            "started": 42
+          }
+        },
+        "scope_positive": true,
+        "first_evidence": null,
+        "public_wall_parity": false,
+        "parent_numeric_round": 175,
+        "new_numeric_algorithm": false,
+        "numeric_candidate_sha256": "cfd39247e08214fc499130fe607debb014bd42dec5736e4d9d7f31f4414672c4"
+      }
+    }
+  ]
+}

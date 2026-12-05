@@ -1,0 +1,362 @@
+{
+  "round": 225,
+  "diagnostic_only": true,
+  "source_sha256": "6619342395090c6a238991c89ef3da4305133ea4b27091e50b5b5dbac182dd51",
+  "inputs": {
+    "structure/relative-map-screen.json": "d4641548dc655ced3804fce827d067fd3c1cc8eaeb05478407f71ba1da0e2b0a",
+    "cost/analysis.json": "ec9e755f6f93e0f57a374df3f0ad2fda7ef18454b2c20f7f5859324f8f39f477"
+  },
+  "assumption": "逐模型按有效散减槽位均摊第189轮原探针窗口；保持其它窗口不变，不计分段准备、切分和冷数据成本。给出假设场景，不能约束真实向量化收益。",
+  "results": {
+    "r195_sse2_rule": {
+      "window_weighted_eligible_fraction": 0.482821462162234,
+      "allocated_window_seconds": 0.12368191157264244,
+      "cases": {
+        "r189": {
+          "double": {
+            "original_mapping": {
+              "sgm10": 0.1146214355181139,
+              "reduction": 0.005172346894120827
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.1144577198262236,
+              "reduction": 0.0065932756829082395
+            }
+          },
+          "quadruple": {
+            "original_mapping": {
+              "sgm10": 0.11432311652711136,
+              "reduction": 0.0077615308487143375
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.11415936081846574,
+              "reduction": 0.009182806952771405
+            }
+          },
+          "free": {
+            "original_mapping": {
+              "sgm10": 0.11402456566151244,
+              "reduction": 0.010352727300006137
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.11386076985674143,
+              "reduction": 0.011774351408205153
+            }
+          }
+        },
+        "r224_proxy": {
+          "double": {
+            "original_mapping": {
+              "sgm10": 0.09934171418236212,
+              "reduction": 0.005998506413140481
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.09917754894960923,
+              "reduction": 0.0076411243998995015
+            }
+          },
+          "quadruple": {
+            "original_mapping": {
+              "sgm10": 0.09904161260812186,
+              "reduction": 0.009001287424901583
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.09887740669958833,
+              "reduction": 0.010644312408731538
+            }
+          },
+          "free": {
+            "original_mapping": {
+              "sgm10": 0.09874127533610111,
+              "reduction": 0.012006426800898362
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.09857702867034462,
+              "reduction": 0.013649859596701508
+            }
+          }
+        }
+      }
+    },
+    "2_rows": {
+      "window_weighted_eligible_fraction": 0.7296925866626062,
+      "allocated_window_seconds": 0.18692162849316782,
+      "cases": {
+        "r189": {
+          "double": {
+            "original_mapping": {
+              "sgm10": 0.11433025516244824,
+              "reduction": 0.007699572875439431
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.11416649675715969,
+              "reduction": 0.009120872384324241
+            }
+          },
+          "quadruple": {
+            "original_mapping": {
+              "sgm10": 0.11388588512092473,
+              "reduction": 0.011556369848196968
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.11372206517768615,
+              "reduction": 0.012978203460097815
+            }
+          },
+          "free": {
+            "original_mapping": {
+              "sgm10": 0.1134409743241015,
+              "reduction": 0.015417860169308684
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.11327709265298787,
+              "reduction": 0.016840229532631423
+            }
+          }
+        },
+        "r224_proxy": {
+          "double": {
+            "original_mapping": {
+              "sgm10": 0.09904860873582512,
+              "reduction": 0.008931284994969646
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.09888440005447911,
+              "reduction": 0.010574337723234795
+            }
+          },
+          "quadruple": {
+            "original_mapping": {
+              "sgm10": 0.09860148562684717,
+              "reduction": 0.013405146169998439
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.09843721437648174,
+              "reduction": 0.015048824956503726
+            }
+          },
+          "free": {
+            "original_mapping": {
+              "sgm10": 0.09815381260303022,
+              "reduction": 0.017884509728148257
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.09798947858865092,
+              "reduction": 0.019528816523985082
+            }
+          }
+        }
+      }
+    },
+    "4_rows": {
+      "window_weighted_eligible_fraction": 0.4890252438623579,
+      "allocated_window_seconds": 0.1252711026914765,
+      "cases": {
+        "r189": {
+          "double": {
+            "original_mapping": {
+              "sgm10": 0.1146127934876172,
+              "reduction": 0.0052473532040508974
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.11444907751695954,
+              "reduction": 0.0066682844123289176
+            }
+          },
+          "quadruple": {
+            "original_mapping": {
+              "sgm10": 0.11431015296853071,
+              "reduction": 0.007874044764635824
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.1141463968415274,
+              "reduction": 0.009295324499722257
+            }
+          },
+          "free": {
+            "original_mapping": {
+              "sgm10": 0.11400728023131003,
+              "reduction": 0.0105027518035683
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.11384348386845237,
+              "reduction": 0.0119243807555387
+            }
+          }
+        },
+        "r224_proxy": {
+          "double": {
+            "original_mapping": {
+              "sgm10": 0.09933306430667511,
+              "reduction": 0.006085056050651794
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.09916889879282854,
+              "reduction": 0.007727676850000864
+            }
+          },
+          "quadruple": {
+            "original_mapping": {
+              "sgm10": 0.0990286372720772,
+              "reduction": 0.009131117109383413
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.09886443094169099,
+              "reduction": 0.010774146314221578
+            }
+          },
+          "free": {
+            "original_mapping": {
+              "sgm10": 0.09872397418966396,
+              "reduction": 0.012179540034758185
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.0985597269611534,
+              "reduction": 0.01382297846141245
+            }
+          }
+        }
+      }
+    },
+    "8_rows": {
+      "window_weighted_eligible_fraction": 0.30108739633046094,
+      "allocated_window_seconds": 0.07712802277225289,
+      "cases": {
+        "r189": {
+          "double": {
+            "original_mapping": {
+              "sgm10": 0.11483960802350293,
+              "reduction": 0.0032787740163487955
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.11467592352289946,
+              "reduction": 0.004699432088280053
+            }
+          },
+          "quadruple": {
+            "original_mapping": {
+              "sgm10": 0.11465057582261422,
+              "reduction": 0.004919431018431397
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.11448686697054711,
+              "reduction": 0.006340300442709834
+            }
+          },
+          "free": {
+            "original_mapping": {
+              "sgm10": 0.11446144587535267,
+              "reduction": 0.006560936385344274
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.11429771263911523,
+              "reduction": 0.007982017445839151
+            }
+          }
+        },
+        "r224_proxy": {
+          "double": {
+            "original_mapping": {
+              "sgm10": 0.09956128585404,
+              "reduction": 0.0038014981231836442
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.09939715233794086,
+              "reduction": 0.00544379875684009
+            }
+          },
+          "quadruple": {
+            "original_mapping": {
+              "sgm10": 0.09937117400985873,
+              "reduction": 0.005703734848411135
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.09920701574779396,
+              "reduction": 0.007346283087285466
+            }
+          },
+          "free": {
+            "original_mapping": {
+              "sgm10": 0.09918096284533813,
+              "reduction": 0.0076069653612578225
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.09901677980376349,
+              "reduction": 0.009249761540989998
+            }
+          }
+        }
+      }
+    },
+    "16_rows": {
+      "window_weighted_eligible_fraction": 0.16545908685711896,
+      "allocated_window_seconds": 0.04238481043884519,
+      "cases": {
+        "r189": {
+          "double": {
+            "original_mapping": {
+              "sgm10": 0.11500681243182292,
+              "reduction": 0.0018275657989150762
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.11484315003961473,
+              "reduction": 0.0032480319866416973
+            }
+          },
+          "quadruple": {
+            "original_mapping": {
+              "sgm10": 0.11490147162343553,
+              "reduction": 0.0027418446047127176
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.11473779596412624,
+              "reduction": 0.004162425940875458
+            }
+          },
+          "free": {
+            "original_mapping": {
+              "sgm10": 0.11479609266939553,
+              "reduction": 0.003656454486018923
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.11463240373046141,
+              "reduction": 0.00507715107931439
+            }
+          }
+        },
+        "r224_proxy": {
+          "double": {
+            "original_mapping": {
+              "sgm10": 0.09972946786867101,
+              "reduction": 0.0021186886899702273
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.0995653568226419,
+              "reduction": 0.003760764490752022
+            }
+          },
+          "quadruple": {
+            "original_mapping": {
+              "sgm10": 0.09962353767205835,
+              "reduction": 0.0031786137628921907
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.09945941314604148,
+              "reduction": 0.004820824442844152
+            }
+          },
+          "free": {
+            "original_mapping": {
+              "sgm10": 0.09951756872735364,
+              "reduction": 0.004238926544660293
+            },
+            "mapping_fully_removed": {
+              "sgm10": 0.09935343070850888,
+              "reduction": 0.005881272232259094
+            }
+          }
+        }
+      }
+    }
+  }
+}

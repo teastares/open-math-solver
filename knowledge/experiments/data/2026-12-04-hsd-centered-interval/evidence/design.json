@@ -1,0 +1,16 @@
+{
+  "round": 203,
+  "prior_round": 202,
+  "hypothesis": "沿同一初始化平移方向可能存在完整试探没有覆盖的较小步幅，降低公开 LP 的后续迭代和分解。",
+  "bound": "r(t)=r0+t*dr, tau(t)=tau+t*a, C(t)=C+(a*Z+b*S)t+N*a*b*t²。对每项残差和两个符号裁剪与零连通的闭区间，凹二次的内部最大值也检查。仅用宽精度仿射模型提出点。",
+  "center": "起点的锥坐标分别不小于原标量。共同正平移时最小积仍在标量对，至少一项锥坐标严格大于标量时，实数中心份额严格提高。",
+  "commit": "仅一次实际试探。内部边界复用 0.995 约束余量，投回 double 后重验原中心性与统一残差度量，复用试探的转置乘积。预算传播，避免重算初始化因子。不改变终验。",
+  "compare": "同机 CPU 单线程、固定 91 个公开 LP、三组各 182 次，当前标准与锁定 HiGHS，原共同质量、5/35 秒预算、罚分和采用门。",
+  "references": [
+    "https://github.com/ERGO-Code/HiGHS/blob/v1.15.1/highs/ipm/hipo/ipm/Solver.cpp#L719-L746",
+    "https://www.maths.ed.ac.uk/~gondzio/reports/crash.pdf",
+    "https://github.com/oxfordcontrol/Clarabel.rs/blob/v0.11.1/src/solver/core/cones/socone.rs#L391-L461",
+    "https://people.eecs.berkeley.edu/~wkahan/Qdrtcs.pdf",
+    "https://docs.mosek.com/whitepapers/homolo.pdf"
+  ]
+}

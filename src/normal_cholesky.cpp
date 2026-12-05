@@ -4,9 +4,19 @@
 #include "solver/detail/ipm_coupled_state.hpp"
 #include "solver/detail/ipm_profile.hpp"
 #include "cholmod_aat_pattern.hpp"
+#ifdef SOLVER_NORMAL_AAT_BLOCK_OBSERVATION
+#include "solver/detail/normal_aat_block_observation.hpp"
+#endif
+#ifdef SOLVER_NORMAL_AAT_EPOCH_OBSERVATION
+#include "solver/detail/normal_aat_epoch_observation.hpp"
+#endif
 #ifdef SOLVER_NORMAL_FACTOR_OBSERVATION
 #include "solver/detail/normal_factor_observation.hpp"
 #define solver_cholmod_aat_numeric solver_cholmod_aat_factor_observation_numeric
+#elif defined(SOLVER_AAT_UPDATE_OBSERVATION_DIRECT)
+#define solver_cholmod_aat_numeric solver_cholmod_aat_update_observation_direct_numeric
+#elif defined(SOLVER_AAT_UPDATE_OBSERVATION)
+#define solver_cholmod_aat_numeric solver_cholmod_aat_update_observation_legacy_numeric
 #endif
 #ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
 #include "solver/detail/normal_storage_observation.hpp"
@@ -137,6 +147,12 @@ class CholmodFactor {
   cholmod_sparse lower_matrix_{};
   std::vector<Index> lower_starts_, lower_rows_, lower_sources_;
   std::vector<double> lower_values_;
+#ifdef SOLVER_NORMAL_AAT_EPOCH_OBSERVATION
+  normal_aat_epoch_observation::Trace epoch_observation_;
+#endif
+#ifdef SOLVER_NORMAL_AAT_BLOCK_OBSERVATION
+  normal_aat_block_observation::Trace block_observation_;
+#endif
   bool valid_ = false;
 
   void cache_rectangular_transpose(const std::function<void()>& budget_check) {
@@ -343,8 +359,20 @@ class CholmodFactor {
     const int success = solver::detail::ipm_profile::call(solver::detail::ipm_profile::Stage::cholmod_numeric, [&] {
       if (matrix_.stype == 0) {
         double beta[2]{};
+#ifdef SOLVER_NORMAL_AAT_EPOCH_OBSERVATION
+        return epoch_observation_.time_numeric([&] {
+          return solver_cholmod_aat_numeric(&matrix_, &transpose_, beta, resources_.factor,
+              &resources_.common, transpose_pattern_.source_slots.data());
+        });
+#elif defined(SOLVER_NORMAL_AAT_BLOCK_OBSERVATION)
+        return block_observation_.time_numeric([&] {
+          return solver_cholmod_aat_numeric(&matrix_, &transpose_, beta, resources_.factor,
+              &resources_.common, transpose_pattern_.source_slots.data());
+        });
+#else
         return solver_cholmod_aat_numeric(&matrix_, &transpose_, beta, resources_.factor,
             &resources_.common, transpose_pattern_.source_slots.data());
+#endif
       }
       return cholmod_l_factorize(&lower_matrix_, resources_.factor, &resources_.common);
     });
@@ -421,6 +449,52 @@ class CholmodFactor {
     check(budget_check);
     return result;
   }
+
+#ifdef SOLVER_NORMAL_AAT_EPOCH_OBSERVATION
+  void observe_success(std::size_t primal_columns, std::span<const Index> dual_coordinates,
+                       std::span<const Index> row_inverse) {
+    const auto* factor = resources_.factor;
+    epoch_observation_.accepted({matrix_.nrow, factor->xsize, primal_columns,
+        {static_cast<const Index*>(matrix_.p), matrix_.ncol + 1},
+        {static_cast<const Index*>(matrix_.i), matrix_.nzmax},
+        transpose_pattern_.starts, transpose_pattern_.rows,
+        {static_cast<const Index*>(factor->super), factor->nsuper + 1},
+        {static_cast<const Index*>(factor->pi), factor->nsuper + 1}},
+        {static_cast<const double*>(matrix_.x), matrix_.nzmax}, dual_coordinates, row_inverse);
+  }
+#endif
+
+#ifdef SOLVER_NORMAL_AAT_BLOCK_OBSERVATION
+  void observe_successful_blocks(std::size_t primal_columns) noexcept {
+    if (!block_observation_.enabled()) return;
+    const auto* factor = resources_.factor;
+    if (matrix_.stype != 0 || matrix_.itype != CHOLMOD_LONG || !matrix_.packed || !matrix_.sorted ||
+        !matrix_.p || (matrix_.nzmax && !matrix_.i) || !factor || !factor->is_super ||
+        factor->itype != CHOLMOD_LONG || matrix_.nrow == 0 || factor->n != matrix_.nrow ||
+        factor->nsuper == 0 || factor->nsuper > factor->n || !factor->super || !factor->pi ||
+        !factor->s || !factor->px || !factor->ColCount) {
+      block_observation_.record_error();
+      return;
+    }
+    const auto nodes = factor->nsuper + 1;
+    const auto* pi = static_cast<const Index*>(factor->pi);
+    const auto used_rows = static_cast<std::size_t>(pi[factor->nsuper]);
+    if (pi[factor->nsuper] < 0 || used_rows > factor->ssize) {
+      block_observation_.record_error();
+      return;
+    }
+    block_observation_.accepted({
+        {matrix_.nrow, factor->xsize, primal_columns,
+         {static_cast<const Index*>(matrix_.p), matrix_.ncol + 1},
+         {static_cast<const Index*>(matrix_.i), matrix_.nzmax},
+         transpose_pattern_.starts, transpose_pattern_.rows,
+         {static_cast<const Index*>(factor->super), nodes}, {pi, nodes}},
+        factor->maxcsize,
+        {static_cast<const Index*>(factor->s), used_rows},
+        {static_cast<const Index*>(factor->px), nodes},
+        {static_cast<const Index*>(factor->ColCount), factor->n}});
+  }
+#endif
 
   Index stored_nonzeros() const { return static_cast<Index>(resources_.factor->xsize); }
 };
@@ -906,6 +980,14 @@ bool NormalCholesky::factor_impl(std::span<const double> values, std::vector<dou
     check(budget_check);
     state.inverse_primal_ready = cache_inverse_primal;
     state.valid = true;
+#ifdef SOLVER_NORMAL_AAT_EPOCH_OBSERVATION
+    if (!state.dual_coordinates.empty())
+      state.cholmod->observe_success(state.columns.size(), state.dual_coordinates, state.inverse);
+#endif
+#ifdef SOLVER_NORMAL_AAT_BLOCK_OBSERVATION
+    if (!state.dual_coordinates.empty())
+      state.cholmod->observe_successful_blocks(state.columns.size());
+#endif
     return true;
   }
 #ifdef SOLVER_NORMAL_FACTOR_OBSERVATION

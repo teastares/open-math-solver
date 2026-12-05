@@ -1,0 +1,4793 @@
+{
+  "round": 216,
+  "symbolic_qualified": {
+    "2": 90,
+    "3": 90
+  },
+  "numeric_qualified": {
+    "baseline": 236,
+    "2": 160,
+    "3": 163
+  },
+  "measured_current_dd85_wall_sgm10": 0.10123569772133718,
+  "measured_highs_wall_sgm10": 0.0904673953638068,
+  "current_gap_pct": 11.902964945797967,
+  "projection_stage_exclusive": [
+    "rectangular_assembly",
+    "cholmod_numeric",
+    "normal_solve",
+    "cholmod_solve"
+  ],
+  "projection_setup_scope": "每模型只计一次候选相对新鲜 CHOLMOD 台架的准备费，不改变外迭代或整体质量",
+  "uncertain_scope": "历史阶段构成不等同当前 DD85，未通过模型视为原方案且探测费为零，因此预测不能用作生产采用或提速证据",
+  "historic_profile_sha256": "ae6ae1933796073302dfbb5716d966e839a68e98257d9c7266e99c034eef4f6f",
+  "actual_wall_archive_sha256": "82d74104bd2279bb6ea97414194b8eb0d54c89bed67584fdc8849d229c9b434a",
+  "baseline_plan_sha256": "5f65107bf256081db9fc50005399fb1af63ec25a354805b08c5eb2b3e6bd8ae6",
+  "policies": {
+    "2": {
+      "qualified_epochs": 160,
+      "all_epochs_qualified_models": 54,
+      "failures": {
+        "2: 原完整或 Schur 的缩放残差未通过": 76
+      },
+      "model_warm_median_trisolve_plus_factor_faster": 0,
+      "model_complete_cost_estimate_faster": 0,
+      "median_model_warm_ratio": 6.066765503543286,
+      "unchanged_for_nonqualified_models": {
+        "wall_sgm10": 0.1723433889581062,
+        "wall_change_pct": 70.23974036559815,
+        "gap_to_highs_pct": 90.50331698513278
+      },
+      "optimistic_select_only_predicted_winners": {
+        "wall_sgm10": 0.10123569772133718,
+        "wall_change_pct": 0.0,
+        "gap_to_highs_pct": 11.902964945797967
+      },
+      "optimistic_excluding_top_modeled_winner": {
+        "wall_sgm10": 0.10123569772133718,
+        "wall_change_pct": 0.0,
+        "gap_to_highs_pct": 11.902964945797967
+      },
+      "dominant_modeled_winner": null,
+      "per_model": [
+        {
+          "model_index": 0,
+          "name": "25fv47.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 1,
+          "name": "80bau3b.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 716550.0,
+              "candidate_numeric_ns": 2988200.0,
+              "ratio": 4.170260274928476,
+              "extra_setup_ns": 5184500,
+              "candidate_setup_ns": 5641100,
+              "baseline_setup_ns": 456600
+            },
+            {
+              "baseline_numeric_ns": 717100.0,
+              "candidate_numeric_ns": 2928250.0,
+              "ratio": 4.08346116301771,
+              "extra_setup_ns": 5193100,
+              "candidate_setup_ns": 5645500,
+              "baseline_setup_ns": 452400
+            },
+            {
+              "baseline_numeric_ns": 717400.0,
+              "candidate_numeric_ns": 3029400.0,
+              "ratio": 4.222748815165877,
+              "extra_setup_ns": 5247600,
+              "candidate_setup_ns": 5701100,
+              "baseline_setup_ns": 453500
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 4.170260274928476,
+          "extra_setup_seconds": 0.0051931,
+          "archived_numeric_window": 0.0897241,
+          "archived_setup_window": 0.0050191,
+          "estimated_wall_delta": 0.2896418499337101
+        },
+        {
+          "model_index": 2,
+          "name": "adlittle.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 9950.0,
+              "candidate_numeric_ns": 81900.0,
+              "ratio": 8.231155778894472,
+              "extra_setup_ns": 168500,
+              "candidate_setup_ns": 202600,
+              "baseline_setup_ns": 34100
+            },
+            {
+              "baseline_numeric_ns": 9750.0,
+              "candidate_numeric_ns": 83650.0,
+              "ratio": 8.57948717948718,
+              "extra_setup_ns": 168600,
+              "candidate_setup_ns": 204000,
+              "baseline_setup_ns": 35400
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 8.405321479190825,
+          "extra_setup_seconds": 0.00016855,
+          "archived_numeric_window": 0.000488,
+          "archived_setup_window": 0.000138,
+          "estimated_wall_delta": 0.0037823468818451223
+        },
+        {
+          "model_index": 3,
+          "name": "afiro.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 950.0,
+              "candidate_numeric_ns": 3850.0,
+              "ratio": 4.052631578947368,
+              "extra_setup_ns": 28600,
+              "candidate_setup_ns": 49700,
+              "baseline_setup_ns": 21100
+            },
+            {
+              "baseline_numeric_ns": 1000.0,
+              "candidate_numeric_ns": 4050.0,
+              "ratio": 4.05,
+              "extra_setup_ns": 27500,
+              "candidate_setup_ns": 49200,
+              "baseline_setup_ns": 21700
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 4.0513157894736835,
+          "extra_setup_seconds": 2.805e-05,
+          "archived_numeric_window": 6.8e-05,
+          "archived_setup_window": 4.51e-05,
+          "estimated_wall_delta": 0.00023553947368421048
+        },
+        {
+          "model_index": 4,
+          "name": "agg.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 34200.0,
+              "candidate_numeric_ns": 153100.0,
+              "ratio": 4.476608187134503,
+              "extra_setup_ns": 349800,
+              "candidate_setup_ns": 405500,
+              "baseline_setup_ns": 55700
+            },
+            {
+              "baseline_numeric_ns": 35650.0,
+              "candidate_numeric_ns": 151900.0,
+              "ratio": 4.260869565217392,
+              "extra_setup_ns": 351000,
+              "candidate_setup_ns": 409300,
+              "baseline_setup_ns": 58300
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 5,
+          "name": "agg2.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 80900.0,
+              "candidate_numeric_ns": 310000.0,
+              "ratio": 3.831891223733004,
+              "extra_setup_ns": 719300,
+              "candidate_setup_ns": 808300,
+              "baseline_setup_ns": 89000
+            },
+            {
+              "baseline_numeric_ns": 77100.0,
+              "candidate_numeric_ns": 313450.0,
+              "ratio": 4.065499351491569,
+              "extra_setup_ns": 727200,
+              "candidate_setup_ns": 822500,
+              "baseline_setup_ns": 95300
+            },
+            {
+              "baseline_numeric_ns": 77600.0,
+              "candidate_numeric_ns": 312500.0,
+              "ratio": 4.027061855670103,
+              "extra_setup_ns": 726300,
+              "candidate_setup_ns": 813700,
+              "baseline_setup_ns": 87400
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 4.027061855670103,
+          "extra_setup_seconds": 0.0007263,
+          "archived_numeric_window": 0.0034027,
+          "archived_setup_window": 0.0005158,
+          "estimated_wall_delta": 0.01102648337628866
+        },
+        {
+          "model_index": 6,
+          "name": "agg3.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 76950.0,
+              "candidate_numeric_ns": 352600.0,
+              "ratio": 4.582196231319038,
+              "extra_setup_ns": 755300,
+              "candidate_setup_ns": 846600,
+              "baseline_setup_ns": 91300
+            },
+            {
+              "baseline_numeric_ns": 84900.0,
+              "candidate_numeric_ns": 354700.0,
+              "ratio": 4.177856301531214,
+              "extra_setup_ns": 729800,
+              "candidate_setup_ns": 815600,
+              "baseline_setup_ns": 85800
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 7,
+          "name": "bandm.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 8,
+          "name": "beaconfd.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 1250.0,
+              "candidate_numeric_ns": 9700.0,
+              "ratio": 7.76,
+              "extra_setup_ns": 44400,
+              "candidate_setup_ns": 66800,
+              "baseline_setup_ns": 22400
+            },
+            {
+              "baseline_numeric_ns": 1200.0,
+              "candidate_numeric_ns": 9850.0,
+              "ratio": 8.208333333333334,
+              "extra_setup_ns": 41400,
+              "candidate_setup_ns": 65800,
+              "baseline_setup_ns": 24400
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 7.984166666666667,
+          "extra_setup_seconds": 4.29e-05,
+          "archived_numeric_window": 9.65e-05,
+          "archived_setup_window": 6.06e-05,
+          "estimated_wall_delta": 0.0007168720833333334
+        },
+        {
+          "model_index": 9,
+          "name": "blend.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 8900.0,
+              "candidate_numeric_ns": 99600.0,
+              "ratio": 11.191011235955056,
+              "extra_setup_ns": 135600,
+              "candidate_setup_ns": 171200,
+              "baseline_setup_ns": 35600
+            },
+            {
+              "baseline_numeric_ns": 8800.0,
+              "candidate_numeric_ns": 98100.0,
+              "ratio": 11.147727272727273,
+              "extra_setup_ns": 133100,
+              "candidate_setup_ns": 168300,
+              "baseline_setup_ns": 35200
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 11.169369254341165,
+          "extra_setup_seconds": 0.00013435,
+          "archived_numeric_window": 0.0003346,
+          "archived_setup_window": 0.0001183,
+          "estimated_wall_delta": 0.003537020952502554
+        },
+        {
+          "model_index": 10,
+          "name": "bnl1.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 160350.0,
+              "candidate_numeric_ns": 1077900.0,
+              "ratio": 6.722170252572497,
+              "extra_setup_ns": 1789800,
+              "candidate_setup_ns": 1942100,
+              "baseline_setup_ns": 152300
+            },
+            {
+              "baseline_numeric_ns": 150200.0,
+              "candidate_numeric_ns": 1045150.0,
+              "ratio": 6.958388814913449,
+              "extra_setup_ns": 1815300,
+              "candidate_setup_ns": 1969100,
+              "baseline_setup_ns": 153800
+            },
+            {
+              "baseline_numeric_ns": 151600.0,
+              "candidate_numeric_ns": 1060500.0,
+              "ratio": 6.995382585751979,
+              "extra_setup_ns": 1822200,
+              "candidate_setup_ns": 1974000,
+              "baseline_setup_ns": 151800
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 6.958388814913449,
+          "extra_setup_seconds": 0.0018153,
+          "archived_numeric_window": 0.0206511,
+          "archived_setup_window": 0.0010733,
+          "estimated_wall_delta": 0.12486258325565912
+        },
+        {
+          "model_index": 11,
+          "name": "bnl2.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 662250.0,
+              "candidate_numeric_ns": 3023400.0,
+              "ratio": 4.565345413363533,
+              "extra_setup_ns": 3967700,
+              "candidate_setup_ns": 4318300,
+              "baseline_setup_ns": 350600
+            },
+            {
+              "baseline_numeric_ns": 657650.0,
+              "candidate_numeric_ns": 2991700.0,
+              "ratio": 4.549076256367369,
+              "extra_setup_ns": 3918300,
+              "candidate_setup_ns": 4248000,
+              "baseline_setup_ns": 329700
+            },
+            {
+              "baseline_numeric_ns": 657300.0,
+              "candidate_numeric_ns": 3067300.0,
+              "ratio": 4.6665145291343375,
+              "extra_setup_ns": 3947500,
+              "candidate_setup_ns": 4275000,
+              "baseline_setup_ns": 327500
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 4.565345413363533,
+          "extra_setup_seconds": 0.0039475,
+          "archived_numeric_window": 0.038001,
+          "archived_setup_window": 0.0024243,
+          "estimated_wall_delta": 0.13943419105322763
+        },
+        {
+          "model_index": 12,
+          "name": "boeing1.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 91100.0,
+              "candidate_numeric_ns": 525750.0,
+              "ratio": 5.771130625686059,
+              "extra_setup_ns": 1036200,
+              "candidate_setup_ns": 1148100,
+              "baseline_setup_ns": 111900
+            },
+            {
+              "baseline_numeric_ns": 91000.0,
+              "candidate_numeric_ns": 517900.0,
+              "ratio": 5.691208791208791,
+              "extra_setup_ns": 1056100,
+              "candidate_setup_ns": 1167700,
+              "baseline_setup_ns": 111600
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 13,
+          "name": "boeing2.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 31350.0,
+              "candidate_numeric_ns": 171850.0,
+              "ratio": 5.481658692185008,
+              "extra_setup_ns": 351000,
+              "candidate_setup_ns": 410000,
+              "baseline_setup_ns": 59000
+            },
+            {
+              "baseline_numeric_ns": 30900.0,
+              "candidate_numeric_ns": 163550.0,
+              "ratio": 5.292880258899676,
+              "extra_setup_ns": 361700,
+              "candidate_setup_ns": 423100,
+              "baseline_setup_ns": 61400
+            },
+            {
+              "baseline_numeric_ns": 31050.0,
+              "candidate_numeric_ns": 164700.0,
+              "ratio": 5.304347826086956,
+              "extra_setup_ns": 337200,
+              "candidate_setup_ns": 397400,
+              "baseline_setup_ns": 60200
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 5.304347826086956,
+          "extra_setup_seconds": 0.000351,
+          "archived_numeric_window": 0.0013523,
+          "archived_setup_window": 0.0002845,
+          "estimated_wall_delta": 0.006171769565217391
+        },
+        {
+          "model_index": 14,
+          "name": "bore3d.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 4250.0,
+              "candidate_numeric_ns": 62500.0,
+              "ratio": 14.705882352941176,
+              "extra_setup_ns": 119400,
+              "candidate_setup_ns": 148000,
+              "baseline_setup_ns": 28600
+            },
+            {
+              "baseline_numeric_ns": 4200.0,
+              "candidate_numeric_ns": 56200.0,
+              "ratio": 13.380952380952381,
+              "extra_setup_ns": 116300,
+              "candidate_setup_ns": 145900,
+              "baseline_setup_ns": 29600
+            },
+            {
+              "baseline_numeric_ns": 4150.0,
+              "candidate_numeric_ns": 54550.0,
+              "ratio": 13.144578313253012,
+              "extra_setup_ns": 123900,
+              "candidate_setup_ns": 151900,
+              "baseline_setup_ns": 28000
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 13.380952380952381,
+          "extra_setup_seconds": 0.0001194,
+          "archived_numeric_window": 0.0003931,
+          "archived_setup_window": 9.68e-05,
+          "estimated_wall_delta": 0.004986352380952382
+        },
+        {
+          "model_index": 15,
+          "name": "brandy.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 16,
+          "name": "capri.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 17,
+          "name": "cycle.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 18,
+          "name": "czprob.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 164600.0,
+              "candidate_numeric_ns": 397200.0,
+              "ratio": 2.4131227217496964,
+              "extra_setup_ns": 892700,
+              "candidate_setup_ns": 997800,
+              "baseline_setup_ns": 105100
+            },
+            {
+              "baseline_numeric_ns": 164750.0,
+              "candidate_numeric_ns": 399000.0,
+              "ratio": 2.4218512898330804,
+              "extra_setup_ns": 900000,
+              "candidate_setup_ns": 1006400,
+              "baseline_setup_ns": 106400
+            },
+            {
+              "baseline_numeric_ns": 165000.0,
+              "candidate_numeric_ns": 396150.0,
+              "ratio": 2.400909090909091,
+              "extra_setup_ns": 881700,
+              "candidate_setup_ns": 1002500,
+              "baseline_setup_ns": 120800
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 2.4131227217496964,
+          "extra_setup_seconds": 0.0008927,
+          "archived_numeric_window": 0.0128882,
+          "archived_setup_window": 0.0012473,
+          "estimated_wall_delta": 0.019105308262454438
+        },
+        {
+          "model_index": 19,
+          "name": "d2q06c.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 20,
+          "name": "d6cube.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 719500.0,
+              "candidate_numeric_ns": 6994850.0,
+              "ratio": 9.721820708825573,
+              "extra_setup_ns": 8975700,
+              "candidate_setup_ns": 9552800,
+              "baseline_setup_ns": 577100
+            },
+            {
+              "baseline_numeric_ns": 708500.0,
+              "candidate_numeric_ns": 6999150.0,
+              "ratio": 9.878828510938602,
+              "extra_setup_ns": 9057500,
+              "candidate_setup_ns": 9632500,
+              "baseline_setup_ns": 575000
+            },
+            {
+              "baseline_numeric_ns": 708100.0,
+              "candidate_numeric_ns": 6948550.0,
+              "ratio": 9.812950148284141,
+              "extra_setup_ns": 8998700,
+              "candidate_setup_ns": 9580100,
+              "baseline_setup_ns": 581400
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 9.812950148284141,
+          "extra_setup_seconds": 0.0089987,
+          "archived_numeric_window": 0.0382287,
+          "archived_setup_window": 0.0052547,
+          "estimated_wall_delta": 0.34590632733370996
+        },
+        {
+          "model_index": 21,
+          "name": "degen2.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 22,
+          "name": "degen3.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 23,
+          "name": "dfl001.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 24723800.0,
+              "candidate_numeric_ns": 52134850.0,
+              "ratio": 2.108690816136678,
+              "extra_setup_ns": 19260200,
+              "candidate_setup_ns": 20677800,
+              "baseline_setup_ns": 1417600
+            },
+            {
+              "baseline_numeric_ns": 25111200.0,
+              "candidate_numeric_ns": 51391800.0,
+              "ratio": 2.0465688617031446,
+              "extra_setup_ns": 18755700,
+              "candidate_setup_ns": 20200300,
+              "baseline_setup_ns": 1444600
+            },
+            {
+              "baseline_numeric_ns": 24879900.0,
+              "candidate_numeric_ns": 51562250.0,
+              "ratio": 2.072446030731635,
+              "extra_setup_ns": 18983000,
+              "candidate_setup_ns": 20398200,
+              "baseline_setup_ns": 1415200
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 2.072446030731635,
+          "extra_setup_seconds": 0.018983,
+          "archived_numeric_window": 1.5485884,
+          "archived_setup_window": 0.0127711,
+          "estimated_wall_delta": 1.6797604828170531
+        },
+        {
+          "model_index": 24,
+          "name": "e226.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 38650.0,
+              "candidate_numeric_ns": 377800.0,
+              "ratio": 9.77490297542044,
+              "extra_setup_ns": 627400,
+              "candidate_setup_ns": 701400,
+              "baseline_setup_ns": 74000
+            },
+            {
+              "baseline_numeric_ns": 37600.0,
+              "candidate_numeric_ns": 373850.0,
+              "ratio": 9.94281914893617,
+              "extra_setup_ns": 634700,
+              "candidate_setup_ns": 706800,
+              "baseline_setup_ns": 72100
+            },
+            {
+              "baseline_numeric_ns": 37900.0,
+              "candidate_numeric_ns": 370650.0,
+              "ratio": 9.779683377308707,
+              "extra_setup_ns": 617800,
+              "candidate_setup_ns": 694800,
+              "baseline_setup_ns": 77000
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 9.779683377308707,
+          "extra_setup_seconds": 0.0006274,
+          "archived_numeric_window": 0.0026155,
+          "archived_setup_window": 0.0004083,
+          "estimated_wall_delta": 0.023590661873350925
+        },
+        {
+          "model_index": 25,
+          "name": "etamacro.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 26,
+          "name": "fffff800.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 27,
+          "name": "finnis.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 28,
+          "name": "fit1d.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 64650.0,
+              "candidate_numeric_ns": 1371800.0,
+              "ratio": 21.218870843000772,
+              "extra_setup_ns": 2076600,
+              "candidate_setup_ns": 2251400,
+              "baseline_setup_ns": 174800
+            },
+            {
+              "baseline_numeric_ns": 57400.0,
+              "candidate_numeric_ns": 1345800.0,
+              "ratio": 23.445993031358885,
+              "extra_setup_ns": 2211100,
+              "candidate_setup_ns": 2300400,
+              "baseline_setup_ns": 89300
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 22.332431937179827,
+          "extra_setup_seconds": 0.00214385,
+          "archived_numeric_window": 0.0047121,
+          "archived_setup_window": 0.0011841,
+          "estimated_wall_delta": 0.10266440253118507
+        },
+        {
+          "model_index": 29,
+          "name": "fit1p.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 2583100.0,
+              "candidate_numeric_ns": 831450.0,
+              "ratio": 0.3218806859974449,
+              "extra_setup_ns": 1694300,
+              "candidate_setup_ns": 1843200,
+              "baseline_setup_ns": 148900
+            },
+            {
+              "baseline_numeric_ns": 2503150.0,
+              "candidate_numeric_ns": 821000.0,
+              "ratio": 0.3279867367117432,
+              "extra_setup_ns": 1711700,
+              "candidate_setup_ns": 1859400,
+              "baseline_setup_ns": 147700
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 30,
+          "name": "fit2d.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 688950.0,
+              "candidate_numeric_ns": 17933000.0,
+              "ratio": 26.029465128093477,
+              "extra_setup_ns": 16049300,
+              "candidate_setup_ns": 17042900,
+              "baseline_setup_ns": 993600
+            },
+            {
+              "baseline_numeric_ns": 668150.0,
+              "candidate_numeric_ns": 18532700.0,
+              "ratio": 27.737334430891266,
+              "extra_setup_ns": 16096300,
+              "candidate_setup_ns": 16992900,
+              "baseline_setup_ns": 896600
+            },
+            {
+              "baseline_numeric_ns": 669100.0,
+              "candidate_numeric_ns": 17574250.0,
+              "ratio": 26.2655059034524,
+              "extra_setup_ns": 16068600,
+              "candidate_setup_ns": 17020000,
+              "baseline_setup_ns": 951400
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 26.2655059034524,
+          "extra_setup_seconds": 0.0160686,
+          "archived_numeric_window": 0.0599175,
+          "archived_setup_window": 0.0110511,
+          "estimated_wall_delta": 1.5299145499701092
+        },
+        {
+          "model_index": 32,
+          "name": "forplan.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 35800.0,
+              "candidate_numeric_ns": 391800.0,
+              "ratio": 10.94413407821229,
+              "extra_setup_ns": 1097200,
+              "candidate_setup_ns": 1176000,
+              "baseline_setup_ns": 78800
+            },
+            {
+              "baseline_numeric_ns": 35850.0,
+              "candidate_numeric_ns": 389850.0,
+              "ratio": 10.874476987447698,
+              "extra_setup_ns": 1086300,
+              "candidate_setup_ns": 1161700,
+              "baseline_setup_ns": 75400
+            },
+            {
+              "baseline_numeric_ns": 38350.0,
+              "candidate_numeric_ns": 403800.0,
+              "ratio": 10.529335071707953,
+              "extra_setup_ns": 1088900,
+              "candidate_setup_ns": 1170400,
+              "baseline_setup_ns": 81500
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 10.874476987447698,
+          "extra_setup_seconds": 0.0010889,
+          "archived_numeric_window": 0.0054001,
+          "archived_setup_window": 0.000508,
+          "estimated_wall_delta": 0.05441206317991631
+        },
+        {
+          "model_index": 33,
+          "name": "ganges.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 88250.0,
+              "candidate_numeric_ns": 446550.0,
+              "ratio": 5.060056657223796,
+              "extra_setup_ns": 963300,
+              "candidate_setup_ns": 1073900,
+              "baseline_setup_ns": 110600
+            },
+            {
+              "baseline_numeric_ns": 91750.0,
+              "candidate_numeric_ns": 445700.0,
+              "ratio": 4.857765667574932,
+              "extra_setup_ns": 949700,
+              "candidate_setup_ns": 1069200,
+              "baseline_setup_ns": 119500
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 34,
+          "name": "gfrd-pnc.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 53950.0,
+              "candidate_numeric_ns": 205850.0,
+              "ratio": 3.8155699721964784,
+              "extra_setup_ns": 594100,
+              "candidate_setup_ns": 675600,
+              "baseline_setup_ns": 81500
+            },
+            {
+              "baseline_numeric_ns": 53850.0,
+              "candidate_numeric_ns": 208100.0,
+              "ratio": 3.8644382544103992,
+              "extra_setup_ns": 610900,
+              "candidate_setup_ns": 690600,
+              "baseline_setup_ns": 79700
+            },
+            {
+              "baseline_numeric_ns": 54400.0,
+              "candidate_numeric_ns": 201650.0,
+              "ratio": 3.7068014705882355,
+              "extra_setup_ns": 608700,
+              "candidate_setup_ns": 690000,
+              "baseline_setup_ns": 81300
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 3.8155699721964784,
+          "extra_setup_seconds": 0.0006087,
+          "archived_numeric_window": 0.0048424,
+          "archived_setup_window": 0.000501,
+          "estimated_wall_delta": 0.014242816033364228
+        },
+        {
+          "model_index": 35,
+          "name": "greenbea.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 36,
+          "name": "greenbeb.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 37,
+          "name": "grow15.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 73100.0,
+              "candidate_numeric_ns": 450750.0,
+              "ratio": 6.166210670314637,
+              "extra_setup_ns": 1106700,
+              "candidate_setup_ns": 1200800,
+              "baseline_setup_ns": 94100
+            },
+            {
+              "baseline_numeric_ns": 73350.0,
+              "candidate_numeric_ns": 448350.0,
+              "ratio": 6.112474437627812,
+              "extra_setup_ns": 1157500,
+              "candidate_setup_ns": 1252200,
+              "baseline_setup_ns": 94700
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 6.1393425539712245,
+          "extra_setup_seconds": 0.0011321,
+          "archived_numeric_window": 0.003281,
+          "archived_setup_window": 0.0007486,
+          "estimated_wall_delta": 0.01799428291957959
+        },
+        {
+          "model_index": 38,
+          "name": "grow22.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 109200.0,
+              "candidate_numeric_ns": 624650.0,
+              "ratio": 5.720238095238095,
+              "extra_setup_ns": 1467300,
+              "candidate_setup_ns": 1592800,
+              "baseline_setup_ns": 125500
+            },
+            {
+              "baseline_numeric_ns": 109950.0,
+              "candidate_numeric_ns": 629650.0,
+              "ratio": 5.726693951796271,
+              "extra_setup_ns": 1556700,
+              "candidate_setup_ns": 1684200,
+              "baseline_setup_ns": 127500
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 39,
+          "name": "grow7.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 33900.0,
+              "candidate_numeric_ns": 249850.0,
+              "ratio": 7.370206489675517,
+              "extra_setup_ns": 575100,
+              "candidate_setup_ns": 636300,
+              "baseline_setup_ns": 61200
+            },
+            {
+              "baseline_numeric_ns": 33650.0,
+              "candidate_numeric_ns": 266700.0,
+              "ratio": 7.925705794947994,
+              "extra_setup_ns": 574200,
+              "candidate_setup_ns": 635300,
+              "baseline_setup_ns": 61100
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 7.647956142311756,
+          "extra_setup_seconds": 0.00057465,
+          "archived_numeric_window": 0.0014758,
+          "archived_setup_window": 0.0003964,
+          "estimated_wall_delta": 0.01038570367482369
+        },
+        {
+          "model_index": 40,
+          "name": "israel.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 102200.0,
+              "candidate_numeric_ns": 249550.0,
+              "ratio": 2.441780821917808,
+              "extra_setup_ns": 599400,
+              "candidate_setup_ns": 661100,
+              "baseline_setup_ns": 61700
+            },
+            {
+              "baseline_numeric_ns": 103700.0,
+              "candidate_numeric_ns": 250950.0,
+              "ratio": 2.4199614271938286,
+              "extra_setup_ns": 613000,
+              "candidate_setup_ns": 672200,
+              "baseline_setup_ns": 59200
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 41,
+          "name": "kb2.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 6500.0,
+              "candidate_numeric_ns": 25650.0,
+              "ratio": 3.9461538461538463,
+              "extra_setup_ns": 94900,
+              "candidate_setup_ns": 122000,
+              "baseline_setup_ns": 27100
+            },
+            {
+              "baseline_numeric_ns": 6850.0,
+              "candidate_numeric_ns": 25450.0,
+              "ratio": 3.7153284671532845,
+              "extra_setup_ns": 90500,
+              "candidate_setup_ns": 119000,
+              "baseline_setup_ns": 28500
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 42,
+          "name": "lotfi.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 21500.0,
+              "candidate_numeric_ns": 95550.0,
+              "ratio": 4.444186046511628,
+              "extra_setup_ns": 220900,
+              "candidate_setup_ns": 275100,
+              "baseline_setup_ns": 54200
+            },
+            {
+              "baseline_numeric_ns": 21500.0,
+              "candidate_numeric_ns": 93250.0,
+              "ratio": 4.337209302325581,
+              "extra_setup_ns": 218500,
+              "candidate_setup_ns": 269300,
+              "baseline_setup_ns": 50800
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 4.390697674418604,
+          "extra_setup_seconds": 0.0002197,
+          "archived_numeric_window": 0.0010378,
+          "archived_setup_window": 0.000242,
+          "estimated_wall_delta": 0.003738566046511627
+        },
+        {
+          "model_index": 43,
+          "name": "maros-r7.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 1,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 5507550.0,
+              "candidate_numeric_ns": 24045900.0,
+              "ratio": 4.365988506686276,
+              "extra_setup_ns": 20064500,
+              "candidate_setup_ns": 21913300,
+              "baseline_setup_ns": 1848800
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 44,
+          "name": "maros.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 151950.0,
+              "candidate_numeric_ns": 950400.0,
+              "ratio": 6.254689042448174,
+              "extra_setup_ns": 1605600,
+              "candidate_setup_ns": 1759200,
+              "baseline_setup_ns": 153600
+            },
+            {
+              "baseline_numeric_ns": 135300.0,
+              "candidate_numeric_ns": 957550.0,
+              "ratio": 7.0772357723577235,
+              "extra_setup_ns": 1618500,
+              "candidate_setup_ns": 1769300,
+              "baseline_setup_ns": 150800
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 45,
+          "name": "modszk1.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 101950.0,
+              "candidate_numeric_ns": 561650.0,
+              "ratio": 5.509073075036783,
+              "extra_setup_ns": 1075100,
+              "candidate_setup_ns": 1186200,
+              "baseline_setup_ns": 111100
+            },
+            {
+              "baseline_numeric_ns": 103200.0,
+              "candidate_numeric_ns": 558300.0,
+              "ratio": 5.409883720930233,
+              "extra_setup_ns": 1084300,
+              "candidate_setup_ns": 1197800,
+              "baseline_setup_ns": 113500
+            },
+            {
+              "baseline_numeric_ns": 101150.0,
+              "candidate_numeric_ns": 570650.0,
+              "ratio": 5.641621354424123,
+              "extra_setup_ns": 1092700,
+              "candidate_setup_ns": 1226200,
+              "baseline_setup_ns": 133500
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 5.509073075036783,
+          "extra_setup_seconds": 0.0010843,
+          "archived_numeric_window": 0.0098658,
+          "archived_setup_window": 0.0010365,
+          "estimated_wall_delta": 0.04556991314369789
+        },
+        {
+          "model_index": 46,
+          "name": "nesm.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 257550.0,
+              "candidate_numeric_ns": 1431800.0,
+              "ratio": 5.559308872063677,
+              "extra_setup_ns": 2993400,
+              "candidate_setup_ns": 3253700,
+              "baseline_setup_ns": 260300
+            },
+            {
+              "baseline_numeric_ns": 251150.0,
+              "candidate_numeric_ns": 1443200.0,
+              "ratio": 5.74636671311965,
+              "extra_setup_ns": 3521300,
+              "candidate_setup_ns": 3768700,
+              "baseline_setup_ns": 247400
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 47,
+          "name": "perold.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 48,
+          "name": "pilot.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 2140750.0,
+              "candidate_numeric_ns": 8159600.0,
+              "ratio": 3.811561368679201,
+              "extra_setup_ns": 10541600,
+              "candidate_setup_ns": 11387300,
+              "baseline_setup_ns": 845700
+            },
+            {
+              "baseline_numeric_ns": 2146150.0,
+              "candidate_numeric_ns": 8236950.0,
+              "ratio": 3.838012254502248,
+              "extra_setup_ns": 10252000,
+              "candidate_setup_ns": 11086900,
+              "baseline_setup_ns": 834900
+            },
+            {
+              "baseline_numeric_ns": 2128550.0,
+              "candidate_numeric_ns": 8243950.0,
+              "ratio": 3.8730356345869255,
+              "extra_setup_ns": 10418200,
+              "candidate_setup_ns": 11249400,
+              "baseline_setup_ns": 831200
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 3.838012254502248,
+          "extra_setup_seconds": 0.0104182,
+          "archived_numeric_window": 0.127698,
+          "archived_setup_window": 0.0070011,
+          "estimated_wall_delta": 0.3728266888754281
+        },
+        {
+          "model_index": 49,
+          "name": "pilot4.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 50,
+          "name": "pilot87.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 6000100.0,
+              "candidate_numeric_ns": 19135850.0,
+              "ratio": 3.1892551790803485,
+              "extra_setup_ns": 17315100,
+              "candidate_setup_ns": 18502800,
+              "baseline_setup_ns": 1187700
+            },
+            {
+              "baseline_numeric_ns": 5821700.0,
+              "candidate_numeric_ns": 19021600.0,
+              "ratio": 3.2673617671814075,
+              "extra_setup_ns": 17160700,
+              "candidate_setup_ns": 18336500,
+              "baseline_setup_ns": 1175800
+            },
+            {
+              "baseline_numeric_ns": 6075450.0,
+              "candidate_numeric_ns": 19194050.0,
+              "ratio": 3.1592803825231055,
+              "extra_setup_ns": 17142000,
+              "candidate_setup_ns": 18293000,
+              "baseline_setup_ns": 1151000
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 3.1892551790803485,
+          "extra_setup_seconds": 0.0171607,
+          "archived_numeric_window": 0.5714729,
+          "archived_setup_window": 0.0133792,
+          "estimated_wall_delta": 1.268260706029066
+        },
+        {
+          "model_index": 51,
+          "name": "pilotnov.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 52,
+          "name": "recipe.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 3200.0,
+              "candidate_numeric_ns": 17800.0,
+              "ratio": 5.5625,
+              "extra_setup_ns": 76500,
+              "candidate_setup_ns": 104800,
+              "baseline_setup_ns": 28300
+            },
+            {
+              "baseline_numeric_ns": 3250.0,
+              "candidate_numeric_ns": 17800.0,
+              "ratio": 5.476923076923077,
+              "extra_setup_ns": 78000,
+              "candidate_setup_ns": 104400,
+              "baseline_setup_ns": 26400
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 5.5197115384615385,
+          "extra_setup_seconds": 7.725e-05,
+          "archived_numeric_window": 0.0002467,
+          "archived_setup_window": 0.0001047,
+          "estimated_wall_delta": 0.0011922628365384615
+        },
+        {
+          "model_index": 53,
+          "name": "sc105.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 4650.0,
+              "candidate_numeric_ns": 25400.0,
+              "ratio": 5.462365591397849,
+              "extra_setup_ns": 99900,
+              "candidate_setup_ns": 129500,
+              "baseline_setup_ns": 29600
+            },
+            {
+              "baseline_numeric_ns": 4700.0,
+              "candidate_numeric_ns": 26900.0,
+              "ratio": 5.723404255319149,
+              "extra_setup_ns": 101800,
+              "candidate_setup_ns": 129000,
+              "baseline_setup_ns": 27200
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 5.592884923358499,
+          "extra_setup_seconds": 0.00010085,
+          "archived_numeric_window": 0.0002251,
+          "archived_setup_window": 8.22e-05,
+          "estimated_wall_delta": 0.001134708396247998
+        },
+        {
+          "model_index": 54,
+          "name": "sc205.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 10650.0,
+              "candidate_numeric_ns": 73750.0,
+              "ratio": 6.924882629107981,
+              "extra_setup_ns": 161200,
+              "candidate_setup_ns": 200600,
+              "baseline_setup_ns": 39400
+            },
+            {
+              "baseline_numeric_ns": 11200.0,
+              "candidate_numeric_ns": 73900.0,
+              "ratio": 6.598214285714286,
+              "extra_setup_ns": 163500,
+              "candidate_setup_ns": 200400,
+              "baseline_setup_ns": 36900
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 6.761548457411133,
+          "extra_setup_seconds": 0.00016235,
+          "archived_numeric_window": 0.0003875,
+          "archived_setup_window": 0.0001348,
+          "estimated_wall_delta": 0.002394950027246814
+        },
+        {
+          "model_index": 55,
+          "name": "sc50a.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 2200.0,
+              "candidate_numeric_ns": 12400.0,
+              "ratio": 5.636363636363637,
+              "extra_setup_ns": 60300,
+              "candidate_setup_ns": 84800,
+              "baseline_setup_ns": 24500
+            },
+            {
+              "baseline_numeric_ns": 2050.0,
+              "candidate_numeric_ns": 12950.0,
+              "ratio": 6.317073170731708,
+              "extra_setup_ns": 59800,
+              "candidate_setup_ns": 83400,
+              "baseline_setup_ns": 23600
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 5.976718403547672,
+          "extra_setup_seconds": 6.005e-05,
+          "archived_numeric_window": 0.0001342,
+          "archived_setup_window": 6e-05,
+          "estimated_wall_delta": 0.0007279256097560975
+        },
+        {
+          "model_index": 56,
+          "name": "sc50b.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 1600.0,
+              "candidate_numeric_ns": 10750.0,
+              "ratio": 6.71875,
+              "extra_setup_ns": 52300,
+              "candidate_setup_ns": 76500,
+              "baseline_setup_ns": 24200
+            },
+            {
+              "baseline_numeric_ns": 1650.0,
+              "candidate_numeric_ns": 11050.0,
+              "ratio": 6.696969696969697,
+              "extra_setup_ns": 51800,
+              "candidate_setup_ns": 75200,
+              "baseline_setup_ns": 23400
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 6.707859848484849,
+          "extra_setup_seconds": 5.205e-05,
+          "archived_numeric_window": 9.29e-05,
+          "archived_setup_window": 5.78e-05,
+          "estimated_wall_delta": 0.0005823101799242424
+        },
+        {
+          "model_index": 57,
+          "name": "scagr25.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 36200.0,
+              "candidate_numeric_ns": 158450.0,
+              "ratio": 4.37707182320442,
+              "extra_setup_ns": 424400,
+              "candidate_setup_ns": 493200,
+              "baseline_setup_ns": 68800
+            },
+            {
+              "baseline_numeric_ns": 37150.0,
+              "candidate_numeric_ns": 163800.0,
+              "ratio": 4.409152086137281,
+              "extra_setup_ns": 435200,
+              "candidate_setup_ns": 501300,
+              "baseline_setup_ns": 66100
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 58,
+          "name": "scagr7.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 8800.0,
+              "candidate_numeric_ns": 81950.0,
+              "ratio": 9.3125,
+              "extra_setup_ns": 139800,
+              "candidate_setup_ns": 177100,
+              "baseline_setup_ns": 37300
+            },
+            {
+              "baseline_numeric_ns": 8800.0,
+              "candidate_numeric_ns": 81900.0,
+              "ratio": 9.306818181818182,
+              "extra_setup_ns": 134000,
+              "candidate_setup_ns": 174600,
+              "baseline_setup_ns": 40600
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 59,
+          "name": "scfxm1.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 60,
+          "name": "scfxm2.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 61,
+          "name": "scfxm3.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 62,
+          "name": "scorpion.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 1,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 10050.0,
+              "candidate_numeric_ns": 54550.0,
+              "ratio": 5.4278606965174125,
+              "extra_setup_ns": 173200,
+              "candidate_setup_ns": 215200,
+              "baseline_setup_ns": 42000
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 63,
+          "name": "scrs8.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 35250.0,
+              "candidate_numeric_ns": 435400.0,
+              "ratio": 12.35177304964539,
+              "extra_setup_ns": 790600,
+              "candidate_setup_ns": 861600,
+              "baseline_setup_ns": 71000
+            },
+            {
+              "baseline_numeric_ns": 34950.0,
+              "candidate_numeric_ns": 438700.0,
+              "ratio": 12.552217453505007,
+              "extra_setup_ns": 790500,
+              "candidate_setup_ns": 858800,
+              "baseline_setup_ns": 68300
+            },
+            {
+              "baseline_numeric_ns": 35150.0,
+              "candidate_numeric_ns": 421950.0,
+              "ratio": 12.004267425320057,
+              "extra_setup_ns": 784000,
+              "candidate_setup_ns": 854000,
+              "baseline_setup_ns": 70000
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 12.35177304964539,
+          "extra_setup_seconds": 0.0007905,
+          "archived_numeric_window": 0.0045185,
+          "archived_setup_window": 0.0005252,
+          "estimated_wall_delta": 0.05208348652482269
+        },
+        {
+          "model_index": 64,
+          "name": "scsd1.mps",
+          "measured_epochs": 1,
+          "qualified_epochs": 1,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 19300.0,
+              "candidate_numeric_ns": 385650.0,
+              "ratio": 19.981865284974095,
+              "extra_setup_ns": 745600,
+              "candidate_setup_ns": 803200,
+              "baseline_setup_ns": 57600
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 19.981865284974095,
+          "extra_setup_seconds": 0.0007456,
+          "archived_numeric_window": 0.0009681,
+          "archived_setup_window": 0.0004692,
+          "estimated_wall_delta": 0.01912194378238342
+        },
+        {
+          "model_index": 65,
+          "name": "scsd6.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 41800.0,
+              "candidate_numeric_ns": 645950.0,
+              "ratio": 15.453349282296651,
+              "extra_setup_ns": 1219700,
+              "candidate_setup_ns": 1296300,
+              "baseline_setup_ns": 76600
+            },
+            {
+              "baseline_numeric_ns": 42050.0,
+              "candidate_numeric_ns": 635150.0,
+              "ratio": 15.104637336504162,
+              "extra_setup_ns": 1190400,
+              "candidate_setup_ns": 1269400,
+              "baseline_setup_ns": 79000
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 15.278993309400406,
+          "extra_setup_seconds": 0.00120505,
+          "archived_numeric_window": 0.0022073,
+          "archived_setup_window": 0.0007386,
+          "estimated_wall_delta": 0.032723071931839515
+        },
+        {
+          "model_index": 66,
+          "name": "scsd8.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 73900.0,
+              "candidate_numeric_ns": 1344450.0,
+              "ratio": 18.192828146143437,
+              "extra_setup_ns": 2110800,
+              "candidate_setup_ns": 2255900,
+              "baseline_setup_ns": 145100
+            },
+            {
+              "baseline_numeric_ns": 71300.0,
+              "candidate_numeric_ns": 1348950.0,
+              "ratio": 18.919354838709676,
+              "extra_setup_ns": 2105300,
+              "candidate_setup_ns": 2251600,
+              "baseline_setup_ns": 146300
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 18.556091492426557,
+          "extra_setup_seconds": 0.00210805,
+          "archived_numeric_window": 0.0051053,
+          "archived_setup_window": 0.0014615,
+          "estimated_wall_delta": 0.0917371638962853
+        },
+        {
+          "model_index": 67,
+          "name": "sctap1.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 49300.0,
+              "candidate_numeric_ns": 264450.0,
+              "ratio": 5.3640973630831645,
+              "extra_setup_ns": 621100,
+              "candidate_setup_ns": 692100,
+              "baseline_setup_ns": 71000
+            },
+            {
+              "baseline_numeric_ns": 49700.0,
+              "candidate_numeric_ns": 263250.0,
+              "ratio": 5.296780684104628,
+              "extra_setup_ns": 612500,
+              "candidate_setup_ns": 686900,
+              "baseline_setup_ns": 74400
+            },
+            {
+              "baseline_numeric_ns": 49950.0,
+              "candidate_numeric_ns": 271100.0,
+              "ratio": 5.4274274274274275,
+              "extra_setup_ns": 633100,
+              "candidate_setup_ns": 706600,
+              "baseline_setup_ns": 73500
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 5.3640973630831645,
+          "extra_setup_seconds": 0.0006211,
+          "archived_numeric_window": 0.0027806,
+          "archived_setup_window": 0.0004365,
+          "estimated_wall_delta": 0.012755909127789046
+        },
+        {
+          "model_index": 68,
+          "name": "sctap2.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 207850.0,
+              "candidate_numeric_ns": 1066450.0,
+              "ratio": 5.13086360356026,
+              "extra_setup_ns": 1984900,
+              "candidate_setup_ns": 2167700,
+              "baseline_setup_ns": 182800
+            },
+            {
+              "baseline_numeric_ns": 209100.0,
+              "candidate_numeric_ns": 1072400.0,
+              "ratio": 5.128646580583453,
+              "extra_setup_ns": 2018400,
+              "candidate_setup_ns": 2209300,
+              "baseline_setup_ns": 190900
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 5.129755092071857,
+          "extra_setup_seconds": 0.00200165,
+          "archived_numeric_window": 0.0076315,
+          "archived_setup_window": 0.0014665,
+          "estimated_wall_delta": 0.03351787598514638
+        },
+        {
+          "model_index": 69,
+          "name": "sctap3.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 296200.0,
+              "candidate_numeric_ns": 1544950.0,
+              "ratio": 5.215901417960837,
+              "extra_setup_ns": 2715900,
+              "candidate_setup_ns": 2964500,
+              "baseline_setup_ns": 248600
+            },
+            {
+              "baseline_numeric_ns": 290900.0,
+              "candidate_numeric_ns": 1512650.0,
+              "ratio": 5.199896871777243,
+              "extra_setup_ns": 2700100,
+              "candidate_setup_ns": 2940800,
+              "baseline_setup_ns": 240700
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 5.207899144869041,
+          "extra_setup_seconds": 0.002708,
+          "archived_numeric_window": 0.0103908,
+          "archived_setup_window": 0.0019325,
+          "estimated_wall_delta": 0.04643143843450523
+        },
+        {
+          "model_index": 70,
+          "name": "seba.mps",
+          "measured_epochs": 1,
+          "qualified_epochs": 1,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 600.0,
+              "candidate_numeric_ns": 2050.0,
+              "ratio": 3.4166666666666665,
+              "extra_setup_ns": 13000,
+              "candidate_setup_ns": 33000,
+              "baseline_setup_ns": 20000
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 3.4166666666666665,
+          "extra_setup_seconds": 1.3e-05,
+          "archived_numeric_window": 5.12e-05,
+          "archived_setup_window": 4.38e-05,
+          "estimated_wall_delta": 0.00013673333333333331
+        },
+        {
+          "model_index": 71,
+          "name": "share1b.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 16900.0,
+              "candidate_numeric_ns": 124300.0,
+              "ratio": 7.355029585798817,
+              "extra_setup_ns": 290000,
+              "candidate_setup_ns": 338200,
+              "baseline_setup_ns": 48200
+            },
+            {
+              "baseline_numeric_ns": 16500.0,
+              "candidate_numeric_ns": 204650.0,
+              "ratio": 12.403030303030302,
+              "extra_setup_ns": 283500,
+              "candidate_setup_ns": 334800,
+              "baseline_setup_ns": 51300
+            },
+            {
+              "baseline_numeric_ns": 16700.0,
+              "candidate_numeric_ns": 130800.0,
+              "ratio": 7.832335329341317,
+              "extra_setup_ns": 291100,
+              "candidate_setup_ns": 340900,
+              "baseline_setup_ns": 49800
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 7.832335329341317,
+          "extra_setup_seconds": 0.00029,
+          "archived_numeric_window": 0.001543,
+          "archived_setup_window": 0.0002423,
+          "estimated_wall_delta": 0.010832293413173653
+        },
+        {
+          "model_index": 72,
+          "name": "share2b.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 21650.0,
+              "candidate_numeric_ns": 122350.0,
+              "ratio": 5.651270207852194,
+              "extra_setup_ns": 196000,
+              "candidate_setup_ns": 236600,
+              "baseline_setup_ns": 40600
+            },
+            {
+              "baseline_numeric_ns": 21350.0,
+              "candidate_numeric_ns": 128400.0,
+              "ratio": 6.014051522248243,
+              "extra_setup_ns": 198800,
+              "candidate_setup_ns": 240100,
+              "baseline_setup_ns": 41300
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 5.832660865050219,
+          "extra_setup_seconds": 0.0001974,
+          "archived_numeric_window": 0.0007208,
+          "archived_setup_window": 0.0001688,
+          "estimated_wall_delta": 0.0036807819515281975
+        },
+        {
+          "model_index": 73,
+          "name": "shell.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 53650.0,
+              "candidate_numeric_ns": 187600.0,
+              "ratio": 3.4967381174277725,
+              "extra_setup_ns": 522000,
+              "candidate_setup_ns": 603900,
+              "baseline_setup_ns": 81900
+            },
+            {
+              "baseline_numeric_ns": 53950.0,
+              "candidate_numeric_ns": 189550.0,
+              "ratio": 3.5134383688600557,
+              "extra_setup_ns": 520100,
+              "candidate_setup_ns": 600300,
+              "baseline_setup_ns": 80200
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 74,
+          "name": "ship04l.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 108250.0,
+              "candidate_numeric_ns": 807750.0,
+              "ratio": 7.46189376443418,
+              "extra_setup_ns": 1303200,
+              "candidate_setup_ns": 1403000,
+              "baseline_setup_ns": 99800
+            },
+            {
+              "baseline_numeric_ns": 114400.0,
+              "candidate_numeric_ns": 751000.0,
+              "ratio": 6.564685314685315,
+              "extra_setup_ns": 1401100,
+              "candidate_setup_ns": 1503800,
+              "baseline_setup_ns": 102700
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 7.013289539559747,
+          "extra_setup_seconds": 0.00135215,
+          "archived_numeric_window": 0.0064376,
+          "archived_setup_window": 0.0010937,
+          "estimated_wall_delta": 0.040063302739869834
+        },
+        {
+          "model_index": 75,
+          "name": "ship04s.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 65250.0,
+              "candidate_numeric_ns": 496450.0,
+              "ratio": 7.608429118773946,
+              "extra_setup_ns": 793900,
+              "candidate_setup_ns": 871600,
+              "baseline_setup_ns": 77700
+            },
+            {
+              "baseline_numeric_ns": 68450.0,
+              "candidate_numeric_ns": 474550.0,
+              "ratio": 6.932797662527392,
+              "extra_setup_ns": 781600,
+              "candidate_setup_ns": 880800,
+              "baseline_setup_ns": 99200
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 7.270613390650669,
+          "extra_setup_seconds": 0.00078775,
+          "archived_numeric_window": 0.0032693,
+          "archived_setup_window": 0.0006277,
+          "estimated_wall_delta": 0.021288266358054232
+        },
+        {
+          "model_index": 76,
+          "name": "ship08l.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 176250.0,
+              "candidate_numeric_ns": 1264900.0,
+              "ratio": 7.1767375886524825,
+              "extra_setup_ns": 2189700,
+              "candidate_setup_ns": 2329900,
+              "baseline_setup_ns": 140200
+            },
+            {
+              "baseline_numeric_ns": 173150.0,
+              "candidate_numeric_ns": 1202350.0,
+              "ratio": 6.943979208778516,
+              "extra_setup_ns": 2070500,
+              "candidate_setup_ns": 2261700,
+              "baseline_setup_ns": 191200
+            },
+            {
+              "baseline_numeric_ns": 184850.0,
+              "candidate_numeric_ns": 1213850.0,
+              "ratio": 6.566675682986205,
+              "extra_setup_ns": 2036700,
+              "candidate_setup_ns": 2175600,
+              "baseline_setup_ns": 138900
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 6.943979208778516,
+          "extra_setup_seconds": 0.0020705,
+          "archived_numeric_window": 0.0105354,
+          "archived_setup_window": 0.0016088,
+          "estimated_wall_delta": 0.06469269855616518
+        },
+        {
+          "model_index": 77,
+          "name": "ship08s.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 67850.0,
+              "candidate_numeric_ns": 369900.0,
+              "ratio": 5.451731761238025,
+              "extra_setup_ns": 877500,
+              "candidate_setup_ns": 966800,
+              "baseline_setup_ns": 89300
+            },
+            {
+              "baseline_numeric_ns": 68550.0,
+              "candidate_numeric_ns": 378250.0,
+              "ratio": 5.5178701677607584,
+              "extra_setup_ns": 851200,
+              "candidate_setup_ns": 939700,
+              "baseline_setup_ns": 88500
+            },
+            {
+              "baseline_numeric_ns": 67200.0,
+              "candidate_numeric_ns": 374300.0,
+              "ratio": 5.569940476190476,
+              "extra_setup_ns": 859800,
+              "candidate_setup_ns": 947400,
+              "baseline_setup_ns": 87600
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 5.5178701677607584,
+          "extra_setup_seconds": 0.0008598,
+          "archived_numeric_window": 0.0053992,
+          "archived_setup_window": 0.0007605,
+          "estimated_wall_delta": 0.02525268460977389
+        },
+        {
+          "model_index": 78,
+          "name": "ship12l.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 202050.0,
+              "candidate_numeric_ns": 1320250.0,
+              "ratio": 6.534273694630042,
+              "extra_setup_ns": 2466000,
+              "candidate_setup_ns": 2688300,
+              "baseline_setup_ns": 222300
+            },
+            {
+              "baseline_numeric_ns": 208850.0,
+              "candidate_numeric_ns": 1343350.0,
+              "ratio": 6.43212832176203,
+              "extra_setup_ns": 2471500,
+              "candidate_setup_ns": 2680700,
+              "baseline_setup_ns": 209200
+            },
+            {
+              "baseline_numeric_ns": 201950.0,
+              "candidate_numeric_ns": 1334750.0,
+              "ratio": 6.609309234959149,
+              "extra_setup_ns": 2464100,
+              "candidate_setup_ns": 2672200,
+              "baseline_setup_ns": 208100
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 6.534273694630042,
+          "extra_setup_seconds": 0.002466,
+          "archived_numeric_window": 0.0130199,
+          "archived_setup_window": 0.0020298,
+          "estimated_wall_delta": 0.07452169007671368
+        },
+        {
+          "model_index": 79,
+          "name": "ship12s.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 55750.0,
+              "candidate_numeric_ns": 334600.0,
+              "ratio": 6.001793721973094,
+              "extra_setup_ns": 866000,
+              "candidate_setup_ns": 961600,
+              "baseline_setup_ns": 95600
+            },
+            {
+              "baseline_numeric_ns": 55900.0,
+              "candidate_numeric_ns": 334650.0,
+              "ratio": 5.9865831842576025,
+              "extra_setup_ns": 854200,
+              "candidate_setup_ns": 950200,
+              "baseline_setup_ns": 96000
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 5.994188453115348,
+          "extra_setup_seconds": 0.0008601,
+          "archived_numeric_window": 0.0048821,
+          "archived_setup_window": 0.000858,
+          "estimated_wall_delta": 0.02524222744695444
+        },
+        {
+          "model_index": 80,
+          "name": "sierra.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 210150.0,
+              "candidate_numeric_ns": 1135800.0,
+              "ratio": 5.404710920770878,
+              "extra_setup_ns": 1838200,
+              "candidate_setup_ns": 2033800,
+              "baseline_setup_ns": 195600
+            },
+            {
+              "baseline_numeric_ns": 209950.0,
+              "candidate_numeric_ns": 1125700.0,
+              "ratio": 5.361752798285306,
+              "extra_setup_ns": 1840600,
+              "candidate_setup_ns": 2033200,
+              "baseline_setup_ns": 192600
+            },
+            {
+              "baseline_numeric_ns": 210250.0,
+              "candidate_numeric_ns": 1108300.0,
+              "ratio": 5.271343638525565,
+              "extra_setup_ns": 1878100,
+              "candidate_setup_ns": 2064200,
+              "baseline_setup_ns": 186100
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 5.361752798285306,
+          "extra_setup_seconds": 0.0018406,
+          "archived_numeric_window": 0.011188,
+          "archived_setup_window": 0.0012589,
+          "estimated_wall_delta": 0.050639890307216
+        },
+        {
+          "model_index": 81,
+          "name": "stair.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 82,
+          "name": "standata.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 37100.0,
+              "candidate_numeric_ns": 166450.0,
+              "ratio": 4.486522911051213,
+              "extra_setup_ns": 370100,
+              "candidate_setup_ns": 431300,
+              "baseline_setup_ns": 61200
+            },
+            {
+              "baseline_numeric_ns": 38000.0,
+              "candidate_numeric_ns": 153950.0,
+              "ratio": 4.051315789473684,
+              "extra_setup_ns": 387700,
+              "candidate_setup_ns": 454600,
+              "baseline_setup_ns": 66900
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 4.268919350262449,
+          "extra_setup_seconds": 0.0003789,
+          "archived_numeric_window": 0.0008646,
+          "archived_setup_window": 0.0003083,
+          "estimated_wall_delta": 0.003205207670236913
+        },
+        {
+          "model_index": 83,
+          "name": "standgub.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 37350.0,
+              "candidate_numeric_ns": 155500.0,
+              "ratio": 4.163319946452477,
+              "extra_setup_ns": 364800,
+              "candidate_setup_ns": 429900,
+              "baseline_setup_ns": 65100
+            },
+            {
+              "baseline_numeric_ns": 37250.0,
+              "candidate_numeric_ns": 157350.0,
+              "ratio": 4.2241610738255035,
+              "extra_setup_ns": 366900,
+              "candidate_setup_ns": 429100,
+              "baseline_setup_ns": 62200
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 4.193740510138991,
+          "extra_setup_seconds": 0.00036585,
+          "archived_numeric_window": 0.0008513,
+          "archived_setup_window": 0.0003043,
+          "estimated_wall_delta": 0.003084681296281323
+        },
+        {
+          "model_index": 84,
+          "name": "standmps.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 71700.0,
+              "candidate_numeric_ns": 366000.0,
+              "ratio": 5.104602510460251,
+              "extra_setup_ns": 807600,
+              "candidate_setup_ns": 898800,
+              "baseline_setup_ns": 91200
+            },
+            {
+              "baseline_numeric_ns": 72250.0,
+              "candidate_numeric_ns": 367500.0,
+              "ratio": 5.086505190311419,
+              "extra_setup_ns": 778200,
+              "candidate_setup_ns": 868400,
+              "baseline_setup_ns": 90200
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 5.095553850385835,
+          "extra_setup_seconds": 0.0007929,
+          "archived_numeric_window": 0.0032193,
+          "archived_setup_window": 0.0006359,
+          "estimated_wall_delta": 0.01397771651054712
+        },
+        {
+          "model_index": 85,
+          "name": "stocfor1.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 7750.0,
+              "candidate_numeric_ns": 65750.0,
+              "ratio": 8.483870967741936,
+              "extra_setup_ns": 144000,
+              "candidate_setup_ns": 178500,
+              "baseline_setup_ns": 34500
+            },
+            {
+              "baseline_numeric_ns": 7800.0,
+              "candidate_numeric_ns": 64600.0,
+              "ratio": 8.282051282051283,
+              "extra_setup_ns": 135400,
+              "candidate_setup_ns": 177200,
+              "baseline_setup_ns": 41800
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 8.38296112489661,
+          "extra_setup_seconds": 0.0001397,
+          "archived_numeric_window": 0.0003227,
+          "archived_setup_window": 0.0001218,
+          "estimated_wall_delta": 0.002522181555004136
+        },
+        {
+          "model_index": 86,
+          "name": "stocfor2.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 87,
+          "name": "tuff.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 71200.0,
+              "candidate_numeric_ns": 471800.0,
+              "ratio": 6.626404494382022,
+              "extra_setup_ns": 928400,
+              "candidate_setup_ns": 1007400,
+              "baseline_setup_ns": 79000
+            },
+            {
+              "baseline_numeric_ns": 70750.0,
+              "candidate_numeric_ns": 476950.0,
+              "ratio": 6.741342756183745,
+              "extra_setup_ns": 977500,
+              "candidate_setup_ns": 1053800,
+              "baseline_setup_ns": 76300
+            },
+            {
+              "baseline_numeric_ns": 70900.0,
+              "candidate_numeric_ns": 466350.0,
+              "ratio": 6.577574047954866,
+              "extra_setup_ns": 944600,
+              "candidate_setup_ns": 1025600,
+              "baseline_setup_ns": 81000
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 6.626404494382022,
+          "extra_setup_seconds": 0.0009446,
+          "archived_numeric_window": 0.0034686,
+          "archived_setup_window": 0.0005461,
+          "estimated_wall_delta": 0.020460346629213484
+        },
+        {
+          "model_index": 88,
+          "name": "vtpbase.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 3100.0,
+              "candidate_numeric_ns": 14700.0,
+              "ratio": 4.741935483870968,
+              "extra_setup_ns": 76900,
+              "candidate_setup_ns": 102200,
+              "baseline_setup_ns": 25300
+            },
+            {
+              "baseline_numeric_ns": 3150.0,
+              "candidate_numeric_ns": 14100.0,
+              "ratio": 4.476190476190476,
+              "extra_setup_ns": 70500,
+              "candidate_setup_ns": 99100,
+              "baseline_setup_ns": 28600
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 4.609062980030722,
+          "extra_setup_seconds": 7.37e-05,
+          "archived_numeric_window": 0.0002095,
+          "archived_setup_window": 7.44e-05,
+          "estimated_wall_delta": 0.0008297986943164362
+        },
+        {
+          "model_index": 89,
+          "name": "wood1p.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 371950.0,
+              "candidate_numeric_ns": 4270850.0,
+              "ratio": 11.482322892861944,
+              "extra_setup_ns": 7178400,
+              "candidate_setup_ns": 7471500,
+              "baseline_setup_ns": 293100
+            },
+            {
+              "baseline_numeric_ns": 371550.0,
+              "candidate_numeric_ns": 4187100.0,
+              "ratio": 11.269277351635042,
+              "extra_setup_ns": 7355300,
+              "candidate_setup_ns": 7633300,
+              "baseline_setup_ns": 278000
+            },
+            {
+              "baseline_numeric_ns": 371000.0,
+              "candidate_numeric_ns": 4170000.0,
+              "ratio": 11.23989218328841,
+              "extra_setup_ns": 7137900,
+              "candidate_setup_ns": 7420400,
+              "baseline_setup_ns": 282500
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 11.269277351635042,
+          "extra_setup_seconds": 0.0071784,
+          "archived_numeric_window": 0.0210482,
+          "archived_setup_window": 0.0031137,
+          "estimated_wall_delta": 0.22332820355268468
+        },
+        {
+          "model_index": 90,
+          "name": "woodw.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 287150.0,
+              "candidate_numeric_ns": 3503400.0,
+              "ratio": 12.200592025074004,
+              "extra_setup_ns": 6193000,
+              "candidate_setup_ns": 6539400,
+              "baseline_setup_ns": 346400
+            },
+            {
+              "baseline_numeric_ns": 298650.0,
+              "candidate_numeric_ns": 3633450.0,
+              "ratio": 12.16624811652436,
+              "extra_setup_ns": 6193100,
+              "candidate_setup_ns": 6530100,
+              "baseline_setup_ns": 337000
+            },
+            {
+              "baseline_numeric_ns": 285050.0,
+              "candidate_numeric_ns": 3486450.0,
+              "ratio": 12.2310121031398,
+              "extra_setup_ns": 6143200,
+              "candidate_setup_ns": 6525000,
+              "baseline_setup_ns": 381800
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 12.200592025074004,
+          "extra_setup_seconds": 0.006193,
+          "archived_numeric_window": 0.0249425,
+          "archived_setup_window": 0.0030373,
+          "estimated_wall_delta": 0.28556376658540833
+        }
+      ]
+    },
+    "3": {
+      "qualified_epochs": 163,
+      "all_epochs_qualified_models": 55,
+      "failures": {
+        "3: 原完整或 Schur 的缩放残差未通过": 73
+      },
+      "model_warm_median_trisolve_plus_factor_faster": 0,
+      "model_complete_cost_estimate_faster": 0,
+      "median_model_warm_ratio": 5.1156186612576064,
+      "unchanged_for_nonqualified_models": {
+        "wall_sgm10": 0.16616377244370562,
+        "wall_change_pct": 64.13555315348383,
+        "gap_to_highs_pct": 83.67255050893463
+      },
+      "optimistic_select_only_predicted_winners": {
+        "wall_sgm10": 0.10123569772133718,
+        "wall_change_pct": 0.0,
+        "gap_to_highs_pct": 11.902964945797967
+      },
+      "optimistic_excluding_top_modeled_winner": {
+        "wall_sgm10": 0.10123569772133718,
+        "wall_change_pct": 0.0,
+        "gap_to_highs_pct": 11.902964945797967
+      },
+      "dominant_modeled_winner": null,
+      "per_model": [
+        {
+          "model_index": 0,
+          "name": "25fv47.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 1,
+          "name": "80bau3b.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 716550.0,
+              "candidate_numeric_ns": 2544100.0,
+              "ratio": 3.5504849626683415,
+              "extra_setup_ns": 4840600,
+              "candidate_setup_ns": 5297200,
+              "baseline_setup_ns": 456600
+            },
+            {
+              "baseline_numeric_ns": 717100.0,
+              "candidate_numeric_ns": 2505000.0,
+              "ratio": 3.493236647608423,
+              "extra_setup_ns": 4831300,
+              "candidate_setup_ns": 5283700,
+              "baseline_setup_ns": 452400
+            },
+            {
+              "baseline_numeric_ns": 717400.0,
+              "candidate_numeric_ns": 2511800.0,
+              "ratio": 3.501254530248118,
+              "extra_setup_ns": 4825000,
+              "candidate_setup_ns": 5278500,
+              "baseline_setup_ns": 453500
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 3.501254530248118,
+          "extra_setup_seconds": 0.0048313,
+          "archived_numeric_window": 0.0897241,
+          "archived_setup_window": 0.0050191,
+          "estimated_wall_delta": 0.2292541115974352
+        },
+        {
+          "model_index": 2,
+          "name": "adlittle.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 9950.0,
+              "candidate_numeric_ns": 75300.0,
+              "ratio": 7.567839195979899,
+              "extra_setup_ns": 105300,
+              "candidate_setup_ns": 139400,
+              "baseline_setup_ns": 34100
+            },
+            {
+              "baseline_numeric_ns": 9750.0,
+              "candidate_numeric_ns": 80650.0,
+              "ratio": 8.271794871794873,
+              "extra_setup_ns": 104700,
+              "candidate_setup_ns": 140100,
+              "baseline_setup_ns": 35400
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 7.9198170338873854,
+          "extra_setup_seconds": 0.000105,
+          "archived_numeric_window": 0.000488,
+          "archived_setup_window": 0.000138,
+          "estimated_wall_delta": 0.003481870712537044
+        },
+        {
+          "model_index": 3,
+          "name": "afiro.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 950.0,
+              "candidate_numeric_ns": 4800.0,
+              "ratio": 5.052631578947368,
+              "extra_setup_ns": 2200,
+              "candidate_setup_ns": 23300,
+              "baseline_setup_ns": 21100
+            },
+            {
+              "baseline_numeric_ns": 1000.0,
+              "candidate_numeric_ns": 4800.0,
+              "ratio": 4.8,
+              "extra_setup_ns": -100,
+              "candidate_setup_ns": 21600,
+              "baseline_setup_ns": 21700
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 4.9263157894736835,
+          "extra_setup_seconds": 1.05e-06,
+          "archived_numeric_window": 6.8e-05,
+          "archived_setup_window": 4.51e-05,
+          "estimated_wall_delta": 0.0002680394736842105
+        },
+        {
+          "model_index": 4,
+          "name": "agg.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 34200.0,
+              "candidate_numeric_ns": 149000.0,
+              "ratio": 4.356725146198831,
+              "extra_setup_ns": 298100,
+              "candidate_setup_ns": 353800,
+              "baseline_setup_ns": 55700
+            },
+            {
+              "baseline_numeric_ns": 35650.0,
+              "candidate_numeric_ns": 150450.0,
+              "ratio": 4.220196353436185,
+              "extra_setup_ns": 301300,
+              "candidate_setup_ns": 359600,
+              "baseline_setup_ns": 58300
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 5,
+          "name": "agg2.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 80900.0,
+              "candidate_numeric_ns": 334550.0,
+              "ratio": 4.135352286773795,
+              "extra_setup_ns": 654700,
+              "candidate_setup_ns": 743700,
+              "baseline_setup_ns": 89000
+            },
+            {
+              "baseline_numeric_ns": 77100.0,
+              "candidate_numeric_ns": 326300.0,
+              "ratio": 4.232166018158236,
+              "extra_setup_ns": 707600,
+              "candidate_setup_ns": 802900,
+              "baseline_setup_ns": 95300
+            },
+            {
+              "baseline_numeric_ns": 77600.0,
+              "candidate_numeric_ns": 327250.0,
+              "ratio": 4.217139175257732,
+              "extra_setup_ns": 659000,
+              "candidate_setup_ns": 746400,
+              "baseline_setup_ns": 87400
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 4.217139175257732,
+          "extra_setup_seconds": 0.000659,
+          "archived_numeric_window": 0.0034027,
+          "archived_setup_window": 0.0005158,
+          "estimated_wall_delta": 0.011605959471649484
+        },
+        {
+          "model_index": 6,
+          "name": "agg3.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 76950.0,
+              "candidate_numeric_ns": 317050.0,
+              "ratio": 4.120207927225471,
+              "extra_setup_ns": 707600,
+              "candidate_setup_ns": 798900,
+              "baseline_setup_ns": 91300
+            },
+            {
+              "baseline_numeric_ns": 84900.0,
+              "candidate_numeric_ns": 324400.0,
+              "ratio": 3.8209658421672557,
+              "extra_setup_ns": 685100,
+              "candidate_setup_ns": 770900,
+              "baseline_setup_ns": 85800
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 7,
+          "name": "bandm.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 8,
+          "name": "beaconfd.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 1250.0,
+              "candidate_numeric_ns": 6450.0,
+              "ratio": 5.16,
+              "extra_setup_ns": 4900,
+              "candidate_setup_ns": 27300,
+              "baseline_setup_ns": 22400
+            },
+            {
+              "baseline_numeric_ns": 1200.0,
+              "candidate_numeric_ns": 6550.0,
+              "ratio": 5.458333333333333,
+              "extra_setup_ns": 2400,
+              "candidate_setup_ns": 26800,
+              "baseline_setup_ns": 24400
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 5.309166666666666,
+          "extra_setup_seconds": 3.65e-06,
+          "archived_numeric_window": 9.65e-05,
+          "archived_setup_window": 6.06e-05,
+          "estimated_wall_delta": 0.0004194845833333333
+        },
+        {
+          "model_index": 9,
+          "name": "blend.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 8900.0,
+              "candidate_numeric_ns": 83700.0,
+              "ratio": 9.404494382022472,
+              "extra_setup_ns": 89500,
+              "candidate_setup_ns": 125100,
+              "baseline_setup_ns": 35600
+            },
+            {
+              "baseline_numeric_ns": 8800.0,
+              "candidate_numeric_ns": 76400.0,
+              "ratio": 8.681818181818182,
+              "extra_setup_ns": 89800,
+              "candidate_setup_ns": 125000,
+              "baseline_setup_ns": 35200
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 9.043156281920327,
+          "extra_setup_seconds": 8.965e-05,
+          "archived_numeric_window": 0.0003346,
+          "archived_setup_window": 0.0001183,
+          "estimated_wall_delta": 0.0027808900919305416
+        },
+        {
+          "model_index": 10,
+          "name": "bnl1.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 160350.0,
+              "candidate_numeric_ns": 951050.0,
+              "ratio": 5.931088244465232,
+              "extra_setup_ns": 1717700,
+              "candidate_setup_ns": 1870000,
+              "baseline_setup_ns": 152300
+            },
+            {
+              "baseline_numeric_ns": 150200.0,
+              "candidate_numeric_ns": 930150.0,
+              "ratio": 6.192743009320905,
+              "extra_setup_ns": 1672600,
+              "candidate_setup_ns": 1826400,
+              "baseline_setup_ns": 153800
+            },
+            {
+              "baseline_numeric_ns": 151600.0,
+              "candidate_numeric_ns": 957400.0,
+              "ratio": 6.3153034300791555,
+              "extra_setup_ns": 1754600,
+              "candidate_setup_ns": 1906400,
+              "baseline_setup_ns": 151800
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 6.192743009320905,
+          "extra_setup_seconds": 0.0017177,
+          "archived_numeric_window": 0.0206511,
+          "archived_setup_window": 0.0010733,
+          "estimated_wall_delta": 0.10895355515978694
+        },
+        {
+          "model_index": 11,
+          "name": "bnl2.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 662250.0,
+              "candidate_numeric_ns": 2723550.0,
+              "ratio": 4.112570781426953,
+              "extra_setup_ns": 3880400,
+              "candidate_setup_ns": 4231000,
+              "baseline_setup_ns": 350600
+            },
+            {
+              "baseline_numeric_ns": 657650.0,
+              "candidate_numeric_ns": 2724650.0,
+              "ratio": 4.143009199422185,
+              "extra_setup_ns": 3689200,
+              "candidate_setup_ns": 4018900,
+              "baseline_setup_ns": 329700
+            },
+            {
+              "baseline_numeric_ns": 657300.0,
+              "candidate_numeric_ns": 2743000.0,
+              "ratio": 4.173132511790659,
+              "extra_setup_ns": 3681600,
+              "candidate_setup_ns": 4009100,
+              "baseline_setup_ns": 327500
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 4.143009199422185,
+          "extra_setup_seconds": 0.0036892,
+          "archived_numeric_window": 0.038001,
+          "archived_setup_window": 0.0024243,
+          "estimated_wall_delta": 0.12312669258724245
+        },
+        {
+          "model_index": 12,
+          "name": "boeing1.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 91100.0,
+              "candidate_numeric_ns": 524350.0,
+              "ratio": 5.75576289791438,
+              "extra_setup_ns": 951800,
+              "candidate_setup_ns": 1063700,
+              "baseline_setup_ns": 111900
+            },
+            {
+              "baseline_numeric_ns": 91000.0,
+              "candidate_numeric_ns": 521850.0,
+              "ratio": 5.734615384615385,
+              "extra_setup_ns": 954000,
+              "candidate_setup_ns": 1065600,
+              "baseline_setup_ns": 111600
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 13,
+          "name": "boeing2.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 31350.0,
+              "candidate_numeric_ns": 173550.0,
+              "ratio": 5.535885167464115,
+              "extra_setup_ns": 318900,
+              "candidate_setup_ns": 377900,
+              "baseline_setup_ns": 59000
+            },
+            {
+              "baseline_numeric_ns": 30900.0,
+              "candidate_numeric_ns": 162500.0,
+              "ratio": 5.258899676375404,
+              "extra_setup_ns": 297000,
+              "candidate_setup_ns": 358400,
+              "baseline_setup_ns": 61400
+            },
+            {
+              "baseline_numeric_ns": 31050.0,
+              "candidate_numeric_ns": 167100.0,
+              "ratio": 5.381642512077295,
+              "extra_setup_ns": 294100,
+              "candidate_setup_ns": 354300,
+              "baseline_setup_ns": 60200
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 5.381642512077295,
+          "extra_setup_seconds": 0.000297,
+          "archived_numeric_window": 0.0013523,
+          "archived_setup_window": 0.0002845,
+          "estimated_wall_delta": 0.006222295169082126
+        },
+        {
+          "model_index": 14,
+          "name": "bore3d.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 4250.0,
+              "candidate_numeric_ns": 50650.0,
+              "ratio": 11.91764705882353,
+              "extra_setup_ns": 66600,
+              "candidate_setup_ns": 95200,
+              "baseline_setup_ns": 28600
+            },
+            {
+              "baseline_numeric_ns": 4200.0,
+              "candidate_numeric_ns": 44550.0,
+              "ratio": 10.607142857142858,
+              "extra_setup_ns": 65900,
+              "candidate_setup_ns": 95500,
+              "baseline_setup_ns": 29600
+            },
+            {
+              "baseline_numeric_ns": 4150.0,
+              "candidate_numeric_ns": 44000.0,
+              "ratio": 10.602409638554217,
+              "extra_setup_ns": 67600,
+              "candidate_setup_ns": 95600,
+              "baseline_setup_ns": 28000
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 10.607142857142858,
+          "extra_setup_seconds": 6.66e-05,
+          "archived_numeric_window": 0.0003931,
+          "archived_setup_window": 9.68e-05,
+          "estimated_wall_delta": 0.0038431678571428573
+        },
+        {
+          "model_index": 15,
+          "name": "brandy.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 1,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 25700.0,
+              "candidate_numeric_ns": 294150.0,
+              "ratio": 11.445525291828794,
+              "extra_setup_ns": 342800,
+              "candidate_setup_ns": 400600,
+              "baseline_setup_ns": 57800
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 16,
+          "name": "capri.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 17,
+          "name": "cycle.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 18,
+          "name": "czprob.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 164600.0,
+              "candidate_numeric_ns": 407800.0,
+              "ratio": 2.4775212636695016,
+              "extra_setup_ns": 806300,
+              "candidate_setup_ns": 911400,
+              "baseline_setup_ns": 105100
+            },
+            {
+              "baseline_numeric_ns": 164750.0,
+              "candidate_numeric_ns": 406950.0,
+              "ratio": 2.4701062215477996,
+              "extra_setup_ns": 817600,
+              "candidate_setup_ns": 924000,
+              "baseline_setup_ns": 106400
+            },
+            {
+              "baseline_numeric_ns": 165000.0,
+              "candidate_numeric_ns": 395350.0,
+              "ratio": 2.396060606060606,
+              "extra_setup_ns": 813900,
+              "candidate_setup_ns": 934700,
+              "baseline_setup_ns": 120800
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 2.4701062215477996,
+          "extra_setup_seconds": 0.0008139,
+          "archived_numeric_window": 0.0128882,
+          "archived_setup_window": 0.0012473,
+          "estimated_wall_delta": 0.01976092300455235
+        },
+        {
+          "model_index": 19,
+          "name": "d2q06c.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 20,
+          "name": "d6cube.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 719500.0,
+              "candidate_numeric_ns": 6872450.0,
+              "ratio": 9.55170257123002,
+              "extra_setup_ns": 8822200,
+              "candidate_setup_ns": 9399300,
+              "baseline_setup_ns": 577100
+            },
+            {
+              "baseline_numeric_ns": 708500.0,
+              "candidate_numeric_ns": 6745600.0,
+              "ratio": 9.520959774170784,
+              "extra_setup_ns": 8750000,
+              "candidate_setup_ns": 9325000,
+              "baseline_setup_ns": 575000
+            },
+            {
+              "baseline_numeric_ns": 708100.0,
+              "candidate_numeric_ns": 6894150.0,
+              "ratio": 9.736124841124134,
+              "extra_setup_ns": 8839500,
+              "candidate_setup_ns": 9420900,
+              "baseline_setup_ns": 581400
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 9.55170257123002,
+          "extra_setup_seconds": 0.0088222,
+          "archived_numeric_window": 0.0382287,
+          "archived_setup_window": 0.0052547,
+          "estimated_wall_delta": 0.33574267208478104
+        },
+        {
+          "model_index": 21,
+          "name": "degen2.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 22,
+          "name": "degen3.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 23,
+          "name": "dfl001.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 24723800.0,
+              "candidate_numeric_ns": 50225400.0,
+              "ratio": 2.0314595652771823,
+              "extra_setup_ns": 18136100,
+              "candidate_setup_ns": 19553700,
+              "baseline_setup_ns": 1417600
+            },
+            {
+              "baseline_numeric_ns": 25111200.0,
+              "candidate_numeric_ns": 49754950.0,
+              "ratio": 1.981384800407786,
+              "extra_setup_ns": 17669900,
+              "candidate_setup_ns": 19114500,
+              "baseline_setup_ns": 1444600
+            },
+            {
+              "baseline_numeric_ns": 24879900.0,
+              "candidate_numeric_ns": 49917550.0,
+              "ratio": 2.0063404595677636,
+              "extra_setup_ns": 17865100,
+              "candidate_setup_ns": 19280300,
+              "baseline_setup_ns": 1415200
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 2.0063404595677636,
+          "extra_setup_seconds": 0.0178651,
+          "archived_numeric_window": 1.5485884,
+          "archived_setup_window": 0.0127711,
+          "estimated_wall_delta": 1.576272262137308
+        },
+        {
+          "model_index": 24,
+          "name": "e226.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 38650.0,
+              "candidate_numeric_ns": 378300.0,
+              "ratio": 9.787839586028461,
+              "extra_setup_ns": 557400,
+              "candidate_setup_ns": 631400,
+              "baseline_setup_ns": 74000
+            },
+            {
+              "baseline_numeric_ns": 37600.0,
+              "candidate_numeric_ns": 384100.0,
+              "ratio": 10.215425531914894,
+              "extra_setup_ns": 577300,
+              "candidate_setup_ns": 649400,
+              "baseline_setup_ns": 72100
+            },
+            {
+              "baseline_numeric_ns": 37900.0,
+              "candidate_numeric_ns": 381050.0,
+              "ratio": 10.054089709762533,
+              "extra_setup_ns": 545900,
+              "candidate_setup_ns": 622900,
+              "baseline_setup_ns": 77000
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 10.054089709762533,
+          "extra_setup_seconds": 0.0005574,
+          "archived_numeric_window": 0.0026155,
+          "archived_setup_window": 0.0004083,
+          "estimated_wall_delta": 0.024238371635883906
+        },
+        {
+          "model_index": 25,
+          "name": "etamacro.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 26,
+          "name": "fffff800.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 27,
+          "name": "finnis.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 1,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 70400.0,
+              "candidate_numeric_ns": 310450.0,
+              "ratio": 4.409801136363637,
+              "extra_setup_ns": 599300,
+              "candidate_setup_ns": 689700,
+              "baseline_setup_ns": 90400
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 28,
+          "name": "fit1d.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 64650.0,
+              "candidate_numeric_ns": 1405250.0,
+              "ratio": 21.736272235112143,
+              "extra_setup_ns": 2058100,
+              "candidate_setup_ns": 2232900,
+              "baseline_setup_ns": 174800
+            },
+            {
+              "baseline_numeric_ns": 57400.0,
+              "candidate_numeric_ns": 1387900.0,
+              "ratio": 24.179442508710803,
+              "extra_setup_ns": 2181600,
+              "candidate_setup_ns": 2270900,
+              "baseline_setup_ns": 89300
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 22.957857371911473,
+          "extra_setup_seconds": 0.00211985,
+          "archived_numeric_window": 0.0047121,
+          "archived_setup_window": 0.0011841,
+          "estimated_wall_delta": 0.10558746972218407
+        },
+        {
+          "model_index": 29,
+          "name": "fit1p.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 2583100.0,
+              "candidate_numeric_ns": 808050.0,
+              "ratio": 0.31282180325964926,
+              "extra_setup_ns": 1581100,
+              "candidate_setup_ns": 1730000,
+              "baseline_setup_ns": 148900
+            },
+            {
+              "baseline_numeric_ns": 2503150.0,
+              "candidate_numeric_ns": 804650.0,
+              "ratio": 0.3214549667419052,
+              "extra_setup_ns": 1596900,
+              "candidate_setup_ns": 1744600,
+              "baseline_setup_ns": 147700
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 30,
+          "name": "fit2d.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 688950.0,
+              "candidate_numeric_ns": 17992800.0,
+              "ratio": 26.11626387981711,
+              "extra_setup_ns": 15524400,
+              "candidate_setup_ns": 16518000,
+              "baseline_setup_ns": 993600
+            },
+            {
+              "baseline_numeric_ns": 668150.0,
+              "candidate_numeric_ns": 17896000.0,
+              "ratio": 26.784404699543515,
+              "extra_setup_ns": 15771700,
+              "candidate_setup_ns": 16668300,
+              "baseline_setup_ns": 896600
+            },
+            {
+              "baseline_numeric_ns": 669100.0,
+              "candidate_numeric_ns": 17864900.0,
+              "ratio": 26.699895381856226,
+              "extra_setup_ns": 15548900,
+              "candidate_setup_ns": 16500300,
+              "baseline_setup_ns": 951400
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 26.699895381856226,
+          "extra_setup_seconds": 0.0155489,
+          "archived_numeric_window": 0.0599175,
+          "archived_setup_window": 0.0110511,
+          "estimated_wall_delta": 1.5554223815423704
+        },
+        {
+          "model_index": 32,
+          "name": "forplan.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 35800.0,
+              "candidate_numeric_ns": 377300.0,
+              "ratio": 10.539106145251397,
+              "extra_setup_ns": 959700,
+              "candidate_setup_ns": 1038500,
+              "baseline_setup_ns": 78800
+            },
+            {
+              "baseline_numeric_ns": 35850.0,
+              "candidate_numeric_ns": 378150.0,
+              "ratio": 10.548117154811715,
+              "extra_setup_ns": 960700,
+              "candidate_setup_ns": 1036100,
+              "baseline_setup_ns": 75400
+            },
+            {
+              "baseline_numeric_ns": 38350.0,
+              "candidate_numeric_ns": 389450.0,
+              "ratio": 10.155149934810952,
+              "extra_setup_ns": 961100,
+              "candidate_setup_ns": 1042600,
+              "baseline_setup_ns": 81500
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 10.539106145251397,
+          "extra_setup_seconds": 0.0009607,
+          "archived_numeric_window": 0.0054001,
+          "archived_setup_window": 0.000508,
+          "estimated_wall_delta": 0.052472827094972065
+        },
+        {
+          "model_index": 33,
+          "name": "ganges.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 88250.0,
+              "candidate_numeric_ns": 438600.0,
+              "ratio": 4.969971671388102,
+              "extra_setup_ns": 882200,
+              "candidate_setup_ns": 992800,
+              "baseline_setup_ns": 110600
+            },
+            {
+              "baseline_numeric_ns": 91750.0,
+              "candidate_numeric_ns": 434900.0,
+              "ratio": 4.740054495912807,
+              "extra_setup_ns": 860700,
+              "candidate_setup_ns": 980200,
+              "baseline_setup_ns": 119500
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 34,
+          "name": "gfrd-pnc.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 53950.0,
+              "candidate_numeric_ns": 131750.0,
+              "ratio": 2.4420759962928638,
+              "extra_setup_ns": 461200,
+              "candidate_setup_ns": 542700,
+              "baseline_setup_ns": 81500
+            },
+            {
+              "baseline_numeric_ns": 53850.0,
+              "candidate_numeric_ns": 131700.0,
+              "ratio": 2.445682451253482,
+              "extra_setup_ns": 498600,
+              "candidate_setup_ns": 578300,
+              "baseline_setup_ns": 79700
+            },
+            {
+              "baseline_numeric_ns": 54400.0,
+              "candidate_numeric_ns": 131250.0,
+              "ratio": 2.4126838235294117,
+              "extra_setup_ns": 459900,
+              "candidate_setup_ns": 541200,
+              "baseline_setup_ns": 81300
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 2.4420759962928638,
+          "extra_setup_seconds": 0.0004612,
+          "archived_numeric_window": 0.0048424,
+          "archived_setup_window": 0.000501,
+          "estimated_wall_delta": 0.0074443088044485635
+        },
+        {
+          "model_index": 35,
+          "name": "greenbea.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 36,
+          "name": "greenbeb.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 37,
+          "name": "grow15.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 73100.0,
+              "candidate_numeric_ns": 442250.0,
+              "ratio": 6.049931600547196,
+              "extra_setup_ns": 993600,
+              "candidate_setup_ns": 1087700,
+              "baseline_setup_ns": 94100
+            },
+            {
+              "baseline_numeric_ns": 73350.0,
+              "candidate_numeric_ns": 458250.0,
+              "ratio": 6.247443762781186,
+              "extra_setup_ns": 1124100,
+              "candidate_setup_ns": 1218800,
+              "baseline_setup_ns": 94700
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 6.148687681664191,
+          "extra_setup_seconds": 0.00105885,
+          "archived_numeric_window": 0.003281,
+          "archived_setup_window": 0.0007486,
+          "estimated_wall_delta": 0.01795169428354021
+        },
+        {
+          "model_index": 38,
+          "name": "grow22.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 109200.0,
+              "candidate_numeric_ns": 636950.0,
+              "ratio": 5.832875457875458,
+              "extra_setup_ns": 1810200,
+              "candidate_setup_ns": 1935700,
+              "baseline_setup_ns": 125500
+            },
+            {
+              "baseline_numeric_ns": 109950.0,
+              "candidate_numeric_ns": 634550.0,
+              "ratio": 5.771259663483401,
+              "extra_setup_ns": 1447900,
+              "candidate_setup_ns": 1575400,
+              "baseline_setup_ns": 127500
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 39,
+          "name": "grow7.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 33900.0,
+              "candidate_numeric_ns": 250000.0,
+              "ratio": 7.374631268436578,
+              "extra_setup_ns": 507200,
+              "candidate_setup_ns": 568400,
+              "baseline_setup_ns": 61200
+            },
+            {
+              "baseline_numeric_ns": 33650.0,
+              "candidate_numeric_ns": 272250.0,
+              "ratio": 8.090638930163447,
+              "extra_setup_ns": 532200,
+              "candidate_setup_ns": 593300,
+              "baseline_setup_ns": 61100
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 7.732635099300012,
+          "extra_setup_seconds": 0.0005197,
+          "archived_numeric_window": 0.0014758,
+          "archived_setup_window": 0.0003964,
+          "estimated_wall_delta": 0.010455722879546957
+        },
+        {
+          "model_index": 40,
+          "name": "israel.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 102200.0,
+              "candidate_numeric_ns": 220150.0,
+              "ratio": 2.154109589041096,
+              "extra_setup_ns": 535700,
+              "candidate_setup_ns": 597400,
+              "baseline_setup_ns": 61700
+            },
+            {
+              "baseline_numeric_ns": 103700.0,
+              "candidate_numeric_ns": 223700.0,
+              "ratio": 2.1571841851494695,
+              "extra_setup_ns": 516100,
+              "candidate_setup_ns": 575300,
+              "baseline_setup_ns": 59200
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 41,
+          "name": "kb2.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 6500.0,
+              "candidate_numeric_ns": 25700.0,
+              "ratio": 3.953846153846154,
+              "extra_setup_ns": 57100,
+              "candidate_setup_ns": 84200,
+              "baseline_setup_ns": 27100
+            },
+            {
+              "baseline_numeric_ns": 6850.0,
+              "candidate_numeric_ns": 25550.0,
+              "ratio": 3.72992700729927,
+              "extra_setup_ns": 56100,
+              "candidate_setup_ns": 84600,
+              "baseline_setup_ns": 28500
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 42,
+          "name": "lotfi.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 21500.0,
+              "candidate_numeric_ns": 90350.0,
+              "ratio": 4.202325581395349,
+              "extra_setup_ns": 177800,
+              "candidate_setup_ns": 232000,
+              "baseline_setup_ns": 54200
+            },
+            {
+              "baseline_numeric_ns": 21500.0,
+              "candidate_numeric_ns": 84350.0,
+              "ratio": 3.9232558139534883,
+              "extra_setup_ns": 173400,
+              "candidate_setup_ns": 224200,
+              "baseline_setup_ns": 50800
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 4.062790697674418,
+          "extra_setup_seconds": 0.0001756,
+          "archived_numeric_window": 0.0010378,
+          "archived_setup_window": 0.000242,
+          "estimated_wall_delta": 0.0033541641860465113
+        },
+        {
+          "model_index": 43,
+          "name": "maros-r7.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 1,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 5507550.0,
+              "candidate_numeric_ns": 24051400.0,
+              "ratio": 4.366987135840801,
+              "extra_setup_ns": 19507200,
+              "candidate_setup_ns": 21356000,
+              "baseline_setup_ns": 1848800
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 44,
+          "name": "maros.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 151950.0,
+              "candidate_numeric_ns": 892250.0,
+              "ratio": 5.8719973675551165,
+              "extra_setup_ns": 1536400,
+              "candidate_setup_ns": 1690000,
+              "baseline_setup_ns": 153600
+            },
+            {
+              "baseline_numeric_ns": 135300.0,
+              "candidate_numeric_ns": 893950.0,
+              "ratio": 6.607169253510717,
+              "extra_setup_ns": 1565300,
+              "candidate_setup_ns": 1716100,
+              "baseline_setup_ns": 150800
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 45,
+          "name": "modszk1.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 101950.0,
+              "candidate_numeric_ns": 473800.0,
+              "ratio": 4.64737616478666,
+              "extra_setup_ns": 923400,
+              "candidate_setup_ns": 1034500,
+              "baseline_setup_ns": 111100
+            },
+            {
+              "baseline_numeric_ns": 103200.0,
+              "candidate_numeric_ns": 475400.0,
+              "ratio": 4.6065891472868215,
+              "extra_setup_ns": 914300,
+              "candidate_setup_ns": 1027800,
+              "baseline_setup_ns": 113500
+            },
+            {
+              "baseline_numeric_ns": 101150.0,
+              "candidate_numeric_ns": 470400.0,
+              "ratio": 4.650519031141869,
+              "extra_setup_ns": 902900,
+              "candidate_setup_ns": 1036400,
+              "baseline_setup_ns": 133500
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 4.64737616478666,
+          "extra_setup_seconds": 0.0009143,
+          "archived_numeric_window": 0.0098658,
+          "archived_setup_window": 0.0010365,
+          "estimated_wall_delta": 0.03689858376655223
+        },
+        {
+          "model_index": 46,
+          "name": "nesm.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 257550.0,
+              "candidate_numeric_ns": 1416850.0,
+              "ratio": 5.5012618908949715,
+              "extra_setup_ns": 3065900,
+              "candidate_setup_ns": 3326200,
+              "baseline_setup_ns": 260300
+            },
+            {
+              "baseline_numeric_ns": 251150.0,
+              "candidate_numeric_ns": 1434100.0,
+              "ratio": 5.710133386422457,
+              "extra_setup_ns": 3039500,
+              "candidate_setup_ns": 3286900,
+              "baseline_setup_ns": 247400
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 47,
+          "name": "perold.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 48,
+          "name": "pilot.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 2140750.0,
+              "candidate_numeric_ns": 8120250.0,
+              "ratio": 3.7931799602942893,
+              "extra_setup_ns": 10602300,
+              "candidate_setup_ns": 11448000,
+              "baseline_setup_ns": 845700
+            },
+            {
+              "baseline_numeric_ns": 2146150.0,
+              "candidate_numeric_ns": 8033250.0,
+              "ratio": 3.743098105910584,
+              "extra_setup_ns": 10476400,
+              "candidate_setup_ns": 11311300,
+              "baseline_setup_ns": 834900
+            },
+            {
+              "baseline_numeric_ns": 2128550.0,
+              "candidate_numeric_ns": 8078000.0,
+              "ratio": 3.7950717624674075,
+              "extra_setup_ns": 10698400,
+              "candidate_setup_ns": 11529600,
+              "baseline_setup_ns": 831200
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 3.7931799602942893,
+          "extra_setup_seconds": 0.0106023,
+          "archived_numeric_window": 0.127698,
+          "archived_setup_window": 0.0070011,
+          "estimated_wall_delta": 0.36728579456966015
+        },
+        {
+          "model_index": 49,
+          "name": "pilot4.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 50,
+          "name": "pilot87.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 6000100.0,
+              "candidate_numeric_ns": 18596600.0,
+              "ratio": 3.0993816769720506,
+              "extra_setup_ns": 16583700,
+              "candidate_setup_ns": 17771400,
+              "baseline_setup_ns": 1187700
+            },
+            {
+              "baseline_numeric_ns": 5821700.0,
+              "candidate_numeric_ns": 18553400.0,
+              "ratio": 3.186938523111806,
+              "extra_setup_ns": 16620200,
+              "candidate_setup_ns": 17796000,
+              "baseline_setup_ns": 1175800
+            },
+            {
+              "baseline_numeric_ns": 6075450.0,
+              "candidate_numeric_ns": 18543300.0,
+              "ratio": 3.052168975137644,
+              "extra_setup_ns": 16517900,
+              "candidate_setup_ns": 17668900,
+              "baseline_setup_ns": 1151000
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 3.0993816769720506,
+          "extra_setup_seconds": 0.0165837,
+          "archived_numeric_window": 0.5714729,
+          "archived_setup_window": 0.0133792,
+          "estimated_wall_delta": 1.2163234351460808
+        },
+        {
+          "model_index": 51,
+          "name": "pilotnov.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 52,
+          "name": "recipe.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 3200.0,
+              "candidate_numeric_ns": 18550.0,
+              "ratio": 5.796875,
+              "extra_setup_ns": 38400,
+              "candidate_setup_ns": 66700,
+              "baseline_setup_ns": 28300
+            },
+            {
+              "baseline_numeric_ns": 3250.0,
+              "candidate_numeric_ns": 18450.0,
+              "ratio": 5.676923076923077,
+              "extra_setup_ns": 40600,
+              "candidate_setup_ns": 67000,
+              "baseline_setup_ns": 26400
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 5.736899038461539,
+          "extra_setup_seconds": 3.95e-05,
+          "archived_numeric_window": 0.0002467,
+          "archived_setup_window": 0.0001047,
+          "estimated_wall_delta": 0.0012080929927884617
+        },
+        {
+          "model_index": 53,
+          "name": "sc105.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 4650.0,
+              "candidate_numeric_ns": 24050.0,
+              "ratio": 5.172043010752688,
+              "extra_setup_ns": 62800,
+              "candidate_setup_ns": 92400,
+              "baseline_setup_ns": 29600
+            },
+            {
+              "baseline_numeric_ns": 4700.0,
+              "candidate_numeric_ns": 24350.0,
+              "ratio": 5.180851063829787,
+              "extra_setup_ns": 66200,
+              "candidate_setup_ns": 93400,
+              "baseline_setup_ns": 27200
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 5.176447037291238,
+          "extra_setup_seconds": 6.45e-05,
+          "archived_numeric_window": 0.0002251,
+          "archived_setup_window": 8.22e-05,
+          "estimated_wall_delta": 0.0010046182280942575
+        },
+        {
+          "model_index": 54,
+          "name": "sc205.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 10650.0,
+              "candidate_numeric_ns": 58350.0,
+              "ratio": 5.47887323943662,
+              "extra_setup_ns": 125600,
+              "candidate_setup_ns": 165000,
+              "baseline_setup_ns": 39400
+            },
+            {
+              "baseline_numeric_ns": 11200.0,
+              "candidate_numeric_ns": 57900.0,
+              "ratio": 5.169642857142857,
+              "extra_setup_ns": 117200,
+              "candidate_setup_ns": 154100,
+              "baseline_setup_ns": 36900
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 5.324258048289739,
+          "extra_setup_seconds": 0.0001214,
+          "archived_numeric_window": 0.0003875,
+          "archived_setup_window": 0.0001348,
+          "estimated_wall_delta": 0.0017970499937122737
+        },
+        {
+          "model_index": 55,
+          "name": "sc50a.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 2200.0,
+              "candidate_numeric_ns": 11950.0,
+              "ratio": 5.431818181818182,
+              "extra_setup_ns": 20000,
+              "candidate_setup_ns": 44500,
+              "baseline_setup_ns": 24500
+            },
+            {
+              "baseline_numeric_ns": 2050.0,
+              "candidate_numeric_ns": 13450.0,
+              "ratio": 6.560975609756097,
+              "extra_setup_ns": 20900,
+              "candidate_setup_ns": 44500,
+              "baseline_setup_ns": 23600
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 5.996396895787139,
+          "extra_setup_seconds": 2.045e-05,
+          "archived_numeric_window": 0.0001342,
+          "archived_setup_window": 6e-05,
+          "estimated_wall_delta": 0.0006909664634146341
+        },
+        {
+          "model_index": 56,
+          "name": "sc50b.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 1600.0,
+              "candidate_numeric_ns": 9950.0,
+              "ratio": 6.21875,
+              "extra_setup_ns": 17900,
+              "candidate_setup_ns": 42100,
+              "baseline_setup_ns": 24200
+            },
+            {
+              "baseline_numeric_ns": 1650.0,
+              "candidate_numeric_ns": 10250.0,
+              "ratio": 6.212121212121212,
+              "extra_setup_ns": 19000,
+              "candidate_setup_ns": 42400,
+              "baseline_setup_ns": 23400
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 6.2154356060606055,
+          "extra_setup_seconds": 1.845e-05,
+          "archived_numeric_window": 9.29e-05,
+          "archived_setup_window": 5.78e-05,
+          "estimated_wall_delta": 0.0005029639678030303
+        },
+        {
+          "model_index": 57,
+          "name": "scagr25.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 36200.0,
+              "candidate_numeric_ns": 137050.0,
+              "ratio": 3.7859116022099446,
+              "extra_setup_ns": 361500,
+              "candidate_setup_ns": 430300,
+              "baseline_setup_ns": 68800
+            },
+            {
+              "baseline_numeric_ns": 37150.0,
+              "candidate_numeric_ns": 141550.0,
+              "ratio": 3.810228802153432,
+              "extra_setup_ns": 374100,
+              "candidate_setup_ns": 440200,
+              "baseline_setup_ns": 66100
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 58,
+          "name": "scagr7.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 8800.0,
+              "candidate_numeric_ns": 63300.0,
+              "ratio": 7.193181818181818,
+              "extra_setup_ns": 94700,
+              "candidate_setup_ns": 132000,
+              "baseline_setup_ns": 37300
+            },
+            {
+              "baseline_numeric_ns": 8800.0,
+              "candidate_numeric_ns": 62250.0,
+              "ratio": 7.073863636363637,
+              "extra_setup_ns": 90500,
+              "candidate_setup_ns": 131100,
+              "baseline_setup_ns": 40600
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 59,
+          "name": "scfxm1.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 60,
+          "name": "scfxm2.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 61,
+          "name": "scfxm3.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 62,
+          "name": "scorpion.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 1,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 10050.0,
+              "candidate_numeric_ns": 51650.0,
+              "ratio": 5.1393034825870645,
+              "extra_setup_ns": 122100,
+              "candidate_setup_ns": 164100,
+              "baseline_setup_ns": 42000
+            }
+          ],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 63,
+          "name": "scrs8.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 35250.0,
+              "candidate_numeric_ns": 154850.0,
+              "ratio": 4.392907801418439,
+              "extra_setup_ns": 470900,
+              "candidate_setup_ns": 541900,
+              "baseline_setup_ns": 71000
+            },
+            {
+              "baseline_numeric_ns": 34950.0,
+              "candidate_numeric_ns": 155950.0,
+              "ratio": 4.4620886981402,
+              "extra_setup_ns": 473300,
+              "candidate_setup_ns": 541600,
+              "baseline_setup_ns": 68300
+            },
+            {
+              "baseline_numeric_ns": 35150.0,
+              "candidate_numeric_ns": 135800.0,
+              "ratio": 3.863442389758179,
+              "extra_setup_ns": 470200,
+              "candidate_setup_ns": 540200,
+              "baseline_setup_ns": 70000
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 4.392907801418439,
+          "extra_setup_seconds": 0.0004709,
+          "archived_numeric_window": 0.0045185,
+          "archived_setup_window": 0.0005252,
+          "estimated_wall_delta": 0.015801753900709217
+        },
+        {
+          "model_index": 64,
+          "name": "scsd1.mps",
+          "measured_epochs": 1,
+          "qualified_epochs": 1,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 19300.0,
+              "candidate_numeric_ns": 355800.0,
+              "ratio": 18.435233160621763,
+              "extra_setup_ns": 620600,
+              "candidate_setup_ns": 678200,
+              "baseline_setup_ns": 57600
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 18.435233160621763,
+          "extra_setup_seconds": 0.0006206,
+          "archived_numeric_window": 0.0009681,
+          "archived_setup_window": 0.0004692,
+          "estimated_wall_delta": 0.01749964922279793
+        },
+        {
+          "model_index": 65,
+          "name": "scsd6.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 41800.0,
+              "candidate_numeric_ns": 651400.0,
+              "ratio": 15.583732057416269,
+              "extra_setup_ns": 1094000,
+              "candidate_setup_ns": 1170600,
+              "baseline_setup_ns": 76600
+            },
+            {
+              "baseline_numeric_ns": 42050.0,
+              "candidate_numeric_ns": 627200.0,
+              "ratio": 14.915576694411415,
+              "extra_setup_ns": 1073600,
+              "candidate_setup_ns": 1152600,
+              "baseline_setup_ns": 79000
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 15.249654375913842,
+          "extra_setup_seconds": 0.0010838,
+          "archived_numeric_window": 0.0022073,
+          "archived_setup_window": 0.0007386,
+          "estimated_wall_delta": 0.03253706210395463
+        },
+        {
+          "model_index": 66,
+          "name": "scsd8.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 73900.0,
+              "candidate_numeric_ns": 1329700.0,
+              "ratio": 17.993234100135318,
+              "extra_setup_ns": 2021200,
+              "candidate_setup_ns": 2166300,
+              "baseline_setup_ns": 145100
+            },
+            {
+              "baseline_numeric_ns": 71300.0,
+              "candidate_numeric_ns": 1338900.0,
+              "ratio": 18.778401122019634,
+              "extra_setup_ns": 2008800,
+              "candidate_setup_ns": 2155100,
+              "baseline_setup_ns": 146300
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 18.385817611077478,
+          "extra_setup_seconds": 0.002015,
+          "archived_numeric_window": 0.0051053,
+          "archived_setup_window": 0.0014615,
+          "estimated_wall_delta": 0.09077481464983385
+        },
+        {
+          "model_index": 67,
+          "name": "sctap1.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 49300.0,
+              "candidate_numeric_ns": 252200.0,
+              "ratio": 5.1156186612576064,
+              "extra_setup_ns": 558700,
+              "candidate_setup_ns": 629700,
+              "baseline_setup_ns": 71000
+            },
+            {
+              "baseline_numeric_ns": 49700.0,
+              "candidate_numeric_ns": 252000.0,
+              "ratio": 5.070422535211268,
+              "extra_setup_ns": 551500,
+              "candidate_setup_ns": 625900,
+              "baseline_setup_ns": 74400
+            },
+            {
+              "baseline_numeric_ns": 49950.0,
+              "candidate_numeric_ns": 264100.0,
+              "ratio": 5.287287287287287,
+              "extra_setup_ns": 583500,
+              "candidate_setup_ns": 657000,
+              "baseline_setup_ns": 73500
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 5.1156186612576064,
+          "extra_setup_seconds": 0.0005587,
+          "archived_numeric_window": 0.0027806,
+          "archived_setup_window": 0.0004365,
+          "estimated_wall_delta": 0.0120025892494929
+        },
+        {
+          "model_index": 68,
+          "name": "sctap2.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 207850.0,
+              "candidate_numeric_ns": 1024650.0,
+              "ratio": 4.929757036324272,
+              "extra_setup_ns": 1904000,
+              "candidate_setup_ns": 2086800,
+              "baseline_setup_ns": 182800
+            },
+            {
+              "baseline_numeric_ns": 209100.0,
+              "candidate_numeric_ns": 1029600.0,
+              "ratio": 4.923959827833572,
+              "extra_setup_ns": 1956300,
+              "candidate_setup_ns": 2147200,
+              "baseline_setup_ns": 190900
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 4.926858432078922,
+          "extra_setup_seconds": 0.00193015,
+          "archived_numeric_window": 0.0076315,
+          "archived_setup_window": 0.0014665,
+          "estimated_wall_delta": 0.03189797012441029
+        },
+        {
+          "model_index": 69,
+          "name": "sctap3.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 296200.0,
+              "candidate_numeric_ns": 1477000.0,
+              "ratio": 4.9864956110735985,
+              "extra_setup_ns": 2585700,
+              "candidate_setup_ns": 2834300,
+              "baseline_setup_ns": 248600
+            },
+            {
+              "baseline_numeric_ns": 290900.0,
+              "candidate_numeric_ns": 1446000.0,
+              "ratio": 4.970780336885528,
+              "extra_setup_ns": 2630500,
+              "candidate_setup_ns": 2871200,
+              "baseline_setup_ns": 240700
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 4.978637973979563,
+          "extra_setup_seconds": 0.0026081,
+          "archived_numeric_window": 0.0103908,
+          "archived_setup_window": 0.0019325,
+          "estimated_wall_delta": 0.043949331460026844
+        },
+        {
+          "model_index": 70,
+          "name": "seba.mps",
+          "measured_epochs": 1,
+          "qualified_epochs": 1,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 600.0,
+              "candidate_numeric_ns": 2150.0,
+              "ratio": 3.5833333333333335,
+              "extra_setup_ns": -9600,
+              "candidate_setup_ns": 10400,
+              "baseline_setup_ns": 20000
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 3.5833333333333335,
+          "extra_setup_seconds": -9.6e-06,
+          "archived_numeric_window": 5.12e-05,
+          "archived_setup_window": 4.38e-05,
+          "estimated_wall_delta": 0.00012266666666666668
+        },
+        {
+          "model_index": 71,
+          "name": "share1b.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 16900.0,
+              "candidate_numeric_ns": 124550.0,
+              "ratio": 7.3698224852071,
+              "extra_setup_ns": 249100,
+              "candidate_setup_ns": 297300,
+              "baseline_setup_ns": 48200
+            },
+            {
+              "baseline_numeric_ns": 16500.0,
+              "candidate_numeric_ns": 132850.0,
+              "ratio": 8.05151515151515,
+              "extra_setup_ns": 251700,
+              "candidate_setup_ns": 303000,
+              "baseline_setup_ns": 51300
+            },
+            {
+              "baseline_numeric_ns": 16700.0,
+              "candidate_numeric_ns": 127550.0,
+              "ratio": 7.637724550898204,
+              "extra_setup_ns": 264000,
+              "candidate_setup_ns": 313800,
+              "baseline_setup_ns": 49800
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 7.637724550898204,
+          "extra_setup_seconds": 0.0002517,
+          "archived_numeric_window": 0.001543,
+          "archived_setup_window": 0.0002423,
+          "estimated_wall_delta": 0.01049370898203593
+        },
+        {
+          "model_index": 72,
+          "name": "share2b.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 21650.0,
+              "candidate_numeric_ns": 117600.0,
+              "ratio": 5.431870669745958,
+              "extra_setup_ns": 142600,
+              "candidate_setup_ns": 183200,
+              "baseline_setup_ns": 40600
+            },
+            {
+              "baseline_numeric_ns": 21350.0,
+              "candidate_numeric_ns": 128050.0,
+              "ratio": 5.9976580796252925,
+              "extra_setup_ns": 142300,
+              "candidate_setup_ns": 183600,
+              "baseline_setup_ns": 41300
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 5.714764374685625,
+          "extra_setup_seconds": 0.00014245,
+          "archived_numeric_window": 0.0007208,
+          "archived_setup_window": 0.0001688,
+          "estimated_wall_delta": 0.003540852161273399
+        },
+        {
+          "model_index": 73,
+          "name": "shell.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 53650.0,
+              "candidate_numeric_ns": 158500.0,
+              "ratio": 2.9543336439888166,
+              "extra_setup_ns": 453000,
+              "candidate_setup_ns": 534900,
+              "baseline_setup_ns": 81900
+            },
+            {
+              "baseline_numeric_ns": 53950.0,
+              "candidate_numeric_ns": 157300.0,
+              "ratio": 2.9156626506024095,
+              "extra_setup_ns": 450500,
+              "candidate_setup_ns": 530700,
+              "baseline_setup_ns": 80200
+            },
+            {
+              "baseline_numeric_ns": 54500.0,
+              "candidate_numeric_ns": 170100.0,
+              "ratio": 3.1211009174311926,
+              "extra_setup_ns": 463700,
+              "candidate_setup_ns": 546200,
+              "baseline_setup_ns": 82500
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 2.9543336439888166,
+          "extra_setup_seconds": 0.000453,
+          "archived_numeric_window": 0.0043358,
+          "archived_setup_window": 0.0007454,
+          "estimated_wall_delta": 0.008926599813606712
+        },
+        {
+          "model_index": 74,
+          "name": "ship04l.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 108250.0,
+              "candidate_numeric_ns": 281000.0,
+              "ratio": 2.595842956120092,
+              "extra_setup_ns": 690000,
+              "candidate_setup_ns": 789800,
+              "baseline_setup_ns": 99800
+            },
+            {
+              "baseline_numeric_ns": 114400.0,
+              "candidate_numeric_ns": 266050.0,
+              "ratio": 2.325611888111888,
+              "extra_setup_ns": 694900,
+              "candidate_setup_ns": 797600,
+              "baseline_setup_ns": 102700
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 2.46072742211599,
+          "extra_setup_seconds": 0.00069245,
+          "archived_numeric_window": 0.0064376,
+          "archived_setup_window": 0.0010937,
+          "estimated_wall_delta": 0.010096028852613898
+        },
+        {
+          "model_index": 75,
+          "name": "ship04s.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 65250.0,
+              "candidate_numeric_ns": 144350.0,
+              "ratio": 2.2122605363984675,
+              "extra_setup_ns": 471200,
+              "candidate_setup_ns": 548900,
+              "baseline_setup_ns": 77700
+            },
+            {
+              "baseline_numeric_ns": 68450.0,
+              "candidate_numeric_ns": 145300.0,
+              "ratio": 2.1227173119065013,
+              "extra_setup_ns": 441400,
+              "candidate_setup_ns": 540600,
+              "baseline_setup_ns": 99200
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 2.1674889241524844,
+          "extra_setup_seconds": 0.0004563,
+          "archived_numeric_window": 0.0032693,
+          "archived_setup_window": 0.0006277,
+          "estimated_wall_delta": 0.004273171539731718
+        },
+        {
+          "model_index": 76,
+          "name": "ship08l.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 176250.0,
+              "candidate_numeric_ns": 435250.0,
+              "ratio": 2.4695035460992907,
+              "extra_setup_ns": 1262600,
+              "candidate_setup_ns": 1402800,
+              "baseline_setup_ns": 140200
+            },
+            {
+              "baseline_numeric_ns": 173150.0,
+              "candidate_numeric_ns": 422800.0,
+              "ratio": 2.441813456540572,
+              "extra_setup_ns": 1366000,
+              "candidate_setup_ns": 1557200,
+              "baseline_setup_ns": 191200
+            },
+            {
+              "baseline_numeric_ns": 184850.0,
+              "candidate_numeric_ns": 430650.0,
+              "ratio": 2.3297268055179874,
+              "extra_setup_ns": 1262600,
+              "candidate_setup_ns": 1401500,
+              "baseline_setup_ns": 138900
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 2.441813456540572,
+          "extra_setup_seconds": 0.0012626,
+          "archived_numeric_window": 0.0105354,
+          "archived_setup_window": 0.0016088,
+          "estimated_wall_delta": 0.016452681490037542
+        },
+        {
+          "model_index": 77,
+          "name": "ship08s.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 67850.0,
+              "candidate_numeric_ns": 146200.0,
+              "ratio": 2.154753131908622,
+              "extra_setup_ns": 679200,
+              "candidate_setup_ns": 768500,
+              "baseline_setup_ns": 89300
+            },
+            {
+              "baseline_numeric_ns": 68550.0,
+              "candidate_numeric_ns": 153350.0,
+              "ratio": 2.237053245805981,
+              "extra_setup_ns": 667900,
+              "candidate_setup_ns": 756400,
+              "baseline_setup_ns": 88500
+            },
+            {
+              "baseline_numeric_ns": 67200.0,
+              "candidate_numeric_ns": 146250.0,
+              "ratio": 2.1763392857142856,
+              "extra_setup_ns": 594000,
+              "candidate_setup_ns": 681600,
+              "baseline_setup_ns": 87600
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 2.1763392857142856,
+          "extra_setup_seconds": 0.0006679,
+          "archived_numeric_window": 0.0053992,
+          "archived_setup_window": 0.0007605,
+          "estimated_wall_delta": 0.007019191071428571
+        },
+        {
+          "model_index": 78,
+          "name": "ship12l.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 202050.0,
+              "candidate_numeric_ns": 445950.0,
+              "ratio": 2.2071269487750556,
+              "extra_setup_ns": 1405800,
+              "candidate_setup_ns": 1628100,
+              "baseline_setup_ns": 222300
+            },
+            {
+              "baseline_numeric_ns": 208850.0,
+              "candidate_numeric_ns": 449200.0,
+              "ratio": 2.150825951639933,
+              "extra_setup_ns": 1399500,
+              "candidate_setup_ns": 1608700,
+              "baseline_setup_ns": 209200
+            },
+            {
+              "baseline_numeric_ns": 201950.0,
+              "candidate_numeric_ns": 454650.0,
+              "ratio": 2.251299826689775,
+              "extra_setup_ns": 1401500,
+              "candidate_setup_ns": 1609600,
+              "baseline_setup_ns": 208100
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 2.2071269487750556,
+          "extra_setup_seconds": 0.0014015,
+          "archived_numeric_window": 0.0130199,
+          "archived_setup_window": 0.0020298,
+          "estimated_wall_delta": 0.017118172160356344
+        },
+        {
+          "model_index": 79,
+          "name": "ship12s.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 55750.0,
+              "candidate_numeric_ns": 149650.0,
+              "ratio": 2.684304932735426,
+              "extra_setup_ns": 602500,
+              "candidate_setup_ns": 698100,
+              "baseline_setup_ns": 95600
+            },
+            {
+              "baseline_numeric_ns": 55900.0,
+              "candidate_numeric_ns": 151800.0,
+              "ratio": 2.7155635062611805,
+              "extra_setup_ns": 595200,
+              "candidate_setup_ns": 691200,
+              "baseline_setup_ns": 96000
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 2.699934219498303,
+          "extra_setup_seconds": 0.00059885,
+          "archived_numeric_window": 0.0048821,
+          "archived_setup_window": 0.000858,
+          "estimated_wall_delta": 0.008898098853012666
+        },
+        {
+          "model_index": 80,
+          "name": "sierra.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 210150.0,
+              "candidate_numeric_ns": 1002550.0,
+              "ratio": 4.7706400190340235,
+              "extra_setup_ns": 1702300,
+              "candidate_setup_ns": 1897900,
+              "baseline_setup_ns": 195600
+            },
+            {
+              "baseline_numeric_ns": 209950.0,
+              "candidate_numeric_ns": 1011550.0,
+              "ratio": 4.818051917123125,
+              "extra_setup_ns": 1728600,
+              "candidate_setup_ns": 1921200,
+              "baseline_setup_ns": 192600
+            },
+            {
+              "baseline_numeric_ns": 210250.0,
+              "candidate_numeric_ns": 972300.0,
+              "ratio": 4.624494649227111,
+              "extra_setup_ns": 1709800,
+              "candidate_setup_ns": 1895900,
+              "baseline_setup_ns": 186100
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 4.7706400190340235,
+          "extra_setup_seconds": 0.0017098,
+          "archived_numeric_window": 0.011188,
+          "archived_setup_window": 0.0012589,
+          "estimated_wall_delta": 0.04389572053295265
+        },
+        {
+          "model_index": 81,
+          "name": "stair.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 82,
+          "name": "standata.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 37100.0,
+              "candidate_numeric_ns": 140600.0,
+              "ratio": 3.789757412398922,
+              "extra_setup_ns": 310400,
+              "candidate_setup_ns": 371600,
+              "baseline_setup_ns": 61200
+            },
+            {
+              "baseline_numeric_ns": 38000.0,
+              "candidate_numeric_ns": 139100.0,
+              "ratio": 3.6605263157894736,
+              "extra_setup_ns": 300500,
+              "candidate_setup_ns": 367400,
+              "baseline_setup_ns": 66900
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 3.725141864094198,
+          "extra_setup_seconds": 0.00030545,
+          "archived_numeric_window": 0.0008646,
+          "archived_setup_window": 0.0003083,
+          "estimated_wall_delta": 0.0026616076556958434
+        },
+        {
+          "model_index": 83,
+          "name": "standgub.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 37350.0,
+              "candidate_numeric_ns": 145450.0,
+              "ratio": 3.894243641231593,
+              "extra_setup_ns": 295600,
+              "candidate_setup_ns": 360700,
+              "baseline_setup_ns": 65100
+            },
+            {
+              "baseline_numeric_ns": 37250.0,
+              "candidate_numeric_ns": 142850.0,
+              "ratio": 3.8348993288590605,
+              "extra_setup_ns": 300600,
+              "candidate_setup_ns": 362800,
+              "baseline_setup_ns": 62200
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 3.8645714850453268,
+          "extra_setup_seconds": 0.0002981,
+          "archived_numeric_window": 0.0008513,
+          "archived_setup_window": 0.0003043,
+          "estimated_wall_delta": 0.0027367097052190866
+        },
+        {
+          "model_index": 84,
+          "name": "standmps.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 71700.0,
+              "candidate_numeric_ns": 215300.0,
+              "ratio": 3.00278940027894,
+              "extra_setup_ns": 687900,
+              "candidate_setup_ns": 779100,
+              "baseline_setup_ns": 91200
+            },
+            {
+              "baseline_numeric_ns": 72250.0,
+              "candidate_numeric_ns": 217650.0,
+              "ratio": 3.0124567474048445,
+              "extra_setup_ns": 611200,
+              "candidate_setup_ns": 701400,
+              "baseline_setup_ns": 90200
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 3.0076230738418923,
+          "extra_setup_seconds": 0.00064955,
+          "archived_numeric_window": 0.0032193,
+          "archived_setup_window": 0.0006359,
+          "estimated_wall_delta": 0.007112690961619204
+        },
+        {
+          "model_index": 85,
+          "name": "stocfor1.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 7750.0,
+              "candidate_numeric_ns": 95450.0,
+              "ratio": 12.316129032258065,
+              "extra_setup_ns": 105000,
+              "candidate_setup_ns": 139500,
+              "baseline_setup_ns": 34500
+            },
+            {
+              "baseline_numeric_ns": 7800.0,
+              "candidate_numeric_ns": 94250.0,
+              "ratio": 12.083333333333334,
+              "extra_setup_ns": 99000,
+              "candidate_setup_ns": 140800,
+              "baseline_setup_ns": 41800
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 12.199731182795698,
+          "extra_setup_seconds": 0.000102,
+          "archived_numeric_window": 0.0003227,
+          "archived_setup_window": 0.0001218,
+          "estimated_wall_delta": 0.003716153252688172
+        },
+        {
+          "model_index": 86,
+          "name": "stocfor2.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 0,
+          "both_qualified": [],
+          "every_epoch_qualified": false
+        },
+        {
+          "model_index": 87,
+          "name": "tuff.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 71200.0,
+              "candidate_numeric_ns": 458250.0,
+              "ratio": 6.436095505617978,
+              "extra_setup_ns": 841300,
+              "candidate_setup_ns": 920300,
+              "baseline_setup_ns": 79000
+            },
+            {
+              "baseline_numeric_ns": 70750.0,
+              "candidate_numeric_ns": 465650.0,
+              "ratio": 6.581625441696113,
+              "extra_setup_ns": 880200,
+              "candidate_setup_ns": 956500,
+              "baseline_setup_ns": 76300
+            },
+            {
+              "baseline_numeric_ns": 70900.0,
+              "candidate_numeric_ns": 457050.0,
+              "ratio": 6.446403385049365,
+              "extra_setup_ns": 873700,
+              "candidate_setup_ns": 954700,
+              "baseline_setup_ns": 81000
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 6.446403385049365,
+          "extra_setup_seconds": 0.0008737,
+          "archived_numeric_window": 0.0034686,
+          "archived_setup_window": 0.0005461,
+          "estimated_wall_delta": 0.01976509478138223
+        },
+        {
+          "model_index": 88,
+          "name": "vtpbase.mps",
+          "measured_epochs": 2,
+          "qualified_epochs": 2,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 3100.0,
+              "candidate_numeric_ns": 13650.0,
+              "ratio": 4.403225806451613,
+              "extra_setup_ns": 33600,
+              "candidate_setup_ns": 58900,
+              "baseline_setup_ns": 25300
+            },
+            {
+              "baseline_numeric_ns": 3150.0,
+              "candidate_numeric_ns": 13500.0,
+              "ratio": 4.285714285714286,
+              "extra_setup_ns": 32300,
+              "candidate_setup_ns": 60900,
+              "baseline_setup_ns": 28600
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 4.344470046082949,
+          "extra_setup_seconds": 3.295e-05,
+          "archived_numeric_window": 0.0002095,
+          "archived_setup_window": 7.44e-05,
+          "estimated_wall_delta": 0.0007336164746543778
+        },
+        {
+          "model_index": 89,
+          "name": "wood1p.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 371950.0,
+              "candidate_numeric_ns": 4285250.0,
+              "ratio": 11.52103777389434,
+              "extra_setup_ns": 7395500,
+              "candidate_setup_ns": 7688600,
+              "baseline_setup_ns": 293100
+            },
+            {
+              "baseline_numeric_ns": 371550.0,
+              "candidate_numeric_ns": 4165250.0,
+              "ratio": 11.210469654151527,
+              "extra_setup_ns": 7245100,
+              "candidate_setup_ns": 7523100,
+              "baseline_setup_ns": 278000
+            },
+            {
+              "baseline_numeric_ns": 371000.0,
+              "candidate_numeric_ns": 4186450.0,
+              "ratio": 11.284231805929918,
+              "extra_setup_ns": 7393700,
+              "candidate_setup_ns": 7676200,
+              "baseline_setup_ns": 282500
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 11.284231805929918,
+          "extra_setup_seconds": 0.0073937,
+          "archived_numeric_window": 0.0210482,
+          "archived_setup_window": 0.0031137,
+          "estimated_wall_delta": 0.2238582678975741
+        },
+        {
+          "model_index": 90,
+          "name": "woodw.mps",
+          "measured_epochs": 3,
+          "qualified_epochs": 3,
+          "both_qualified": [
+            {
+              "baseline_numeric_ns": 287150.0,
+              "candidate_numeric_ns": 2270000.0,
+              "ratio": 7.905275988159499,
+              "extra_setup_ns": 4638100,
+              "candidate_setup_ns": 4984500,
+              "baseline_setup_ns": 346400
+            },
+            {
+              "baseline_numeric_ns": 298650.0,
+              "candidate_numeric_ns": 2293850.0,
+              "ratio": 7.680729951448184,
+              "extra_setup_ns": 4659500,
+              "candidate_setup_ns": 4996500,
+              "baseline_setup_ns": 337000
+            },
+            {
+              "baseline_numeric_ns": 285050.0,
+              "candidate_numeric_ns": 2232700.0,
+              "ratio": 7.832660936677776,
+              "extra_setup_ns": 4647600,
+              "candidate_setup_ns": 5029400,
+              "baseline_setup_ns": 381800
+            }
+          ],
+          "every_epoch_qualified": true,
+          "warm_ratio": 7.832660936677776,
+          "extra_setup_seconds": 0.0046476,
+          "archived_numeric_window": 0.0249425,
+          "archived_setup_window": 0.0030373,
+          "estimated_wall_delta": 0.1750712454130854
+        }
+      ]
+    }
+  }
+}

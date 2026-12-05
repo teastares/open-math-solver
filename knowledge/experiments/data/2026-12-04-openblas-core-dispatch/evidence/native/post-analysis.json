@@ -1,0 +1,1558 @@
+{
+  "round": 232,
+  "inputs_sha256": {
+    "plan.json": "eb655a83d3fcbd4be71627a3bd16c85cbeeb52e218923b9ce56b35c481ac29de",
+    "campaign/summary.json": "f1b539a6ac972a49b07cd67c7154d1ded8b740fba8607793dc996c6722a58717",
+    "build-proof.json": "e72aad07c44189f94c2bd40409682eed1361e762a92fd5ee59af53e4e4223a5b",
+    "qualification/summary.json": "9272badcdbfe3c769f7c3752b7a972f8d59aefc65cf272b69dc3e6abe77a40af",
+    "campaign/numeric/runs.jsonl": "ecdd9427d8472821572cc61d40739c7e36b8a515ec80230dca04b2389011fb94",
+    "campaign/failure/runs.jsonl": "3ee2d336b854ddb4b8004da434c80cfbf143a859d1656cfa0b6c6542be0e8cfe",
+    "campaign/late/runs.jsonl": "8c4b10e5523d2f01a67e952126e38d77ce8f61e4588225e2c85e97fc59980939"
+  },
+  "native_validation_only": true,
+  "timed_numeric_pairs": 236,
+  "timed_repeats_per_process": 5,
+  "original_distinct_numeric_rhs": 708,
+  "failure_qualified_cases": 14,
+  "processes": 500,
+  "mode_outcomes": {
+    "numeric": {
+      "executed_processes": 472,
+      "alternation_first_counts": {
+        "auto": 118,
+        "zen": 118
+      },
+      "exit_counts": {
+        "auto": {
+          "0": 236
+        },
+        "zen": {
+          "0": 235,
+          "2": 1
+        }
+      },
+      "both_passed_cases": 235,
+      "observed_core": {
+        "auto": {
+          "Cooperlake": 236
+        },
+        "zen": {
+          "Zen": 236
+        }
+      }
+    },
+    "failure": {
+      "executed_processes": 26,
+      "alternation_first_counts": {
+        "auto": 7,
+        "zen": 6
+      },
+      "exit_counts": {
+        "auto": {
+          "0": 13
+        },
+        "zen": {
+          "0": 13
+        }
+      },
+      "both_passed_cases": 13,
+      "observed_core": {
+        "auto": {
+          "Cooperlake": 13
+        },
+        "zen": {
+          "Zen": 13
+        }
+      }
+    },
+    "late": {
+      "executed_processes": 2,
+      "alternation_first_counts": {
+        "auto": 1
+      },
+      "exit_counts": {
+        "auto": {
+          "0": 1
+        },
+        "zen": {
+          "0": 1
+        }
+      },
+      "both_passed_cases": 1,
+      "observed_core": {
+        "auto": {
+          "Cooperlake": 1
+        },
+        "zen": {
+          "Zen": 1
+        }
+      }
+    }
+  },
+  "quality_failures": [
+    {
+      "case_id": "033-016",
+      "model": "ganges.mps",
+      "epoch": 16,
+      "max_supernode_width": 30,
+      "arms": {
+        "auto": {
+          "json_sha256": "6adcbf8c37c8cd2de9eada437a289fe4245f3b67ccc422a9f186a130e2184c76",
+          "failure_directions": [],
+          "exit_code": 0,
+          "first_repeat": {
+            "factor_ns": 146700,
+            "factor_check_ns": 3000,
+            "constant": 29900,
+            "affine": 12000,
+            "corrector": 10600,
+            "solves_ns": 52500,
+            "factor_plus_solves_ns": 199200
+          }
+        },
+        "zen": {
+          "json_sha256": "6012b41e4c0d940c79af4b78bbc92898a6302a2719e249d2c0d7224db5409605",
+          "failure_directions": [
+            {
+              "repetition": 0,
+              "role": "constant",
+              "residual": 2.1712796577711165e-09
+            },
+            {
+              "repetition": 1,
+              "role": "constant",
+              "residual": 2.1712796577711165e-09
+            },
+            {
+              "repetition": 2,
+              "role": "constant",
+              "residual": 2.1712796577711165e-09
+            },
+            {
+              "repetition": 3,
+              "role": "constant",
+              "residual": 2.1712796577711165e-09
+            },
+            {
+              "repetition": 4,
+              "role": "constant",
+              "residual": 2.1712796577711165e-09
+            }
+          ],
+          "exit_code": 2,
+          "first_repeat": {
+            "factor_ns": 149500,
+            "factor_check_ns": 3100,
+            "constant": 30900,
+            "affine": 12500,
+            "corrector": 11000,
+            "solves_ns": 54400,
+            "factor_plus_solves_ns": 203900
+          }
+        }
+      }
+    }
+  ],
+  "paired_accepted_costs": {
+    "cold": {
+      "factor_ns": {
+        "auto_ns": 183628500,
+        "zen_ns": 168392700,
+        "zen_vs_auto_pct": -8.297078067946973
+      },
+      "factor_check_ns": {
+        "auto_ns": 3906900,
+        "zen_ns": 3800200,
+        "zen_vs_auto_pct": -2.7310655506923687
+      },
+      "solves_ns": {
+        "auto_ns": 19493900,
+        "zen_ns": 20566800,
+        "zen_vs_auto_pct": 5.503772975135801
+      },
+      "factor_plus_solves_ns": {
+        "auto_ns": 203122400,
+        "zen_ns": 188959500,
+        "zen_vs_auto_pct": -6.972593864586085
+      }
+    },
+    "warm": {
+      "factor_ns": {
+        "auto_ns": 148020800.0,
+        "zen_ns": 135591300.0,
+        "zen_vs_auto_pct": -8.397130673526965
+      },
+      "factor_check_ns": {
+        "auto_ns": 3927100.0,
+        "zen_ns": 3498150.0,
+        "zen_vs_auto_pct": -10.922818364696596
+      },
+      "solves_ns": {
+        "auto_ns": 14348550.0,
+        "zen_ns": 15059150.0,
+        "zen_vs_auto_pct": 4.952416794728398
+      },
+      "factor_plus_solves_ns": {
+        "auto_ns": 162611150.0,
+        "zen_ns": 150734750.0,
+        "zen_vs_auto_pct": -7.303558212336602
+      }
+    },
+    "analysis_ns": {
+      "auto_ns": 50191900,
+      "zen_ns": 52270700,
+      "zen_vs_auto_pct": 4.141704139512559
+    },
+    "process_ns": {
+      "auto_ns": 2574259200,
+      "zen_ns": 2511446200,
+      "zen_vs_auto_pct": -2.4400417797865837
+    },
+    "cases": 235,
+    "model_count": 90,
+    "warm_model_counts": {
+      "zen_faster": 71,
+      "same": 2,
+      "zen_slower": 17
+    },
+    "median_pair_warm_ratio": 0.9298245614035088,
+    "by_model_warm_factor_plus_3_rhs_ns": {
+      "25fv47.mps": [
+        1097250.0,
+        983750.0
+      ],
+      "80bau3b.mps": [
+        2144050.0,
+        1948950.0
+      ],
+      "adlittle.mps": [
+        25850.0,
+        20600.0
+      ],
+      "afiro.mps": [
+        1900.0,
+        1900.0
+      ],
+      "agg.mps": [
+        109700.0,
+        101700.0
+      ],
+      "agg2.mps": [
+        277650.0,
+        262600.0
+      ],
+      "agg3.mps": [
+        285050.0,
+        249800.0
+      ],
+      "bandm.mps": [
+        129950.0,
+        116800.0
+      ],
+      "beaconfd.mps": [
+        2800.0,
+        2300.0
+      ],
+      "blend.mps": [
+        17250.0,
+        17650.0
+      ],
+      "bnl1.mps": [
+        507050.0,
+        509900.0
+      ],
+      "bnl2.mps": [
+        2058750.0,
+        1828550.0
+      ],
+      "boeing1.mps": [
+        305200.0,
+        274950.0
+      ],
+      "boeing2.mps": [
+        99750.0,
+        106550.0
+      ],
+      "bore3d.mps": [
+        13300.0,
+        14100.0
+      ],
+      "brandy.mps": [
+        80100.0,
+        72600.0
+      ],
+      "capri.mps": [
+        122550.0,
+        101200.0
+      ],
+      "cycle.mps": [
+        1155550.0,
+        1055800.0
+      ],
+      "czprob.mps": [
+        500600.0,
+        526950.0
+      ],
+      "d2q06c.mps": [
+        3878600.0,
+        3473850.0
+      ],
+      "d6cube.mps": [
+        2111150.0,
+        1794850.0
+      ],
+      "degen2.mps": [
+        432250.0,
+        385250.0
+      ],
+      "degen3.mps": [
+        5508750.0,
+        4851450.0
+      ],
+      "dfl001.mps": [
+        77586050.0,
+        71929300.0
+      ],
+      "e226.mps": [
+        123350.0,
+        115050.0
+      ],
+      "etamacro.mps": [
+        310300.0,
+        306400.0
+      ],
+      "fffff800.mps": [
+        431100.0,
+        386900.0
+      ],
+      "finnis.mps": [
+        234250.0,
+        228350.0
+      ],
+      "fit1d.mps": [
+        127450.0,
+        129350.0
+      ],
+      "fit1p.mps": [
+        7130200.0,
+        6601950.0
+      ],
+      "fit2d.mps": [
+        1908050.0,
+        1913050.0
+      ],
+      "forplan.mps": [
+        119150.0,
+        103400.0
+      ],
+      "ganges.mps": [
+        215600.0,
+        179950.0
+      ],
+      "gfrd-pnc.mps": [
+        168250.0,
+        157750.0
+      ],
+      "greenbea.mps": [
+        1798400.0,
+        1732250.0
+      ],
+      "greenbeb.mps": [
+        1727650.0,
+        1612750.0
+      ],
+      "grow15.mps": [
+        153750.0,
+        131450.0
+      ],
+      "grow22.mps": [
+        345100.0,
+        326800.0
+      ],
+      "grow7.mps": [
+        69500.0,
+        72000.0
+      ],
+      "israel.mps": [
+        350400.0,
+        312100.0
+      ],
+      "kb2.mps": [
+        19700.0,
+        17000.0
+      ],
+      "lotfi.mps": [
+        43550.0,
+        43400.0
+      ],
+      "maros-r7.mps": [
+        10654000.0,
+        10183650.0
+      ],
+      "maros.mps": [
+        483100.0,
+        462050.0
+      ],
+      "modszk1.mps": [
+        326350.0,
+        289650.0
+      ],
+      "nesm.mps": [
+        819950.0,
+        762500.0
+      ],
+      "perold.mps": [
+        731250.0,
+        638400.0
+      ],
+      "pilot.mps": [
+        6463500.0,
+        5790200.0
+      ],
+      "pilot4.mps": [
+        534250.0,
+        474050.0
+      ],
+      "pilot87.mps": [
+        17404750.0,
+        16386650.0
+      ],
+      "pilotnov.mps": [
+        1527800.0,
+        1377400.0
+      ],
+      "recipe.mps": [
+        6350.0,
+        6350.0
+      ],
+      "sc105.mps": [
+        10650.0,
+        9800.0
+      ],
+      "sc205.mps": [
+        22450.0,
+        21350.0
+      ],
+      "sc50a.mps": [
+        4550.0,
+        4700.0
+      ],
+      "sc50b.mps": [
+        3500.0,
+        3450.0
+      ],
+      "scagr25.mps": [
+        110500.0,
+        103650.0
+      ],
+      "scagr7.mps": [
+        26850.0,
+        27000.0
+      ],
+      "scfxm1.mps": [
+        180200.0,
+        157350.0
+      ],
+      "scfxm2.mps": [
+        413100.0,
+        396950.0
+      ],
+      "scfxm3.mps": [
+        578750.0,
+        525900.0
+      ],
+      "scorpion.mps": [
+        20900.0,
+        19750.0
+      ],
+      "scrs8.mps": [
+        106650.0,
+        101900.0
+      ],
+      "scsd1.mps": [
+        19700.0,
+        19400.0
+      ],
+      "scsd6.mps": [
+        85700.0,
+        87400.0
+      ],
+      "scsd8.mps": [
+        146400.0,
+        137100.0
+      ],
+      "sctap1.mps": [
+        151450.0,
+        139850.0
+      ],
+      "sctap2.mps": [
+        439300.0,
+        379100.0
+      ],
+      "sctap3.mps": [
+        599100.0,
+        553400.0
+      ],
+      "seba.mps": [
+        600.0,
+        550.0
+      ],
+      "share1b.mps": [
+        51300.0,
+        49200.0
+      ],
+      "share2b.mps": [
+        44000.0,
+        39750.0
+      ],
+      "shell.mps": [
+        164800.0,
+        157800.0
+      ],
+      "ship04l.mps": [
+        213450.0,
+        227100.0
+      ],
+      "ship04s.mps": [
+        126950.0,
+        127550.0
+      ],
+      "ship08l.mps": [
+        538050.0,
+        554600.0
+      ],
+      "ship08s.mps": [
+        213250.0,
+        233200.0
+      ],
+      "ship12l.mps": [
+        615850.0,
+        624600.0
+      ],
+      "ship12s.mps": [
+        121100.0,
+        109700.0
+      ],
+      "sierra.mps": [
+        669500.0,
+        669550.0
+      ],
+      "stair.mps": [
+        374900.0,
+        317900.0
+      ],
+      "standata.mps": [
+        76050.0,
+        70550.0
+      ],
+      "standgub.mps": [
+        74850.0,
+        71800.0
+      ],
+      "standmps.mps": [
+        143800.0,
+        135300.0
+      ],
+      "stocfor1.mps": [
+        16300.0,
+        16250.0
+      ],
+      "stocfor2.mps": [
+        1296250.0,
+        1162500.0
+      ],
+      "tuff.mps": [
+        232400.0,
+        198900.0
+      ],
+      "vtpbase.mps": [
+        6600.0,
+        6300.0
+      ],
+      "wood1p.mps": [
+        1107750.0,
+        1044450.0
+      ],
+      "woodw.mps": [
+        925500.0,
+        857000.0
+      ]
+    }
+  },
+  "wide_accepted_costs": {
+    "cold": {
+      "factor_ns": {
+        "auto_ns": 150131700,
+        "zen_ns": 138002500,
+        "zen_vs_auto_pct": -8.079039936269295
+      },
+      "factor_check_ns": {
+        "auto_ns": 3305900,
+        "zen_ns": 3196900,
+        "zen_vs_auto_pct": -3.2971354245439954
+      },
+      "solves_ns": {
+        "auto_ns": 10157400,
+        "zen_ns": 10979900,
+        "zen_vs_auto_pct": 8.097544647252253
+      },
+      "factor_plus_solves_ns": {
+        "auto_ns": 160289100,
+        "zen_ns": 148982400,
+        "zen_vs_auto_pct": -7.05394190871369
+      }
+    },
+    "warm": {
+      "factor_ns": {
+        "auto_ns": 130937200.0,
+        "zen_ns": 119895750.0,
+        "zen_vs_auto_pct": -8.432630299105215
+      },
+      "factor_check_ns": {
+        "auto_ns": 3445600.0,
+        "zen_ns": 3016700.0,
+        "zen_vs_auto_pct": -12.447759461342
+      },
+      "solves_ns": {
+        "auto_ns": 8984350.0,
+        "zen_ns": 9578250.0,
+        "zen_vs_auto_pct": 6.610383611502213
+      },
+      "factor_plus_solves_ns": {
+        "auto_ns": 140129150.0,
+        "zen_ns": 129463400.0,
+        "zen_vs_auto_pct": -7.611371367056751
+      }
+    },
+    "analysis_ns": {
+      "auto_ns": 26469400,
+      "zen_ns": 28016800,
+      "zen_vs_auto_pct": 5.845995753587152
+    },
+    "process_ns": {
+      "auto_ns": 1170950100,
+      "zen_ns": 1111610500,
+      "zen_vs_auto_pct": -5.067645495738892
+    },
+    "cases": 46,
+    "model_count": 16,
+    "warm_model_counts": {
+      "zen_faster": 16,
+      "same": 0,
+      "zen_slower": 0
+    },
+    "median_pair_warm_ratio": 0.8996159421734512,
+    "by_model_warm_factor_plus_3_rhs_ns": {
+      "25fv47.mps": [
+        1097250.0,
+        983750.0
+      ],
+      "80bau3b.mps": [
+        2144050.0,
+        1948950.0
+      ],
+      "bnl2.mps": [
+        2058750.0,
+        1828550.0
+      ],
+      "d2q06c.mps": [
+        3878600.0,
+        3473850.0
+      ],
+      "d6cube.mps": [
+        2111150.0,
+        1794850.0
+      ],
+      "degen3.mps": [
+        5508750.0,
+        4851450.0
+      ],
+      "dfl001.mps": [
+        77586050.0,
+        71929300.0
+      ],
+      "fit1p.mps": [
+        7130200.0,
+        6601950.0
+      ],
+      "israel.mps": [
+        350400.0,
+        312100.0
+      ],
+      "maros-r7.mps": [
+        10654000.0,
+        10183650.0
+      ],
+      "perold.mps": [
+        731250.0,
+        638400.0
+      ],
+      "pilot.mps": [
+        6463500.0,
+        5790200.0
+      ],
+      "pilot87.mps": [
+        17404750.0,
+        16386650.0
+      ],
+      "pilotnov.mps": [
+        1527800.0,
+        1377400.0
+      ],
+      "stair.mps": [
+        374900.0,
+        317900.0
+      ],
+      "wood1p.mps": [
+        1107750.0,
+        1044450.0
+      ]
+    }
+  },
+  "narrow_accepted_costs": {
+    "cold": {
+      "factor_ns": {
+        "auto_ns": 33496800,
+        "zen_ns": 30390200,
+        "zen_vs_auto_pct": -9.27431874089465
+      },
+      "factor_check_ns": {
+        "auto_ns": 601000,
+        "zen_ns": 603300,
+        "zen_vs_auto_pct": 0.38269550748752934
+      },
+      "solves_ns": {
+        "auto_ns": 9336500,
+        "zen_ns": 9586900,
+        "zen_vs_auto_pct": 2.6819471964869113
+      },
+      "factor_plus_solves_ns": {
+        "auto_ns": 42833300,
+        "zen_ns": 39977100,
+        "zen_vs_auto_pct": -6.668176395468017
+      }
+    },
+    "warm": {
+      "factor_ns": {
+        "auto_ns": 17083600.0,
+        "zen_ns": 15695550.0,
+        "zen_vs_auto_pct": -8.125043901753726
+      },
+      "factor_check_ns": {
+        "auto_ns": 481500.0,
+        "zen_ns": 481450.0,
+        "zen_vs_auto_pct": -0.010384215991687817
+      },
+      "solves_ns": {
+        "auto_ns": 5364200.0,
+        "zen_ns": 5480900.0,
+        "zen_vs_auto_pct": 2.1755340964169756
+      },
+      "factor_plus_solves_ns": {
+        "auto_ns": 22482000.0,
+        "zen_ns": 21271350.0,
+        "zen_vs_auto_pct": -5.384974646383778
+      }
+    },
+    "analysis_ns": {
+      "auto_ns": 23722500,
+      "zen_ns": 24253900,
+      "zen_vs_auto_pct": 2.2400674465170134
+    },
+    "process_ns": {
+      "auto_ns": 1403309100,
+      "zen_ns": 1399835700,
+      "zen_vs_auto_pct": -0.24751496302560794
+    },
+    "cases": 189,
+    "model_count": 74,
+    "warm_model_counts": {
+      "zen_faster": 55,
+      "same": 2,
+      "zen_slower": 17
+    },
+    "median_pair_warm_ratio": 0.9426692965154504,
+    "by_model_warm_factor_plus_3_rhs_ns": {
+      "adlittle.mps": [
+        25850.0,
+        20600.0
+      ],
+      "afiro.mps": [
+        1900.0,
+        1900.0
+      ],
+      "agg.mps": [
+        109700.0,
+        101700.0
+      ],
+      "agg2.mps": [
+        277650.0,
+        262600.0
+      ],
+      "agg3.mps": [
+        285050.0,
+        249800.0
+      ],
+      "bandm.mps": [
+        129950.0,
+        116800.0
+      ],
+      "beaconfd.mps": [
+        2800.0,
+        2300.0
+      ],
+      "blend.mps": [
+        17250.0,
+        17650.0
+      ],
+      "bnl1.mps": [
+        507050.0,
+        509900.0
+      ],
+      "boeing1.mps": [
+        305200.0,
+        274950.0
+      ],
+      "boeing2.mps": [
+        99750.0,
+        106550.0
+      ],
+      "bore3d.mps": [
+        13300.0,
+        14100.0
+      ],
+      "brandy.mps": [
+        80100.0,
+        72600.0
+      ],
+      "capri.mps": [
+        122550.0,
+        101200.0
+      ],
+      "cycle.mps": [
+        1155550.0,
+        1055800.0
+      ],
+      "czprob.mps": [
+        500600.0,
+        526950.0
+      ],
+      "degen2.mps": [
+        432250.0,
+        385250.0
+      ],
+      "e226.mps": [
+        123350.0,
+        115050.0
+      ],
+      "etamacro.mps": [
+        310300.0,
+        306400.0
+      ],
+      "fffff800.mps": [
+        431100.0,
+        386900.0
+      ],
+      "finnis.mps": [
+        234250.0,
+        228350.0
+      ],
+      "fit1d.mps": [
+        127450.0,
+        129350.0
+      ],
+      "fit2d.mps": [
+        1908050.0,
+        1913050.0
+      ],
+      "forplan.mps": [
+        119150.0,
+        103400.0
+      ],
+      "ganges.mps": [
+        215600.0,
+        179950.0
+      ],
+      "gfrd-pnc.mps": [
+        168250.0,
+        157750.0
+      ],
+      "greenbea.mps": [
+        1798400.0,
+        1732250.0
+      ],
+      "greenbeb.mps": [
+        1727650.0,
+        1612750.0
+      ],
+      "grow15.mps": [
+        153750.0,
+        131450.0
+      ],
+      "grow22.mps": [
+        345100.0,
+        326800.0
+      ],
+      "grow7.mps": [
+        69500.0,
+        72000.0
+      ],
+      "kb2.mps": [
+        19700.0,
+        17000.0
+      ],
+      "lotfi.mps": [
+        43550.0,
+        43400.0
+      ],
+      "maros.mps": [
+        483100.0,
+        462050.0
+      ],
+      "modszk1.mps": [
+        326350.0,
+        289650.0
+      ],
+      "nesm.mps": [
+        819950.0,
+        762500.0
+      ],
+      "pilot4.mps": [
+        534250.0,
+        474050.0
+      ],
+      "recipe.mps": [
+        6350.0,
+        6350.0
+      ],
+      "sc105.mps": [
+        10650.0,
+        9800.0
+      ],
+      "sc205.mps": [
+        22450.0,
+        21350.0
+      ],
+      "sc50a.mps": [
+        4550.0,
+        4700.0
+      ],
+      "sc50b.mps": [
+        3500.0,
+        3450.0
+      ],
+      "scagr25.mps": [
+        110500.0,
+        103650.0
+      ],
+      "scagr7.mps": [
+        26850.0,
+        27000.0
+      ],
+      "scfxm1.mps": [
+        180200.0,
+        157350.0
+      ],
+      "scfxm2.mps": [
+        413100.0,
+        396950.0
+      ],
+      "scfxm3.mps": [
+        578750.0,
+        525900.0
+      ],
+      "scorpion.mps": [
+        20900.0,
+        19750.0
+      ],
+      "scrs8.mps": [
+        106650.0,
+        101900.0
+      ],
+      "scsd1.mps": [
+        19700.0,
+        19400.0
+      ],
+      "scsd6.mps": [
+        85700.0,
+        87400.0
+      ],
+      "scsd8.mps": [
+        146400.0,
+        137100.0
+      ],
+      "sctap1.mps": [
+        151450.0,
+        139850.0
+      ],
+      "sctap2.mps": [
+        439300.0,
+        379100.0
+      ],
+      "sctap3.mps": [
+        599100.0,
+        553400.0
+      ],
+      "seba.mps": [
+        600.0,
+        550.0
+      ],
+      "share1b.mps": [
+        51300.0,
+        49200.0
+      ],
+      "share2b.mps": [
+        44000.0,
+        39750.0
+      ],
+      "shell.mps": [
+        164800.0,
+        157800.0
+      ],
+      "ship04l.mps": [
+        213450.0,
+        227100.0
+      ],
+      "ship04s.mps": [
+        126950.0,
+        127550.0
+      ],
+      "ship08l.mps": [
+        538050.0,
+        554600.0
+      ],
+      "ship08s.mps": [
+        213250.0,
+        233200.0
+      ],
+      "ship12l.mps": [
+        615850.0,
+        624600.0
+      ],
+      "ship12s.mps": [
+        121100.0,
+        109700.0
+      ],
+      "sierra.mps": [
+        669500.0,
+        669550.0
+      ],
+      "standata.mps": [
+        76050.0,
+        70550.0
+      ],
+      "standgub.mps": [
+        74850.0,
+        71800.0
+      ],
+      "standmps.mps": [
+        143800.0,
+        135300.0
+      ],
+      "stocfor1.mps": [
+        16300.0,
+        16250.0
+      ],
+      "stocfor2.mps": [
+        1296250.0,
+        1162500.0
+      ],
+      "tuff.mps": [
+        232400.0,
+        198900.0
+      ],
+      "vtpbase.mps": [
+        6600.0,
+        6300.0
+      ],
+      "woodw.mps": [
+        925500.0,
+        857000.0
+      ]
+    }
+  },
+  "all_measured_costs_including_numerical_failures": {
+    "cold": {
+      "factor_ns": {
+        "auto_ns": 183775200,
+        "zen_ns": 168542200,
+        "zen_vs_auto_pct": -8.28893125949529
+      },
+      "factor_check_ns": {
+        "auto_ns": 3909900,
+        "zen_ns": 3803300,
+        "zen_vs_auto_pct": -2.726412440215864
+      },
+      "solves_ns": {
+        "auto_ns": 19546400,
+        "zen_ns": 20621200,
+        "zen_vs_auto_pct": 5.498710760037651
+      },
+      "factor_plus_solves_ns": {
+        "auto_ns": 203321600,
+        "zen_ns": 189163400,
+        "zen_vs_auto_pct": -6.963451005697374
+      }
+    },
+    "warm": {
+      "factor_ns": {
+        "auto_ns": 148080000.0,
+        "zen_ns": 135659050.0,
+        "zen_vs_auto_pct": -8.38799972987574
+      },
+      "factor_check_ns": {
+        "auto_ns": 3929250.0,
+        "zen_ns": 3500600.0,
+        "zen_vs_auto_pct": -10.909206591588728
+      },
+      "solves_ns": {
+        "auto_ns": 14379600.0,
+        "zen_ns": 15093850.0,
+        "zen_vs_auto_pct": 4.9671061781968895
+      },
+      "factor_plus_solves_ns": {
+        "auto_ns": 162701400.0,
+        "zen_ns": 150838750.0,
+        "zen_vs_auto_pct": -7.291055885198283
+      }
+    },
+    "analysis_ns": {
+      "auto_ns": 50295100,
+      "zen_ns": 52380600,
+      "zen_vs_auto_pct": 4.146527196486338
+    },
+    "process_ns": {
+      "auto_ns": 2581797700,
+      "zen_ns": 2518407300,
+      "zen_vs_auto_pct": -2.455281449820801
+    },
+    "cases": 236,
+    "model_count": 90,
+    "warm_model_counts": {
+      "zen_faster": 71,
+      "same": 2,
+      "zen_slower": 17
+    },
+    "median_pair_warm_ratio": 0.93005172293283,
+    "by_model_warm_factor_plus_3_rhs_ns": {
+      "25fv47.mps": [
+        1097250.0,
+        983750.0
+      ],
+      "80bau3b.mps": [
+        2144050.0,
+        1948950.0
+      ],
+      "adlittle.mps": [
+        25850.0,
+        20600.0
+      ],
+      "afiro.mps": [
+        1900.0,
+        1900.0
+      ],
+      "agg.mps": [
+        109700.0,
+        101700.0
+      ],
+      "agg2.mps": [
+        277650.0,
+        262600.0
+      ],
+      "agg3.mps": [
+        285050.0,
+        249800.0
+      ],
+      "bandm.mps": [
+        129950.0,
+        116800.0
+      ],
+      "beaconfd.mps": [
+        2800.0,
+        2300.0
+      ],
+      "blend.mps": [
+        17250.0,
+        17650.0
+      ],
+      "bnl1.mps": [
+        507050.0,
+        509900.0
+      ],
+      "bnl2.mps": [
+        2058750.0,
+        1828550.0
+      ],
+      "boeing1.mps": [
+        305200.0,
+        274950.0
+      ],
+      "boeing2.mps": [
+        99750.0,
+        106550.0
+      ],
+      "bore3d.mps": [
+        13300.0,
+        14100.0
+      ],
+      "brandy.mps": [
+        80100.0,
+        72600.0
+      ],
+      "capri.mps": [
+        122550.0,
+        101200.0
+      ],
+      "cycle.mps": [
+        1155550.0,
+        1055800.0
+      ],
+      "czprob.mps": [
+        500600.0,
+        526950.0
+      ],
+      "d2q06c.mps": [
+        3878600.0,
+        3473850.0
+      ],
+      "d6cube.mps": [
+        2111150.0,
+        1794850.0
+      ],
+      "degen2.mps": [
+        432250.0,
+        385250.0
+      ],
+      "degen3.mps": [
+        5508750.0,
+        4851450.0
+      ],
+      "dfl001.mps": [
+        77586050.0,
+        71929300.0
+      ],
+      "e226.mps": [
+        123350.0,
+        115050.0
+      ],
+      "etamacro.mps": [
+        310300.0,
+        306400.0
+      ],
+      "fffff800.mps": [
+        431100.0,
+        386900.0
+      ],
+      "finnis.mps": [
+        234250.0,
+        228350.0
+      ],
+      "fit1d.mps": [
+        127450.0,
+        129350.0
+      ],
+      "fit1p.mps": [
+        7130200.0,
+        6601950.0
+      ],
+      "fit2d.mps": [
+        1908050.0,
+        1913050.0
+      ],
+      "forplan.mps": [
+        119150.0,
+        103400.0
+      ],
+      "ganges.mps": [
+        305850.0,
+        283950.0
+      ],
+      "gfrd-pnc.mps": [
+        168250.0,
+        157750.0
+      ],
+      "greenbea.mps": [
+        1798400.0,
+        1732250.0
+      ],
+      "greenbeb.mps": [
+        1727650.0,
+        1612750.0
+      ],
+      "grow15.mps": [
+        153750.0,
+        131450.0
+      ],
+      "grow22.mps": [
+        345100.0,
+        326800.0
+      ],
+      "grow7.mps": [
+        69500.0,
+        72000.0
+      ],
+      "israel.mps": [
+        350400.0,
+        312100.0
+      ],
+      "kb2.mps": [
+        19700.0,
+        17000.0
+      ],
+      "lotfi.mps": [
+        43550.0,
+        43400.0
+      ],
+      "maros-r7.mps": [
+        10654000.0,
+        10183650.0
+      ],
+      "maros.mps": [
+        483100.0,
+        462050.0
+      ],
+      "modszk1.mps": [
+        326350.0,
+        289650.0
+      ],
+      "nesm.mps": [
+        819950.0,
+        762500.0
+      ],
+      "perold.mps": [
+        731250.0,
+        638400.0
+      ],
+      "pilot.mps": [
+        6463500.0,
+        5790200.0
+      ],
+      "pilot4.mps": [
+        534250.0,
+        474050.0
+      ],
+      "pilot87.mps": [
+        17404750.0,
+        16386650.0
+      ],
+      "pilotnov.mps": [
+        1527800.0,
+        1377400.0
+      ],
+      "recipe.mps": [
+        6350.0,
+        6350.0
+      ],
+      "sc105.mps": [
+        10650.0,
+        9800.0
+      ],
+      "sc205.mps": [
+        22450.0,
+        21350.0
+      ],
+      "sc50a.mps": [
+        4550.0,
+        4700.0
+      ],
+      "sc50b.mps": [
+        3500.0,
+        3450.0
+      ],
+      "scagr25.mps": [
+        110500.0,
+        103650.0
+      ],
+      "scagr7.mps": [
+        26850.0,
+        27000.0
+      ],
+      "scfxm1.mps": [
+        180200.0,
+        157350.0
+      ],
+      "scfxm2.mps": [
+        413100.0,
+        396950.0
+      ],
+      "scfxm3.mps": [
+        578750.0,
+        525900.0
+      ],
+      "scorpion.mps": [
+        20900.0,
+        19750.0
+      ],
+      "scrs8.mps": [
+        106650.0,
+        101900.0
+      ],
+      "scsd1.mps": [
+        19700.0,
+        19400.0
+      ],
+      "scsd6.mps": [
+        85700.0,
+        87400.0
+      ],
+      "scsd8.mps": [
+        146400.0,
+        137100.0
+      ],
+      "sctap1.mps": [
+        151450.0,
+        139850.0
+      ],
+      "sctap2.mps": [
+        439300.0,
+        379100.0
+      ],
+      "sctap3.mps": [
+        599100.0,
+        553400.0
+      ],
+      "seba.mps": [
+        600.0,
+        550.0
+      ],
+      "share1b.mps": [
+        51300.0,
+        49200.0
+      ],
+      "share2b.mps": [
+        44000.0,
+        39750.0
+      ],
+      "shell.mps": [
+        164800.0,
+        157800.0
+      ],
+      "ship04l.mps": [
+        213450.0,
+        227100.0
+      ],
+      "ship04s.mps": [
+        126950.0,
+        127550.0
+      ],
+      "ship08l.mps": [
+        538050.0,
+        554600.0
+      ],
+      "ship08s.mps": [
+        213250.0,
+        233200.0
+      ],
+      "ship12l.mps": [
+        615850.0,
+        624600.0
+      ],
+      "ship12s.mps": [
+        121100.0,
+        109700.0
+      ],
+      "sierra.mps": [
+        669500.0,
+        669550.0
+      ],
+      "stair.mps": [
+        374900.0,
+        317900.0
+      ],
+      "standata.mps": [
+        76050.0,
+        70550.0
+      ],
+      "standgub.mps": [
+        74850.0,
+        71800.0
+      ],
+      "standmps.mps": [
+        143800.0,
+        135300.0
+      ],
+      "stocfor1.mps": [
+        16300.0,
+        16250.0
+      ],
+      "stocfor2.mps": [
+        1296250.0,
+        1162500.0
+      ],
+      "tuff.mps": [
+        232400.0,
+        198900.0
+      ],
+      "vtpbase.mps": [
+        6600.0,
+        6300.0
+      ],
+      "wood1p.mps": [
+        1107750.0,
+        1044450.0
+      ],
+      "woodw.mps": [
+        925500.0,
+        857000.0
+      ]
+    }
+  },
+  "late_failure": {
+    "case_id": "000-002",
+    "model": "25fv47.mps",
+    "arms": {
+      "auto": [
+        {
+          "quick_return": true,
+          "minor": 598,
+          "retained_columns": 534,
+          "wide_supernode_start": 534,
+          "wide_supernode_width": 141,
+          "zeroed_slots": 26,
+          "factor_status": 1,
+          "prefix_pass": true,
+          "passed": true,
+          "recovery_exact": true
+        },
+        {
+          "quick_return": false,
+          "minor": 598,
+          "retained_columns": 598,
+          "wide_supernode_start": 534,
+          "wide_supernode_width": 141,
+          "zeroed_slots": 26,
+          "factor_status": 1,
+          "prefix_pass": true,
+          "passed": true,
+          "recovery_exact": true
+        }
+      ],
+      "zen": [
+        {
+          "quick_return": true,
+          "minor": 598,
+          "retained_columns": 534,
+          "wide_supernode_start": 534,
+          "wide_supernode_width": 141,
+          "zeroed_slots": 26,
+          "factor_status": 1,
+          "prefix_pass": true,
+          "passed": true,
+          "recovery_exact": false
+        },
+        {
+          "quick_return": false,
+          "minor": 598,
+          "retained_columns": 598,
+          "wide_supernode_start": 534,
+          "wide_supernode_width": 141,
+          "zeroed_slots": 26,
+          "factor_status": 1,
+          "prefix_pass": true,
+          "passed": true,
+          "recovery_exact": false
+        }
+      ]
+    }
+  }
+}

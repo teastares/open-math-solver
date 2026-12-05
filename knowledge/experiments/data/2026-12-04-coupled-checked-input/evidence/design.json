@@ -1,0 +1,13 @@
+{
+  "round": 204,
+  "hypothesis": "在真实联立 Newton 入口复用已付的逐项有限性检查，减少重复遍历和内存读取。",
+  "scope": "两处 double 输入扫描。右端写入时和五块范数归约中已验。常规和近似当前对角预条件均由同一逐项验证的方向恢复封装返回。",
+  "invariants": "通用回调维数及有限性验证保持。生产 checked 模式保留原预算回调、次数和顺序。五块真乘积和残差、宽精度、forcing 及数值运算顺序保持。候选仅选独立 CMake 目标。",
+  "profile_anchor": "第 200 轮标准 3678 条方向、4405 次预条件、3867 次真验、727 次 Arnoldi。两个扫描的推导范围 48391822–77574685 个 double 槽，全 coupled 独占开销 0.429377 秒是更宽阶段的观察值。",
+  "sources": [
+    "https://epubs.siam.org/doi/10.1137/0914028",
+    "https://github.com/petsc/petsc/blob/v3.24.0/src/ksp/ksp/impls/gmres/fgmres/fgmres.c#L19-L48",
+    "https://github.com/hypre-space/hypre/blob/v3.0.0/src/krylov/flexgmres.c#L617-L650",
+    "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/BLAS/SRC/dnrm2.f90"
+  ]
+}

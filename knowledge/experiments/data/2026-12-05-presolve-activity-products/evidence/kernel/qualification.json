@@ -1,0 +1,178 @@
+{
+  "patch": {
+    "argv": [
+      "git",
+      "-C",
+      "build\\release\\_deps\\highs-src",
+      "apply",
+      "--check",
+      "--whitespace=error-all",
+      "E:\\Documents\\codes\\solver\\.tools\\solver-r260-20261205\\kernel\\replacement\\HighsLinearSumBounds.patch"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "compile_fixture": {
+    "argv": [
+      ".tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+      "-std=c++20",
+      "-O3",
+      "-ffp-model=strict",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-isystem",
+      "build\\release\\_deps\\highs-src\\highs",
+      "-isystem",
+      "build\\release\\_deps\\highs-build",
+      "-c",
+      ".tools\\solver-r260-20261205\\kernel\\replacement\\bounds_fixture.cpp",
+      "-o",
+      ".tools\\solver-r260-20261205\\kernel\\replacement\\bounds_fixture.o"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "compile_candidate_release": {
+    "argv": [
+      ".tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+      "-std=c++11",
+      "-O3",
+      "-DNDEBUG",
+      "-mpopcnt",
+      "-Wno-invalid-offsetof",
+      "-isystem",
+      "build\\release\\_deps\\highs-src\\highs",
+      "-isystem",
+      "build\\release\\_deps\\highs-build",
+      "-DHighsLinearSumBounds=R260CandidateLinearSumBounds",
+      "-c",
+      ".tools\\solver-r260-20261205\\kernel\\replacement\\HighsLinearSumBounds.cpp",
+      "-o",
+      ".tools\\solver-r260-20261205\\kernel\\replacement\\candidate_release.o"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "compile_stock_strict": {
+    "argv": [
+      ".tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+      "-std=c++11",
+      "-O3",
+      "-DNDEBUG",
+      "-mpopcnt",
+      "-Wno-invalid-offsetof",
+      "-isystem",
+      "build\\release\\_deps\\highs-src\\highs",
+      "-isystem",
+      "build\\release\\_deps\\highs-build",
+      "-ffp-model=strict",
+      "-c",
+      "build\\release\\_deps\\highs-src\\highs\\util\\HighsLinearSumBounds.cpp",
+      "-o",
+      ".tools\\solver-r260-20261205\\kernel\\replacement\\stock_strict.o"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "compile_candidate_strict": {
+    "argv": [
+      ".tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+      "-std=c++11",
+      "-O3",
+      "-DNDEBUG",
+      "-mpopcnt",
+      "-Wno-invalid-offsetof",
+      "-isystem",
+      "build\\release\\_deps\\highs-src\\highs",
+      "-isystem",
+      "build\\release\\_deps\\highs-build",
+      "-ffp-model=strict",
+      "-DHighsLinearSumBounds=R260CandidateLinearSumBounds",
+      "-c",
+      ".tools\\solver-r260-20261205\\kernel\\replacement\\HighsLinearSumBounds.cpp",
+      "-o",
+      ".tools\\solver-r260-20261205\\kernel\\replacement\\candidate_strict.o"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "link_release": {
+    "argv": [
+      ".tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+      "-static",
+      ".tools\\solver-r260-20261205\\kernel\\replacement\\bounds_fixture.o",
+      ".tools\\solver-r260-20261205\\kernel\\replacement\\candidate_release.o",
+      "build\\release\\bin\\libhighs.a",
+      "-o",
+      ".tools\\solver-r260-20261205\\kernel\\replacement\\compare_release.exe"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "run_release": {
+    "argv": [
+      ".tools\\solver-r260-20261205\\kernel\\replacement\\compare_release.exe"
+    ],
+    "exit": 0,
+    "stdout": "operations=165508 private_words=5958096 public_results=236440 separate_histories=48 add_matches=9564 remove_matches=5516 zero_fallbacks=6924 nonfinite_fallbacks=13932 rounding_fallbacks=135288 nearest_subnormal_products=12 nearest_overflow_products=6 fingerprint=12219166914168936573\n",
+    "stderr": ""
+  },
+  "nearest_product_boundaries_release": {
+    "argv": [
+      ".tools\\solver-r260-20261205\\kernel\\replacement\\compare_release.exe",
+      "--nearest-product-boundaries"
+    ],
+    "exit": 0,
+    "stdout": "operations=36 private_words=1296 public_results=60 separate_histories=0 add_matches=36 remove_matches=36 zero_fallbacks=0 nonfinite_fallbacks=0 rounding_fallbacks=0 nearest_subnormal_products=12 nearest_overflow_products=6 fingerprint=14865509817128596677\n",
+    "stderr": ""
+  },
+  "link_strict": {
+    "argv": [
+      ".tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+      "-static",
+      ".tools\\solver-r260-20261205\\kernel\\replacement\\bounds_fixture.o",
+      ".tools\\solver-r260-20261205\\kernel\\replacement\\stock_strict.o",
+      ".tools\\solver-r260-20261205\\kernel\\replacement\\candidate_strict.o",
+      "-o",
+      ".tools\\solver-r260-20261205\\kernel\\replacement\\compare_strict.exe"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "run_strict": {
+    "argv": [
+      ".tools\\solver-r260-20261205\\kernel\\replacement\\compare_strict.exe"
+    ],
+    "exit": 0,
+    "stdout": "operations=165508 private_words=5958096 public_results=236440 separate_histories=48 add_matches=9228 remove_matches=5228 zero_fallbacks=6924 nonfinite_fallbacks=13932 rounding_fallbacks=135288 nearest_subnormal_products=12 nearest_overflow_products=6 fingerprint=6733823138053355855\n",
+    "stderr": ""
+  },
+  "nearest_product_boundaries_strict": {
+    "argv": [
+      ".tools\\solver-r260-20261205\\kernel\\replacement\\compare_strict.exe",
+      "--nearest-product-boundaries"
+    ],
+    "exit": 0,
+    "stdout": "operations=36 private_words=1296 public_results=60 separate_histories=0 add_matches=36 remove_matches=36 zero_fallbacks=0 nonfinite_fallbacks=0 rounding_fallbacks=0 nearest_subnormal_products=12 nearest_overflow_products=6 fingerprint=14865509817128596677\n",
+    "stderr": ""
+  },
+  "sha256": {
+    "build/release/bin/libhighs.a": "3ece29c723737e0080a2efde7d3cd6fbd10aec2a99ab808a50db351771d7dbd2",
+    "build/release/_deps/highs-src/highs/util/HighsLinearSumBounds.cpp": "e5cf9b753a49f1a31a775f76066c64fd91eb6f9cb2ef6abf43dc737b9a7ce8d2",
+    ".tools/solver-r260-20261205/kernel/replacement/HighsLinearSumBounds.cpp": "b4a966c578a870dfe9ba9e51fdbbbb83d72c4ab56e2f89c5021f30462ef4c4c4",
+    "build/release/_deps/highs-src/highs/util/HighsCDouble.h": "00b7188fd7415e8ce65892721048d7c7ce3516d58e3c280f278b2347621c1d6e",
+    "build/release/_deps/highs-src/highs/util/HighsLinearSumBounds.h": "b664db21112d50b7c9d0df1a1f7747f857c43b71bea125aee557cfc2acc09d3e",
+    ".tools/solver-r260-20261205/kernel/replacement/HighsLinearSumBounds.patch": "74a08c9758bcd586c612ef50a4150f4cfa0b18d219d28ab17d63511ad528dd07",
+    ".tools/solver-r260-20261205/kernel/replacement/bounds_fixture.cpp": "e7524cdc8e60d5e46daec983f6627e9ff30c15be6fa6f8421f239b519a577b6d",
+    ".tools/solver-r260-20261205/kernel/replacement/compare_release.exe": "db5e73c67dc8bea072d558b65a8d06625bb42b45c6d49aa1a2867b139046e053",
+    ".tools/solver-r260-20261205/kernel/replacement/compare_strict.exe": "e13ada8a4b7d640e967c27333ffb57049cf9ba900e3b1425821da171a685e82a"
+  }
+}

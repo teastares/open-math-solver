@@ -1,0 +1,39 @@
+{
+  "round": 123,
+  "sources": [
+    {
+      "kind": "一手论文",
+      "url": "https://www.cs.umd.edu/users/oleary/reprints/j55.pdf",
+      "finding": "Wang/OLeary2000 3.2按既有直接/更新/迭代费用预测继续或重算",
+      "inference": "固定一步是本项目受控计算预算，不保证一步足够或能回本"
+    },
+    {
+      "kind": "当前官方开源实现",
+      "url": "https://petsc.org/release/src/ksp/ksp/impls/gmres/fgmres/fgmres.c.html",
+      "finding": "从非零初值的当前真残差开始右预条件FGMRES；happy breakdown未通过convergence callback仍失败",
+      "inference": "直接复用已付初P/LD残差，窗口和总步数同时限制，原五块真验不可由Hessenberg估计代替"
+    },
+    {
+      "kind": "锁定求解器源码",
+      "url": "https://raw.githubusercontent.com/ERGO-Code/HiGHS/v1.15.1/highs/ipm/ipx/conjugate_residuals.cc",
+      "finding": "迭代限额为失败，周期重算残差约束递推漂移；CR SPD及范数条件有自身前提",
+      "inference": "不直接搬其SPD算法或停止规则到本HSD"
+    },
+    {
+      "kind": "锁定求解器源码",
+      "url": "https://raw.githubusercontent.com/ERGO-Code/HiGHS/v1.15.1/highs/ipm/ipx/kkt_solver_basis.cc",
+      "finding": "每次以当前colscale准备缩放算子而非整旧KKT冻结",
+      "inference": "当前D结构更新仍是另一个候选，本轮只检验低维修正"
+    }
+  ],
+  "prior": "knowledge/experiments/data/2026-11-01-factor-reuse/cost-attribution.json",
+  "own_math": "若Anew P=I+u vT且1+vT u非零，从x0=P b的r0在span(u)，一次FG可精确消去；一般对角变化可能高秩且P近似，不可推及公开LP",
+  "cost": "每方向最多2P/3A/2true/1K/1cycle；pair最多4P/6A/4true/2K/2cycle。固定轨迹期望收益需E[probe_cost]<p_accept*fresh_pair_cost，最终仍原端到端评分",
+  "not_claimed": [
+    "一两步必成功",
+    "大残差一定低秩",
+    "更新旧矩阵等同IPX",
+    "只数省factor就称加速"
+  ],
+  "goal_achieved": false
+}

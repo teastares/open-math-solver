@@ -1,0 +1,16 @@
+{
+  "purpose": "生产C++暖基dual PhaseII独立增量",
+  "previous_goal_turn": "progress：有效来源已同步生产并通过20CTest/185组件/91一致性",
+  "production_source": "include/solver/detail/warm_cleanup.hpp",
+  "opt_in": "--ipm-warm-dual-cleanup on",
+  "default": false,
+  "preconditions": "E<=1、basicD<=1、B失败后按实际非基位置验证完整r_N；原有失败不能直接当对偶可行",
+  "factor_reuse": "同一FactorOwner和LU，不在进入dual时再factor；原累计m更新周期refactor保持",
+  "step": "行普通BTRAN另账；双向最小非负对偶比值；FTRAN实际主元方向复查；N/T/update使用rawpivot；新入基可跨另一界继续修复",
+  "bounds": "共享原64步及HSD绝对deadline，已付工作与异常前缀保留，最后原Model终验不变",
+  "tests": "原128/57不删，新增6组解析边界及公开开关回归；全部由ROOT运行",
+  "public_protocol": "严格重放v121原六阶段22/12/66/36/182/182，条件门槛公式和共同5秒数值/35秒墙钟预算保持；无新增调参公开LP；按原顺序与失败罚分",
+  "quality": "复用冻结v100/v88/v66公共/联立/能量验证，现有benchmark/compare_lp质量和SGM10；对偶新增账本独立检查",
+  "model_specific_routing": false,
+  "goal_achieved": false
+}

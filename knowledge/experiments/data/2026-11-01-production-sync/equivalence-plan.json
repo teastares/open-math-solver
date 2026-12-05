@@ -1,0 +1,30 @@
+{
+  "purpose": "生产迁移一致性，非速度实验",
+  "candidate": "D:\\Documents\\codes\\solver\\build\\release\\solver.exe",
+  "candidate_sha256": "19003f11bc8ef4f3445349329d839d582e06f6cadd90a4818d07eb88bdc9de49",
+  "frozen_parent": "knowledge/experiments/data/2026-10-12-halpern-ipm/v121/highs/runs.jsonl.gz",
+  "frozen_parent_sha256": "51e6f21cfc69f6f235142748ee3a8451061f16169e1aa726662afe8cbd822b39",
+  "runs": 91,
+  "additional_options": [
+    "--ipm-presolve",
+    "on",
+    "--ipm-crossover",
+    "on",
+    "--ipm-diagnostics",
+    "on",
+    "--ipm-profile",
+    "off"
+  ],
+  "method": "保留父记录的输入、顺序、全部数值参数和5秒预算，仅将旧环境控制替换为正式选项",
+  "public_exclusions": [
+    "timings",
+    "backend_version",
+    "options.ipm.presolve",
+    "options.ipm.crossover",
+    "options.ipm.diagnostics",
+    "options.ipm.profile"
+  ],
+  "private_clock_exclusion_regex": "(^time_|_seconds$|^seconds$|^timings$|^native_time_limit$|^verification_seconds_total$)",
+  "skip_failed": false,
+  "retry_on_failure": false
+}

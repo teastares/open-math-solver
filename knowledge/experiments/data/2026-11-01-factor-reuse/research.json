@@ -1,0 +1,46 @@
+{
+  "round": 122,
+  "sources": [
+    {
+      "kind": "一手论文",
+      "url": "https://www.cs.umd.edu/users/oleary/reprints/j55.pdf",
+      "citation": "Wang/OLeary，2000，Adaptive use of iterative methods in predictor-corrector interior point methods for linear programming",
+      "finding": "2.3复用/更新先前障碍参数的因子预条件器；3按既有计时预测直接/迭代及重算代价",
+      "project_inference": "只试一次初P并立即回退不是原文完整算法，不预设其速度"
+    },
+    {
+      "kind": "开源实际实现",
+      "url": "https://raw.githubusercontent.com/ERGO-Code/HiGHS/v1.15.1/highs/ipm/ipx/kkt_solver_basis.cc",
+      "finding": "每轮更新colscale/maxvolume，在基LU不新鲜时分解，使用当前缩放准备normal表示",
+      "project_inference": "复用basis LU不等于冻结全部旧KKT"
+    },
+    {
+      "kind": "开源实际实现",
+      "url": "https://raw.githubusercontent.com/ERGO-Code/HiGHS/v1.15.1/highs/ipm/hipo/ipm/Solver.cpp",
+      "finding": "prepareIter清线性solver valid，单个迭代内重复求解共享分解",
+      "project_inference": "不能把我方跨外层跳factor冒称HiPO默认机制"
+    },
+    {
+      "kind": "其它开源求解器",
+      "url": "https://raw.githubusercontent.com/oxfordcontrol/Clarabel.rs/v0.11.1/src/solver/core/kktsolvers/direct/quasidef/directldlkktsolver.rs",
+      "finding": "当前锥缩放后regularize_and_refactor，当前KKT残差校正",
+      "project_inference": "其有限成功标志不替代本项目原五块精度"
+    },
+    {
+      "kind": "官方技术接口",
+      "url": "https://petsc.org/main/manualpages/KSP/KSPSetReusePreconditioner/",
+      "finding": "允许算子改变后复用预条件器，但可能增加迭代数",
+      "project_inference": "真实算子/候选生成分离支持工程方向，不保证跨模型性能"
+    }
+  ],
+  "math": "旧K=[rI,Gt;G,-R]，以新d解v=[-c;b]/d_current，精确时1-([c;b]^T v)/d_current=1+r||vx||^2+vz^T R vz。近似direct的正能量仅生成候选，最终新点真五块检验；一次P不依赖PCG SPD谱保证",
+  "prior_evidence": "knowledge/experiments/data/2026-11-01-normal-mapping/next-research.json",
+  "risks": [
+    "旧factor/Ruiz/r/R/Normalinput及单例分母必须同一成功epoch",
+    "newd须重算constant，不能盲用旧v/D",
+    "corrector拒绝时h/sigma/affine须从同point全部重做",
+    "不能吞预算/分配/输入异常作数值拒绝",
+    "失败probe started/completed不合并污染旧前缀合同，实际公有费用不能丢"
+  ],
+  "goal_achieved": false
+}

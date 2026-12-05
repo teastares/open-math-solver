@@ -1,0 +1,31 @@
+{
+  "round": 124,
+  "primary_sources": [
+    {
+      "url": "https://optimization-online.org/wp-content/uploads/2014/03/4283.pdf",
+      "fact": "作者2015-09-18修订稿讨论带非零正则块的约束预条件更新，保留块结构并改Schur近似；论文原B正定及满秩等前提需保留",
+      "project_inference": "交换块消元次序并用旧完整K的x块作用是本项目推导，不称直接移植论文算法"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ERGO-Code/HiGHS/v1.15.1/highs/ipm/ipx/splitted_normal_matrix.cc",
+      "local": "build/release/_deps/highs-src/highs/ipm/ipx/splitted_normal_matrix.cc",
+      "fact": "网页本次cache miss，锁定本地源码确认Prepare以当前colscale缩放U与非基N",
+      "project_inference": "复用基LU不等于冻结全部当前缩放，应保留当前易得对角"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/oxfordcontrol/Clarabel.rs/v0.11.1/src/solver/core/kktsolvers/direct/quasidef/directldlkktsolver.rs",
+      "fact": "当前cone数值先更新，分解后恢复残差使用的未静态正则KKT；IR返回true只表示有限",
+      "project_inference": "只借鉴当前数值/分解来源分离，不移植其有限即成功判据"
+    }
+  ],
+  "prior": "knowledge/experiments/data/2026-11-01-factor-reuse-krylov-public/cost-attribution.json",
+  "own_math": {
+    "core": "q=a+Gt*(b/Rcur); x=first_n(oldK^-1*[q;0]); z=(Gx-b)/Rcur",
+    "nominal": "下块Gx-Rcur*z=b；上块残差q-Scur*x，Scur=rcurI+Gt*Rcur^-1*G",
+    "energy": "D=1+rcur||w_x||^2+w_z^T Rcur w_z仅作为positive_approximation，不是hybrid精确Schur分母",
+    "bordered": "J=currentR wrapper,f=(-c,b)/d,g=(c,b)/d,w=Jf；u=Jrhs,t=(s+g^T u)/D,y=u+w*t，等效bordered矩阵[[J^-1,-f],[-g^T,D+g^T*w]]，若J可逆且D>0则det逆=det(J)/D",
+    "gap": "物理gap还含epsilon*t，epsilon=1-g^T*w-D；不能因名义下块闭合就直接接纳",
+    "scope": "固定normal_cholmod_aat的old direct没有RHS自适应IR；一般normal_refined可依RHS变化，故不对所有后端宣称线性/全局可逆，仍用FGMRES真验"
+  },
+  "goal_achieved": false
+}

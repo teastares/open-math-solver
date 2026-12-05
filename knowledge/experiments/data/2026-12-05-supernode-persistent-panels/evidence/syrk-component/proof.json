@@ -1,0 +1,89 @@
+{
+  "round": 252,
+  "passed": true,
+  "timed": false,
+  "only_component": "aligned_prefix_syrk",
+  "fixture": {
+    "passed": true,
+    "offsets": [
+      28,
+      28,
+      28,
+      28
+    ],
+    "prefix_into_factor_diagonal": 30,
+    "with_tail": 71,
+    "without_tail": 41,
+    "output_ge129": 24,
+    "rank_above_stack": 4,
+    "dirty_scratch": 112,
+    "guard_cases": 5,
+    "additional_resident_source_calls": 36,
+    "compared_openblas": 922428,
+    "compared_x87": 19128,
+    "arithmetic_bit_differences": 30556,
+    "untouched_output_padding_slots": 966516,
+    "untouched_source_bytes": 15254144,
+    "max_scaled_error": 1.93946951e-16
+  },
+  "candidate": "在旧 packed 源以 p0=p−p%4 开始调用一次对齐 SYRK。取 e=p%4 处开始的 r×r 下三角。",
+  "padded_work": "新增下三角内积项为 k×{[(r+e)(r+e+1)−r(r+1)]/2}，e≤3。",
+  "scratch": "一份至少 (r+e)×(r+e) 的不相交 packed 存储。在绑定的 ABI 中 beta=0 可复用以 NaN 填满的下三角暂存区。原 scratch 的严格上三角内容未定义。",
+  "source": "已用零初始化打包矩形的严格上三角和填充。真实有值行保持原位置。调用本身不生成第二份源。",
+  "abi": {
+    "blasfeo_commit": "5cb0a065895479e7dc54c1771fec48548aec0746",
+    "D_PS": 4,
+    "target": "X64_INTEL_HASWELL",
+    "matrix_format": "PANELMAJ",
+    "openblas_threads_observed": 1,
+    "openblas_call_integer": "LP64"
+  },
+  "comparison": "全部保留下三角逐项对锁定 OpenBLAS，部分逐项再对单独 x87 宽精度累加。",
+  "limitations": "未运行真实矩形、计时基准或生产集成。算术并非逐位一致。",
+  "commands": {
+    "build": [
+      "E:\\Documents\\codes\\solver\\.tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+      "-std=c++20",
+      "-O3",
+      "-ffp-contract=off",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-static",
+      "-I",
+      "E:\\Documents\\codes\\solver\\.tools\\solver-r252-20261205\\upstream\\blasfeo-5cb0a065895479e7dc54c1771fec48548aec0746\\include",
+      "E:\\Documents\\codes\\solver\\.tools\\solver-r252-20261205\\native\\syrk-component\\fixture.cpp",
+      "E:\\Documents\\codes\\solver\\.tools\\solver-r252-20261205\\build-haswell\\libblasfeo.a",
+      "E:\\Documents\\codes\\solver\\build\\openblas\\install\\lib\\libopenblas.a",
+      "-o",
+      "E:\\Documents\\codes\\solver\\.tools\\solver-r252-20261205\\native\\syrk-component\\fixture.exe"
+    ],
+    "run": [
+      "E:\\Documents\\codes\\solver\\.tools\\solver-r252-20261205\\native\\syrk-component\\fixture.exe"
+    ],
+    "working_directory": "E:\\Documents\\codes\\solver",
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "strict_build_exit": 0,
+  "fixture_exit": 0,
+  "artifacts": {
+    ".tools/llvm-mingw-20261006-ucrt-x86_64/bin/clang++.exe": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+    ".tools/solver-r252-20261205/build-haswell/libblasfeo.a": "295941f4dfdc82109980532f4305354f7d916f04ce64d32f8263494983fd9212",
+    ".tools/solver-r252-20261205/native/syrk-component/aligned_prefix.hpp": "39e574b7306a44fbee935feecd11d4ce89c7c82725f850c58b6e8dd97578f6e1",
+    ".tools/solver-r252-20261205/native/syrk-component/first-runtime.log": "4502d41e364e6063b9381a7d5c5ecaa656b449eb14246e2cebea2f837255dc0b",
+    ".tools/solver-r252-20261205/native/syrk-component/fixture.cpp": "b4bb4ecb013e182f0d932cb2286629150add0d6098ff9d15e4953ababef96480",
+    ".tools/solver-r252-20261205/native/syrk-component/fixture.exe": "71dffa0837d66aad26235e25a3e2d038f1a814613f7165d2cf580c4f15eb4287",
+    ".tools/solver-r252-20261205/native/syrk-component/proof.py": "82efed2d3cf7a9d4b3589bd76d106588544bae87d21f4e76ab8c7c03b60ac772",
+    ".tools/solver-r252-20261205/upstream/blasfeo-5cb0a065895479e7dc54c1771fec48548aec0746/blasfeo_hp_pm/d_blas3_lib4.c": "4b15a14a157fe1748ea2c89fd66e23f11125605a9a65b52925e46a841c17853c",
+    ".tools/solver-r252-20261205/upstream/blasfeo-5cb0a065895479e7dc54c1771fec48548aec0746/include/blasfeo_block_size.h": "030000d09c64e865705c709a0ce7a75e039a5455a5a5029ce910e32a73bb3dec",
+    ".tools/solver-r252-20261205/upstream/blasfeo-5cb0a065895479e7dc54c1771fec48548aec0746/include/blasfeo_common.h": "64dd9e1757501121feaa93b73883af4b75930f004727cef38abe5573e0b4d59a",
+    ".tools/solver-r252-20261205/upstream/blasfeo-5cb0a065895479e7dc54c1771fec48548aec0746/include/blasfeo_d_aux.h": "6d50a949a7a276bbc36e3f7cde4abdfe4dc17ce357a4fa01092e0a544c4efb2b",
+    ".tools/solver-r252-20261205/upstream/blasfeo-5cb0a065895479e7dc54c1771fec48548aec0746/include/blasfeo_d_blasfeo_api.h": "9396f9210dcdc618bc8c90fc9c1f85bda303d16f52edfd8bf118369188ae6dce",
+    ".tools/solver-r252-20261205/upstream/blasfeo-5cb0a065895479e7dc54c1771fec48548aec0746/include/blasfeo_target.h": "2f682b3c1f956f1cef76ecb6954dc092739288d5803f17257c9affc6a93f7142",
+    "build/openblas/install/lib/libopenblas.a": "01d0ca12e7bcee0ec1102afafd08156cf5df2d5cb06e39db26c20de08cc4a577"
+  }
+}

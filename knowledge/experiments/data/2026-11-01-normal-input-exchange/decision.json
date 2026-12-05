@@ -1,0 +1,42 @@
+{
+  "round": 127,
+  "scope": "继续新实验前的生产同步收口",
+  "existing_micro": "micro-analysis-attempt1.json",
+  "observed_samples": 432,
+  "failed_samples": 0,
+  "paired_consistency_valid": true,
+  "warm_ratio": 0.9978452196012996,
+  "warm_confidence_interval_95": [
+    0.9906982002357697,
+    1.0053977886089687
+  ],
+  "cold_ratio": 1.0077501755557339,
+  "cold_confidence_interval_95": [
+    0.9845567568865147,
+    1.0364548681336894
+  ],
+  "gate": {
+    "passed": false,
+    "all_records_valid": true,
+    "warm_copy_removed": true,
+    "warm_95_upper_below_one": false,
+    "cold_95_lower_at_most_one": true
+  },
+  "decision": "未通过事前速度门槛，撤回生产KKT自动factor_exchange调用，不启动新的公开性能实验",
+  "retained": [
+    "显式内部factor_exchange及独立测试：仅证实合同和数值等价，未证实整体提速",
+    "私有FactorHiGHS符号隔离：修复链接误选导致的挂起",
+    "正常CMake生产构建及保留实现，实验旧入口继续只转发",
+    "冻结微测工具和全部历史失败证据"
+  ],
+  "withdrawn": [
+    "src/ipm.cpp自动交接均衡缓冲，当前与第126轮源码逐字节相同"
+  ],
+  "default_factor_reuse": false,
+  "new_cli_flags": 0,
+  "precision_changed": false,
+  "public_performance_runs_started_in_this_sync": 0,
+  "new_public_lp_performance_claim": false,
+  "goal_status": "paused",
+  "goal_achieved": false
+}

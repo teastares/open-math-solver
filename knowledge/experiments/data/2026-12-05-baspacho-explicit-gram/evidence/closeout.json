@@ -1,0 +1,187 @@
+{
+  "round": 245,
+  "decision": "native_replay_not_adopted",
+  "reason": "固定真实矩形资格 235/236，保留 ganges 第 16 代五次常量残差失格；同矩阵 BaSpaCho 完整暖窗口较显式 CHOLMOD 慢 42.40%，未进入整题计分。",
+  "production_adopted": false,
+  "standalone_public_lp_scoring": false,
+  "latest_scored_public_round": 241,
+  "formal": {
+    "round": 230,
+    "exe_sha256": "0f855fea5515161f119d48dcbfbe32cb656a20b5548a2f6ecfac33643a51de06",
+    "manifest_sha256": "2ef9065d68ef775b2b2e4fca192439302fa80d8ef9b2b6fe3b961e1c9d4f896c",
+    "verified_active_sources": 159,
+    "verified_release_files": 5
+  },
+  "capture_sha256": "2aabe232946327f6ae868dbefd201a217b74db5f3e691d8458ccfafeefb7fad3",
+  "candidate_revision": "bd833260082023d5581b4996360a43a4de058d49",
+  "builds": {
+    "build": {
+      "exe_sha256": "df2a905b0221b2e7e2cca17fb706f4ba4bad409fe86fcd399def54745c729eb0",
+      "proof_sha256": "881bedc6ccd8e40ae35d10e7eddb7ffd123fe61fb186b77e9830a3ab523ccad4"
+    },
+    "component": {
+      "exe_sha256": "453778b8778d0ed9b1bd73fcd6f7ed449de909d4d257ab165db4c3b589a2a5d6",
+      "proof_sha256": "a2e0a52edf401d40afc8de08487a51a676b7efbec128e3ad929fb992a7241d29"
+    },
+    "component_checks": {
+      "passed": true,
+      "cases": 9,
+      "proof_sha256": "12dab02c3e6a8385d32a7c4525859df262197409ac41961176926ce026f21761",
+      "returncode": 0
+    }
+  },
+  "phases": {
+    "canary": {
+      "stage": "audited",
+      "planned": 4,
+      "physical_jobs": 4,
+      "plan_sha256": "47d776f86ee7c7cc1de4699cc27c0121bdd7648acf02b80dd96ca09757405532",
+      "exit_codes": {
+        "0": 4
+      },
+      "identity_matches": 4,
+      "case_artifacts": 12,
+      "unrecorded_cases_with_artifacts": [],
+      "malformed_final_record": false,
+      "passes": 4,
+      "raw_sha256": "c67b2347b13f5ce0e4d887708145e72cc787090fe2ace75a443556f6aa4f9b6d",
+      "summary_sha256": "69b0453e7db6ab6795d15dcf6cab7cffaa52b4ec68ff6b6603d8167ae6893453",
+      "report_sha256": "e8c184be4f5501fbc91231f400881b11a968c71b555f2f560146f0ecc6a3bbfc",
+      "all_cases_pass": true,
+      "failed_cases": []
+    },
+    "failure": {
+      "stage": "audited",
+      "planned": 13,
+      "physical_jobs": 13,
+      "plan_sha256": "d5bf8e4c18a50f5d56281781a36e436a3958e9ce9dcf2e67e75d1a2d08df0634",
+      "exit_codes": {
+        "0": 13
+      },
+      "identity_matches": 13,
+      "case_artifacts": 39,
+      "unrecorded_cases_with_artifacts": [],
+      "malformed_final_record": false,
+      "passes": 13,
+      "raw_sha256": "05724c7c691a07c58162ae85804b799bd5e94ac5318561d8c65c4e2199bf818f",
+      "summary_sha256": "afa3ded4f2513860a209fbf7526cbcb42134683a6c46bda13adc537b8d726d8d",
+      "report_sha256": "70c369a14af134f739cd2dd2360c241ae87401857a1d8c9e730665ef6b2e7b60",
+      "all_cases_pass": true,
+      "failed_cases": []
+    },
+    "numeric": {
+      "stage": "audited",
+      "planned": 236,
+      "physical_jobs": 236,
+      "plan_sha256": "31da07580d30556f25915b3d7d21754849d007249cfe5fdf16d2b6b3cf19c752",
+      "exit_codes": {
+        "0": 235,
+        "2": 1
+      },
+      "identity_matches": 236,
+      "case_artifacts": 708,
+      "unrecorded_cases_with_artifacts": [],
+      "malformed_final_record": false,
+      "passes": 235,
+      "raw_sha256": "85399aa69cd0706e89b3eb9df28baa3bd87d50554f240048a1566a202cca7bfa",
+      "summary_sha256": "58e68b19e11da20afdd7dc936b0a884008b0dd43c39c7299ec465fc29479b9d4",
+      "report_sha256": "c4dea7b4648458b2f9112db1575a9f3ccb7ea006784dadce323e91a6dfd6528c",
+      "all_cases_pass": false,
+      "failed_cases": [
+        {
+          "case_id": "033-016",
+          "model": "ganges.mps",
+          "exit_code": 2
+        }
+      ]
+    }
+  },
+  "initial_qualification": {
+    "builds": {
+      "native": {
+        "exe_sha256": "0dcd18122d8816f62578e2ce4462a0f2c1de990794eb8a7b88352b9e82d15cba",
+        "proof_sha256": "9a0315a06cd201fb5ae35e7714633919dd22c96bfda7111e39902a0cf0620e1c"
+      },
+      "component": {
+        "exe_sha256": "11c88bd796d2df67f28dc9101a508c95e0dd5128271d90a87406508fd8a3854b",
+        "proof_sha256": "03559bdd83ddcbc4330c83d481031f525f303f68fb7556bc2acc1a8ab36eafa6"
+      }
+    },
+    "canary": {
+      "stage": "audited",
+      "planned": 4,
+      "physical_jobs": 4,
+      "plan_sha256": "c18becf1615aa144aa87fb7996e12f17a38b0caf77fa2093ddd33bc81d1ceeb5",
+      "exit_codes": {
+        "2": 3,
+        "3221225477": 1
+      },
+      "identity_matches": 4,
+      "case_artifacts": 12,
+      "unrecorded_cases_with_artifacts": [],
+      "malformed_final_record": false,
+      "passes": 0,
+      "raw_sha256": "3a8cefe613d08cc89fe078328558db59f7c9bf53bf12ae50500410c837b513ab",
+      "summary_sha256": "b23405021e899d479b3562b951d526d043f1e355cb039cf4a07883bd6ad7be67",
+      "report_sha256": "30e85238db43312b1e2b92a3d5fd6412f36f84a1581241a8ded4291165715590",
+      "all_cases_pass": false,
+      "failed_cases": [
+        {
+          "case_id": "002-002",
+          "model": "adlittle.mps",
+          "exit_code": 3221225477
+        },
+        {
+          "case_id": "023-016",
+          "model": "dfl001.mps",
+          "exit_code": 2
+        },
+        {
+          "case_id": "089-002",
+          "model": "wood1p.mps",
+          "exit_code": 2
+        },
+        {
+          "case_id": "090-016",
+          "model": "woodw.mps",
+          "exit_code": 2
+        }
+      ]
+    },
+    "component_returncode": 3221225477,
+    "component_proof_sha256": "f4e5039482239966bc0388bf92247cbddc4f0b2caeb03027e49424e815d636a2"
+  },
+  "independent_economics_sha256": "177ce04ee3f6f6c9a94b8e307453416ac75053e93b0875d1df01581b772c89e5",
+  "warm_comparisons": {
+    "explicit_cholmod_to_baseline": {
+      "warm_ratio": 1.0063767568168172,
+      "models_faster": 24,
+      "models_slower": 66,
+      "models_equal": 0,
+      "paired_model_ci95": [
+        0.9975006821140711,
+        1.0277614481027204
+      ]
+    },
+    "explicit_baspacho_to_baseline": {
+      "warm_ratio": 1.4330866820950654,
+      "models_faster": 4,
+      "models_slower": 86,
+      "models_equal": 0,
+      "paired_model_ci95": [
+        1.382911966706589,
+        1.5580303572790817
+      ]
+    },
+    "explicit_baspacho_to_explicit_cholmod": {
+      "warm_ratio": 1.424006141226808,
+      "models_faster": 3,
+      "models_slower": 87,
+      "models_equal": 0,
+      "paired_model_ci95": [
+        1.378817939108923,
+        1.5356581981581037
+      ]
+    }
+  }
+}

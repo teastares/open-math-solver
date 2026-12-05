@@ -1,0 +1,26 @@
+{
+  "round": 121,
+  "scope": "生产Normal映射融合与事务式solve_into；数学、精度和默认配置保持",
+  "baseline": "baseline.json",
+  "implementation_files": [
+    "include/solver/detail/normal_cholesky.hpp",
+    "src/normal_cholesky.cpp",
+    "src/ipm.cpp"
+  ],
+  "api": "Normal构造末可选external_coordinates；NormalSolveInput包含values/extended_prefix/scaling；solve_into只写未提交scratch；旧solve(vector&)共享数学worker并完整事务提交",
+  "setup": "预组合outerAMD与原完整坐标映射；equilibration数值随当前factor传span，不跨epoch缓存数值",
+  "rounding": "singleton依原行序LD累加，prefix先finite(LD)->double允许该舍入underflow，再scaled(double,equil)->double拒非零underflow；Normal保原LD约化/恢复及inverse_primal_ready语义；输出先原representable->double再scaled，singleton最后原numerator/regularized_h相除",
+  "cholmod": "现有solve2已持久X/Y/E；仅借本次已查有限且通过末预算的X span立即恢复，不跨solve/factor保存；空Schur不解引用",
+  "removed_transfers": "目标消除outer permuted与Normal完整solution两份f维double临时向量，以及库解复制回Schur rhs；singleton约化只保n维LD prefix。源级构造数不冒称malloc次数或已测性能收益",
+  "transactions": "输入/输出不得重叠，mapped输出可部分写但只能由调用方作为未提交scratch使用；旧wrapper任何失败或预算异常保持rhs。预算异常传播，已启动refinement费用仍收集",
+  "unchanged": [
+    "数学版本标识；实现由exeSHA区分",
+    "HSD交接、Harris及64步清理",
+    "正则、单例除法、原模型验收与全部容差",
+    "原失败罚分、固定输入、资源与扩集门槛"
+  ],
+  "tests": "正常CMake及全部CTest；保原139+57组件，补Normal映射/分步舍入/全部实际预算前缀及真实Kkt singleton/equil组合",
+  "public_protocol": "复用未改的replay_lp_protocol.py及父计划，22/12/66/36/182/182共500，CPU1/seed0，数值5秒、进程wall35秒，原gate、SGM10移位10及失败罚分，不新增调参LP",
+  "not_added": ["跨外层旧因子复用", "仅租scratch的v108方案", "新启发式或按实例身份路由", "新运行开关", "数值精度放宽"],
+  "goal_achieved": false
+}

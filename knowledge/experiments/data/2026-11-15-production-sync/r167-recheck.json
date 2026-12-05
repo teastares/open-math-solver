@@ -1,0 +1,107 @@
+{
+  "release_round": 167,
+  "source_sha256": {
+    "include/solver/detail/warm_cleanup.hpp": "67789539175d234a179a46d7e69c295167e82facf9a5245f7148af9515782c31",
+    "include/solver/detail/cold_simplex.hpp": "6cd14d1d1fe5de12bec6e869212c90cce9d0cf4d177021b408dbbaa7b15ada24",
+    "include/solver/detail/dual_row_price.hpp": "78091c170247cd36752f3eb5f326c58a88454841f50ea266024b9fba552819d9",
+    "tests/test_cold_simplex.cpp": "dd859ea6bdbdded6cb3686f1fa0583a267b1effdc94d307f99bd57319c687206",
+    "src/ipm.cpp": "af2f289b8c83a73b61d96bdafa711b78b415aefa427a2386ccc0a068432c30b1",
+    "tests/test_ipm_kernel.cpp": "cf4e694ecaabfe02c371040ddda4661010ebd541be7147df160b59746e1ad29f",
+    "src/normal_cholesky.cpp": "dd5d88877ee96f9529b0d62fe53f86c9f6d3bcb389e7b87f7dfd37d722523b25",
+    "tests/test_normal_cholesky.cpp": "af0c39953a548a08f91b9394951b46aaa9fa5635e21c82894c35432d693fec92",
+    "include/solver/detail/normal_gram_pattern.hpp": "7fb092801eb6d8fb793b570ce537a5c93bd94c1290ccf09e9ef5370c71ab82a2"
+  },
+  "production_compile_sources": [
+    "src/main.cpp",
+    "src/highs_backend.cpp",
+    "src/pdlp.cpp",
+    "src/ipm.cpp",
+    "src/normal_cholesky.cpp",
+    "src/simplex.cpp"
+  ],
+  "experimental_compile_units": 0,
+  "release_linked": true,
+  "rebuild_only_different_byte_offsets": [
+    128,
+    129,
+    29838852,
+    29838853
+  ],
+  "pe_timestamp_field_offsets": {
+    "coff": 128,
+    "codeview": 29838852
+  },
+  "ctest": {
+    "passed": 21,
+    "total": 21,
+    "seconds": 17.69,
+    "tests": [
+      "openblas",
+      "verification",
+      "lp_optimality",
+      "pdlp",
+      "pdlp_adversarial",
+      "pdlp_acceleration",
+      "pdlp_halpern",
+      "cold_simplex",
+      "ipm",
+      "ipm_kernel",
+      "ipm_coupled",
+      "regularized_ldl",
+      "sparse_lu",
+      "normal_cholesky",
+      "multifrontal_ldl",
+      "extended_ldl",
+      "backend",
+      "cli_and_benchmark",
+      "pdlp_comparison",
+      "comparison_protocol",
+      "modern_lp_data"
+    ]
+  },
+  "relinked_sha256": "30a92b3a5da26c29d56323d534628931cf6f56313e440b28c35697d2e21483c4",
+  "standard_sha256": "76ea3fc02f9d6f4e5c17d3e5c625594553eea42b7d585eefae091723e067126c",
+  "release_cli_fixture_checks": {
+    "default_lp": {
+      "backend": "highs",
+      "status": "optimal",
+      "objective": 4,
+      "primal_accepted": true,
+      "lp_optimality": true,
+      "ipm_factor_backend": null,
+      "ipm_factorizations": null,
+      "simplex_iterations": 0
+    },
+    "default_milp": {
+      "backend": "highs",
+      "status": "optimal",
+      "objective": 2,
+      "primal_accepted": true,
+      "lp_optimality": null,
+      "ipm_factor_backend": null,
+      "ipm_factorizations": null,
+      "simplex_iterations": 0
+    },
+    "ipm": {
+      "backend": "ipm",
+      "status": "optimal",
+      "objective": 4.0000000041933585,
+      "primal_accepted": true,
+      "lp_optimality": true,
+      "ipm_factor_backend": "normal_cholmod_aat",
+      "ipm_factorizations": 6,
+      "simplex_iterations": null
+    },
+    "simplex": {
+      "backend": "simplex",
+      "status": "optimal",
+      "objective": 4,
+      "primal_accepted": true,
+      "lp_optimality": true,
+      "ipm_factor_backend": null,
+      "ipm_factorizations": null,
+      "simplex_iterations": 2
+    }
+  },
+  "new_public_benchmark_runs": 0
+}

@@ -1,0 +1,58 @@
+{
+  "round": 121,
+  "topic": "Normal重复回代的数据路径融合",
+  "sources": [
+    {
+      "kind": "作者论文",
+      "url": "https://people.clas.ufl.edu/hager/files/cholmod_alg.pdf",
+      "citation": "Chen/Davis/Hager/Rajamanickam，2008，Algorithm 887: CHOLMOD，ACM TOMS35(3)，DOI10.1145/1391989.1391995",
+      "finding": "2.1分离矩阵、因子及common工作区；2.2讨论缓存/BLAS效率；3.1区分一次analysis与重复factor+solve成本",
+      "project_inference": "保结构寿命，优化重复solve数据路径并计入setup；论文没有提供本项目跨Kkt/Normal融合或保证收益"
+    },
+    {
+      "kind": "锁定版本官方源码",
+      "url": "https://raw.githubusercontent.com/DrTimothyAldenDavis/SuiteSparse/v7.14.1/CHOLMOD/Cholesky/cholmod_solve.c",
+      "finding": "solve2复用X/Y/E，尺寸或类型改变可重分配；返回非空并不保证无Inf/NaN",
+      "project_inference": "当前已用持久工作区，不重称分配优化；只借本次已查有限的输出，保状态/minor/预算检查"
+    },
+    {
+      "kind": "官方源码及本地锁定代码",
+      "url": "https://raw.githubusercontent.com/ERGO-Code/HiGHS/v1.15.1/highs/ipm/hipo/factorhighs/Numeric.cpp",
+      "finding": "同一x上逆排列、前向/对角/后向、排列；Auxiliary置换还用临时副本",
+      "project_inference": "借鉴数据流，不称HiGHS已实现本项目全部跨层融合"
+    },
+    {
+      "kind": "官方源码",
+      "url": "https://raw.githubusercontent.com/ERGO-Code/HiGHS/v1.15.1/highs/ipm/hipo/ipm/FactorHiGHSSolver.cpp",
+      "finding": "NE先复制rhs，AS合并及拆分向量",
+      "project_inference": "专用接口可减少调用层间转换，但同一硬件完整测量决定收益"
+    },
+    {
+      "kind": "其它开源求解器",
+      "url": "https://raw.githubusercontent.com/oxfordcontrol/Clarabel.rs/v0.11.1/src/qdldl/qdldl.rs",
+      "finding": "复用workspace.fwork作排列、原地求解、逆排列；缓存AtoPAPt结构映射供更新",
+      "project_inference": "结构映射可预计算，数值缩放仍随当前factor；不借用其正则参数"
+    },
+    {
+      "kind": "官方源码",
+      "url": "https://raw.githubusercontent.com/ERGO-Code/HiGHS/v1.15.1/highs/ipm/ipx/normal_matrix.cc",
+      "finding": "作者比较三种matvec遍历后选单遍组织，注释为历史内核测量",
+      "project_inference": "遍历组织须实测，不将该内核历史加速比例用于本求解器预测"
+    }
+  ],
+  "prior_evidence": "knowledge/experiments/data/2026-11-01-warm-harris/cost-attribution.json",
+  "historical_limits": "旧pure106同源profile不是当前混合的精确占比；分解与方向求解占主导，不能叠加inclusive费用",
+  "avoid_repeating": [
+    "v108仅租direct scratch，公开路径保持但计时近乎持平，且最终HiGHS身份异常不能评分",
+    "v104 singleton除法改乘倒数改变75/91公共报告且未证整体收益，保持原分子后除法"
+  ],
+  "risks": [
+    "重做逐primal缩放或逐solve结构校验的开销可能抵消复制收益",
+    "LD前缀与均衡的两次double舍入不能合并",
+    "当前equil和input_values不可跨factor epoch借旧值",
+    "借CHOLMOD X只在本次恢复内，空Schur不得解引用",
+    "solve_into允许scratch部分写，旧wrapper仍须完整事务"
+  ],
+  "no_new_lp_runs": 0,
+  "goal_achieved": false
+}

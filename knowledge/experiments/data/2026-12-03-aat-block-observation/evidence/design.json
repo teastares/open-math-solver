@@ -1,0 +1,17 @@
+{
+  "round": 196,
+  "date": "2026-12-03",
+  "previous_goal_turn": "progress",
+  "hypothesis": "保持基本超节点的拓扑分组，按后代邻接做分区细化，能让左看更新中的更多二维块连续。",
+  "geometry": "同时读实际Normal构造的矩形CSC和CHOLMOD超节点结构。只在由父节点与精确列计数确认的基本超节点内调整；分开记录填充和含松弛占位的实际存储。",
+  "independent_symbolic_replay": "在独立CHOLMOD Common和静态身份的锁版库中，以自然排序重新分析原输入及物理重排后的CSC。原输入的布局和存储要与过程实际观察相符。任何差异如实保留。",
+  "metric": "重建每次当前超节点收到的后代更新，按下三角槽、直接和分块调用数、临时缓冲、数值窗权重报告。新几何不等于运行速度。",
+  "protocol": "固定91个公开LP单线程各运行一次，使用未改变的正式目标、精度和预算，核对R195和R194原非计时轨迹以及成功世代数。正常无探针成绩沿用第195轮。",
+  "references": [
+    "https://arxiv.org/html/2501.08395v1",
+    "https://arxiv.org/html/2409.13090v1",
+    "https://epubs.siam.org/doi/10.1137/0614019",
+    "https://pastix.gitlabpages.inria.fr/pastix/symbol__reordering_8c_source.html",
+    "https://raw.githubusercontent.com/DrTimothyAldenDavis/SuiteSparse/v7.14.1/CHOLMOD/Supernodal/cholmod_super_symbolic.c"
+  ]
+}

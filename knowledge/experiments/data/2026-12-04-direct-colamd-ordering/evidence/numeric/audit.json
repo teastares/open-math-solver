@@ -1,0 +1,98 @@
+{
+  "round": 239,
+  "raw_sha256": "3f1feb7265f357a6dd7eb5c9ee6065979341a504343070e650d7f40b8d2fe2d6",
+  "symbolic_handoff_sha256": "de91d22fb52b838fdad2247e2aa4f259857e29fa63c51652f50dd7f84f267ca6",
+  "counts": {
+    "all": {
+      "rows": 235,
+      "totals_ns": {
+        "baseline": 164051850.0,
+        "candidate": 197232400.0
+      },
+      "candidate_delta_percent": 20.225648171599396,
+      "positive_total_models": 20,
+      "positive_median_models": 20,
+      "sum_delta_without_largest_saving_ns": -34305650.0
+    },
+    "early_structure_signal": {
+      "rows": 138,
+      "totals_ns": {
+        "baseline": 139263150.0,
+        "candidate": 168703850.0
+      },
+      "candidate_delta_percent": 21.14033755519675,
+      "positive_total_models": 7,
+      "positive_median_models": 7,
+      "sum_delta_without_largest_saving_ns": -30565800.0
+    }
+  },
+  "failures": [
+    {
+      "model": "ganges.mps",
+      "epoch": 16,
+      "reason": "实际三路之一未通过原矩形残差门",
+      "native_exit": 0,
+      "geometry": {
+        "baseline_factor_slots": 10833,
+        "candidate_factor_slots": 9573
+      },
+      "baseline_reference_exact": true,
+      "residuals": {
+        "baseline": [
+          {
+            "constant": 6.165252150849296e-10,
+            "affine": 1.5081372486179042e-15,
+            "corrector": 4.896280401528441e-15
+          },
+          {
+            "constant": 6.165252150849296e-10,
+            "affine": 1.5081372486179042e-15,
+            "corrector": 4.896280401528441e-15
+          },
+          {
+            "constant": 6.165252150849296e-10,
+            "affine": 1.5081372486179042e-15,
+            "corrector": 4.896280401528441e-15
+          },
+          {
+            "constant": 6.165252150849296e-10,
+            "affine": 1.5081372486179042e-15,
+            "corrector": 4.896280401528441e-15
+          },
+          {
+            "constant": 6.165252150849296e-10,
+            "affine": 1.5081372486179042e-15,
+            "corrector": 4.896280401528441e-15
+          }
+        ],
+        "candidate": [
+          {
+            "constant": 2.9175012263492952e-09,
+            "affine": 2.666920874629623e-15,
+            "corrector": 4.7799229599716665e-15
+          },
+          {
+            "constant": 2.9175012263492952e-09,
+            "affine": 2.666920874629623e-15,
+            "corrector": 4.7799229599716665e-15
+          },
+          {
+            "constant": 2.9175012263492952e-09,
+            "affine": 2.666920874629623e-15,
+            "corrector": 4.7799229599716665e-15
+          },
+          {
+            "constant": 2.9175012263492952e-09,
+            "affine": 2.666920874629623e-15,
+            "corrector": 4.7799229599716665e-15
+          },
+          {
+            "constant": 2.9175012263492952e-09,
+            "affine": 2.666920874629623e-15,
+            "corrector": 4.7799229599716665e-15
+          }
+        ]
+      }
+    }
+  ]
+}

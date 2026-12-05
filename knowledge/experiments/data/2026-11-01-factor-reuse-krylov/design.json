@@ -1,0 +1,23 @@
+{
+  "round": 123,
+  "delivery_scope": "响应生产同步要求，仅完成生产构建、组件测试与校验器自检；不开展本轮公开LP性能实验",
+  "public_protocol_status": "下列public_protocol仅为后续评测约束，本次未执行；validation-plan的stages为空",
+  "scope": "同一旧因子上复用初P与真残差，最多1步右预条件FG修正",
+  "default": "factor_reuse=false，原API/CLI参数与资格保持",
+  "versions": "开启hybrid0.8/pure-factor-reuse0.2；关闭旧版本保持",
+  "budget": "每方向krylov_budget1/window1/最多1cycle，无重复初P；fresh/default仍96/32/3",
+  "acceptance": "原LD真五块strict/initial forcing/candidate forcing不改；不以Hessenberg/零尾项验收；budget末不满足则BoundedRejected，数字异常不冒充预算拒绝",
+  "transaction": "原samepoint完整pair/epoch/h恢复/fresh重做/预算及输入分配异常传播全部保持，失败实际费用不回滚",
+  "ledger": "schema2增加max_krylov_steps整数1，逐事件bounded_rejected，公共七费用原样；兼容schema1零步旧证据，主200/400及原frozen v100验证保持",
+  "bounds": "per direction P2/A3/true2/K1/cycle1，pair P4/A6/true4/K2/cycle2；refinement==scaled_refinement为K实际调用前缀，factor delta0",
+  "tests": "保原144+60数学断言，补秩一严格成功/高秩拒绝/默认96相同问题成功/真实预算前缀/invalid cap与异常、完整组事务/serializer；CLI只升级身份/schema断言；扩协议自检",
+  "public_protocol": "原22/12/66/36/182/182最大500，CPU1/seed0、5秒数值/35秒wall、原gate/精度/失败罚分/SGM10移位10，禁止择优重跑",
+  "comparison": "主要目标始终同期HiGHS；同时列父零步路线与此前normal-mapping好基线，不能只相对已知负路线宣称达标",
+  "not_added": [
+    "当前R块结构重构",
+    "在线费用学习已实现的声明",
+    "额外CLI控制或模型规则",
+    "放宽精度或只统计成功探测"
+  ],
+  "goal_achieved": false
+}

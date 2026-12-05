@@ -1,0 +1,43 @@
+{
+  "status": "后续研究，尚未实现，不改变本轮冻结算法",
+  "motivation": "当前两遍已使4个dual入场模型全被采用，每套91省8HSD步，但总体仍慢24.44%；主导差距仍在HSD数值工作。",
+  "primary_next": {
+    "proposal": "Normal原solve(vector&)保wrapper，共享一个数学worker；setup组合outerAMD/retained/innerSchurAMD映射，当前equil数值逐factor传span，不跨epoch缓存。struct+span或可内联getter替代逐元素std::function。",
+    "topic": "Normal映射融合与事务式solve_into",
+    "cholmod": "已用solve2持久workspace，不能再次宣称消其分配；可在本次solve内借已finitecheck的resources.solution span立即恢复，不能跨下次solve/重分解保存。",
+    "files": [
+      "src/ipm.cpp",
+      "src/normal_cholesky.cpp",
+      "include/solver/detail/normal_cholesky.hpp"
+    ],
+    "rounding": "逐值保原singleton LD累加顺序；原finite(LD reduced)->double，再scaled(double,eq)->double；Normal原LD约化/恢复与inverse_primal_ready语义；出Normal先representable->double，再outer scaled->double，singleton最后按原regularized_h相除。",
+    "transaction": "worker只写未提交candidate；public wrapper末budget成功才替换rhs。覆盖全singleton/空Schur/预算/失败后旧rhs保持。",
+    "cost": "源级可删outer permuted及Normal full solution两个f维double缓冲；构造数不等于malloc次数或精确性能收益。",
+    "must_not_repeat": [
+      "v108只租Kkt scratch",
+      "v104 singleton逆数改舍入",
+      "v103简单换Schur消元侧",
+      "v107/110范数或LD4微测",
+      "v114/115排序/转置缓存原方案"
+    ]
+  },
+  "factor_reuse_candidate": {
+    "status": "另一个需独立冻结/验证的后续算法候选，不与映射融合混做",
+    "history": "未找到跨外层只试initial-P物理真验的已实施记录；v100只复用层级且每轮仍factor；Krylov历史仅相同H。",
+    "proposal": "跨外层保留旧数值因子，先只用一次初P对new point五块真验；strict/原forcing合格才用，拒绝即fresh，不对旧因子盲跑96步FG。corrector若失败，最稳妥重跑整个affine/sigma/corrector事务。",
+    "invariants": "旧factor/Ruiz equil/regularized_h全R及singleton/primal r/Normal input_values/invD同一成功epoch保持；新d下须旧K重算v，名义energy仍配同旧r/R；new RHS/算子/五块门槛来自new point。不可混用new R和old solve。",
+    "accounting": "预算异常原样传播；已付常数解/P/A/energy全部计时计数。需显式attempt/epoch及有界fresh重试合同，不能简单放宽旧公共计数上界。",
+    "sources": [
+      {
+        "finding": "Wang与OLeary 2000，2.3讨论把先前障碍参数的因子作为后续系统预条件器，及按实际成本选择重算/更新；本项目一次P拒绝策略是工程推导",
+        "url": "https://www.cs.umd.edu/users/oleary/reprints/j55.pdf"
+      },
+      {
+        "finding": "Gao/Liu/Ye/Udell 2024讨论primal法normal矩阵稳定性与后期复用；不能将primal理论直接套到本项目primal-dual HSD",
+        "url": "https://optimization-online.org/wp-content/uploads/2024/11/main-6.pdf"
+      }
+    ]
+  },
+  "no_new_public_runs": 0,
+  "goal_achieved": false
+}

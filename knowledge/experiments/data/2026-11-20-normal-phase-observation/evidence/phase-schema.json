@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "environment": "SOLVER_NORMAL_STORAGE_OBSERVATION_FILE",
+  "phase_timing": "whole_worker inclusive of checks, storage probes and temporary destruction; six subphases mutually exclusive; finish closes timing, scope_exit/unwound do not imply success; input rows/columns are entered dimensions; all timings include probes",
+  "phase_order": [
+    "whole_worker",
+    "dual_rhs_init",
+    "primal_reduce",
+    "permuted_convert",
+    "linear_solve",
+    "dual_write",
+    "primal_recover"
+  ],
+  "phase_uint64_fields": [
+    "calls",
+    "mapped_calls",
+    "closed",
+    "explicit_finish",
+    "scope_exit",
+    "unwound",
+    "active",
+    "maximum_active",
+    "total_ticks",
+    "maximum_ticks",
+    "input_rows",
+    "input_columns",
+    "maximum_input_rows",
+    "maximum_input_columns"
+  ],
+  "new_coverage_fields": [
+    "active_phases",
+    "maximum_active_phases",
+    "phase_nesting_errors"
+  ],
+  "scale_semantics": "rows=Normal retained dual coordinates; columns=Normal primal columns; entered dimensions only",
+  "clock_semantics": "measurement_reads includes old storage clock reads and exactly two per valid closed phase; calibration 257 raw intervals/514 reads after solve",
+  "normal_whole_explicit_finish": 0,
+  "phase_api": "PhaseScope(Phase,bool mapped,size_t rows,size_t columns) noexcept; finish() noexcept",
+  "unwound_semantics": "unclosed timing window exited while unwinding; finished window later destructor is a complete no-op"
+}

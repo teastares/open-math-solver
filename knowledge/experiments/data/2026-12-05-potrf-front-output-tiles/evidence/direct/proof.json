@@ -1,0 +1,2180 @@
+{
+  "passed": true,
+  "source_sha256": {
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\direct.cpp": "c939d2a69a8ab8463668b4f05a4285f4626dc625efd73906a6163c2ae06f6064",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\qualify.py": "1ea535e6d5f2642b816f61ac76031d511f73f742f8acd0c3b8e1dfcc4ee7c58c",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\qualification\\affinity.hpp": "596aa4c1fc2c96478a46136b74ce8d32afcb5125a6319c676e91cde474e58386",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\stock\\libopenblas.a": "af532d038281111b5c789c1d305a7daa2c7c37a099d00039c0b6124df927a1b9",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\candidate-x64\\libopenblas.a": "5a5513849d9b09b15b64d4268e8e2f20283f2cd65e2241773b781baba06d8d16",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\candidate-x64\\executor.obj": "cf9283dd01358218b8ef396d5e158372ea7618a5df75de70adf2186c8b67e321"
+  },
+  "build": {
+    "compile": {
+      "command": [
+        "E:\\Documents\\codes\\solver\\.tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+        "-O3",
+        "-std=c++20",
+        "-ffp-model=strict",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-c",
+        "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\direct.cpp",
+        "-o",
+        "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\direct.obj"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "stock": {
+      "command": [
+        "E:\\Documents\\codes\\solver\\.tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+        "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\direct.obj",
+        "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\stock\\libopenblas.a",
+        "-static",
+        "-lpthread",
+        "-o",
+        "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "candidate": {
+      "command": [
+        "E:\\Documents\\codes\\solver\\.tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+        "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\direct.obj",
+        "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\candidate-x64\\executor.obj",
+        "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\candidate-x64\\libopenblas.a",
+        "-static",
+        "-lpthread",
+        "-o",
+        "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "cases": [
+    {
+      "case": {
+        "name": "empty",
+        "n": 0,
+        "lda": 1,
+        "panels": 0,
+        "tiles": 0,
+        "bad": -1,
+        "mode": "nearest",
+        "subnormal": false
+      },
+      "runs": {
+        "stock": {
+          "info": 0,
+          "words": 38,
+          "affinity_lanes": 1,
+          "mxcsr": 8064,
+          "x87_status": 0,
+          "fetestexcept": 0,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe",
+            "write",
+            "0",
+            "1",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\empty.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 38 1 8064 0 0\n",
+          "stderr": ""
+        },
+        "candidate1": {
+          "info": 0,
+          "words": 38,
+          "affinity_lanes": 1,
+          "mxcsr": 8064,
+          "x87_status": 0,
+          "fetestexcept": 0,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "0",
+            "1",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\empty.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 38 1 8064 0 0\n",
+          "stderr": ""
+        },
+        "candidate4": {
+          "info": 0,
+          "words": 38,
+          "affinity_lanes": 4,
+          "mxcsr": 8064,
+          "x87_status": 0,
+          "fetestexcept": 0,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "0",
+            "1",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\empty.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 38 4 8064 0 0\n",
+          "stderr": ""
+        }
+      },
+      "baseline_sha256": "e99b06e11b243a5af693fc14b2bf039898bb0c9efd47784e24b015aeeaa198e1",
+      "baseline_bytes": 408
+    },
+    {
+      "case": {
+        "name": "single",
+        "n": 1,
+        "lda": 3,
+        "panels": 0,
+        "tiles": 0,
+        "bad": -1,
+        "mode": "nearest",
+        "subnormal": false
+      },
+      "runs": {
+        "stock": {
+          "info": 0,
+          "words": 41,
+          "affinity_lanes": 1,
+          "mxcsr": 8064,
+          "x87_status": 0,
+          "fetestexcept": 0,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe",
+            "write",
+            "1",
+            "3",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\single.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 41 1 8064 0 0\n",
+          "stderr": ""
+        },
+        "candidate1": {
+          "info": 0,
+          "words": 41,
+          "affinity_lanes": 1,
+          "mxcsr": 8064,
+          "x87_status": 0,
+          "fetestexcept": 0,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "1",
+            "3",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\single.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 41 1 8064 0 0\n",
+          "stderr": ""
+        },
+        "candidate4": {
+          "info": 0,
+          "words": 41,
+          "affinity_lanes": 4,
+          "mxcsr": 8064,
+          "x87_status": 0,
+          "fetestexcept": 0,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "1",
+            "3",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\single.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 41 4 8064 0 0\n",
+          "stderr": ""
+        }
+      },
+      "baseline_sha256": "bc0da0cd6bcb6b86159ff64303c270b482f503d5bea5d8438f85724a4ae5feae",
+      "baseline_bytes": 432
+    },
+    {
+      "case": {
+        "name": "rank_63",
+        "n": 255,
+        "lda": 257,
+        "panels": 0,
+        "tiles": 0,
+        "bad": -1,
+        "mode": "nearest",
+        "subnormal": false
+      },
+      "runs": {
+        "stock": {
+          "info": 0,
+          "words": 65573,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe",
+            "write",
+            "255",
+            "257",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\rank_63.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 65573 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate1": {
+          "info": 0,
+          "words": 65573,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "255",
+            "257",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\rank_63.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 65573 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate4": {
+          "info": 0,
+          "words": 65573,
+          "affinity_lanes": 4,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "255",
+            "257",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\rank_63.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 65573 4 8096 0 1\n",
+          "stderr": ""
+        }
+      },
+      "baseline_sha256": "aeb215393a3b34f9501552946b6f9bf8da899a62ff821515d66b1d7593317846",
+      "baseline_bytes": 524688
+    },
+    {
+      "case": {
+        "name": "rank_64_rows_192",
+        "n": 256,
+        "lda": 257,
+        "panels": 0,
+        "tiles": 0,
+        "bad": -1,
+        "mode": "nearest",
+        "subnormal": false
+      },
+      "runs": {
+        "stock": {
+          "info": 0,
+          "words": 65830,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe",
+            "write",
+            "256",
+            "257",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\rank_64_rows_192.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 65830 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate1": {
+          "info": 0,
+          "words": 65830,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "256",
+            "257",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\rank_64_rows_192.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 65830 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate4": {
+          "info": 0,
+          "words": 65830,
+          "affinity_lanes": 4,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "256",
+            "257",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\rank_64_rows_192.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 65830 4 8096 0 1\n",
+          "stderr": ""
+        }
+      },
+      "baseline_sha256": "66111c87f34ad43f1b57607118ef4e264284ab1259d23295a89deb7fcf065802",
+      "baseline_bytes": 526744
+    },
+    {
+      "case": {
+        "name": "rank_64_rows_193",
+        "n": 257,
+        "lda": 259,
+        "panels": 1,
+        "tiles": 2,
+        "bad": -1,
+        "mode": "nearest",
+        "subnormal": false
+      },
+      "runs": {
+        "stock": {
+          "info": 0,
+          "words": 66601,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe",
+            "write",
+            "257",
+            "259",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\rank_64_rows_193.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 66601 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate1": {
+          "info": 0,
+          "words": 66601,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "257",
+            "259",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\rank_64_rows_193.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 66601 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate4": {
+          "info": 0,
+          "words": 66601,
+          "affinity_lanes": 4,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 1,
+            "tiles": 2,
+            "lanes": 4
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "257",
+            "259",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\rank_64_rows_193.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 66601 4 8096 0 1\n",
+          "stderr": "R263_TILE_PROFILE {\"panels\":1,\"tiles\":2,\"lanes\":4}\n"
+        }
+      },
+      "baseline_sha256": "f4458b436436b9e4ecc3b78b654d358985fe0723dcdcf6f2531eba30b0b4ec48",
+      "baseline_bytes": 532912
+    },
+    {
+      "case": {
+        "name": "two_strips_boundary",
+        "n": 512,
+        "lda": 513,
+        "panels": 2,
+        "tiles": 4,
+        "bad": -1,
+        "mode": "nearest",
+        "subnormal": false
+      },
+      "runs": {
+        "stock": {
+          "info": 0,
+          "words": 262694,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe",
+            "write",
+            "512",
+            "513",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\two_strips_boundary.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 262694 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate1": {
+          "info": 0,
+          "words": 262694,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "512",
+            "513",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\two_strips_boundary.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 262694 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate4": {
+          "info": 0,
+          "words": 262694,
+          "affinity_lanes": 4,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 2,
+            "tiles": 4,
+            "lanes": 4
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "512",
+            "513",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\two_strips_boundary.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 262694 4 8096 0 1\n",
+          "stderr": "R263_TILE_PROFILE {\"panels\":2,\"tiles\":4,\"lanes\":4}\n"
+        }
+      },
+      "baseline_sha256": "046a7bcbdd19e4ef724e28bb019c6ec06e7128e552b03376b9beb5418ae76182",
+      "baseline_bytes": 2101656
+    },
+    {
+      "case": {
+        "name": "three_strips_start",
+        "n": 513,
+        "lda": 515,
+        "panels": 2,
+        "tiles": 5,
+        "bad": -1,
+        "mode": "nearest",
+        "subnormal": false
+      },
+      "runs": {
+        "stock": {
+          "info": 0,
+          "words": 264233,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe",
+            "write",
+            "513",
+            "515",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\three_strips_start.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 264233 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate1": {
+          "info": 0,
+          "words": 264233,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "513",
+            "515",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\three_strips_start.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 264233 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate4": {
+          "info": 0,
+          "words": 264233,
+          "affinity_lanes": 4,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 2,
+            "tiles": 5,
+            "lanes": 4
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "513",
+            "515",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\three_strips_start.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 264233 4 8096 0 1\n",
+          "stderr": "R263_TILE_PROFILE {\"panels\":2,\"tiles\":5,\"lanes\":4}\n"
+        }
+      },
+      "baseline_sha256": "3e27544e906a52043e426a7821e65efd0e0b2a4cd2ccfb4f26004a0c149f28de",
+      "baseline_bytes": 2113968
+    },
+    {
+      "case": {
+        "name": "three_strips_boundary",
+        "n": 768,
+        "lda": 769,
+        "panels": 2,
+        "tiles": 5,
+        "bad": -1,
+        "mode": "nearest",
+        "subnormal": false
+      },
+      "runs": {
+        "stock": {
+          "info": 0,
+          "words": 590630,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe",
+            "write",
+            "768",
+            "769",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\three_strips_boundary.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 590630 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate1": {
+          "info": 0,
+          "words": 590630,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "768",
+            "769",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\three_strips_boundary.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 590630 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate4": {
+          "info": 0,
+          "words": 590630,
+          "affinity_lanes": 4,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 2,
+            "tiles": 5,
+            "lanes": 4
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "768",
+            "769",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\three_strips_boundary.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 590630 4 8096 0 1\n",
+          "stderr": "R263_TILE_PROFILE {\"panels\":2,\"tiles\":5,\"lanes\":4}\n"
+        }
+      },
+      "baseline_sha256": "41952781a0ff9895d199bc592a20a5350d07a15cf01688abc3ed7d29029ef62d",
+      "baseline_bytes": 4725144
+    },
+    {
+      "case": {
+        "name": "four_strips_start",
+        "n": 769,
+        "lda": 771,
+        "panels": 3,
+        "tiles": 9,
+        "bad": -1,
+        "mode": "nearest",
+        "subnormal": false
+      },
+      "runs": {
+        "stock": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe",
+            "write",
+            "769",
+            "771",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\four_strips_start.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate1": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "769",
+            "771",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\four_strips_start.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate4": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 4,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 3,
+            "tiles": 9,
+            "lanes": 4
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "769",
+            "771",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\four_strips_start.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 4 8096 0 1\n",
+          "stderr": "R263_TILE_PROFILE {\"panels\":3,\"tiles\":9,\"lanes\":4}\n"
+        }
+      },
+      "baseline_sha256": "8025f3e76c0ba2d604b4e27ab2798f419cc4e56d47dceb191bfe2db129e523c7",
+      "baseline_bytes": 4743600
+    },
+    {
+      "case": {
+        "name": "exact_lda",
+        "n": 773,
+        "lda": 773,
+        "panels": 3,
+        "tiles": 9,
+        "bad": -1,
+        "mode": "nearest",
+        "subnormal": false
+      },
+      "runs": {
+        "stock": {
+          "info": 0,
+          "words": 597567,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe",
+            "write",
+            "773",
+            "773",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\exact_lda.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 597567 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate1": {
+          "info": 0,
+          "words": 597567,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "773",
+            "773",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\exact_lda.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 597567 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate4": {
+          "info": 0,
+          "words": 597567,
+          "affinity_lanes": 4,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 3,
+            "tiles": 9,
+            "lanes": 4
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "773",
+            "773",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\exact_lda.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 597567 4 8096 0 1\n",
+          "stderr": "R263_TILE_PROFILE {\"panels\":3,\"tiles\":9,\"lanes\":4}\n"
+        }
+      },
+      "baseline_sha256": "b03643bb7f6158ee1df6ada96c000f5ba8dc9682338529b7481419c360080d92",
+      "baseline_bytes": 4780640
+    },
+    {
+      "case": {
+        "name": "rank_383",
+        "n": 1535,
+        "lda": 1537,
+        "panels": 3,
+        "tiles": 14,
+        "bad": -1,
+        "mode": "nearest",
+        "subnormal": false
+      },
+      "runs": {
+        "stock": {
+          "info": 0,
+          "words": 2359333,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe",
+            "write",
+            "1535",
+            "1537",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\rank_383.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 2359333 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate1": {
+          "info": 0,
+          "words": 2359333,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "1535",
+            "1537",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\rank_383.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 2359333 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate4": {
+          "info": 0,
+          "words": 2359333,
+          "affinity_lanes": 4,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 3,
+            "tiles": 14,
+            "lanes": 4
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "1535",
+            "1537",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\rank_383.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 2359333 4 8096 0 1\n",
+          "stderr": "R263_TILE_PROFILE {\"panels\":3,\"tiles\":14,\"lanes\":4}\n"
+        }
+      },
+      "baseline_sha256": "5d42a7bcffbfcac6a0f969480ad30b03f61852107d5e4f46ce2780048531eaae",
+      "baseline_bytes": 18874768
+    },
+    {
+      "case": {
+        "name": "rank_384_boundary",
+        "n": 1536,
+        "lda": 1537,
+        "panels": 3,
+        "tiles": 12,
+        "bad": -1,
+        "mode": "nearest",
+        "subnormal": false
+      },
+      "runs": {
+        "stock": {
+          "info": 0,
+          "words": 2360870,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe",
+            "write",
+            "1536",
+            "1537",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\rank_384_boundary.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 2360870 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate1": {
+          "info": 0,
+          "words": 2360870,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "1536",
+            "1537",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\rank_384_boundary.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 2360870 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate4": {
+          "info": 0,
+          "words": 2360870,
+          "affinity_lanes": 4,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 3,
+            "tiles": 12,
+            "lanes": 4
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "1536",
+            "1537",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\rank_384_boundary.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 2360870 4 8096 0 1\n",
+          "stderr": "R263_TILE_PROFILE {\"panels\":3,\"tiles\":12,\"lanes\":4}\n"
+        }
+      },
+      "baseline_sha256": "dab2be6d4d0e2d06829fb77e52280f12a751ab8cb6e5602cc2bf04bae1a27fc7",
+      "baseline_bytes": 18887064
+    },
+    {
+      "case": {
+        "name": "rank_384_above_boundary",
+        "n": 1537,
+        "lda": 1539,
+        "panels": 3,
+        "tiles": 15,
+        "bad": -1,
+        "mode": "nearest",
+        "subnormal": false
+      },
+      "runs": {
+        "stock": {
+          "info": 0,
+          "words": 2365481,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe",
+            "write",
+            "1537",
+            "1539",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\rank_384_above_boundary.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 2365481 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate1": {
+          "info": 0,
+          "words": 2365481,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "1537",
+            "1539",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\rank_384_above_boundary.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 2365481 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate4": {
+          "info": 0,
+          "words": 2365481,
+          "affinity_lanes": 4,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 3,
+            "tiles": 15,
+            "lanes": 4
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "1537",
+            "1539",
+            "-1",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\rank_384_above_boundary.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 2365481 4 8096 0 1\n",
+          "stderr": "R263_TILE_PROFILE {\"panels\":3,\"tiles\":15,\"lanes\":4}\n"
+        }
+      },
+      "baseline_sha256": "3db66d8358973339c722c72c8298be8c367129dce87834974d767d5b9457ee66",
+      "baseline_bytes": 18923952
+    },
+    {
+      "case": {
+        "name": "failure_before_any_panel",
+        "n": 769,
+        "lda": 771,
+        "panels": 0,
+        "tiles": 0,
+        "bad": 0,
+        "mode": "nearest",
+        "subnormal": false
+      },
+      "runs": {
+        "stock": {
+          "info": 1,
+          "words": 592937,
+          "affinity_lanes": 1,
+          "mxcsr": 8064,
+          "x87_status": 0,
+          "fetestexcept": 0,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe",
+            "write",
+            "769",
+            "771",
+            "0",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\failure_before_any_panel.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 1 592937 1 8064 0 0\n",
+          "stderr": ""
+        },
+        "candidate1": {
+          "info": 1,
+          "words": 592937,
+          "affinity_lanes": 1,
+          "mxcsr": 8064,
+          "x87_status": 0,
+          "fetestexcept": 0,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "769",
+            "771",
+            "0",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\failure_before_any_panel.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 1 592937 1 8064 0 0\n",
+          "stderr": ""
+        },
+        "candidate4": {
+          "info": 1,
+          "words": 592937,
+          "affinity_lanes": 4,
+          "mxcsr": 8064,
+          "x87_status": 0,
+          "fetestexcept": 0,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "769",
+            "771",
+            "0",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\failure_before_any_panel.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 1 592937 4 8064 0 0\n",
+          "stderr": ""
+        }
+      },
+      "baseline_sha256": "9904f51f41f157cbd5661e98807d9e657e0c3c7507edd578ee6683fca6ec1674",
+      "baseline_bytes": 4743600
+    },
+    {
+      "case": {
+        "name": "failure_after_four_strips",
+        "n": 769,
+        "lda": 773,
+        "panels": 1,
+        "tiles": 4,
+        "bad": 199,
+        "mode": "nearest",
+        "subnormal": false
+      },
+      "runs": {
+        "stock": {
+          "info": 200,
+          "words": 594475,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe",
+            "write",
+            "769",
+            "773",
+            "199",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\failure_after_four_strips.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 200 594475 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate1": {
+          "info": 200,
+          "words": 594475,
+          "affinity_lanes": 1,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "769",
+            "773",
+            "199",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\failure_after_four_strips.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 200 594475 1 8096 0 1\n",
+          "stderr": ""
+        },
+        "candidate4": {
+          "info": 200,
+          "words": 594475,
+          "affinity_lanes": 4,
+          "mxcsr": 8096,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 1,
+            "tiles": 4,
+            "lanes": 4
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "769",
+            "773",
+            "199",
+            "nearest",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\failure_after_four_strips.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 200 594475 4 8096 0 1\n",
+          "stderr": "R263_TILE_PROFILE {\"panels\":1,\"tiles\":4,\"lanes\":4}\n"
+        }
+      },
+      "baseline_sha256": "6008e578e5190b2f59488426a036a5ca2cb4ca00f7c6d75abd5883358868cf9a",
+      "baseline_bytes": 4755904
+    },
+    {
+      "case": {
+        "name": "sticky_divide_zero",
+        "n": 769,
+        "lda": 771,
+        "panels": 3,
+        "tiles": 9,
+        "bad": -1,
+        "mode": "sticky",
+        "subnormal": false
+      },
+      "runs": {
+        "stock": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 1,
+          "mxcsr": 8100,
+          "x87_status": 0,
+          "fetestexcept": 9,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe",
+            "write",
+            "769",
+            "771",
+            "-1",
+            "sticky",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\sticky_divide_zero.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 1 8100 0 9\n",
+          "stderr": ""
+        },
+        "candidate1": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 1,
+          "mxcsr": 8100,
+          "x87_status": 0,
+          "fetestexcept": 9,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "769",
+            "771",
+            "-1",
+            "sticky",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\sticky_divide_zero.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 1 8100 0 9\n",
+          "stderr": ""
+        },
+        "candidate4": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 4,
+          "mxcsr": 8100,
+          "x87_status": 0,
+          "fetestexcept": 9,
+          "scheduler": {
+            "panels": 3,
+            "tiles": 9,
+            "lanes": 4
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "769",
+            "771",
+            "-1",
+            "sticky",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\sticky_divide_zero.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 4 8100 0 9\n",
+          "stderr": "R263_TILE_PROFILE {\"panels\":3,\"tiles\":9,\"lanes\":4}\n"
+        }
+      },
+      "baseline_sha256": "4d921c3685a7455657bcb540baf075369c503920833b5cf141a36422be0afbdf",
+      "baseline_bytes": 4743600
+    },
+    {
+      "case": {
+        "name": "subnormal_flags",
+        "n": 769,
+        "lda": 771,
+        "panels": 3,
+        "tiles": 9,
+        "bad": -1,
+        "mode": "nearest",
+        "subnormal": true
+      },
+      "runs": {
+        "stock": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 1,
+          "mxcsr": 8114,
+          "x87_status": 0,
+          "fetestexcept": 3,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe",
+            "write",
+            "769",
+            "771",
+            "-1",
+            "nearest",
+            "1",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\subnormal_flags.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 1 8114 0 3\n",
+          "stderr": ""
+        },
+        "candidate1": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 1,
+          "mxcsr": 8114,
+          "x87_status": 0,
+          "fetestexcept": 3,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "769",
+            "771",
+            "-1",
+            "nearest",
+            "1",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\subnormal_flags.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 1 8114 0 3\n",
+          "stderr": ""
+        },
+        "candidate4": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 4,
+          "mxcsr": 8114,
+          "x87_status": 0,
+          "fetestexcept": 3,
+          "scheduler": {
+            "panels": 3,
+            "tiles": 9,
+            "lanes": 4
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "769",
+            "771",
+            "-1",
+            "nearest",
+            "1",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\subnormal_flags.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 4 8114 0 3\n",
+          "stderr": "R263_TILE_PROFILE {\"panels\":3,\"tiles\":9,\"lanes\":4}\n"
+        }
+      },
+      "baseline_sha256": "3247fae9e1dce96fb5e9bc5eca0e6501264c75d34bf2084ecabff56271f3e56e",
+      "baseline_bytes": 4743600
+    },
+    {
+      "case": {
+        "name": "round_down",
+        "n": 769,
+        "lda": 771,
+        "panels": 0,
+        "tiles": 0,
+        "bad": -1,
+        "mode": "down",
+        "subnormal": false
+      },
+      "runs": {
+        "stock": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 1,
+          "mxcsr": 16288,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe",
+            "write",
+            "769",
+            "771",
+            "-1",
+            "down",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\round_down.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 1 16288 0 1\n",
+          "stderr": ""
+        },
+        "candidate1": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 1,
+          "mxcsr": 16288,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "769",
+            "771",
+            "-1",
+            "down",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\round_down.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 1 16288 0 1\n",
+          "stderr": ""
+        },
+        "candidate4": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 4,
+          "mxcsr": 16288,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "769",
+            "771",
+            "-1",
+            "down",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\round_down.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 4 16288 0 1\n",
+          "stderr": ""
+        }
+      },
+      "baseline_sha256": "6d5943f6af628ad6fd8a7344b479f446cbba67f2776a7eaf6b8c8877d7e4f426",
+      "baseline_bytes": 4743600
+    },
+    {
+      "case": {
+        "name": "round_up",
+        "n": 769,
+        "lda": 771,
+        "panels": 0,
+        "tiles": 0,
+        "bad": -1,
+        "mode": "up",
+        "subnormal": false
+      },
+      "runs": {
+        "stock": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 1,
+          "mxcsr": 24480,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe",
+            "write",
+            "769",
+            "771",
+            "-1",
+            "up",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\round_up.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 1 24480 0 1\n",
+          "stderr": ""
+        },
+        "candidate1": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 1,
+          "mxcsr": 24480,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "769",
+            "771",
+            "-1",
+            "up",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\round_up.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 1 24480 0 1\n",
+          "stderr": ""
+        },
+        "candidate4": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 4,
+          "mxcsr": 24480,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "769",
+            "771",
+            "-1",
+            "up",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\round_up.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 4 24480 0 1\n",
+          "stderr": ""
+        }
+      },
+      "baseline_sha256": "05bcdf9f6ee93bf522ae3946b00e3e3aa79f65de2cd6e5bd4f82cd62ab5ada6e",
+      "baseline_bytes": 4743600
+    },
+    {
+      "case": {
+        "name": "round_zero",
+        "n": 769,
+        "lda": 771,
+        "panels": 0,
+        "tiles": 0,
+        "bad": -1,
+        "mode": "zero",
+        "subnormal": false
+      },
+      "runs": {
+        "stock": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 1,
+          "mxcsr": 32672,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe",
+            "write",
+            "769",
+            "771",
+            "-1",
+            "zero",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\round_zero.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 1 32672 0 1\n",
+          "stderr": ""
+        },
+        "candidate1": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 1,
+          "mxcsr": 32672,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "769",
+            "771",
+            "-1",
+            "zero",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\round_zero.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 1 32672 0 1\n",
+          "stderr": ""
+        },
+        "candidate4": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 4,
+          "mxcsr": 32672,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "769",
+            "771",
+            "-1",
+            "zero",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\round_zero.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 4 32672 0 1\n",
+          "stderr": ""
+        }
+      },
+      "baseline_sha256": "37e4428ac2f6dde100aacddb402db521c09c8d526a1aa68b977165ab0ac79245",
+      "baseline_bytes": 4743600
+    },
+    {
+      "case": {
+        "name": "ftz_only",
+        "n": 769,
+        "lda": 771,
+        "panels": 0,
+        "tiles": 0,
+        "bad": -1,
+        "mode": "ftz",
+        "subnormal": true
+      },
+      "runs": {
+        "stock": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 1,
+          "mxcsr": 40882,
+          "x87_status": 0,
+          "fetestexcept": 3,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe",
+            "write",
+            "769",
+            "771",
+            "-1",
+            "ftz",
+            "1",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\ftz_only.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 1 40882 0 3\n",
+          "stderr": ""
+        },
+        "candidate1": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 1,
+          "mxcsr": 40882,
+          "x87_status": 0,
+          "fetestexcept": 3,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "769",
+            "771",
+            "-1",
+            "ftz",
+            "1",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\ftz_only.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 1 40882 0 3\n",
+          "stderr": ""
+        },
+        "candidate4": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 4,
+          "mxcsr": 40882,
+          "x87_status": 0,
+          "fetestexcept": 3,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "769",
+            "771",
+            "-1",
+            "ftz",
+            "1",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\ftz_only.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 4 40882 0 3\n",
+          "stderr": ""
+        }
+      },
+      "baseline_sha256": "92e360b291bc6f7db055f319e082ff23fbed3ade54caaf039234e3028e8115d9",
+      "baseline_bytes": 4743600
+    },
+    {
+      "case": {
+        "name": "daz_only",
+        "n": 769,
+        "lda": 771,
+        "panels": 0,
+        "tiles": 0,
+        "bad": -1,
+        "mode": "daz",
+        "subnormal": true
+      },
+      "runs": {
+        "stock": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 1,
+          "mxcsr": 8160,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe",
+            "write",
+            "769",
+            "771",
+            "-1",
+            "daz",
+            "1",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\daz_only.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 1 8160 0 1\n",
+          "stderr": ""
+        },
+        "candidate1": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 1,
+          "mxcsr": 8160,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "769",
+            "771",
+            "-1",
+            "daz",
+            "1",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\daz_only.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 1 8160 0 1\n",
+          "stderr": ""
+        },
+        "candidate4": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 4,
+          "mxcsr": 8160,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "769",
+            "771",
+            "-1",
+            "daz",
+            "1",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\daz_only.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 4 8160 0 1\n",
+          "stderr": ""
+        }
+      },
+      "baseline_sha256": "a04ac0035a385c244cc4514a18db243364fefe7624734a2d64f5e5dec57d58a0",
+      "baseline_bytes": 4743600
+    },
+    {
+      "case": {
+        "name": "unmasked_divide_zero",
+        "n": 769,
+        "lda": 771,
+        "panels": 0,
+        "tiles": 0,
+        "bad": -1,
+        "mode": "trap_divzero",
+        "subnormal": false
+      },
+      "runs": {
+        "stock": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 1,
+          "mxcsr": 7584,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe",
+            "write",
+            "769",
+            "771",
+            "-1",
+            "trap_divzero",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\unmasked_divide_zero.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 1 7584 0 1\n",
+          "stderr": ""
+        },
+        "candidate1": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 1,
+          "mxcsr": 7584,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "769",
+            "771",
+            "-1",
+            "trap_divzero",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\unmasked_divide_zero.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 1 7584 0 1\n",
+          "stderr": ""
+        },
+        "candidate4": {
+          "info": 0,
+          "words": 592937,
+          "affinity_lanes": 4,
+          "mxcsr": 7584,
+          "x87_status": 0,
+          "fetestexcept": 1,
+          "scheduler": {
+            "panels": 0,
+            "tiles": 0
+          },
+          "command": [
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe",
+            "verify",
+            "769",
+            "771",
+            "-1",
+            "trap_divzero",
+            "0",
+            "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\unmasked_divide_zero.bin"
+          ],
+          "returncode": 0,
+          "stdout": "DPOTRF_DIRECT 0 592937 4 7584 0 1\n",
+          "stderr": ""
+        }
+      },
+      "baseline_sha256": "67cacf81fe4ce74374b316d220b797e20c3883086c34cb8a4ba945d01afcc3bc",
+      "baseline_bytes": 4743600
+    }
+  ],
+  "binary_sha256": {
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\direct.obj": "7d6c061e5621c8639c07d760a9f0d1ea7ea53cc22e30f4ea72c48784c9ba7c83",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\stock.exe": "a46e436cd96553596ebdffa77f05cb287aca62e26f82e4608fd45f5add9b77a1",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r263-20261205\\direct\\attempt1\\candidate.exe": "1555f9f1070948e5d57261e478425126cf6c5bff78391b3c5445ca25dbfb91ae"
+  },
+  "totals": {
+    "cases": 23,
+    "candidate_comparisons": 46,
+    "matrix_words_compared": 31045472,
+    "ledger_fields_compared": 598,
+    "parallel_panels": 29,
+    "parallel_stripes": 97
+  }
+}

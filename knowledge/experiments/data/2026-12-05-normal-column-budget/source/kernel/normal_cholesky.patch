@@ -1,0 +1,48 @@
+--- a/src/normal_cholesky.cpp
++++ b/src/normal_cholesky.cpp
+@@ -1127,6 +1127,19 @@
+       v105_budget_remaining = 256;
+     }
+   };
++  const auto v105_visit_entries = [&](const std::vector<Entry>& column, const auto& visit) {
++    if (v105_batched_budget && column.size() >= v105_budget_remaining) {
++      // 恰好触及或跨过回调位置时，保持原来在对应条目之前执行回调。
++      for (const auto& entry : column) {
++        v105_budget_tick();
++        visit(entry);
++      }
++    } else {
++      // 本列内没有回调，按原顺序累加时只需一次扣除整列的计数。
++      if (v105_batched_budget) v105_budget_remaining -= column.size();
++      for (const auto& entry : column) visit(entry);
++    }
++  };
+   // 原 wrapper 已完成唯一入口检查；保留其既有预算回调边界。
+   if constexpr (Mapped) check(budget_check);
+   if (!state.valid || output.size() != input.values.size()) return false;
+@@ -1206,10 +1219,9 @@
+     if (!std::isfinite(value)) return false;
+     // 完整方向缓冲尚未提交，原始变量槽可复用已检查的缩放右端。
+     if (reuse_rounded_input) output[static_cast<std::size_t>(state.primal_external_coordinates[col])] = rounded;
+-    for (const auto& entry : state.columns[col]) {
+-      if (v105_batched_budget) v105_budget_tick();
++    v105_visit_entries(state.columns[col], [&](const Entry& entry) {
+       reduced_rhs[static_cast<std::size_t>(entry.row)] += state.input_values[static_cast<std::size_t>(entry.source)] * value;
+-    }
++    });
+   }
+ #ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+   primal_reduce_observation.finish();
+@@ -1353,10 +1365,9 @@
+     if (reuse_rounded_input) rounded = output[static_cast<std::size_t>(state.primal_external_coordinates[col])];
+     else if (!read(state.primal_coordinates[col], state.primal_external_coordinates[col], rounded)) return false;
+     long double value = rounded;
+-    for (const auto& entry : state.columns[col]) {
+-      if (v105_batched_budget) v105_budget_tick();
++    v105_visit_entries(state.columns[col], [&](const Entry& entry) {
+       value -= static_cast<long double>(state.input_values[static_cast<std::size_t>(entry.source)]) * schur_solution[static_cast<std::size_t>(state.inverse[static_cast<std::size_t>(entry.row)])];
+-    }
++    });
+     if (state.inverse_primal_ready) value *= state.inverse_primal_diagonal[col];
+     else value /= state.input_values[static_cast<std::size_t>(state.primal_diagonal[col])];
+     if (!write(state.primal_coordinates[col], state.primal_external_coordinates[col], value)) return false;

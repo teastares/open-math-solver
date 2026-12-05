@@ -1,0 +1,38 @@
+{
+  "task_date": "2026-11-01",
+  "sources": [
+    {
+      "url": "https://github.com/ERGO-Code/HiGHS/blob/v1.15.1/highs/simplex/HEkkDual.cpp",
+      "finding": "区分对偶PhaseII资格、行选择/行定价、列比值及FTRAN/更新；不把完整HiGHS算法等同此首版",
+      "local": "build/release/_deps/highs-src/highs/simplex/HEkkDual.cpp"
+    },
+    {
+      "url": "https://github.com/ERGO-Code/HiGHS/blob/v1.15.1/highs/simplex/HEkkDualRow.cpp",
+      "finding": "源码含choosePossible/chooseFinal以及BFRT相关机制，本轮仅取对偶可行前提和比值关系，不移入翻界/成本移动",
+      "local": "build/release/_deps/highs-src/highs/simplex/HEkkDualRow.cpp"
+    },
+    {
+      "url": "https://soplex.zib.de/doc/html/PROG.php",
+      "finding": "官方说明区分基、原始/对偶可行性及表示；对偶法保持对偶可行并恢复原始界"
+    },
+    {
+      "url": "https://www.math.uwaterloo.ca/~lpoirrie/co353/d/dsmb.pdf",
+      "finding": "带上下界的对偶单纯形比值方向与初始对偶资格"
+    },
+    {
+      "url": "https://co-at-work.zib.de/berlin/download/CD/Talks/COatW-2005-10-08-Bixby-LP2.pdf",
+      "finding": "Bixby公开技术报告区分基分解更新、BTRAN/FTRAN、比值及bound flipping；不把历史性能数字用作当前结论"
+    }
+  ],
+  "project_inference": "重用已算xB/pi/rN和同一LU，只在完整对偶资格通过时尝试bounded dual PhaseII；新增扫描/回代仍计费",
+  "inherited_notes": "knowledge/experiments/data/2026-10-12-halpern-ipm/v121-dual-research-notes.json",
+  "excluded_changes": [
+    "BFRT",
+    "Phase I",
+    "cost shift",
+    "失败后单独重分解重启",
+    "修改HSD 1e-4交接门槛",
+    "放宽终验",
+    "按模型名称路由"
+  ]
+}

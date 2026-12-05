@@ -1,0 +1,14 @@
+{
+  "round": 195,
+  "date": "2026-12-03",
+  "previous_goal_turn": "progress",
+  "hypothesis": "批处理后代更新映射中的连续子段，以顺序载入和向量减法替换重复的间接索引散减。",
+  "geometry": "矩形更新高度至少16且顶宽至少2时尝试，连续段最小4（两次x86基线双数向量）。其余保持标量，不用问题名和参照值。",
+  "invariants": "保留 BLAS 结果、后代访问顺序、工作区、非正定判定及每坐标一次减法。片内只在 j <= i 的下三角区域更新。没有额外工作区或诊断开销。",
+  "references": [
+    "https://arxiv.org/html/2409.13090v1",
+    "https://raw.githubusercontent.com/DrTimothyAldenDavis/SuiteSparse/v7.14.1/CHOLMOD/Supernodal/t_cholmod_super_numeric_worker.c",
+    "https://github.com/OpenMathLib/OpenBLAS/blob/v0.3.33/lapack/potrf/potrf_L_single.c",
+    "https://arxiv.org/abs/1602.06763"
+  ]
+}

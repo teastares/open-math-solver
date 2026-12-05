@@ -1,0 +1,73 @@
+{
+  "生产入口": "E:\\Documents\\codes\\solver\\build\\release\\solver.exe",
+  "生产散列": "8f4487347b188091a98e876b5f1072a844cbceb7f26c5c4c33237970252bb7b5",
+  "版本化程序": "E:\\Documents\\codes\\solver\\build\\release\\solver-r153.exe",
+  "旧版备份": "E:\\Documents\\codes\\solver\\build\\release\\solver-r137.backup.exe",
+  "旧版散列": "6bcc879eadffb145eae455c40ef769a116a1a1d55ef1e7aeea5660fb7ceeb61d",
+  "正式构建路径": "C:/Users/ADMIN/AppData/Local/Temp/solver-production-sync-r150/build",
+  "正式六阶段计划散列": "7f92f8b14f8352ca1d2292748827b5db4d3a6b4758d83566a357677760300805",
+  "本次新增公开性能运行数": 0,
+  "回归通过": 21,
+  "回归登记": 21,
+  "回归日志散列": "668627129c65cc278b1c02a9ac5ecc8fd60dd0f8c78a824bed372827e92aeb33",
+  "齐次内点法": {
+    "命令": [
+      "solve",
+      "tests/fixtures/lp_min.lp",
+      "--backend",
+      "ipm",
+      "--threads",
+      "1",
+      "--time-limit",
+      "5",
+      "--ipm-method",
+      "homogeneous",
+      "--ipm-linear-solver",
+      "normal_cholmod_aat",
+      "--ipm-linear-accuracy",
+      "homogeneous_repair",
+      "--ipm-singleton-elimination",
+      "on"
+    ],
+    "状态": "optimal",
+    "后端": "ipm",
+    "版本": "ipm-cpu-0.54.0",
+    "目标": 4.0000000041933585,
+    "矩阵分解": "normal_cholmod_aat",
+    "分解次数": 6,
+    "验证": "primal_dual_residuals_checked"
+  },
+  "冷启动单纯形": {
+    "命令": [
+      "solve",
+      "tests/fixtures/lp_min.lp",
+      "--backend",
+      "simplex",
+      "--threads",
+      "1",
+      "--time-limit",
+      "5"
+    ],
+    "状态": "optimal",
+    "后端": "simplex",
+    "版本": "simplex-cpu-0.1.0",
+    "目标": 4,
+    "迭代次数": 2,
+    "验证": "primal_dual_residuals_checked"
+  },
+  "默认混合整数": {
+    "命令": [
+      "solve",
+      "tests/fixtures/milp_min.lp",
+      "--threads",
+      "1",
+      "--time-limit",
+      "5"
+    ],
+    "状态": "optimal",
+    "后端": "highs",
+    "版本": "1.15.1",
+    "目标": 2,
+    "验证": "primal_checked_backend_claim"
+  }
+}

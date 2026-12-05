@@ -1,0 +1,1371 @@
+{
+  "round": 183,
+  "kind": "default_machine_zero_and_observation_link_ownership",
+  "passed": true,
+  "default_normal_object": {
+    "preserved_path": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\solver-r183-20261120\\machine-normal-default.obj",
+    "sha256": "a896ae207c0eec9bc52583d030b0b2942ee1fac97d6033efeb40a8958c93c6ab",
+    "parent_path": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\solver-r183-20261120\\normal-baseline.obj",
+    "parent_sha256": "cea653b3d30f9b02ae8716015444ae39c6e977f8f9bb6c86c505a04aad521f92",
+    "bytes": 223947,
+    "differing_bytes": [
+      {
+        "offset": "0x4",
+        "before": 71,
+        "after": 96
+      },
+      {
+        "offset": "0x5",
+        "before": 244,
+        "after": 251
+      }
+    ],
+    "only_coff_timestamp_field_differs": true,
+    "normalized_sha256_parent": "58f051336cbfbb78579dafb880d227db79b68732061e6108afe79e56b2802a7f",
+    "normalized_sha256_current": "58f051336cbfbb78579dafb880d227db79b68732061e6108afe79e56b2802a7f",
+    "all_code_and_non_timestamp_bytes_identical": true
+  },
+  "default_standard_executable": {
+    "preserved_path": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\solver-r183-20261120\\machine-default-relinked.exe",
+    "sha256": "5e29861a0705297822c3308b71416f0ef834406154be8c51a2f27854fe89aac2",
+    "c80_path": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\solver-r183-20261120\\solver-r181-baseline.exe",
+    "c80_sha256": "c80ed62fd53482656c4a31f4c17c43b98c2a357082b5dcf4295ed02b840466c3",
+    "bytes": 32393728,
+    "differing_bytes": [
+      {
+        "offset": "0x80",
+        "before": 47,
+        "after": 96
+      },
+      {
+        "offset": "0x81",
+        "before": 233,
+        "after": 251
+      },
+      {
+        "offset": "0x1c83a04",
+        "before": 47,
+        "after": 96
+      },
+      {
+        "offset": "0x1c83a05",
+        "before": 233,
+        "after": 251
+      }
+    ],
+    "timestamp_fields": [
+      {
+        "name": "IMAGE_FILE_HEADER.TimeDateStamp",
+        "offset": 128,
+        "length": 4,
+        "before_uint32": 1795156271,
+        "after_uint32": 1795160928
+      },
+      {
+        "name": "IMAGE_DEBUG_DIRECTORY.TimeDateStamp",
+        "offset": 29899268,
+        "length": 4,
+        "debug_type": 2,
+        "before_uint32": 1795156271,
+        "after_uint32": 1795160928
+      }
+    ],
+    "changed_byte_count": 4,
+    "timestamp_field_bytes_masked": 8,
+    "normalized_sha256_c80": "76b430739e881e89e1d63cd09d77b14e0303a8e06a2b59517c39953bb05f855b",
+    "normalized_sha256_relinked": "76b430739e881e89e1d63cd09d77b14e0303a8e06a2b59517c39953bb05f855b",
+    "all_other_pe_bytes_identical": true,
+    "meaning": "4实际差字节分属两个32位时间戳字段；不是一个字段。全部指令、数据、import和TLS等其它字节一致。"
+  },
+  "source_guard": {
+    "normal_source_sha256": "dfb1ed19ae576b9af6b837c8d639a2c7fa257f46143cb1615e8ee7451ccab471",
+    "baseline_sha256": "8ada9d33eaaad40dc2c12c9f4b913d487a3bbbfed49ba8b3166130770aa0e783",
+    "conditional_blocks": 7,
+    "macro_missing_body_text_identical": true
+  },
+  "default_added_runtime_instructions": false,
+  "map_proofs": {
+    "test_normal_storage_observation": {
+      "map_path_at_capture": "E:\\Documents\\codes\\solver\\build\\release\\test_normal_storage_observation.map",
+      "map_sha256": "97ec41a0c292faf23f1ceee1e87c9858540f4b8985b56d991a6334b406197ef4",
+      "preserved_gzip": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\solver-r183-20261120\\machine-test_normal_storage_observation.map.gz",
+      "normal_symbols": [
+        {
+          "line": 102,
+          "rva": "00004c90",
+          "symbol": "solver::detail::NormalCholesky::NormalCholesky(unsigned long long, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<signed char const, 18446744073709551615ull>, std::__1::function<void ()> const&, bool, bool, int, solver::detail::NormalCholeskyKernel, std::__1::span<long long const, 18446744073709551615ull>)",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 103,
+          "rva": "00004c90",
+          "symbol": "solver::detail::NormalCholesky::NormalCholesky(unsigned long long, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<signed char const, 18446744073709551615ull>, std::__1::function<void ()> const&, bool, bool, int, solver::detail::NormalCholeskyKernel, std::__1::span<long long const, 18446744073709551615ull>)",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 104,
+          "rva": "00004c90",
+          "symbol": "solver::detail::NormalCholesky::NormalCholesky(unsigned long long, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<signed char const, 18446744073709551615ull>, std::__1::function<void ()> const&, bool, bool, int, solver::detail::NormalCholeskyKernel, std::__1::span<long long const, 18446744073709551615ull>)",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 105,
+          "rva": "00004d90",
+          "symbol": "solver::detail::NormalCholesky::~NormalCholesky()",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 106,
+          "rva": "00004d90",
+          "symbol": "solver::detail::NormalCholesky::~NormalCholesky()",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 107,
+          "rva": "00004d90",
+          "symbol": "solver::detail::NormalCholesky::~NormalCholesky()",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 108,
+          "rva": "00004dc0",
+          "symbol": "solver::detail::NormalCholesky::factor(std::__1::span<double const, 18446744073709551615ull>, std::__1::function<void ()> const&)",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 109,
+          "rva": "00004dc0",
+          "symbol": "solver::detail::NormalCholesky::factor(std::__1::span<double const, 18446744073709551615ull>, std::__1::function<void ()> const&)",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 110,
+          "rva": "00004df0",
+          "symbol": "solver::detail::NormalCholesky::factor_impl(std::__1::span<double const, 18446744073709551615ull>, std::__1::vector<double, std::__1::allocator<double>>*, std::__1::function<void ()> const&)",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 111,
+          "rva": "00006340",
+          "symbol": "solver::detail::NormalCholesky::factor_exchange(std::__1::vector<double, std::__1::allocator<double>>&, std::__1::function<void ()> const&)",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 117,
+          "rva": "00007760",
+          "symbol": "solver::detail::NormalCholesky::solve(std::__1::vector<double, std::__1::allocator<double>>&, std::__1::function<void ()> const&) const",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 118,
+          "rva": "00007a60",
+          "symbol": "solver::detail::NormalCholesky::solve_into(solver::detail::NormalSolveInput const&, std::__1::span<double, 18446744073709551615ull>, std::__1::function<void ()> const&) const",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 119,
+          "rva": "00007a60",
+          "symbol": "solver::detail::NormalCholesky::solve_into(solver::detail::NormalSolveInput const&, std::__1::span<double, 18446744073709551615ull>, std::__1::function<void ()> const&) const",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 120,
+          "rva": "00007c00",
+          "symbol": "solver::detail::NormalCholesky::inspect_aat_structure(std::__1::function<void ()> const&) const",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 121,
+          "rva": "00007ee0",
+          "symbol": "solver::detail::NormalCholesky::factor_nonzeros() const",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 122,
+          "rva": "00007ef0",
+          "symbol": "solver::detail::NormalCholesky::factor_dimension() const",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 123,
+          "rva": "00007f00",
+          "symbol": "solver::detail::NormalCholesky::regularized_pivots() const",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 124,
+          "rva": "00007f10",
+          "symbol": "solver::detail::NormalCholesky::refinement_statistics() const",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 143,
+          "rva": "00009c40",
+          "symbol": "bool solver::detail::NormalCholesky::Impl::solve_worker<false>(solver::detail::NormalSolveInput const&, std::__1::span<double, 18446744073709551615ull>, std::__1::function<void ()> const&, bool) const",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text$_ZNK6solver6detail14NormalCholesky4Impl12solve_workerILb0EEEbRKNS0_16NormalSolveInputENSt3__14spanIdLy18446744073709551615EEERKNS7_8functionIFvvEEEb)"
+        },
+        {
+          "line": 145,
+          "rva": "0000ad50",
+          "symbol": "bool solver::detail::NormalCholesky::Impl::solve_worker<true>(solver::detail::NormalSolveInput const&, std::__1::span<double, 18446744073709551615ull>, std::__1::function<void ()> const&, bool) const",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text$_ZNK6solver6detail14NormalCholesky4Impl12solve_workerILb1EEEbRKNS0_16NormalSolveInputENSt3__14spanIdLy18446744073709551615EEERKNS7_8functionIFvvEEEb)"
+        },
+        {
+          "line": 235,
+          "rva": "0000c9d0",
+          "symbol": "solver::detail::NormalCholesky::Impl::Impl(unsigned long long, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<signed char const, 18446744073709551615ull>, std::__1::function<void ()> const&, bool, bool, int, solver::detail::NormalCholeskyKernel, std::__1::span<long long const, 18446744073709551615ull>)",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text$_ZN6solver6detail14NormalCholesky4ImplC2EyNSt3__14spanIKxLy18446744073709551615EEES6_NS4_IKaLy18446744073709551615EEERKNS3_8functionIFvvEEEbbiNS0_20NormalCholeskyKernelES6_)"
+        },
+        {
+          "line": 264,
+          "rva": "00012c60",
+          "symbol": "solver::detail::NormalCholesky::Impl::slot(long long, long long) const",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text$_ZNK6solver6detail14NormalCholesky4Impl4slotExx)"
+        },
+        {
+          "line": 303,
+          "rva": "00013f10",
+          "symbol": "solver::detail::NormalCholesky::Impl::Entry* std::__1::__partial_sort_impl[abi:nqe230103]<std::__1::_ClassicAlgPolicy, solver::detail::NormalCholesky::Impl::Impl(unsigned long long, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<signed char const, 18446744073709551615ull>, std::__1::function<void ()> const&, bool, bool, int, solver::detail::NormalCholeskyKernel, std::__1::span<long long const, 18446744073709551615ull>)::'lambda'(solver::detail::NormalCholesky::Impl::Entry const&, solver::detail::NormalCholesky::Impl::Entry const&)&, solver::detail::NormalCholesky::Impl::Entry*, solver::detail::NormalCholesky::Impl::Entry*>(solver::detail::NormalCholesky::Impl::Entry*, solver::detail::NormalCholesky::Impl::Entry*, solver::detail::NormalCholesky::Impl::Entry*, solver::detail::NormalCholesky::Impl::Impl(unsigned long long, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<signed char const, 18446744073709551615ull>, std::__1::function<void ()> const&, bool, bool, int, solver::detail::NormalCholeskyKernel, std::__1::span<long long const, 18446744073709551615ull>)::'lambda'(solver::detail::NormalCholesky::Impl::Entry const&, solver::detail::NormalCholesky::Impl::Entry const&)&)",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text$_ZNSt3__119__partial_sort_implB9nqe230103INS_17_ClassicAlgPolicyERZN6solver6detail14NormalCholesky4ImplC1EyNS_4spanIKxLy18446744073709551615EEES8_NS6_IKaLy18446744073709551615EEERKNS_8functionIFvvEEEbbiNS3_20NormalCholeskyKernelES8_EUlRKNS5_5EntryESJ_E_PSH_SM_EET1_SN_SN_T2_OT0_)"
+        },
+        {
+          "line": 334,
+          "rva": "00016070",
+          "symbol": "solver::detail::NormalCholesky::Impl::Entry* std::__1::__partial_sort_impl[abi:nqe230103]<std::__1::_ClassicAlgPolicy, solver::detail::NormalCholesky::Impl::Impl(unsigned long long, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<signed char const, 18446744073709551615ull>, std::__1::function<void ()> const&, bool, bool, int, solver::detail::NormalCholeskyKernel, std::__1::span<long long const, 18446744073709551615ull>)::'lambda0'(solver::detail::NormalCholesky::Impl::Entry const&, solver::detail::NormalCholesky::Impl::Entry const&)&, solver::detail::NormalCholesky::Impl::Entry*, solver::detail::NormalCholesky::Impl::Entry*>(solver::detail::NormalCholesky::Impl::Entry*, solver::detail::NormalCholesky::Impl::Entry*, solver::detail::NormalCholesky::Impl::Entry*, solver::detail::NormalCholesky::Impl::Impl(unsigned long long, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<signed char const, 18446744073709551615ull>, std::__1::function<void ()> const&, bool, bool, int, solver::detail::NormalCholeskyKernel, std::__1::span<long long const, 18446744073709551615ull>)::'lambda0'(solver::detail::NormalCholesky::Impl::Entry const&, solver::detail::NormalCholesky::Impl::Entry const&)&)",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text$_ZNSt3__119__partial_sort_implB9nqe230103INS_17_ClassicAlgPolicyERZN6solver6detail14NormalCholesky4ImplC1EyNS_4spanIKxLy18446744073709551615EEES8_NS6_IKaLy18446744073709551615EEERKNS_8functionIFvvEEEbbiNS3_20NormalCholeskyKernelES8_EUlRKNS5_5EntryESJ_E0_PSH_SM_EET1_SN_SN_T2_OT0_)"
+        },
+        {
+          "line": 374,
+          "rva": "00019b90",
+          "symbol": "solver::detail::NormalCholesky::Impl::~Impl()",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text$_ZN6solver6detail14NormalCholesky4ImplD2Ev)"
+        },
+        {
+          "line": 402,
+          "rva": "0001b7f0",
+          "symbol": "solver::detail::NormalCholesky::Impl::refined_solve(Eigen::Matrix<long double, -1, 1, 0, -1, 1>&, std::__1::function<void ()> const&) const",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text$_ZNK6solver6detail14NormalCholesky4Impl13refined_solveERN5Eigen6MatrixIeLin1ELi1ELi0ELin1ELi1EEERKNSt3__18functionIFvvEEE)"
+        },
+        {
+          "line": 424,
+          "rva": "0001db00",
+          "symbol": "solver::detail::NormalCholesky::Impl::refined_solve(Eigen::Matrix<long double, -1, 1, 0, -1, 1>&, std::__1::function<void ()> const&) const::'lambda'(Eigen::Matrix<long double, -1, 1, 0, -1, 1> const&, Eigen::Matrix<long double, -1, 1, 0, -1, 1>&)::operator()(Eigen::Matrix<long double, -1, 1, 0, -1, 1> const&, Eigen::Matrix<long double, -1, 1, 0, -1, 1>&) const",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text$_ZZNK6solver6detail14NormalCholesky4Impl13refined_solveERN5Eigen6MatrixIeLin1ELi1ELi0ELin1ELi1EEERKNSt3__18functionIFvvEEEENKUlRKS5_S6_E_clESE_S6_)"
+        },
+        {
+          "line": 436,
+          "rva": "0001ef00",
+          "symbol": "bool solver::detail::NormalCholesky::Impl::solve_worker<true>(solver::detail::NormalSolveInput const&, std::__1::span<double, 18446744073709551615ull>, std::__1::function<void ()> const&, bool) const::'lambda'(long long, long long, double&)::operator()(long long, long long, double&) const",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text$_ZZNK6solver6detail14NormalCholesky4Impl12solve_workerILb1EEEbRKNS0_16NormalSolveInputENSt3__14spanIdLy18446744073709551615EEERKNS7_8functionIFvvEEEbENKUlxxRdE_clExxSF_)"
+        },
+        {
+          "line": 438,
+          "rva": "0001f040",
+          "symbol": "bool solver::detail::NormalCholesky::Impl::solve_worker<true>(solver::detail::NormalSolveInput const&, std::__1::span<double, 18446744073709551615ull>, std::__1::function<void ()> const&, bool) const::'lambda'(long long, long long, long double)::operator()(long long, long long, long double) const",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/src/normal_cholesky.cpp.obj:(.text$_ZZNK6solver6detail14NormalCholesky4Impl12solve_workerILb1EEEbRKNS0_16NormalSolveInputENSt3__14spanIdLy18446744073709551615EEERKNS7_8functionIFvvEEEbENKUlxxeE_clExxe)"
+        }
+      ],
+      "normal_exports_and_workers_owned_by_observation_object": true,
+      "original_normal_archive_object_selected": false,
+      "wrapper_alias_rows": [
+        {
+          "line": 461,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 462,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 463,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 464,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 465,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 466,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 467,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 468,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 469,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 470,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 471,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 472,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 473,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 474,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 475,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 476,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 477,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 478,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 479,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 480,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 481,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 482,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 483,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 484,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 485,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 486,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 487,
+          "rva": "000213d0",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 488,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 489,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 490,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 491,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 492,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 493,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 494,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 495,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 496,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 497,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 498,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 499,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 500,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 501,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 502,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 503,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 504,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 505,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 506,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 507,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 508,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 509,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 510,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 511,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 512,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 513,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 514,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 515,
+          "rva": "000213e0",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/test_normal_storage_observation.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        }
+      ],
+      "unique_wrapper_symbols_rvas": [
+        [
+          "__wrap_free",
+          "000213e0"
+        ],
+        [
+          "__wrap_malloc",
+          "000213d0"
+        ]
+      ],
+      "executable_path": "E:\\Documents\\codes\\solver\\build\\release\\test_normal_storage_observation.exe",
+      "executable_sha256": "791e115e7adfaabff9c846676ffef5bf2e1f1bd30e6bd93edc57f72da7ef164e"
+    },
+    "observe_normal_storage": {
+      "map_path_at_capture": "E:\\Documents\\codes\\solver\\build\\release\\observe_normal_storage.map",
+      "map_sha256": "36f70193c0f7a89728605a863b14cfbac01db7f8bd269ec3bf053a966761a773",
+      "preserved_gzip": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\solver-r183-20261120\\machine-observe_normal_storage.map.gz",
+      "normal_symbols": [
+        {
+          "line": 1863,
+          "rva": "00017d50",
+          "symbol": "solver::detail::NormalCholesky::NormalCholesky(unsigned long long, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<signed char const, 18446744073709551615ull>, std::__1::function<void ()> const&, bool, bool, int, solver::detail::NormalCholeskyKernel, std::__1::span<long long const, 18446744073709551615ull>)",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 1864,
+          "rva": "00017d50",
+          "symbol": "solver::detail::NormalCholesky::NormalCholesky(unsigned long long, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<signed char const, 18446744073709551615ull>, std::__1::function<void ()> const&, bool, bool, int, solver::detail::NormalCholeskyKernel, std::__1::span<long long const, 18446744073709551615ull>)",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 1865,
+          "rva": "00017d50",
+          "symbol": "solver::detail::NormalCholesky::NormalCholesky(unsigned long long, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<signed char const, 18446744073709551615ull>, std::__1::function<void ()> const&, bool, bool, int, solver::detail::NormalCholeskyKernel, std::__1::span<long long const, 18446744073709551615ull>)",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 1866,
+          "rva": "00017e50",
+          "symbol": "solver::detail::NormalCholesky::~NormalCholesky()",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 1867,
+          "rva": "00017e50",
+          "symbol": "solver::detail::NormalCholesky::~NormalCholesky()",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 1868,
+          "rva": "00017e50",
+          "symbol": "solver::detail::NormalCholesky::~NormalCholesky()",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 1869,
+          "rva": "00017e80",
+          "symbol": "solver::detail::NormalCholesky::factor(std::__1::span<double const, 18446744073709551615ull>, std::__1::function<void ()> const&)",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 1870,
+          "rva": "00017e80",
+          "symbol": "solver::detail::NormalCholesky::factor(std::__1::span<double const, 18446744073709551615ull>, std::__1::function<void ()> const&)",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 1871,
+          "rva": "00017eb0",
+          "symbol": "solver::detail::NormalCholesky::factor_impl(std::__1::span<double const, 18446744073709551615ull>, std::__1::vector<double, std::__1::allocator<double>>*, std::__1::function<void ()> const&)",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 1872,
+          "rva": "00019400",
+          "symbol": "solver::detail::NormalCholesky::factor_exchange(std::__1::vector<double, std::__1::allocator<double>>&, std::__1::function<void ()> const&)",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 1878,
+          "rva": "0001a820",
+          "symbol": "solver::detail::NormalCholesky::solve(std::__1::vector<double, std::__1::allocator<double>>&, std::__1::function<void ()> const&) const",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 1879,
+          "rva": "0001a820",
+          "symbol": "solver::detail::NormalCholesky::solve(std::__1::vector<double, std::__1::allocator<double>>&, std::__1::function<void ()> const&) const",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 1880,
+          "rva": "0001ab20",
+          "symbol": "solver::detail::NormalCholesky::solve_into(solver::detail::NormalSolveInput const&, std::__1::span<double, 18446744073709551615ull>, std::__1::function<void ()> const&) const",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 1881,
+          "rva": "0001ab20",
+          "symbol": "solver::detail::NormalCholesky::solve_into(solver::detail::NormalSolveInput const&, std::__1::span<double, 18446744073709551615ull>, std::__1::function<void ()> const&) const",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 1882,
+          "rva": "0001acc0",
+          "symbol": "solver::detail::NormalCholesky::inspect_aat_structure(std::__1::function<void ()> const&) const",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 1883,
+          "rva": "0001afa0",
+          "symbol": "solver::detail::NormalCholesky::factor_nonzeros() const",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 1884,
+          "rva": "0001afa0",
+          "symbol": "solver::detail::NormalCholesky::factor_nonzeros() const",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 1885,
+          "rva": "0001afb0",
+          "symbol": "solver::detail::NormalCholesky::factor_dimension() const",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 1886,
+          "rva": "0001afb0",
+          "symbol": "solver::detail::NormalCholesky::factor_dimension() const",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 1887,
+          "rva": "0001afc0",
+          "symbol": "solver::detail::NormalCholesky::regularized_pivots() const",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 1888,
+          "rva": "0001afc0",
+          "symbol": "solver::detail::NormalCholesky::regularized_pivots() const",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 1889,
+          "rva": "0001afd0",
+          "symbol": "solver::detail::NormalCholesky::refinement_statistics() const",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 1890,
+          "rva": "0001afd0",
+          "symbol": "solver::detail::NormalCholesky::refinement_statistics() const",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text)"
+        },
+        {
+          "line": 1960,
+          "rva": "0001cd00",
+          "symbol": "bool solver::detail::NormalCholesky::Impl::solve_worker<false>(solver::detail::NormalSolveInput const&, std::__1::span<double, 18446744073709551615ull>, std::__1::function<void ()> const&, bool) const",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text$_ZNK6solver6detail14NormalCholesky4Impl12solve_workerILb0EEEbRKNS0_16NormalSolveInputENSt3__14spanIdLy18446744073709551615EEERKNS7_8functionIFvvEEEb)"
+        },
+        {
+          "line": 1962,
+          "rva": "0001de10",
+          "symbol": "bool solver::detail::NormalCholesky::Impl::solve_worker<true>(solver::detail::NormalSolveInput const&, std::__1::span<double, 18446744073709551615ull>, std::__1::function<void ()> const&, bool) const",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text$_ZNK6solver6detail14NormalCholesky4Impl12solve_workerILb1EEEbRKNS0_16NormalSolveInputENSt3__14spanIdLy18446744073709551615EEERKNS7_8functionIFvvEEEb)"
+        },
+        {
+          "line": 2100,
+          "rva": "0001f980",
+          "symbol": "solver::detail::NormalCholesky::Impl::Impl(unsigned long long, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<signed char const, 18446744073709551615ull>, std::__1::function<void ()> const&, bool, bool, int, solver::detail::NormalCholeskyKernel, std::__1::span<long long const, 18446744073709551615ull>)",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text$_ZN6solver6detail14NormalCholesky4ImplC2EyNSt3__14spanIKxLy18446744073709551615EEES6_NS4_IKaLy18446744073709551615EEERKNS3_8functionIFvvEEEbbiNS0_20NormalCholeskyKernelES6_)"
+        },
+        {
+          "line": 2138,
+          "rva": "00025c10",
+          "symbol": "solver::detail::NormalCholesky::Impl::slot(long long, long long) const",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text$_ZNK6solver6detail14NormalCholesky4Impl4slotExx)"
+        },
+        {
+          "line": 2194,
+          "rva": "00026ec0",
+          "symbol": "solver::detail::NormalCholesky::Impl::Entry* std::__1::__partial_sort_impl[abi:nqe230103]<std::__1::_ClassicAlgPolicy, solver::detail::NormalCholesky::Impl::Impl(unsigned long long, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<signed char const, 18446744073709551615ull>, std::__1::function<void ()> const&, bool, bool, int, solver::detail::NormalCholeskyKernel, std::__1::span<long long const, 18446744073709551615ull>)::'lambda'(solver::detail::NormalCholesky::Impl::Entry const&, solver::detail::NormalCholesky::Impl::Entry const&)&, solver::detail::NormalCholesky::Impl::Entry*, solver::detail::NormalCholesky::Impl::Entry*>(solver::detail::NormalCholesky::Impl::Entry*, solver::detail::NormalCholesky::Impl::Entry*, solver::detail::NormalCholesky::Impl::Entry*, solver::detail::NormalCholesky::Impl::Impl(unsigned long long, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<signed char const, 18446744073709551615ull>, std::__1::function<void ()> const&, bool, bool, int, solver::detail::NormalCholeskyKernel, std::__1::span<long long const, 18446744073709551615ull>)::'lambda'(solver::detail::NormalCholesky::Impl::Entry const&, solver::detail::NormalCholesky::Impl::Entry const&)&)",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text$_ZNSt3__119__partial_sort_implB9nqe230103INS_17_ClassicAlgPolicyERZN6solver6detail14NormalCholesky4ImplC1EyNS_4spanIKxLy18446744073709551615EEES8_NS6_IKaLy18446744073709551615EEERKNS_8functionIFvvEEEbbiNS3_20NormalCholeskyKernelES8_EUlRKNS5_5EntryESJ_E_PSH_SM_EET1_SN_SN_T2_OT0_)"
+        },
+        {
+          "line": 2231,
+          "rva": "00029020",
+          "symbol": "solver::detail::NormalCholesky::Impl::Entry* std::__1::__partial_sort_impl[abi:nqe230103]<std::__1::_ClassicAlgPolicy, solver::detail::NormalCholesky::Impl::Impl(unsigned long long, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<signed char const, 18446744073709551615ull>, std::__1::function<void ()> const&, bool, bool, int, solver::detail::NormalCholeskyKernel, std::__1::span<long long const, 18446744073709551615ull>)::'lambda0'(solver::detail::NormalCholesky::Impl::Entry const&, solver::detail::NormalCholesky::Impl::Entry const&)&, solver::detail::NormalCholesky::Impl::Entry*, solver::detail::NormalCholesky::Impl::Entry*>(solver::detail::NormalCholesky::Impl::Entry*, solver::detail::NormalCholesky::Impl::Entry*, solver::detail::NormalCholesky::Impl::Entry*, solver::detail::NormalCholesky::Impl::Impl(unsigned long long, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<long long const, 18446744073709551615ull>, std::__1::span<signed char const, 18446744073709551615ull>, std::__1::function<void ()> const&, bool, bool, int, solver::detail::NormalCholeskyKernel, std::__1::span<long long const, 18446744073709551615ull>)::'lambda0'(solver::detail::NormalCholesky::Impl::Entry const&, solver::detail::NormalCholesky::Impl::Entry const&)&)",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text$_ZNSt3__119__partial_sort_implB9nqe230103INS_17_ClassicAlgPolicyERZN6solver6detail14NormalCholesky4ImplC1EyNS_4spanIKxLy18446744073709551615EEES8_NS6_IKaLy18446744073709551615EEERKNS_8functionIFvvEEEbbiNS3_20NormalCholeskyKernelES8_EUlRKNS5_5EntryESJ_E0_PSH_SM_EET1_SN_SN_T2_OT0_)"
+        },
+        {
+          "line": 2291,
+          "rva": "0002cb40",
+          "symbol": "solver::detail::NormalCholesky::Impl::~Impl()",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text$_ZN6solver6detail14NormalCholesky4ImplD2Ev)"
+        },
+        {
+          "line": 2321,
+          "rva": "0002e7a0",
+          "symbol": "solver::detail::NormalCholesky::Impl::refined_solve(Eigen::Matrix<long double, -1, 1, 0, -1, 1>&, std::__1::function<void ()> const&) const",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text$_ZNK6solver6detail14NormalCholesky4Impl13refined_solveERN5Eigen6MatrixIeLin1ELi1ELi0ELin1ELi1EEERKNSt3__18functionIFvvEEE)"
+        },
+        {
+          "line": 2344,
+          "rva": "00030ab0",
+          "symbol": "solver::detail::NormalCholesky::Impl::refined_solve(Eigen::Matrix<long double, -1, 1, 0, -1, 1>&, std::__1::function<void ()> const&) const::'lambda'(Eigen::Matrix<long double, -1, 1, 0, -1, 1> const&, Eigen::Matrix<long double, -1, 1, 0, -1, 1>&)::operator()(Eigen::Matrix<long double, -1, 1, 0, -1, 1> const&, Eigen::Matrix<long double, -1, 1, 0, -1, 1>&) const",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text$_ZZNK6solver6detail14NormalCholesky4Impl13refined_solveERN5Eigen6MatrixIeLin1ELi1ELi0ELin1ELi1EEERKNSt3__18functionIFvvEEEENKUlRKS5_S6_E_clESE_S6_)"
+        },
+        {
+          "line": 2356,
+          "rva": "00031eb0",
+          "symbol": "bool solver::detail::NormalCholesky::Impl::solve_worker<true>(solver::detail::NormalSolveInput const&, std::__1::span<double, 18446744073709551615ull>, std::__1::function<void ()> const&, bool) const::'lambda'(long long, long long, double&)::operator()(long long, long long, double&) const",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text$_ZZNK6solver6detail14NormalCholesky4Impl12solve_workerILb1EEEbRKNS0_16NormalSolveInputENSt3__14spanIdLy18446744073709551615EEERKNS7_8functionIFvvEEEbENKUlxxRdE_clExxSF_)"
+        },
+        {
+          "line": 2358,
+          "rva": "00031ff0",
+          "symbol": "bool solver::detail::NormalCholesky::Impl::solve_worker<true>(solver::detail::NormalSolveInput const&, std::__1::span<double, 18446744073709551615ull>, std::__1::function<void ()> const&, bool) const::'lambda'(long long, long long, long double)::operator()(long long, long long, long double) const",
+          "input": "CMakeFiles/observe_normal_storage.dir/src/normal_cholesky.cpp.obj:(.text$_ZZNK6solver6detail14NormalCholesky4Impl12solve_workerILb1EEEbRKNS0_16NormalSolveInputENSt3__14spanIdLy18446744073709551615EEERKNS7_8functionIFvvEEEbENKUlxxeE_clExxe)"
+        }
+      ],
+      "normal_exports_and_workers_owned_by_observation_object": true,
+      "original_normal_archive_object_selected": false,
+      "wrapper_alias_rows": [
+        {
+          "line": 2370,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2371,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2372,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2373,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2374,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2375,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2376,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2377,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2378,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2379,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2380,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2381,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2382,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2383,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2384,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2385,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2386,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2387,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2388,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2389,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2390,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2391,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2392,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2393,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2394,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2395,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2396,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2397,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2398,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2399,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2400,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2401,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2402,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2403,
+          "rva": "00033170",
+          "symbol": "__wrap_malloc",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2404,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2405,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2406,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2407,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2408,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2409,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2410,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2411,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2412,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2413,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2414,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2415,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2416,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2417,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2418,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2419,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2420,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2421,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2422,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2423,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2424,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2425,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2426,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2427,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2428,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2429,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2430,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2431,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2432,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2433,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2434,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2435,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2436,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2437,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2438,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2439,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        },
+        {
+          "line": 2440,
+          "rva": "00033180",
+          "symbol": "__wrap_free",
+          "input": "CMakeFiles/observe_normal_storage.dir/scripts/observe_normal_storage.cpp.obj:(.text)"
+        }
+      ],
+      "unique_wrapper_symbols_rvas": [
+        [
+          "__wrap_free",
+          "00033180"
+        ],
+        [
+          "__wrap_malloc",
+          "00033170"
+        ]
+      ],
+      "executable_path": "E:\\Documents\\codes\\solver\\build\\release\\observe_normal_storage.exe",
+      "executable_sha256": "e67aeedc898a9392e37cb3e5e78e6e559ec75f725e8a4248c3504b030f09ea72"
+    }
+  },
+  "preserved_map_artifacts": [
+    {
+      "path": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\solver-r183-20261120\\machine-test_normal_storage_observation.map.gz",
+      "sha256": "a77f0c8335f2dcb3d3c9748bd5b945fd03d0be4a8877ff13d7810a2becccfeed",
+      "uncompressed_sha256": "97ec41a0c292faf23f1ceee1e87c9858540f4b8985b56d991a6334b406197ef4",
+      "uncompressed_bytes": 6366384
+    },
+    {
+      "path": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\solver-r183-20261120\\machine-observe_normal_storage.map.gz",
+      "sha256": "40f381c2404a11e09e99908df2952ef57cd3c06e7bf727a56799d3ec74030fe9",
+      "uncompressed_sha256": "36f70193c0f7a89728605a863b14cfbac01db7f8bd269ec3bf053a966761a773",
+      "uncompressed_bytes": 12104020
+    }
+  ],
+  "linked_hook_disassembly_commands": [
+    {
+      "command": [
+        "E:\\Documents\\codes\\solver\\.tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\llvm-objdump.exe",
+        "--disassemble-symbols=_Znwy",
+        "--no-show-raw-insn",
+        "E:\\Documents\\codes\\solver\\build\\release\\test_normal_storage_observation.exe"
+      ],
+      "returncode": 0,
+      "stdout_path": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\solver-r183-20261120\\machine-test_normal_storage_observation-new.txt",
+      "stdout_sha256": "f8aabd5b7ce717d52e1c323612a884a6236b034510306cc052c37d866948a1ef",
+      "required_hook_seen": "__wrap_malloc",
+      "stderr_utf8": ""
+    },
+    {
+      "command": [
+        "E:\\Documents\\codes\\solver\\.tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\llvm-objdump.exe",
+        "--disassemble-symbols=_ZN5Eigen8internal17DenseStorage_implIdLin1ELin1ELi1ELi0EE6resizeExxx",
+        "--no-show-raw-insn",
+        "E:\\Documents\\codes\\solver\\build\\release\\test_normal_storage_observation.exe"
+      ],
+      "returncode": 0,
+      "stdout_path": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\solver-r183-20261120\\machine-test_normal_storage_observation-eigen-resize.txt",
+      "stdout_sha256": "c44fc29da46286c5fef9de22ae20a39ecaf09dc02f04015d8d6cc9d9d1b90322",
+      "required_hook_seen": "__wrap_malloc",
+      "stderr_utf8": ""
+    },
+    {
+      "command": [
+        "E:\\Documents\\codes\\solver\\.tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\llvm-objdump.exe",
+        "--disassemble-symbols=_ZdlPv",
+        "--no-show-raw-insn",
+        "E:\\Documents\\codes\\solver\\build\\release\\test_normal_storage_observation.exe"
+      ],
+      "returncode": 0,
+      "stdout_path": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\solver-r183-20261120\\machine-test_normal_storage_observation-delete.txt",
+      "stdout_sha256": "69b8baf7ed40005a6d1a4b792c5b31e82ffc7a6a6c33ad974605643cb424862e",
+      "required_hook_seen": "__wrap_free",
+      "stderr_utf8": ""
+    },
+    {
+      "command": [
+        "E:\\Documents\\codes\\solver\\.tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\llvm-objdump.exe",
+        "--disassemble-symbols=_Znwy",
+        "--no-show-raw-insn",
+        "E:\\Documents\\codes\\solver\\build\\release\\observe_normal_storage.exe"
+      ],
+      "returncode": 0,
+      "stdout_path": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\solver-r183-20261120\\machine-observe_normal_storage-new.txt",
+      "stdout_sha256": "325b4d0690d1d7ccb9ac166e929ae8a149e874ac6a172eb560560eefed5d2a35",
+      "required_hook_seen": "__wrap_malloc",
+      "stderr_utf8": ""
+    },
+    {
+      "command": [
+        "E:\\Documents\\codes\\solver\\.tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\llvm-objdump.exe",
+        "--disassemble-symbols=_ZN5Eigen8internal17DenseStorage_implIdLin1ELin1ELi1ELi0EE6resizeExxx",
+        "--no-show-raw-insn",
+        "E:\\Documents\\codes\\solver\\build\\release\\observe_normal_storage.exe"
+      ],
+      "returncode": 0,
+      "stdout_path": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\solver-r183-20261120\\machine-observe_normal_storage-eigen-resize.txt",
+      "stdout_sha256": "7a658f83ed27db95378a422fc1df0796b1967cf3580c8570ba6d7db82d585d2d",
+      "required_hook_seen": "__wrap_malloc",
+      "stderr_utf8": ""
+    },
+    {
+      "command": [
+        "E:\\Documents\\codes\\solver\\.tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\llvm-objdump.exe",
+        "--disassemble-symbols=_ZdlPv",
+        "--no-show-raw-insn",
+        "E:\\Documents\\codes\\solver\\build\\release\\observe_normal_storage.exe"
+      ],
+      "returncode": 0,
+      "stdout_path": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\solver-r183-20261120\\machine-observe_normal_storage-delete.txt",
+      "stdout_sha256": "5abf066b7872c361268b3b2168b22db5d9cc214039bcd9725a8e8e13a77ae4cb",
+      "required_hook_seen": "__wrap_free",
+      "stderr_utf8": ""
+    }
+  ],
+  "objdump_sha256": "c21f18afa9d9679941df90e957f584c50762e03505dcfbe1be1736d5a494277d",
+  "new_builds_by_auditor": 0,
+  "new_solver_invocations_by_auditor": 0,
+  "limitations": [
+    "这是默认机器代码和实际链接来源证明，不推算运行时分配次数或时间。",
+    "root更早不充分stdout探针的差异由独立attempt记录披露，本证明只依据本文件绑定的保存实件。",
+    "首次map审计脚本误认anonymous namespace和wrap aliases而断言失败，修正工具解析后形成此证明，不改任何求解代码。"
+  ]
+}

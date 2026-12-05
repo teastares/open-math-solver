@@ -1,0 +1,907 @@
+--- pending/CMakeLists.txt
++++ production/CMakeLists.txt
+@@ -206,21 +206,6 @@
+   solver_target_defaults(observe_normal_storage)
+ endif()
+ 
+-# 显式逐点双算观察；真实LP继续旧列式结果，不进入默认构建。
+-if(MINGW)
+-  add_executable(observe_normal_rhs_replay EXCLUDE_FROM_ALL
+-    src/main.cpp src/normal_cholesky.cpp scripts/observe_normal_storage.cpp)
+-  target_include_directories(observe_normal_rhs_replay PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+-  target_include_directories(observe_normal_rhs_replay SYSTEM PRIVATE "${eigen_SOURCE_DIR}")
+-  target_compile_definitions(observe_normal_rhs_replay PRIVATE SOLVER_NORMAL_STORAGE_OBSERVATION=1 SOLVER_NORMAL_RHS_REPLAY=1
+-    SOLVER_VERSION="${PROJECT_VERSION}" EIGEN_MPL2_ONLY EIGEN_DONT_PARALLELIZE)
+-  target_link_libraries(observe_normal_rhs_replay PRIVATE solver_highs qdldlstatic SuiteSparse::AMD_static
+-    solver_cholmod_aat_suffix SuiteSparse::CHOLMOD_static solver_multifrontal_ldl)
+-  target_link_options(observe_normal_rhs_replay PRIVATE -municode -Wl,--wrap=malloc,--wrap=free
+-    "-Wl,-Map,${CMAKE_CURRENT_BINARY_DIR}/observe_normal_rhs_replay.map")
+-  solver_target_defaults(observe_normal_rhs_replay)
+-endif()
+-
+ if(SOLVER_BUILD_TESTS)
+   enable_testing()
+   if(MINGW)
+@@ -237,16 +222,6 @@
+     solver_target_defaults(test_normal_storage_observation)
+     add_test(NAME normal_storage_observation COMMAND test_normal_storage_observation)
+     set_tests_properties(normal_storage_observation PROPERTIES TIMEOUT 120)
+-
+-    add_executable(test_normal_rhs_replay tests/test_normal_rhs_replay.cpp scripts/observe_normal_storage.cpp)
+-    target_include_directories(test_normal_rhs_replay PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+-    target_compile_definitions(test_normal_rhs_replay PRIVATE SOLVER_NORMAL_STORAGE_OBSERVATION=1
+-      SOLVER_NORMAL_STORAGE_OBSERVATION_TEST=1 SOLVER_NORMAL_RHS_REPLAY=1)
+-    target_link_libraries(test_normal_rhs_replay PRIVATE Threads::Threads)
+-    target_link_options(test_normal_rhs_replay PRIVATE -Wl,--wrap=malloc,--wrap=free)
+-    solver_target_defaults(test_normal_rhs_replay)
+-    add_test(NAME normal_rhs_replay COMMAND test_normal_rhs_replay)
+-    set_tests_properties(normal_rhs_replay PROPERTIES TIMEOUT 120)
+   endif()
+   add_executable(test_cholmod_aat_shared_structure tests/test_cholmod_aat_shared_structure.cpp)
+   target_include_directories(test_cholmod_aat_shared_structure PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+--- pending/include/solver/detail/normal_cholesky.hpp
++++ production/include/solver/detail/normal_cholesky.hpp
+@@ -69,12 +69,6 @@
+   // 未映射的输出位置保持原值。旧 solve 始终使用原 Normal 坐标，不受外部映射影响。
+   bool solve_into(const NormalSolveInput& input, std::span<double> output,
+                   const std::function<void()>& budget_check = {}) const;
+-  // 显式旧列式对照：使用同一因子及正式worker，强制原约化；不启用影子重复计算。
+-  // 提交、只读输入与未映射位置合同同上；逐行候选的新pass有额外预算检查，回调序列不要求相同。
+-  bool solve_column_reference(std::vector<double>& rhs,
+-                              const std::function<void()>& budget_check = {}) const;
+-  bool solve_into_column_reference(const NormalSolveInput& input, std::span<double> output,
+-                                   const std::function<void()>& budget_check = {}) const;
+   // 默认构造、分解和回代不调用；非矩形 CHOLMOD 路径返回空值。
+   std::optional<NormalAatStructureStats> inspect_aat_structure(
+       const std::function<void()>& budget_check = {}) const;
+--- pending/include/solver/detail/normal_storage_observation.hpp
++++ production/include/solver/detail/normal_storage_observation.hpp
+@@ -3,9 +3,6 @@
+ #include <array>
+ #include <cstddef>
+ #include <cstdint>
+-#ifdef SOLVER_NORMAL_RHS_REPLAY
+-#include <span>
+-#endif
+ 
+ namespace solver::detail::normal_storage_observation {
+ 
+@@ -47,35 +44,9 @@
+   std::uint64_t input_rows = 0, input_columns = 0, maximum_input_rows = 0, maximum_input_columns = 0;
+ };
+ 
+-
+-#ifdef SOLVER_NORMAL_RHS_REPLAY
+-inline constexpr std::size_t rhs_replay_capacity = 4096;
+-enum class ReplaySide : std::size_t { legacy, row_gather };
+-struct RhsReplayWindowStatistics {
+-  std::uint64_t started = 0, closed = 0, ticks = 0;
+-  bool outcome_known = false, outcome = false, unwound = false;
+-};
+-struct RhsReplaySample {
+-  std::uint64_t sequence = 0, rows = 0, columns = 0, total_ticks = 0;
+-  bool mapped = false, row_first = false, finish_called = false;
+-  bool compared = false, equal = false, closed = false, unwound = false;
+-  RhsReplayWindowStatistics legacy{}, row_gather{};
+-};
+-struct RhsReplayStatistics {
+-  std::uint64_t calls = 0, recorded = 0, closed = 0, active = 0, maximum_active = 0;
+-  std::uint64_t capacity_rejections = 0, nesting_errors = 0, contract_errors = 0, unfinished = 0;
+-  std::uint64_t finite_matches = 0, both_rejected = 0, uncompared_successes = 0;
+-  std::uint64_t result_mismatches = 0, numeric_mismatches = 0;
+-  std::uint64_t total_ticks = 0, legacy_ticks = 0, row_gather_ticks = 0, clock_reads = 0;
+-};
+-#endif
+-
+ struct Statistics {
+   std::array<SiteStatistics, site_count> sites{};
+   std::array<PhaseStatistics, phase_count> phases{};
+-#ifdef SOLVER_NORMAL_RHS_REPLAY
+-  RhsReplayStatistics rhs_replay{};
+-#endif
+   bool coverage_complete = true;
+   std::uint64_t active_phases = 0, maximum_active_phases = 0, phase_nesting_errors = 0;
+   std::uint64_t capacity_rejections = 0, arithmetic_overflows = 0, clock_failures = 0;
+@@ -135,49 +106,6 @@
+   bool valid_ = false, closed_ = false;
+ };
+ 
+-
+-#ifdef SOLVER_NORMAL_RHS_REPLAY
+-class RhsReplayWindow;
+-// 仅显式影子程序使用。先于RR克隆声明，析构才关总窗，包含克隆的释放。
+-class RhsReplayScope {
+- public:
+-  RhsReplayScope(bool mapped, std::size_t rows, std::size_t columns) noexcept;
+-  ~RhsReplayScope() noexcept;
+-  RhsReplayScope(const RhsReplayScope&) = delete;
+-  RhsReplayScope& operator=(const RhsReplayScope&) = delete;
+-  bool row_first() const noexcept { return row_first_; }
+-  // 只标结果和比较，不停总钟；两个false不声称有有效RR可比较。
+-  void finish(bool legacy_ok, bool row_ok, bool compared, bool same) noexcept;
+- private:
+-  friend class RhsReplayWindow;
+-  RhsReplaySample* sample_ = nullptr;
+-  RhsReplayWindow* active_window_ = nullptr;
+-  std::uint64_t begin_ = 0;
+-  int exceptions_ = 0;
+-  bool valid_ = false, row_first_ = false, finished_ = false;
+-};
+-// 外包完整算法lambda，候选普通scratch的构造、初始化和析构都在窗内。
+-class RhsReplayWindow {
+- public:
+-  RhsReplayWindow(RhsReplayScope& owner, ReplaySide side) noexcept;
+-  ~RhsReplayWindow() noexcept;
+-  RhsReplayWindow(const RhsReplayWindow&) = delete;
+-  RhsReplayWindow& operator=(const RhsReplayWindow&) = delete;
+-  void finish(bool result) noexcept;
+- private:
+-  void close(bool explicit_finish, bool result) noexcept;
+-  RhsReplayScope* owner_ = nullptr;
+-  ReplaySide side_ = ReplaySide::legacy;
+-  std::uint64_t begin_ = 0;
+-  int exceptions_ = 0;
+-  bool valid_ = false, closed_ = false;
+-};
+-#ifdef SOLVER_NORMAL_STORAGE_OBSERVATION_TEST
+-bool reset_rhs_replay_for_test(std::size_t limit = rhs_replay_capacity) noexcept;
+-std::span<const RhsReplaySample> rhs_replay_samples_for_test() noexcept;
+-#endif
+-#endif
+-
+ // 返回本线程整数快照；请求/可用块/存活峰值均不是进程 RSS 或物理带宽。
+ Statistics snapshot() noexcept;
+ ClockCalibration calibrate_clock() noexcept;
+--- pending/scripts/observe_normal_storage.cpp
++++ production/scripts/observe_normal_storage.cpp
+@@ -39,11 +39,6 @@
+   Statistics stats{};
+   ConstructionScope* active = nullptr;
+   PhaseScope* active_phase = nullptr;
+-#ifdef SOLVER_NORMAL_RHS_REPLAY
+-  RhsReplayScope* active_replay = nullptr;
+-  std::array<RhsReplaySample, rhs_replay_capacity> rhs_replays{};
+-  std::size_t rhs_replay_size = 0, rhs_replay_limit = rhs_replay_capacity;
+-#endif
+   std::array<Record, record_capacity> records{};
+   std::size_t size = 0, limit = record_capacity;
+   std::uint64_t next_token = 0;
+@@ -340,112 +335,6 @@
+ // 已finish的对象后续析构不读取TLS，也不会把后续异常写回已闭合窗口。
+ PhaseScope::~PhaseScope() noexcept { if (valid_ && !closed_) close(false); }
+ 
+-
+-#ifdef SOLVER_NORMAL_RHS_REPLAY
+-namespace {
+-std::uint64_t replay_now() noexcept {
+-  implementation::Runtime::add(implementation::context.stats.rhs_replay.clock_reads);
+-  return implementation::Runtime::now();
+-}
+-void replay_contract_error(bool nesting = false) noexcept {
+-  implementation::Runtime::incomplete();
+-  auto& stats = implementation::context.stats.rhs_replay;
+-  implementation::Runtime::add(nesting ? stats.nesting_errors : stats.contract_errors);
+-}
+-RhsReplayWindowStatistics& replay_window(RhsReplaySample& sample, ReplaySide side) noexcept {
+-  return side == ReplaySide::legacy ? sample.legacy : sample.row_gather;
+-}
+-}
+-RhsReplayScope::RhsReplayScope(bool mapped, std::size_t rows, std::size_t columns) noexcept {
+-  const implementation::ErrorState error;
+-  auto& context = implementation::context;
+-  auto& stats = context.stats.rhs_replay;
+-  const auto sequence = stats.calls;
+-  row_first_ = (sequence & 1) != 0;
+-  implementation::Runtime::add(stats.calls);
+-  if (context.active_replay != nullptr) { replay_contract_error(true); error.restore(); return; }
+-  if (context.rhs_replay_size >= context.rhs_replay_limit) {
+-    implementation::Runtime::incomplete(); implementation::Runtime::add(stats.capacity_rejections);
+-    error.restore(); return;
+-  }
+-  sample_ = &context.rhs_replays[context.rhs_replay_size++];
+-  *sample_ = RhsReplaySample{};
+-  sample_->sequence = sequence; sample_->rows = rows; sample_->columns = columns;
+-  sample_->mapped = mapped; sample_->row_first = row_first_;
+-  exceptions_ = std::uncaught_exceptions(); valid_ = true; context.active_replay = this;
+-  implementation::Runtime::add(stats.recorded);
+-  implementation::Runtime::update_peak(stats.active, stats.maximum_active, 1);
+-  begin_ = replay_now();
+-  error.restore();
+-}
+-void RhsReplayScope::finish(bool legacy_ok, bool row_ok, bool compared, bool same) noexcept {
+-  const implementation::ErrorState error;
+-  if (!valid_ || finished_ || implementation::context.active_replay != this || active_window_) {
+-    replay_contract_error(); error.restore(); return;
+-  }
+-  auto& sample = *sample_;
+-  if (sample.legacy.closed != 1 || sample.row_gather.closed != 1 ||
+-      !sample.legacy.outcome_known || !sample.row_gather.outcome_known) {
+-    replay_contract_error(); error.restore(); return;
+-  }
+-  if (legacy_ok != sample.legacy.outcome || row_ok != sample.row_gather.outcome ||
+-      (compared && !(legacy_ok && row_ok))) replay_contract_error();
+-  sample.finish_called = true; sample.compared = compared; sample.equal = compared && same;
+-  finished_ = true;
+-  auto& stats = implementation::context.stats.rhs_replay;
+-  if (legacy_ok != row_ok) implementation::Runtime::add(stats.result_mismatches);
+-  else if (!legacy_ok) implementation::Runtime::add(stats.both_rejected);
+-  else if (!compared) implementation::Runtime::add(stats.uncompared_successes);
+-  else if (same) implementation::Runtime::add(stats.finite_matches);
+-  else implementation::Runtime::add(stats.numeric_mismatches);
+-  error.restore();
+-}
+-RhsReplayScope::~RhsReplayScope() noexcept {
+-  if (!valid_) return;
+-  const implementation::ErrorState error;
+-  auto& context = implementation::context;
+-  auto& stats = context.stats.rhs_replay;
+-  if (context.active_replay != this || active_window_) replay_contract_error(true);
+-  sample_->total_ticks = implementation::Runtime::elapsed(begin_, replay_now());
+-  sample_->closed = true; sample_->unwound = std::uncaught_exceptions() > exceptions_;
+-  implementation::Runtime::add(stats.total_ticks, sample_->total_ticks);
+-  implementation::Runtime::add(stats.closed); implementation::Runtime::subtract(stats.active, 1);
+-  if (!finished_ || sample_->unwound) {
+-    implementation::Runtime::incomplete(); implementation::Runtime::add(stats.unfinished);
+-  }
+-  if (context.active_replay == this) context.active_replay = nullptr;
+-  error.restore();
+-}
+-RhsReplayWindow::RhsReplayWindow(RhsReplayScope& owner, ReplaySide side) noexcept
+-    : owner_(&owner), side_(side) {
+-  const implementation::ErrorState error;
+-  if (!owner.valid_ || owner.finished_ || implementation::context.active_replay != &owner ||
+-      owner.active_window_ || static_cast<std::size_t>(side) > 1) {
+-    replay_contract_error(true); error.restore(); return;
+-  }
+-  auto& stats = replay_window(*owner.sample_, side);
+-  if (stats.started != 0) { replay_contract_error(); error.restore(); return; }
+-  stats.started = 1; owner.active_window_ = this; valid_ = true;
+-  exceptions_ = std::uncaught_exceptions(); begin_ = replay_now(); error.restore();
+-}
+-void RhsReplayWindow::close(bool explicit_finish, bool result) noexcept {
+-  const implementation::ErrorState error;
+-  if (!valid_ || closed_ || implementation::context.active_replay != owner_ ||
+-      owner_->active_window_ != this) {
+-    replay_contract_error(true); error.restore(); return;
+-  }
+-  auto& stats = replay_window(*owner_->sample_, side_);
+-  stats.ticks = implementation::Runtime::elapsed(begin_, replay_now()); stats.closed = 1;
+-  stats.unwound = std::uncaught_exceptions() > exceptions_;
+-  stats.outcome_known = explicit_finish && !stats.unwound; stats.outcome = result;
+-  auto& totals = implementation::context.stats.rhs_replay;
+-  implementation::Runtime::add(side_ == ReplaySide::legacy ? totals.legacy_ticks : totals.row_gather_ticks, stats.ticks);
+-  owner_->active_window_ = nullptr; closed_ = true; error.restore();
+-}
+-void RhsReplayWindow::finish(bool result) noexcept { close(true, result); }
+-RhsReplayWindow::~RhsReplayWindow() noexcept { if (valid_ && !closed_) close(false, false); }
+-#endif
+-
+ Statistics snapshot() noexcept { return implementation::context.stats; }
+ 
+ ClockCalibration calibrate_clock() noexcept {
+@@ -474,24 +363,11 @@
+ bool reset_for_test(std::size_t limit) noexcept {
+   auto& state = implementation::context;
+   if (state.stats.open_lifetimes || state.active || state.active_phase || state.stats.active_phases ||
+-#ifdef SOLVER_NORMAL_RHS_REPLAY
+-      state.active_replay || state.stats.rhs_replay.active ||
+-#endif
+       state.size || limit > record_capacity) {
+     implementation::Runtime::incomplete(); implementation::Runtime::add(state.stats.reset_rejections); return false;
+   }
+   state = implementation::Context{}; state.limit = limit; return true;
+ }
+-#ifdef SOLVER_NORMAL_RHS_REPLAY
+-bool reset_rhs_replay_for_test(std::size_t limit) noexcept {
+-  if (limit > rhs_replay_capacity || !reset_for_test()) return false;
+-  implementation::context.rhs_replay_limit = limit; return true;
+-}
+-std::span<const RhsReplaySample> rhs_replay_samples_for_test() noexcept {
+-  const auto& context = implementation::context;
+-  return {context.rhs_replays.data(), context.rhs_replay_size};
+-}
+-#endif
+ void fail_allocations_for_test(std::size_t attempts) noexcept { implementation::context.inject_failures = attempts; }
+ void set_clock_for_test(TestClock clock) noexcept { implementation::context.test_clock = clock; }
+ #endif
+@@ -545,16 +421,8 @@
+     // 校准发生在LP结束之后，不计入目标对象时钟和其分配账本。
+     const auto calibration = observation::calibrate_clock();
+     const bool complete = stats.coverage_complete && stats.active_constructions == 0 &&
+-        stats.open_lifetimes == 0 && stats.live_records == 0 && stats.active_phases == 0 && calibration.complete
+-#ifdef SOLVER_NORMAL_RHS_REPLAY
+-        && stats.rhs_replay.active == 0
+-#endif
+-        ;
+-#ifdef SOLVER_NORMAL_RHS_REPLAY
+-    bool ok = write("{\"schema_version\":3,\"observation\":\"normal_storage\",\"status\":");
+-#else
++        stats.open_lifetimes == 0 && stats.live_records == 0 && stats.active_phases == 0 && calibration.complete;
+     bool ok = write("{\"schema_version\":2,\"observation\":\"normal_storage\",\"status\":");
+-#endif
+     const char* status = complete ? "\"complete\"" : "\"incomplete\"";
+     ok = ok && write(status);
+     ok = ok && key("process_id", GetCurrentProcessId()) && key("sidecar_creation_error", creation_error);
+@@ -617,46 +485,7 @@
+ #undef PHASE_FIELD
+       ok = ok && write("}", 1);
+     }
+-
+-    ok = ok && write("]");
+-#ifdef SOLVER_NORMAL_RHS_REPLAY
+-    const auto& replay = stats.rhs_replay;
+-    ok = ok && write(",\"rhs_replay\":{");
+-    ok = ok && key("capacity", observation::rhs_replay_capacity, false);
+-    ok = ok && write(",\"actual_lp_reduction\":\"legacy\",\"order_rule\":\"sequence_even_legacy_first_odd_row_first\",\"comparison_kind\":\"finite_long_double_exact_and_signed_zero_no_padding\",\"candidate_window\":\"complete dispatch lambda including ordinary n-LD scratch initialization, allocation, fill, reads, destruction, source indirection and budget checks\",\"pair_window\":\"two algorithm windows plus RR clone, comparison, release and probe work; qualification outside pair remains in primal_reduce\",\"exception_kind\":\"unclassified_unwind; no independent budget-vs-other inference\",\"statistics\":{");
+-#define REPLAY_FIELD(name) ok = ok && key(#name, replay.name)
+-    ok = ok && key("calls", replay.calls, false); REPLAY_FIELD(recorded); REPLAY_FIELD(closed); REPLAY_FIELD(active); REPLAY_FIELD(maximum_active);
+-    REPLAY_FIELD(capacity_rejections); REPLAY_FIELD(nesting_errors); REPLAY_FIELD(contract_errors); REPLAY_FIELD(unfinished);
+-    REPLAY_FIELD(finite_matches); REPLAY_FIELD(both_rejected); REPLAY_FIELD(uncompared_successes);
+-    REPLAY_FIELD(result_mismatches); REPLAY_FIELD(numeric_mismatches);
+-    REPLAY_FIELD(total_ticks); REPLAY_FIELD(legacy_ticks); REPLAY_FIELD(row_gather_ticks); REPLAY_FIELD(clock_reads);
+-#undef REPLAY_FIELD
+-    ok = ok && write("},\"samples\":[");
+-    const auto& context = observation::implementation::context;
+-    const auto flag = [&](const char* name, bool value) noexcept {
+-      return write(",\"") && write(name) && write(value ? "\":true" : "\":false");
+-    };
+-    const auto window = [&](const char* name, const observation::RhsReplayWindowStatistics& value) noexcept {
+-      bool good = write(",\"") && write(name) && write("\":{");
+-      good = good && key("started", value.started, false) && key("closed", value.closed) && key("ticks", value.ticks);
+-      good = good && flag("unwound", value.unwound) && write(",\"outcome\":");
+-      good = good && write(value.outcome_known ? (value.outcome ? "true" : "false") : "null");
+-      return good && write("}");
+-    };
+-    for (std::size_t index = 0; index < context.rhs_replay_size; ++index) {
+-      const auto& value = context.rhs_replays[index];
+-      ok = ok && write(index ? ",{": "{") && key("sequence", value.sequence, false);
+-      ok = ok && key("rows", value.rows) && key("columns", value.columns) && key("total_ticks", value.total_ticks);
+-      ok = ok && flag("mapped", value.mapped) && flag("row_first", value.row_first);
+-      ok = ok && flag("finish_called", value.finish_called) && flag("closed", value.closed) && flag("unwound", value.unwound);
+-      ok = ok && flag("compared", value.compared) && write(",\"equal\":");
+-      ok = ok && write(value.compared ? (value.equal ? "true" : "false") : "null");
+-      ok = ok && window("legacy", value.legacy) && window("row_gather", value.row_gather) && write("}");
+-    }
+-    ok = ok && write("]}");
+-#endif
+-    if (ok) write("}\n", 2);
+-
++    if (ok) write("]}\n", 3);
+     // 任何写入失败保留不完整原件；不能写出假的complete尾部或覆盖已有文件。
+     CloseHandle(file);
+     error.restore();
+--- pending/src/normal_cholesky.cpp
++++ production/src/normal_cholesky.cpp
+@@ -87,12 +87,6 @@
+   return left <= right ? right - left < input.size_bytes() : left - right < output.size_bytes();
+ }
+ 
+-// 仅借用已认证的本代转置结构，不复制映射或矩阵数值。
+-struct RectangularRhsPatternView {
+-  std::span<const Index> starts, columns;
+-  std::span<const std::uint32_t> source_slots;
+-};
+-
+ // 输入已经经过同一 AMD 排列；本适配器不再排序、均衡或修改主元。
+ class CholmodFactor {
+   struct Resources {
+@@ -306,12 +300,6 @@
+     check(budget_check);
+     if (rectangular) cache_rectangular_transpose(budget_check);
+     else cache_lower_pattern(budget_check);
+-  }
+-
+-  std::optional<RectangularRhsPatternView> rhs_pattern() const noexcept {
+-    if (matrix_.stype != 0) return std::nullopt;
+-    return RectangularRhsPatternView{
+-        transpose_pattern_.starts, transpose_pattern_.rows, transpose_pattern_.source_slots};
+   }
+ 
+   bool factor(std::span<const double> values, const std::function<void()>& budget_check) {
+@@ -438,7 +426,7 @@
+   Index factor_nnz = 0;
+   Index modified_pivots = 0;
+ 
+-  template <bool Mapped, bool ColumnReference = false>
++  template <bool Mapped>
+   bool solve_worker(const NormalSolveInput& input, std::span<double> output,
+                     const std::function<void()>& budget_check, bool batched_budget) const;
+ 
+@@ -979,30 +967,7 @@
+   return impl_->solve_worker<true>(input, output, budget_check, batched_budget);
+ }
+ 
+-bool NormalCholesky::solve_column_reference(std::vector<double>& rhs,
+-    const std::function<void()>& budget_check) const {
+-  solver::detail::ipm_profile::Scope v112_normal_solve_scope(solver::detail::ipm_profile::Stage::normal_solve);
+-  const auto& state = *impl_;
+-  const bool batched_budget = static_cast<bool>(budget_check) && state.rectangular &&
+-      solver::detail::ipm_coupled_state::enabled();
+-  check(budget_check);
+-  if (!state.valid || rhs.size() != state.dimension ||
+-      !std::all_of(rhs.begin(), rhs.end(), [](double x) { return std::isfinite(x); })) return false;
+-  std::vector<double> solution(rhs.size());
+-  if (!state.solve_worker<false, true>(NormalSolveInput{rhs, {}, {}}, solution, budget_check, batched_budget)) return false;
+-  rhs = std::move(solution);
+-  return true;
+-}
+-
+-bool NormalCholesky::solve_into_column_reference(const NormalSolveInput& input, std::span<double> output,
+-    const std::function<void()>& budget_check) const {
+-  solver::detail::ipm_profile::Scope v112_normal_solve_scope(solver::detail::ipm_profile::Stage::normal_solve);
+-  const bool batched_budget = static_cast<bool>(budget_check) && impl_->rectangular &&
+-      solver::detail::ipm_coupled_state::enabled();
+-  return impl_->solve_worker<true, true>(input, output, budget_check, batched_budget);
+-}
+-
+-template <bool Mapped, bool ColumnReference>
++template <bool Mapped>
+ bool NormalCholesky::Impl::solve_worker(const NormalSolveInput& input, std::span<double> output,
+     const std::function<void()>& budget_check, bool batched_budget) const {
+ #ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+@@ -1087,118 +1052,21 @@
+   normal_storage_observation::PhaseScope primal_reduce_observation(
+       normal_storage_observation::Phase::primal_reduce, Mapped, dual_coordinates.size(), columns.size());
+ #endif
+-  const auto reduce_by_columns = [&](std::span<long double> target) {
+-    for (std::size_t col = 0; col < state.columns.size(); ++col) {
++  for (std::size_t col = 0; col < state.columns.size(); ++col) {
++    if (v105_batched_budget) v105_budget_tick();
++    else check(budget_check);
++    double rounded;
++    if (!read(state.primal_coordinates[col], state.primal_external_coordinates[col], rounded)) return false;
++    const long double value = state.inverse_primal_ready ?
++        static_cast<long double>(rounded) * state.inverse_primal_diagonal[col] :
++        static_cast<long double>(rounded) / state.input_values[static_cast<std::size_t>(state.primal_diagonal[col])];
++    if (!std::isfinite(value)) return false;
++    // 完整方向缓冲尚未提交，原始变量槽可复用已检查的缩放右端。
++    if (reuse_rounded_input) output[static_cast<std::size_t>(state.primal_external_coordinates[col])] = rounded;
++    for (const auto& entry : state.columns[col]) {
+       if (v105_batched_budget) v105_budget_tick();
+-      else check(budget_check);
+-      double rounded;
+-      if (!read(state.primal_coordinates[col], state.primal_external_coordinates[col], rounded)) return false;
+-      const long double value = state.inverse_primal_ready ?
+-          static_cast<long double>(rounded) * state.inverse_primal_diagonal[col] :
+-          static_cast<long double>(rounded) / state.input_values[static_cast<std::size_t>(state.primal_diagonal[col])];
+-      if (!std::isfinite(value)) return false;
+-      // 完整方向缓冲尚未提交，原始变量槽可复用已检查的缩放右端。
+-      if (reuse_rounded_input) output[static_cast<std::size_t>(state.primal_external_coordinates[col])] = rounded;
+-      for (const auto& entry : state.columns[col]) {
+-        if (v105_batched_budget) v105_budget_tick();
+-        target[static_cast<std::size_t>(entry.row)] += state.input_values[static_cast<std::size_t>(entry.source)] * value;
+-      }
+-    }
+-    return true;
+-  };
+-  const auto reduce_by_rows = [&](std::span<long double> target) {
+-    // 候选窗口内支付真实资格判断及借用view；其它内核继续唯一的旧列式lambda。
+-    const auto pattern = state.rectangular && state.cholmod ? state.cholmod->rhs_pattern() : std::nullopt;
+-    if (!pattern) return reduce_by_columns(target);
+-    check(budget_check);
+-    {
+-      std::vector<long double> column_values(state.columns.size());
+-      check(budget_check);
+-      for (std::size_t col = 0; col < state.columns.size(); ++col) {
+-        if (v105_batched_budget) v105_budget_tick();
+-        else check(budget_check);
+-        double rounded;
+-        if (!read(state.primal_coordinates[col], state.primal_external_coordinates[col], rounded)) return false;
+-        const long double value = state.inverse_primal_ready ?
+-            static_cast<long double>(rounded) * state.inverse_primal_diagonal[col] :
+-            static_cast<long double>(rounded) / state.input_values[static_cast<std::size_t>(state.primal_diagonal[col])];
+-        if (!std::isfinite(value)) return false;
+-        // 完整方向缓冲尚未提交，原始变量槽可复用已检查的缩放右端。
+-        if (reuse_rounded_input) output[static_cast<std::size_t>(state.primal_external_coordinates[col])] = rounded;
+-        column_values[col] = value;
+-      }
+-      check(budget_check);
+-      for (std::size_t row = 0; row < retained; ++row) {
+-        if (v105_batched_budget) v105_budget_tick();
+-        else check(budget_check);
+-        const auto ordered_row = static_cast<std::size_t>(state.inverse[row]);
+-        long double accumulated = target[row];
+-        for (Index entry = pattern->starts[ordered_row]; entry < pattern->starts[ordered_row + 1]; ++entry) {
+-          // 每个新增F槽都计工作量；批次到期才调用原绝对预算回调。
+-          v105_budget_tick();
+-          const auto slot = static_cast<std::size_t>(entry);
+-          const Index col = pattern->columns[slot];
+-          // C尾部是正则列，其rectangular_sources是正对角槽；它不属于G约化。
+-          if (col >= static_cast<Index>(state.columns.size())) continue;
+-          const auto source = static_cast<std::size_t>(
+-              state.rectangular_sources[static_cast<std::size_t>(pattern->source_slots[slot])]);
+-          accumulated += state.input_values[source] * column_values[static_cast<std::size_t>(col)];
+-        }
+-        target[row] = accumulated;
+-      }
+-      check(budget_check);
+-    }
+-    // scratch已按原容器语义释放，末次检查及释放费用仍在整个lambda窗口内。
+-    check(budget_check);
+-    return true;
+-  };
+-  if constexpr (ColumnReference) {
+-    if (!reduce_by_columns(reduced_rhs)) return false;
+-  } else {
+-#ifdef SOLVER_NORMAL_RHS_REPLAY
+-    // 仅为影子配对探测资格；支持成本保留在primal_reduce中，候选窗口仍重新真实取view。
+-    const bool replay_eligible = state.rectangular && state.cholmod && state.cholmod->rhs_pattern().has_value();
+-    if (replay_eligible) {
+-      normal_storage_observation::RhsReplayScope pair(Mapped, retained, state.columns.size());
+-      check(budget_check);
+-      std::vector<long double> alternate(retained);
+-      check(budget_check);
+-      for (std::size_t row = 0; row < retained; ++row) {
+-        v105_budget_tick();
+-        alternate[row] = reduced_rhs[row];
+-      }
+-      check(budget_check);
+-      bool legacy_ok = false, row_ok = false;
+-      const auto legacy_window = [&] {
+-        normal_storage_observation::RhsReplayWindow window(pair, normal_storage_observation::ReplaySide::legacy);
+-        legacy_ok = reduce_by_columns(reduced_rhs);
+-        window.finish(legacy_ok);
+-      };
+-      const auto row_window = [&] {
+-        normal_storage_observation::RhsReplayWindow window(pair, normal_storage_observation::ReplaySide::row_gather);
+-        row_ok = reduce_by_rows(alternate);
+-        window.finish(row_ok);
+-      };
+-      if (pair.row_first()) { row_window(); legacy_window(); }
+-      else { legacy_window(); row_window(); }
+-      bool compared = legacy_ok && row_ok, same = compared;
+-      if (compared) {
+-        check(budget_check);
+-        for (std::size_t row = 0; row < retained; ++row) {
+-          v105_budget_tick();
+-          const long double left = reduced_rhs[row], right = alternate[row];
+-          if (!std::isfinite(left) || !std::isfinite(right)) { compared = false; same = false; }
+-          else if (left != right || (left == 0 && std::signbit(left) != std::signbit(right))) same = false;
+-        }
+-        check(budget_check);
+-      }
+-      pair.finish(legacy_ok, row_ok, compared, compared && same);
+-      // 影子结果只供核对，真实LP始终继续原列式的reduced_rhs。
+-      if (!legacy_ok) return false;
+-    } else if (!reduce_by_rows(reduced_rhs)) return false;
+-#else
+-    if (!reduce_by_rows(reduced_rhs)) return false;
+-#endif
++      reduced_rhs[static_cast<std::size_t>(entry.row)] += state.input_values[static_cast<std::size_t>(entry.source)] * value;
++    }
+   }
+ #ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+   primal_reduce_observation.finish();
+--- pending/tests/test_ipm_kernel.cpp
++++ production/tests/test_ipm_kernel.cpp
+@@ -3400,13 +3400,11 @@
+ struct NormalBudgetRun { std::vector<double> answer; int callbacks = 0; bool success = false; };
+ 
+ NormalBudgetRun normal_budget_run(solver::detail::NormalCholesky& factor, const std::vector<double>& rhs,
+-    bool enabled, bool column_reference = false) {
++    bool enabled) {
+   NormalBudgetRun run; run.answer = rhs;
+   coupled_state::Log log; log.enabled = enabled;
+   coupled_state::Scope scope(&log);
+-  const auto budget_check = [&] { ++run.callbacks; };
+-  run.success = column_reference ? factor.solve_column_reference(run.answer, budget_check) :
+-      factor.solve(run.answer, budget_check);
++  run.success = factor.solve(run.answer, [&] { ++run.callbacks; });
+   return run;
+ }
+ 
+@@ -3424,36 +3422,18 @@
+   }
+ }
+ 
+-// 只覆盖现有非空预算星形的m<=511域；更大m还须计solve_view每4096行的扫描回调。
+-void normal_budget_gather_contract(solver::detail::NormalCholesky& factor, const NormalBudgetStar& data,
+-    const std::vector<double>& rhs, const std::vector<double>& expected, const NormalBudgetRun& legacy) {
+-  require(data.columns != 0 && data.retained != 0 && data.retained <= 511,
+-      "逐行精确回调公式仅用于本组非空星形及其单段库有限性扫描");
+-  const auto off = normal_budget_run(factor, rhs, false), on = normal_budget_run(factor, rhs, true);
+-  normal_budget_equations(data, rhs, expected, off); normal_budget_equations(data, rhs, expected, on);
+-  const auto edges = data.values.size() - data.columns - data.retained;
+-  // 原7固定检查加5个scratch/pass边界；off仅全部F槽计tick，on所有新增工作共享256项批次。
+-  const auto expected_off = 12 + 2 * data.columns + data.retained + (edges + data.retained) / 256;
+-  const auto expected_on = 12 + (2 * data.columns + 2 * data.retained + 2 * edges) / 256;
+-  require(off.callbacks == static_cast<int>(expected_off) && on.callbacks == static_cast<int>(expected_on),
+-      "默认逐行必须按真实scratch、prepass、行头、全部F槽和恢复费用精确计数，不能复用旧列式公式");
+-  require(normal_budget_bits_equal(off.answer, legacy.answer) && normal_budget_bits_equal(on.answer, legacy.answer),
+-      "默认逐行和显式旧列式同因子完整double结果及零符号必须逐位相同");
+-}
+-
+ void check_normal_budget_short_columns() {
+   for (bool factor_scope : {false, true}) for (std::size_t columns : {1U, 63U, 64U, 65U, 129U}) {
+     const NormalBudgetStar data(columns, 1);
+     auto factor = normal_budget_object(data, solver::detail::NormalCholeskyKernel::cholmod_supernodal_aat, factor_scope);
+     const auto expected = data.point(2, 1), rhs = data.rhs(expected);
+-    const auto off = normal_budget_run(*factor, rhs, false, true), on = normal_budget_run(*factor, rhs, true, true);
++    const auto off = normal_budget_run(*factor, rhs, false), on = normal_budget_run(*factor, rhs, true);
+     normal_budget_equations(data, rhs, expected, off); normal_budget_equations(data, rhs, expected, on);
+     require(normal_budget_bits_equal(on.answer, off.answer),
+         "同一已factor对象的solve开关只能改预算，所有double位及符号零必须保留");
+     require(off.callbacks == 7 + static_cast<int>(2 * columns) &&
+         on.callbacks == 7 + static_cast<int>((4 * columns) / 256) && on.callbacks < off.callbacks,
+         "短列真实回调须按两遍列头加entry共享批量，固定入口及库检查不能删");
+-    normal_budget_gather_contract(*factor, data, rhs, expected, on);
+   }
+   ++transaction_cases;
+   details.push_back({"normal_budget_short_columns", "transaction"});
+@@ -3464,12 +3444,11 @@
+     const NormalBudgetStar data(1, degree);
+     auto factor = normal_budget_object(data);
+     const auto expected = data.point(1, 0), rhs = data.rhs(expected);
+-    const auto off = normal_budget_run(*factor, rhs, false, true), on = normal_budget_run(*factor, rhs, true, true);
++    const auto off = normal_budget_run(*factor, rhs, false), on = normal_budget_run(*factor, rhs, true);
+     normal_budget_equations(data, rhs, expected, off); normal_budget_equations(data, rhs, expected, on);
+     require(normal_budget_bits_equal(on.answer, off.answer) && off.callbacks == 9 &&
+         on.callbacks == 7 + static_cast<int>((2 * (degree + 1)) / 256),
+         "实际长列须新增256项检查，254/255/256/257及511度边界按共享总工作量计数");
+-    normal_budget_gather_contract(*factor, data, rhs, expected, on);
+     if (degree == 511) require(on.callbacks > off.callbacks,
+         "长列可能增加真实预算回调，不能把批量机制一律描述为减少检查");
+     if (degree == 255) {
+@@ -3488,12 +3467,11 @@
+     const NormalBudgetStar data(1, degree);
+     auto factor = normal_budget_object(data);
+     const auto expected = data.point(2, 0), rhs = data.rhs(expected);
+-    const auto result = normal_budget_run(*factor, rhs, true, true);
++    const auto result = normal_budget_run(*factor, rhs, true);
+     normal_budget_equations(data, rhs, expected, result);
+     const int expected_checks = degree == 126 ? 7 : 8;
+     require(result.callbacks == expected_checks,
+         "约化和恢复须共享remaining，127个entry时两遍合计256项，固定库检查不能重置");
+-    normal_budget_gather_contract(*factor, data, rhs, expected, result);
+   }
+   ++mapping_cases;
+   details.push_back({"normal_budget_shared_passes", "mapping"});
+@@ -3537,31 +3515,24 @@
+   const NormalBudgetStar data(64, 1);
+   auto factor = normal_budget_object(data);
+   const auto expected = data.point(2, 1), rhs = data.rhs(expected);
+-  const auto reference = normal_budget_run(*factor, rhs, false, true);
+-  for (bool column_reference : {true, false}) for (bool entry_enabled : {false, true}) {
++  const auto reference = normal_budget_run(*factor, rhs, false);
++  for (bool entry_enabled : {false, true}) {
+     NormalBudgetRun run; run.answer = rhs;
+     coupled_state::Log entry_log; entry_log.enabled = entry_enabled;
+     coupled_state::Log changed_log; changed_log.enabled = !entry_enabled;
+     {
+       coupled_state::Scope entry_scope(&entry_log);
+       std::optional<coupled_state::Scope> persistent_change;
+-      const auto budget_check = [&] {
++      run.success = factor->solve(run.answer, [&] {
+         if (++run.callbacks == 1) persistent_change.emplace(&changed_log);
+-      };
+-      run.success = column_reference ? factor->solve_column_reference(run.answer, budget_check) :
+-          factor->solve(run.answer, budget_check);
++      });
+       require(coupled_state::enabled() == !entry_enabled, "首callback中的Scope须持续到整个solve结束，不能只临时切换");
+       persistent_change.reset();
+       require(coupled_state::enabled() == entry_enabled, "内层持久Scope解除后必须恢复入口TLS");
+     }
+     normal_budget_equations(data, rhs, expected, run);
+-    if (column_reference) {
+-      require(run.callbacks == (entry_enabled ? 8 : 135) && normal_budget_bits_equal(run.answer, reference.answer),
+-          "策略必须在首entrycheck前快照，callback改变TLS不能重选检查频率或数学路径");
+-    } else {
+-      require(run.callbacks == (entry_enabled ? 13 : 141) && normal_budget_bits_equal(run.answer, reference.answer),
+-          "逐行新增费用也必须服从入口快照，首callback改变TLS不能改成本序列或完整解");
+-    }
++    require(run.callbacks == (entry_enabled ? 8 : 135) && normal_budget_bits_equal(run.answer, reference.answer),
++        "策略必须在首entrycheck前快照，callback改变TLS不能重选检查频率或数学路径");
+   }
+   auto answer = rhs;
+   int callbacks = 0; bool stopped = false;
+--- pending/tests/test_normal_cholesky.cpp
++++ production/tests/test_normal_cholesky.cpp
+@@ -811,200 +811,6 @@
+   std::cout << "Normal exchange校验前/接收后失败、原异常、空维及完整owned语义检查通过\n";
+ }
+ 
+-struct RhsGatherLayout {
+-  std::vector<Index> starts{0}, rows;
+-  std::vector<double> values;
+-  std::vector<std::int8_t> signs;
+-};
+-
+-void check_row_gather_reference() {
+-  std::vector<RhsGatherLayout> layouts{
+-      {{0, 1, 3, 5, 8, 11}, {0, 0, 1, 1, 2, 0, 2, 3, 1, 3, 4},
+-          {-3, 1, 2, 3, -4, 2, -1, 5, -2, 4, -2}, {-1, 1, -1, 1, -1}},
+-      {{0, 1, 2}, {0, 1}, {2, 4}, {1, 1}},
+-      {{0, 1, 2, 3}, {0, 1, 2}, {-2, -4, -8}, {-1, -1, -1}},
+-      {{0}, {}, {}, {}}};
+-  RhsGatherLayout star;
+-  for (Index col = 0; col < 9; ++col) {
+-    if (col == 4) {
+-      for (Index row = 0; row < 4; ++row) {
+-        star.rows.push_back(row); star.values.push_back(row == 2 ? -0.0 : 1.0);
+-      }
+-    } else if (col > 4) {
+-      star.rows.push_back(col - 5); star.values.push_back(col == 7 ? 0.0 : 2.0);
+-    }
+-    star.rows.push_back(col);
+-    star.values.push_back(col < 4 ? static_cast<double>(col + 2) : -static_cast<double>(col - 2));
+-    star.starts.push_back(static_cast<Index>(star.rows.size()));
+-    star.signs.push_back(col < 4 ? 1 : -1);
+-  }
+-  layouts.push_back(star);
+-  // 此夹具覆盖全零G行、非二进制系数和非零正则列；前面的纯原始夹具覆盖孤立列。
+-  layouts.push_back({{0, 1, 2, 3, 6, 9, 11}, {0, 1, 2, 0, 1, 3, 0, 2, 4, 1, 5},
+-      {3, 5, 7, .1, -.3, -11, .2, 0.0, -13, -0.0, -17}, {1, 1, 1, -1, -1, -1}});
+-  std::size_t factor_cases = 0, complete_pairs = 0;
+-  for (const auto mode : exchange_modes()) {
+-    for (std::size_t layout_index = 0; layout_index < layouts.size(); ++layout_index) {
+-      if (mode.kernel != NormalCholeskyKernel::cholmod_supernodal_aat && layout_index != 0) continue;
+-      const auto& layout = layouts[layout_index];
+-      const auto dimension = layout.signs.size();
+-      std::vector<Index> map(dimension);
+-      std::vector<double> scales(dimension);
+-      for (std::size_t coordinate = 0; coordinate < dimension; ++coordinate) {
+-        map[coordinate] = static_cast<Index>(2 * ((coordinate + 1) % dimension));
+-        scales[coordinate] = std::ldexp(1.0, static_cast<int>(coordinate % 3) - 1);
+-      }
+-      for (const bool coupled_enabled : {false, true}) {
+-        if (coupled_enabled && mode.kernel != NormalCholeskyKernel::cholmod_supernodal_aat) continue;
+-        solver::detail::ipm_coupled_state::Log log;
+-        log.enabled = coupled_enabled;
+-        const solver::detail::ipm_coupled_state::Scope coupled(coupled_enabled ? &log : nullptr);
+-        NormalCholesky factor(dimension, layout.starts, layout.rows, layout.signs, {}, mode.multifrontal,
+-            mode.extended, mode.refinement, mode.kernel, map);
+-        ++factor_cases;
+-        for (const int epoch : {0, 1, 0}) {
+-          auto values = layout.values;
+-          for (std::size_t col = 0; col < dimension; ++col) {
+-            for (Index entry = layout.starts[col]; entry < layout.starts[col + 1]; ++entry) {
+-              const auto slot = static_cast<std::size_t>(entry);
+-              if (epoch) values[slot] = layout.rows[slot] == static_cast<Index>(col) ?
+-                  values[slot] * 2 : values[slot] == 0 ? .125 : -values[slot] * 1.5;
+-            }
+-          }
+-          require(factor.factor(values), "逐行对照夹具同一符号世代须成功分解或重分解");
+-          for (int variant = 0; variant < 3; ++variant) {
+-            std::vector<double> point(dimension);
+-            for (std::size_t coordinate = 0; coordinate < dimension; ++coordinate)
+-              point[coordinate] = variant == 2 ? (coordinate % 2 ? -0.0 : 0.0) :
+-                  static_cast<double>(static_cast<int>((coordinate * 3 + variant) % 7) - 3) / 4;
+-            auto rhs = multiply(layout.starts, layout.rows, values, point);
+-            if (variant == 2) for (std::size_t coordinate = 0; coordinate < dimension; ++coordinate)
+-              rhs[coordinate] = coordinate % 2 ? -0.0 : 0.0;
+-            auto actual = rhs, reference = rhs;
+-            require(factor.solve(actual) && factor.solve_column_reference(reference) &&
+-                same_double_bits(actual, reference),
+-                "同因子逐行和旧列式wrapper的完整double结果含零符号须逐位相同");
+-            ++complete_pairs;
+-            const auto external_size = 2 * dimension + 3;
+-            std::vector<double> input(external_size, -999), output(external_size, 73), expected = output;
+-            for (std::size_t coordinate = 0; coordinate < dimension; ++coordinate)
+-              input[static_cast<std::size_t>(map[coordinate])] = rhs[coordinate] / scales[coordinate];
+-            const auto prefix_size = std::min<std::size_t>(external_size, 4);
+-            std::vector<long double> prefix(input.begin(), input.begin() + prefix_size);
+-            if (dimension && std::numeric_limits<long double>::digits > std::numeric_limits<double>::digits && variant != 2)
+-              prefix[0] += std::ldexp(1.0L, -54);
+-            for (std::size_t coordinate = 0; coordinate < prefix_size; ++coordinate) input[coordinate] = 999;
+-            const auto saved_input = input;
+-            const auto saved_prefix = prefix;
+-            const NormalSolveInput mapped{input, prefix, scales};
+-            require(factor.solve_into(mapped, output) && factor.solve_into_column_reference(mapped, expected) &&
+-                same_double_bits(output, expected),
+-                "映射、缩放、扩展前缀及外部holes须在同因子两入口得到完整逐位相同结果");
+-            require(input == saved_input && prefix == saved_prefix, "两种约化均不能改动只读右端或扩展前缀");
+-            for (std::size_t coordinate = 0; coordinate < external_size; ++coordinate)
+-              if (std::find(map.begin(), map.end(), static_cast<Index>(coordinate)) == map.end())
+-                require(output[coordinate] == 73, "逐行约化不能覆盖外部未映射槽");
+-            ++complete_pairs;
+-          }
+-        }
+-      }
+-    }
+-  }
+-  std::cout << "Normal逐行/列式同因子对照 cases=" << factor_cases << " complete_pairs=" << complete_pairs << '\n';
+-}
+-
+-void check_row_gather_budget_and_invalid_input() {
+-  const std::vector<Index> starts{0, 1, 3, 5, 8, 11}, rows{0, 0, 1, 1, 2, 0, 2, 3, 1, 3, 4};
+-  const std::vector<double> values{-3, 1, 2, 3, -4, 2, -1, 5, -2, 4, -2};
+-  const std::vector<std::int8_t> signs{-1, 1, -1, 1, -1};
+-  const std::vector<Index> map{4, 0, 6, 2, 7};
+-  const std::vector<double> scales{.5, 2, .25, 4, 1};
+-  const auto rhs = multiply(starts, rows, values, {-1, 2, 3, -2, .5});
+-  std::size_t checked_prefixes = 0;
+-  for (const bool coupled_enabled : {false, true}) {
+-    solver::detail::ipm_coupled_state::Log log;
+-    log.enabled = coupled_enabled;
+-    const solver::detail::ipm_coupled_state::Scope coupled(coupled_enabled ? &log : nullptr);
+-    NormalCholesky factor(5, starts, rows, signs, {}, false, false, 0,
+-        NormalCholeskyKernel::cholmod_supernodal_aat, map);
+-    require(factor.factor(values), "逐行预算夹具应成功分解");
+-    std::vector<double> input(9, 0), clean(9, 43);
+-    for (std::size_t coordinate = 0; coordinate < map.size(); ++coordinate)
+-      input[static_cast<std::size_t>(map[coordinate])] = rhs[coordinate] / scales[coordinate];
+-    std::vector<long double> prefix(input.begin(), input.begin() + 3);
+-    const auto saved_input = input;
+-    const auto saved_prefix = prefix;
+-    const NormalSolveInput mapped{input, prefix, scales};
+-    auto expected = clean;
+-    require(factor.solve_into_column_reference(mapped, expected), "预算试验使用同一真实因子的旧列式方向");
+-    std::size_t gather_callbacks = 0, reference_callbacks = 0;
+-    for (const bool reference : {false, true}) {
+-      auto actual = clean;
+-      std::size_t callbacks = 0;
+-      const auto solve_into = [&](std::vector<double>& output, const std::function<void()>& budget) {
+-        return reference ? factor.solve_into_column_reference(mapped, output, budget) : factor.solve_into(mapped, output, budget);
+-      };
+-      require(solve_into(actual, [&] { ++callbacks; }) && same_double_bits(actual, expected),
+-          "新旧路径各自必须完整支付其真实预算基准并保持同点方向");
+-      (reference ? reference_callbacks : gather_callbacks) = callbacks;
+-      for (std::size_t stop = 1; stop <= callbacks; ++stop) {
+-        actual = clean;
+-        std::size_t calls = 0;
+-        bool interrupted = false;
+-        try { solve_into(actual, [&] { if (++calls == stop) throw std::runtime_error("逐行预算前缀"); }); }
+-        catch (const std::runtime_error& error) { interrupted = std::string(error.what()) == "逐行预算前缀"; }
+-        require(interrupted && calls == stop && input == saved_input && prefix == saved_prefix,
+-            "每个实际预算前缀必须原样传播并保留只读输入，不能按旧次数掩盖新pass");
+-        for (const auto coordinate : {1U, 3U, 5U, 8U})
+-          require(actual[coordinate] == clean[coordinate], "中断后的临时输出仍须保留全部未映射槽");
+-        require(solve_into(actual, {}) && same_double_bits(actual, expected),
+-            "分配或遍历边界中断后必须可由原完整输入重试，不能复用半成品约化");
+-        ++checked_prefixes;
+-      }
+-      auto expected_internal = rhs;
+-      require(factor.solve_column_reference(expected_internal), "旧列式wrapper须给出同内部坐标参考");
+-      std::size_t wrapper_callbacks = 0;
+-      actual = rhs;
+-      const auto solve_wrapper = [&](std::vector<double>& output, const std::function<void()>& budget) {
+-        return reference ? factor.solve_column_reference(output, budget) : factor.solve(output, budget);
+-      };
+-      require(solve_wrapper(actual, [&] { ++wrapper_callbacks; }) && same_double_bits(actual, expected_internal),
+-          "两wrapper的已提交完整结果须一致");
+-      for (std::size_t stop = 1; stop <= wrapper_callbacks; ++stop) {
+-        actual = rhs;
+-        std::size_t calls = 0;
+-        bool interrupted = false;
+-        try { solve_wrapper(actual, [&] { if (++calls == stop) throw std::runtime_error("逐行wrapper前缀"); }); }
+-        catch (const std::runtime_error& error) { interrupted = std::string(error.what()) == "逐行wrapper前缀"; }
+-        require(interrupted && calls == stop && same_double_bits(actual, rhs),
+-            "原子wrapper在任一旧或新增预算中断均不能提交部分结果");
+-        require(solve_wrapper(actual, {}) && same_double_bits(actual, expected_internal), "wrapper预算中断后原因子可重试");
+-        ++checked_prefixes;
+-      }
+-    }
+-    require(gather_callbacks > reference_callbacks,
+-        "逐行新增分配/pass/行检查必须实际付费，不要求或伪造与旧列式相同的预算序列");
+-    for (const bool reference : {false, true}) {
+-      const auto solve_into = [&](const NormalSolveInput& request, std::span<double> output) {
+-        return reference ? factor.solve_into_column_reference(request, output) : factor.solve_into(request, output);
+-      };
+-      auto output = clean;
+-      require(!solve_into(NormalSolveInput{input, {}, {}}, std::span<double>(output).first(8)),
+-          "新旧路径均须保留原输出维数拒绝");
+-      require(!solve_into(NormalSolveInput{input, {}, {}}, input), "新旧路径均须保留原输入输出别名拒绝");
+-      auto invalid = input;
+-      invalid[4] = std::numeric_limits<double>::quiet_NaN();
+-      require(!solve_into(NormalSolveInput{invalid, {}, scales}, output) && std::isnan(invalid[4]),
+-          "候选与参考必须保留原read的非有限值拒绝，不改变输入");
+-      auto invalid_scale = scales;
+-      invalid_scale[1] = std::numeric_limits<double>::infinity();
+-      require(!solve_into(NormalSolveInput{input, {}, invalid_scale}, output),
+-          "候选与参考均须保持原逐坐标缩放的非有限性拒绝");
+-    }
+-  }
+-  std::cout << "Normal逐行/列式全部实际预算前缀=" << checked_prefixes << "，非法输入及异常重试检查通过\n";
+-}
+-
+ }  // 匿名命名空间
+ 
+ int main() {
+@@ -1029,7 +835,6 @@
+     check_mapped_contract_and_budget();
+     check_coupled_mapped_recovery();
+     check_factor_exchange_copy_paths(); check_factor_exchange_budget(); check_factor_exchange_failure_ownership();
+-    check_row_gather_reference(); check_row_gather_budget_and_invalid_input();
+     const std::vector<Index> starts{0, 1, 3}, rows{0, 0, 1};
+     NormalCholesky reversed(2, starts, rows, std::vector<std::int8_t>{-1, 1});
+     std::vector<double> rhs{11, 0};

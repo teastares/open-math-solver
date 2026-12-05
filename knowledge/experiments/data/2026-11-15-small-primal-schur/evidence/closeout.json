@@ -1,0 +1,387 @@
+{
+  "round": 175,
+  "previous_goal_turn": "progress",
+  "production_published": false,
+  "adoption_gate_pass": false,
+  "public_runs": 546,
+  "standard_executable": "76ea3fc02f9d6f4e5c17d3e5c625594553eea42b7d585eefae091723e067126c",
+  "ipm_baseline_executable": "cb6318158a3b207448a75a67c2739fd326ccf2c6c9d3b200680987a591d396c9",
+  "candidate_executable": "cfd39247e08214fc499130fe607debb014bd42dec5736e4d9d7f31f4414672c4",
+  "previous_sources": {
+    "src/ipm.cpp": "af2f289b8c83a73b61d96bdafa711b78b415aefa427a2386ccc0a068432c30b1"
+  },
+  "candidate_sources": {
+    "src/ipm.cpp": "b5817f700d3cb9ca6139aaaf8c530aea231afc4936a779cbeaa35f9357baac49",
+    "include/solver/detail/small_primal_schur.hpp": "138c19c12a1181c7d1e37acbd44f4c0e6e83a5f3ecdadb57cd5febdeb06fb4ed",
+    "include/solver/detail/small_primal_schur_live.hpp": "9dff96c1758dccbf1d96dd9f7ae3d4304d4b851cda7e8d776b94441243c8219f"
+  },
+  "result_sha256": "73de70b3510860b671858a4dd171f072876343a57039c9120eeeebe18eb5fa77",
+  "batches": [
+    {
+      "label": "首批",
+      "result_sha256": "73de70b3510860b671858a4dd171f072876343a57039c9120eeeebe18eb5fa77",
+      "guard_sha256": "82b2e555a3ab86b19431f37f1290edd0898ba50e9efdfcd0851191682f2dadf9",
+      "problems": [
+        {
+          "arm": "candidate",
+          "model_index": 31,
+          "repetition": 0,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit2p.mps",
+          "returncode": 0,
+          "status": "optimal",
+          "quality_failure": "invalid_process",
+          "classification": "resolved",
+          "solver_sha256_expected": "cfd39247e08214fc499130fe607debb014bd42dec5736e4d9d7f31f4414672c4",
+          "solver_sha256_before": "cfd39247e08214fc499130fe607debb014bd42dec5736e4d9d7f31f4414672c4",
+          "solver_sha256_after": "cfd39247e08214fc499130fe607debb014bd42dec5736e4d9d7f31f4414672c4",
+          "model_sha256_expected": "0f44de8ea974ed4cc04fb60ccd2707c2f887dc65f8b6b9bd1e9f01bb59dd4a4f",
+          "model_sha256_before": "0f44de8ea974ed4cc04fb60ccd2707c2f887dc65f8b6b9bd1e9f01bb59dd4a4f",
+          "model_sha256_after": "0f44de8ea974ed4cc04fb60ccd2707c2f887dc65f8b6b9bd1e9f01bb59dd4a4f",
+          "hash_error": null,
+          "marker_error": null,
+          "wall": 35,
+          "numerical": 5,
+          "actual_wall": 0.4414505999957328,
+          "actual_numerical": 0.396347
+        },
+        {
+          "arm": "candidate",
+          "model_index": 31,
+          "repetition": 1,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit2p.mps",
+          "returncode": 0,
+          "status": "optimal",
+          "quality_failure": "invalid_process",
+          "classification": "resolved",
+          "solver_sha256_expected": "cfd39247e08214fc499130fe607debb014bd42dec5736e4d9d7f31f4414672c4",
+          "solver_sha256_before": "cfd39247e08214fc499130fe607debb014bd42dec5736e4d9d7f31f4414672c4",
+          "solver_sha256_after": "cfd39247e08214fc499130fe607debb014bd42dec5736e4d9d7f31f4414672c4",
+          "model_sha256_expected": "0f44de8ea974ed4cc04fb60ccd2707c2f887dc65f8b6b9bd1e9f01bb59dd4a4f",
+          "model_sha256_before": "0f44de8ea974ed4cc04fb60ccd2707c2f887dc65f8b6b9bd1e9f01bb59dd4a4f",
+          "model_sha256_after": "0f44de8ea974ed4cc04fb60ccd2707c2f887dc65f8b6b9bd1e9f01bb59dd4a4f",
+          "hash_error": null,
+          "marker_error": null,
+          "wall": 35,
+          "numerical": 5,
+          "actual_wall": 0.32051059999503195,
+          "actual_numerical": 0.2774937
+        }
+      ],
+      "results": {
+        "round": 175,
+        "processes": 546,
+        "arms": {
+          "baseline": {
+            "valid": 182,
+            "quality": 182,
+            "models_all_repeats_quality": 91,
+            "wall_sgm10": 0.10597677185185508,
+            "numerical_sgm10": 0.09048815950550262
+          },
+          "candidate": {
+            "valid": 180,
+            "quality": 180,
+            "models_all_repeats_quality": 90,
+            "wall_sgm10": 0.26771267470503535,
+            "numerical_sgm10": 0.1296749217787122
+          },
+          "highs": {
+            "valid": 182,
+            "quality": 182,
+            "models_all_repeats_quality": 91,
+            "wall_sgm10": 0.09138754049789596,
+            "numerical_sgm10": 0.07582696788243665
+          }
+        },
+        "issues": [
+          {
+            "key": [
+              "candidate",
+              31,
+              0
+            ],
+            "process_valid": false,
+            "classification": "resolved",
+            "source_intact": true,
+            "quality_failure": "invalid_process"
+          },
+          {
+            "key": [
+              "candidate",
+              31,
+              1
+            ],
+            "process_valid": false,
+            "classification": "resolved",
+            "source_intact": true,
+            "quality_failure": "invalid_process"
+          }
+        ],
+        "shift_wall_ci95": [
+          0.999904673486395,
+          1.0488465980044912
+        ],
+        "aggregate_positive": false,
+        "adoption_gate_pass": false,
+        "final_stage_parity": false,
+        "reverse_confirmation": false,
+        "plan_sha256": "521201508c5be3adf870355a1aff5a5115a4471e7b75139f409873306dcc55ab",
+        "raw_sha256": "be386e6db3877d1e938aaee32a7dbb8aba0c96890ec37c5f9434ce99f6fdb138",
+        "small_schur_applied_runs": 2,
+        "small_schur_early_both_models": 1,
+        "small_schur_unaffected_pairs": 180,
+        "small_schur_exact_unaffected_pairs": 180,
+        "small_schur_totals": {
+          "assembly_pairs": 499878,
+          "eligible": 2,
+          "factor_nonzeros": 650,
+          "factors": 44,
+          "factors_succeeded": 44,
+          "full_attempted": 0,
+          "full_succeeded": 0,
+          "long_columns": 50,
+          "original_dimension": 33050,
+          "reduced_dimension": 50,
+          "retained_rows": 6000,
+          "setups": 2,
+          "short_columns": 27000,
+          "solves": 130,
+          "solves_succeeded": 130
+        },
+        "small_schur_group_totals": {
+          "initialization": {
+            "accepted": 2,
+            "rejected": 0,
+            "restored": 0,
+            "retried": 0,
+            "started": 2
+          },
+          "iterations": {
+            "accepted": 42,
+            "rejected": 0,
+            "restored": 0,
+            "retried": 0,
+            "started": 42
+          }
+        },
+        "scope_positive": false,
+        "first_evidence": null,
+        "public_wall_parity": false
+      }
+    }
+  ],
+  "posthoc_validation_audit": {
+    "inputs": {
+      "r175-validation-audit.py": "64a275d350d292b953ca996500288aeed289498a8ab6bcecde08220d109a5dbe",
+      "r175-validation-audit.json": "9524f0f93246e671029a9b6655500cde2a7f16395b39dafda4a7a9044eb030ed"
+    },
+    "results": {
+      "round": 175,
+      "purpose": "原始程序与数值合同的只读审计",
+      "new_solves": 0,
+      "protected_files_modified": 0,
+      "input_sha256": {
+        "plan": "521201508c5be3adf870355a1aff5a5115a4471e7b75139f409873306dcc55ab",
+        "raw": "be386e6db3877d1e938aaee32a7dbb8aba0c96890ec37c5f9434ce99f6fdb138",
+        "summary": "73de70b3510860b671858a4dd171f072876343a57039c9120eeeebe18eb5fa77"
+      },
+      "validator_chain": [
+        "knowledge/experiments/data/2026-10-12-halpern-ipm/v100-run.py:460",
+        "knowledge/experiments/data/2026-10-12-halpern-ipm/v66-run.py:217",
+        "knowledge/experiments/data/2026-10-12-halpern-ipm/v66-run.py:200"
+      ],
+      "original_process_valid": 544,
+      "original_process_total": 546,
+      "original_lp_quality_checks_passed": 546,
+      "sole_failure": "历史分解后端合同只接受 requested AAT 或 factorhighs，拒绝新标识 small_primal_schur",
+      "changed_records": [
+        {
+          "model_index": 31,
+          "repetition": 0,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit2p.mps",
+          "original_valid_process": false,
+          "original_quality_pass": false,
+          "original_quality_failure": "invalid_process",
+          "original_factor_path_valid": false,
+          "diagnostic_extended_process_valid": true,
+          "original_lp_quality_failure": null,
+          "new_backend": "small_primal_schur",
+          "actual_wall_seconds": 0.4414505999957328,
+          "actual_numerical_seconds": 0.396347,
+          "original_penalized_wall_seconds": 35,
+          "original_penalized_numerical_seconds": 5,
+          "primal_verification": {
+            "valid_input": true,
+            "feasible": true,
+            "objective_consistent": true,
+            "recomputed_objective": 68464.29329383206,
+            "max_row_violation": 2.036149027162537e-13,
+            "max_bound_violation": 0,
+            "max_integrality_violation": 0,
+            "errors": []
+          },
+          "lp_optimality": {
+            "valid_input": true,
+            "dual_feasible": true,
+            "gap_satisfied": true,
+            "numerically_optimal": true,
+            "max_dual_residual": 3.6357028498912314e-13,
+            "dual_objective_estimate": 68464.29329383207,
+            "corrected_dual_bound": null,
+            "objective_gap": 4.135358722123783e-12,
+            "relative_objective_gap": 6.040168565497099e-17,
+            "errors": []
+          },
+          "small_schur": {
+            "schema": 1,
+            "setups": 1,
+            "eligible": 1,
+            "original_dimension": 16525,
+            "reduced_dimension": 25,
+            "retained_rows": 3000,
+            "short_columns": 13500,
+            "long_columns": 25,
+            "assembly_pairs": 249939,
+            "factor_nonzeros": 325,
+            "factors": 22,
+            "factors_succeeded": 22,
+            "solves": 65,
+            "solves_succeeded": 65,
+            "full_attempted": 0,
+            "full_succeeded": 0,
+            "initialization": {
+              "started": 1,
+              "accepted": 1,
+              "rejected": 0,
+              "retried": 0,
+              "restored": 0
+            },
+            "iterations": {
+              "started": 21,
+              "accepted": 21,
+              "rejected": 0,
+              "retried": 0,
+              "restored": 0
+            }
+          }
+        },
+        {
+          "model_index": 31,
+          "repetition": 1,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit2p.mps",
+          "original_valid_process": false,
+          "original_quality_pass": false,
+          "original_quality_failure": "invalid_process",
+          "original_factor_path_valid": false,
+          "diagnostic_extended_process_valid": true,
+          "original_lp_quality_failure": null,
+          "new_backend": "small_primal_schur",
+          "actual_wall_seconds": 0.32051059999503195,
+          "actual_numerical_seconds": 0.2774937,
+          "original_penalized_wall_seconds": 35,
+          "original_penalized_numerical_seconds": 5,
+          "primal_verification": {
+            "valid_input": true,
+            "feasible": true,
+            "objective_consistent": true,
+            "recomputed_objective": 68464.29329383206,
+            "max_row_violation": 2.036149027162537e-13,
+            "max_bound_violation": 0,
+            "max_integrality_violation": 0,
+            "errors": []
+          },
+          "lp_optimality": {
+            "valid_input": true,
+            "dual_feasible": true,
+            "gap_satisfied": true,
+            "numerically_optimal": true,
+            "max_dual_residual": 3.6357028498912314e-13,
+            "dual_objective_estimate": 68464.29329383207,
+            "corrected_dual_bound": null,
+            "objective_gap": 4.135358722123783e-12,
+            "relative_objective_gap": 6.040168565497099e-17,
+            "errors": []
+          },
+          "small_schur": {
+            "schema": 1,
+            "setups": 1,
+            "eligible": 1,
+            "original_dimension": 16525,
+            "reduced_dimension": 25,
+            "retained_rows": 3000,
+            "short_columns": 13500,
+            "long_columns": 25,
+            "assembly_pairs": 249939,
+            "factor_nonzeros": 325,
+            "factors": 22,
+            "factors_succeeded": 22,
+            "solves": 65,
+            "solves_succeeded": 65,
+            "full_attempted": 0,
+            "full_succeeded": 0,
+            "initialization": {
+              "started": 1,
+              "accepted": 1,
+              "rejected": 0,
+              "retried": 0,
+              "restored": 0
+            },
+            "iterations": {
+              "started": 21,
+              "accepted": 21,
+              "rejected": 0,
+              "retried": 0,
+              "restored": 0
+            }
+          }
+        }
+      ],
+      "hypothetical_backend_registration": {
+        "kind": "只读诊断，原先冻结的主实验采用判定保持原值",
+        "all_other_checks_unchanged": true,
+        "report_mutations": 0,
+        "metrics": {
+          "baseline": {
+            "quality": 182,
+            "wall_sgm10": 0.10597677185185508,
+            "numerical_sgm10": 0.09048815950550262
+          },
+          "candidate": {
+            "quality": 182,
+            "wall_sgm10": 0.10354803155922161,
+            "numerical_sgm10": 0.0883120064330015
+          },
+          "highs": {
+            "quality": 182,
+            "wall_sgm10": 0.09138754049789596,
+            "numerical_sgm10": 0.07582696788243665
+          }
+        },
+        "paired_wall_shift_ci95": [
+          0.999172933589871,
+          1.0001174843508234
+        ],
+        "participating": [
+          {
+            "model_index": 31,
+            "repetition": 0,
+            "baseline_wall_seconds": 0.6089185000018915,
+            "candidate_wall_seconds": 0.4414505999957328,
+            "baseline_numerical_seconds": 0.5650716,
+            "candidate_numerical_seconds": 0.396347
+          },
+          {
+            "model_index": 31,
+            "repetition": 1,
+            "baseline_wall_seconds": 0.6324855999991996,
+            "candidate_wall_seconds": 0.32051059999503195,
+            "baseline_numerical_seconds": 0.5892223,
+            "candidate_numerical_seconds": 0.2774937
+          }
+        ]
+      },
+      "original_adoption_gate_pass": false,
+      "future_protocol_change": "在下一轮冻结前明确登记并核验小型 Schur 的实际 backend 和回退账本，保留原 LP 与预算验收"
+    }
+  }
+}

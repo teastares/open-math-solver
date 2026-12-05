@@ -1,0 +1,99 @@
+{
+  "models": 91,
+  "scope": "用逐模型独占阶段秒数估算同一轨迹的2倍提速，并扣除整段时间的一半",
+  "limits": "无新求解成绩。忽略转换、额外精化及回退，假定其余时间和轨迹不变。未插桩基线应用同模型插桩成本估计；HiGHS 仅为第129轮的跨轮尺度参照。",
+  "unprofiled_wall_sgm10": 0.11300848826137842,
+  "profiled_wall_sgm10": 0.11602724691071103,
+  "previous_round_highs_wall_sgm10": 0.0901812938133251,
+  "scenarios": {
+    "cholmod_numeric_2x": {
+      "stages": [
+        "cholmod_numeric"
+      ],
+      "model_median_share": 0.0807043415670371,
+      "aggregate_profiled_seconds": 2.2826721,
+      "profiled": {
+        "wall_sgm10": 0.10494306927434452,
+        "reduction_pct": 9.553081652360817
+      },
+      "unprofiled": {
+        "wall_sgm10": 0.10193806802386873,
+        "reduction_pct": 9.796096211733063
+      }
+    },
+    "cholmod_numeric_and_solve_2x": {
+      "stages": [
+        "cholmod_numeric",
+        "cholmod_solve"
+      ],
+      "model_median_share": 0.10832454456442174,
+      "aggregate_profiled_seconds": 2.5856024,
+      "profiled": {
+        "wall_sgm10": 0.10345863633239938,
+        "reduction_pct": 10.832464712348
+      },
+      "unprofiled": {
+        "wall_sgm10": 0.1004559812051993,
+        "reduction_pct": 11.107578952075093
+      }
+    },
+    "all_factor_assembly_2x": {
+      "stages": [
+        "factor",
+        "normal_factor",
+        "rectangular_assembly",
+        "explicit_gram_assembly",
+        "cholmod_numeric",
+        "factor_check",
+        "cholmod_factor_adapter"
+      ],
+      "model_median_share": 0.18766524137480822,
+      "aggregate_profiled_seconds": 3.1905352000000002,
+      "profiled": {
+        "wall_sgm10": 0.1001598013712429,
+        "reduction_pct": 13.675620134018128
+      },
+      "unprofiled": {
+        "wall_sgm10": 0.09715399354986985,
+        "reduction_pct": 14.029472436476242
+      }
+    },
+    "factor_direction_and_recovery_2x": {
+      "stages": [
+        "factor",
+        "normal_factor",
+        "rectangular_assembly",
+        "explicit_gram_assembly",
+        "cholmod_numeric",
+        "factor_check",
+        "cholmod_factor_adapter",
+        "hsd_constant_direct",
+        "hsd_direction_direct",
+        "direct",
+        "normal_solve",
+        "cholmod_solve",
+        "solve_factored",
+        "preconditioner",
+        "hsd_column_product",
+        "hsd_true_product",
+        "coupled",
+        "dot",
+        "norm",
+        "axpy"
+      ],
+      "model_median_share": 0.49759941438628974,
+      "aggregate_profiled_seconds": 6.5732786,
+      "profiled": {
+        "wall_sgm10": 0.08298920684958297,
+        "reduction_pct": 28.47438075174924
+      },
+      "unprofiled": {
+        "wall_sgm10": 0.0800031109431664,
+        "reduction_pct": 29.206104626294593
+      }
+    }
+  },
+  "profile_raw_sha256": "362c95d14f64dfbf7073d5b719953f8fba93f81041f8e14a75ffa88b27e8dfd2",
+  "reference_summary_sha256": "8147e7fcd11049607fbfe1fbf44e9e892a46d8aab340c22aa4e88855e0116117",
+  "extra_solver_runs": 0
+}

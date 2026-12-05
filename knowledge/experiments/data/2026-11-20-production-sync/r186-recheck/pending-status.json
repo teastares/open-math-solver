@@ -1,0 +1,61 @@
+{
+  "round": 186,
+  "status": "尚未验收；已暂停并从默认生产源隔离",
+  "reason": "用户要求继续实验前先同步全部有效改动至生产C++",
+  "accepted_performance_optimization": false,
+  "failed_performance_gate_claimed": false,
+  "public_91_shadow_runs": 0,
+  "public_546_performance_runs": 0,
+  "formal_500_runs": 0,
+  "frozen_plan_exists": false,
+  "candidate_source_count": 149,
+  "original_candidate_ctest_attempts": [
+    {
+      "passed": 25,
+      "total": 26,
+      "status": "预算计数测试仍绑定旧路径，原始失败保留"
+    },
+    {
+      "passed": 26,
+      "total": 26,
+      "seconds": 17.73,
+      "status": "补充显式参考及新路径计数后通过"
+    }
+  ],
+  "previous_fixture_lp_calls": 6,
+  "previous_help_calls": 2,
+  "production_restoration": {
+    "source_files": 148,
+    "existing_files_restored": 7,
+    "pending_added_test_removed_from_production": 1,
+    "ctest_passed": 25,
+    "ctest_seconds": 18.48,
+    "fixture_calls": 6,
+    "standard_sha256": "c80ed62fd53482656c4a31f4c17c43b98c2a357082b5dcf4295ed02b840466c3"
+  },
+  "candidate_programs_local_inventory": [
+    {
+      "path": "observe-r185-parent.exe",
+      "sha256": "354496b67780954122a13181065c46b8fc3296e184cfcb179cb2e288326e618c",
+      "bytes": 32431104
+    },
+    {
+      "path": "observe-r186-shadow.exe",
+      "sha256": "d83b7c81669df4f63d70eb7502540dc0175e06ad1a9890ae112dbd09507f89b8",
+      "bytes": 32892928
+    },
+    {
+      "path": "solver-r185-baseline.exe",
+      "sha256": "c80ed62fd53482656c4a31f4c17c43b98c2a357082b5dcf4295ed02b840466c3",
+      "bytes": 32393728
+    },
+    {
+      "path": "solver-r186-candidate.exe",
+      "sha256": "67999abc6b78cb9c260d88ae88b9ea0e723f4ad60fffb5d65137043a1b8fd56d",
+      "bytes": 32412672
+    }
+  ],
+  "candidate_directory": "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\solver-r186-20261120",
+  "binary_originals_in_archive": false,
+  "limitation": "二进制保留本机原件及SHA；归档包含候选全源、构建日志和已发生的全部尝试。重启研究需重新绑定正式源码并固定验收计划，不能直接运行旧构建目录残留。"
+}

@@ -1,0 +1,1955 @@
+{
+  "round": 175,
+  "processes": 546,
+  "arms": {
+    "baseline": {
+      "valid": 182,
+      "quality": 182,
+      "models_all_repeats_quality": 91,
+      "wall_sgm10": 0.10597677185185508,
+      "numerical_sgm10": 0.09048815950550262
+    },
+    "candidate": {
+      "valid": 180,
+      "quality": 180,
+      "models_all_repeats_quality": 90,
+      "wall_sgm10": 0.26771267470503535,
+      "numerical_sgm10": 0.1296749217787122
+    },
+    "highs": {
+      "valid": 182,
+      "quality": 182,
+      "models_all_repeats_quality": 91,
+      "wall_sgm10": 0.09138754049789596,
+      "numerical_sgm10": 0.07582696788243665
+    }
+  },
+  "issues": [
+    {
+      "key": [
+        "candidate",
+        31,
+        0
+      ],
+      "process_valid": false,
+      "classification": "resolved",
+      "source_intact": true,
+      "quality_failure": "invalid_process"
+    },
+    {
+      "key": [
+        "candidate",
+        31,
+        1
+      ],
+      "process_valid": false,
+      "classification": "resolved",
+      "source_intact": true,
+      "quality_failure": "invalid_process"
+    }
+  ],
+  "trace_differences": [
+    {
+      "arm": "candidate",
+      "repetition": 0,
+      "model_index": 31,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit2p.mps",
+      "public_differences": [
+        "ipm_homogeneous_tau",
+        "ipm_homogeneous_kappa",
+        "ipm_kkt_dimension",
+        "ipm_factor_nonzeros",
+        "ipm_factor_backend"
+      ],
+      "private_differences": [
+        "energy_marker/last/primal_energy",
+        "energy_marker/last/row_energy",
+        "energy_marker/last/denominator",
+        "coupled_marker/last/initial_measure",
+        "coupled_marker/last/final_measure",
+        "coupled_marker/last/block_measures/0",
+        "coupled_marker/last/block_measures/1",
+        "coupled_marker/last/block_measures/2",
+        "coupled_marker/last/block_measures/3",
+        "coupled_marker/last/block_measures/4",
+        "coupled_marker/last/tolerances/0",
+        "coupled_marker/last/tolerances/1",
+        "coupled_marker/last/tolerances/2",
+        "coupled_marker/last/tolerances/3",
+        "coupled_marker/last/tolerances/4",
+        "coupled_marker/last/initial_forcing/rhs_norms/0",
+        "coupled_marker/last/initial_forcing/rhs_norms/1",
+        "coupled_marker/last/initial_forcing/rhs_norms/2",
+        "coupled_marker/last/initial_forcing/defect_norms/0",
+        "coupled_marker/last/initial_forcing/defect_norms/1",
+        "coupled_marker/last/initial_forcing/defect_norms/2",
+        "coupled_marker/last/initial_forcing/defect_norms/3",
+        "coupled_marker/last/initial_forcing/defect_norms/4",
+        "coupled_marker/last/initial_forcing/measure",
+        "crossover_marker/last_gate_measures/0",
+        "crossover_marker/last_gate_measures/2",
+        "crossover_marker/last/primal_ratio",
+        "crossover_marker/last/relative_gap",
+        "crossover_marker/last/before_quality/objective",
+        "crossover_marker/last/before_quality/max_row_violation",
+        "crossover_marker/last/before_quality/max_bound_violation",
+        "crossover_marker/last/before_quality/objective_gap",
+        "crossover_marker/last/before_quality/relative_objective_gap",
+        "crossover_marker/last/stats/preparation/raw/primal",
+        "crossover_marker/last/stats/preparation/raw/dual",
+        "crossover_marker/last/stats/preparation/raw/bounds",
+        "crossover_marker/last/stats/preparation/raw/complementarity",
+        "crossover_marker/last/stats/preparation/raw/dual_sign",
+        "crossover_marker/last/stats/preparation/dropped/primal",
+        "crossover_marker/last/stats/preparation/dropped/dual"
+      ],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [
+        "quality_pass",
+        "quality_failure"
+      ],
+      "equivalent_path": false
+    },
+    {
+      "arm": "candidate",
+      "repetition": 1,
+      "model_index": 31,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit2p.mps",
+      "public_differences": [
+        "ipm_homogeneous_tau",
+        "ipm_homogeneous_kappa",
+        "ipm_kkt_dimension",
+        "ipm_factor_nonzeros",
+        "ipm_factor_backend"
+      ],
+      "private_differences": [
+        "energy_marker/last/primal_energy",
+        "energy_marker/last/row_energy",
+        "energy_marker/last/denominator",
+        "coupled_marker/last/initial_measure",
+        "coupled_marker/last/final_measure",
+        "coupled_marker/last/block_measures/0",
+        "coupled_marker/last/block_measures/1",
+        "coupled_marker/last/block_measures/2",
+        "coupled_marker/last/block_measures/3",
+        "coupled_marker/last/block_measures/4",
+        "coupled_marker/last/tolerances/0",
+        "coupled_marker/last/tolerances/1",
+        "coupled_marker/last/tolerances/2",
+        "coupled_marker/last/tolerances/3",
+        "coupled_marker/last/tolerances/4",
+        "coupled_marker/last/initial_forcing/rhs_norms/0",
+        "coupled_marker/last/initial_forcing/rhs_norms/1",
+        "coupled_marker/last/initial_forcing/rhs_norms/2",
+        "coupled_marker/last/initial_forcing/defect_norms/0",
+        "coupled_marker/last/initial_forcing/defect_norms/1",
+        "coupled_marker/last/initial_forcing/defect_norms/2",
+        "coupled_marker/last/initial_forcing/defect_norms/3",
+        "coupled_marker/last/initial_forcing/defect_norms/4",
+        "coupled_marker/last/initial_forcing/measure",
+        "crossover_marker/last_gate_measures/0",
+        "crossover_marker/last_gate_measures/2",
+        "crossover_marker/last/primal_ratio",
+        "crossover_marker/last/relative_gap",
+        "crossover_marker/last/before_quality/objective",
+        "crossover_marker/last/before_quality/max_row_violation",
+        "crossover_marker/last/before_quality/max_bound_violation",
+        "crossover_marker/last/before_quality/objective_gap",
+        "crossover_marker/last/before_quality/relative_objective_gap",
+        "crossover_marker/last/stats/preparation/raw/primal",
+        "crossover_marker/last/stats/preparation/raw/dual",
+        "crossover_marker/last/stats/preparation/raw/bounds",
+        "crossover_marker/last/stats/preparation/raw/complementarity",
+        "crossover_marker/last/stats/preparation/raw/dual_sign",
+        "crossover_marker/last/stats/preparation/dropped/primal",
+        "crossover_marker/last/stats/preparation/dropped/dual"
+      ],
+      "dynamic_budget_differences": [
+        "presolve_marker/native/time_limit",
+        "crossover_marker/last/stats/native_time_limit"
+      ],
+      "process_differences": [
+        "quality_pass",
+        "quality_failure"
+      ],
+      "equivalent_path": false
+    }
+  ],
+  "pairs": [
+    {
+      "model_index": 0,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\25fv47.mps",
+      "repetition": 0,
+      "baseline_wall": 0.0674829999989015,
+      "candidate_wall": 0.06500640000012936,
+      "baseline_numerical": 0.0508373,
+      "candidate_numerical": 0.0504242
+    },
+    {
+      "model_index": 0,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\25fv47.mps",
+      "repetition": 1,
+      "baseline_wall": 0.06496739999420242,
+      "candidate_wall": 0.06476470000052359,
+      "baseline_numerical": 0.0504211,
+      "candidate_numerical": 0.0504417
+    },
+    {
+      "model_index": 1,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\80bau3b.mps",
+      "repetition": 0,
+      "baseline_wall": 0.3887534000023152,
+      "candidate_wall": 0.39210589999856893,
+      "baseline_numerical": 0.3567577,
+      "candidate_numerical": 0.3593725
+    },
+    {
+      "model_index": 1,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\80bau3b.mps",
+      "repetition": 1,
+      "baseline_wall": 0.38819080000394024,
+      "candidate_wall": 0.3879086000015377,
+      "baseline_numerical": 0.3565136,
+      "candidate_numerical": 0.3560589
+    },
+    {
+      "model_index": 2,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\adlittle.mps",
+      "repetition": 0,
+      "baseline_wall": 0.011752799997339025,
+      "candidate_wall": 0.010092900003655814,
+      "baseline_numerical": 0.0022804,
+      "candidate_numerical": 0.0023221
+    },
+    {
+      "model_index": 2,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\adlittle.mps",
+      "repetition": 1,
+      "baseline_wall": 0.010022499998740386,
+      "candidate_wall": 0.01022240000020247,
+      "baseline_numerical": 0.0023008,
+      "candidate_numerical": 0.0022616
+    },
+    {
+      "model_index": 3,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\afiro.mps",
+      "repetition": 0,
+      "baseline_wall": 0.009726600001158658,
+      "candidate_wall": 0.008197200004360639,
+      "baseline_numerical": 0.0008493,
+      "candidate_numerical": 0.0008422
+    },
+    {
+      "model_index": 3,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\afiro.mps",
+      "repetition": 1,
+      "baseline_wall": 0.010519299998122733,
+      "candidate_wall": 0.008396299999731127,
+      "baseline_numerical": 0.0008749,
+      "candidate_numerical": 0.0008558
+    },
+    {
+      "model_index": 4,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\agg.mps",
+      "repetition": 0,
+      "baseline_wall": 0.017315899996901862,
+      "candidate_wall": 0.017325199994957075,
+      "baseline_numerical": 0.0069601,
+      "candidate_numerical": 0.0067213
+    },
+    {
+      "model_index": 4,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\agg.mps",
+      "repetition": 1,
+      "baseline_wall": 0.01585260000138078,
+      "candidate_wall": 0.015566399997624103,
+      "baseline_numerical": 0.0067847,
+      "candidate_numerical": 0.006718
+    },
+    {
+      "model_index": 5,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\agg2.mps",
+      "repetition": 0,
+      "baseline_wall": 0.024556800002756063,
+      "candidate_wall": 0.023213699998450466,
+      "baseline_numerical": 0.0134989,
+      "candidate_numerical": 0.0133929
+    },
+    {
+      "model_index": 5,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\agg2.mps",
+      "repetition": 1,
+      "baseline_wall": 0.02291529999638442,
+      "candidate_wall": 0.023608999996213242,
+      "baseline_numerical": 0.0133291,
+      "candidate_numerical": 0.0133555
+    },
+    {
+      "model_index": 6,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\agg3.mps",
+      "repetition": 0,
+      "baseline_wall": 0.02439270000468241,
+      "candidate_wall": 0.022839299999759533,
+      "baseline_numerical": 0.0130135,
+      "candidate_numerical": 0.012968899999999998
+    },
+    {
+      "model_index": 6,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\agg3.mps",
+      "repetition": 1,
+      "baseline_wall": 0.02290240000002086,
+      "candidate_wall": 0.02553549999720417,
+      "baseline_numerical": 0.0129927,
+      "candidate_numerical": 0.013649
+    },
+    {
+      "model_index": 7,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\bandm.mps",
+      "repetition": 0,
+      "baseline_wall": 0.01772009999695001,
+      "candidate_wall": 0.019151599997712765,
+      "baseline_numerical": 0.0079934,
+      "candidate_numerical": 0.0077909
+    },
+    {
+      "model_index": 7,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\bandm.mps",
+      "repetition": 1,
+      "baseline_wall": 0.01734279999800492,
+      "candidate_wall": 0.017376900003000628,
+      "baseline_numerical": 0.0080318,
+      "candidate_numerical": 0.0077846
+    },
+    {
+      "model_index": 8,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\beaconfd.mps",
+      "repetition": 0,
+      "baseline_wall": 0.012961500004166737,
+      "candidate_wall": 0.011137800000142306,
+      "baseline_numerical": 0.0020963,
+      "candidate_numerical": 0.0020543
+    },
+    {
+      "model_index": 8,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\beaconfd.mps",
+      "repetition": 1,
+      "baseline_wall": 0.011157099994306918,
+      "candidate_wall": 0.011549499999091495,
+      "baseline_numerical": 0.0020776,
+      "candidate_numerical": 0.0020297
+    },
+    {
+      "model_index": 9,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\blend.mps",
+      "repetition": 0,
+      "baseline_wall": 0.011345400002028327,
+      "candidate_wall": 0.009562200000800658,
+      "baseline_numerical": 0.0017956,
+      "candidate_numerical": 0.0017885
+    },
+    {
+      "model_index": 9,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\blend.mps",
+      "repetition": 1,
+      "baseline_wall": 0.00928149999526795,
+      "candidate_wall": 0.009923599995090626,
+      "baseline_numerical": 0.0017563,
+      "candidate_numerical": 0.0017694
+    },
+    {
+      "model_index": 10,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\bnl1.mps",
+      "repetition": 0,
+      "baseline_wall": 0.07836049999605166,
+      "candidate_wall": 0.0803615000040736,
+      "baseline_numerical": 0.0664091,
+      "candidate_numerical": 0.0665606
+    },
+    {
+      "model_index": 10,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\bnl1.mps",
+      "repetition": 1,
+      "baseline_wall": 0.07824100000289036,
+      "candidate_wall": 0.07808250000380212,
+      "baseline_numerical": 0.0662483,
+      "candidate_numerical": 0.0663801
+    },
+    {
+      "model_index": 11,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\bnl2.mps",
+      "repetition": 0,
+      "baseline_wall": 0.12310150000121212,
+      "candidate_wall": 0.12273289999575354,
+      "baseline_numerical": 0.1020376,
+      "candidate_numerical": 0.1031051
+    },
+    {
+      "model_index": 11,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\bnl2.mps",
+      "repetition": 1,
+      "baseline_wall": 0.12036210000223946,
+      "candidate_wall": 0.12272549999761395,
+      "baseline_numerical": 0.1015084,
+      "candidate_numerical": 0.1026452
+    },
+    {
+      "model_index": 12,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\boeing1.mps",
+      "repetition": 0,
+      "baseline_wall": 0.025299699998868164,
+      "candidate_wall": 0.0236910000021453,
+      "baseline_numerical": 0.0144221,
+      "candidate_numerical": 0.014248999999999998
+    },
+    {
+      "model_index": 12,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\boeing1.mps",
+      "repetition": 1,
+      "baseline_wall": 0.02401139999710722,
+      "candidate_wall": 0.023835699998016935,
+      "baseline_numerical": 0.0143362,
+      "candidate_numerical": 0.0143286
+    },
+    {
+      "model_index": 13,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\boeing2.mps",
+      "repetition": 0,
+      "baseline_wall": 0.014384100002644118,
+      "candidate_wall": 0.015410600004543085,
+      "baseline_numerical": 0.0057496,
+      "candidate_numerical": 0.0056893
+    },
+    {
+      "model_index": 13,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\boeing2.mps",
+      "repetition": 1,
+      "baseline_wall": 0.014086099996347912,
+      "candidate_wall": 0.014106899994658306,
+      "baseline_numerical": 0.0057324,
+      "candidate_numerical": 0.0057393
+    },
+    {
+      "model_index": 14,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\bore3d.mps",
+      "repetition": 0,
+      "baseline_wall": 0.013069599997834302,
+      "candidate_wall": 0.011740099995222408,
+      "baseline_numerical": 0.0028961,
+      "candidate_numerical": 0.0027962
+    },
+    {
+      "model_index": 14,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\bore3d.mps",
+      "repetition": 1,
+      "baseline_wall": 0.01112940000166418,
+      "candidate_wall": 0.011183599999640137,
+      "baseline_numerical": 0.0028212,
+      "candidate_numerical": 0.0028468
+    },
+    {
+      "model_index": 15,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\brandy.mps",
+      "repetition": 0,
+      "baseline_wall": 0.016611200000625104,
+      "candidate_wall": 0.014765699997951742,
+      "baseline_numerical": 0.006156100000000001,
+      "candidate_numerical": 0.0061459
+    },
+    {
+      "model_index": 15,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\brandy.mps",
+      "repetition": 1,
+      "baseline_wall": 0.014950500000850298,
+      "candidate_wall": 0.014885799995681737,
+      "baseline_numerical": 0.0061336,
+      "candidate_numerical": 0.0062515
+    },
+    {
+      "model_index": 16,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\capri.mps",
+      "repetition": 0,
+      "baseline_wall": 0.017790800004149787,
+      "candidate_wall": 0.01851639999949839,
+      "baseline_numerical": 0.0079365,
+      "candidate_numerical": 0.0078619
+    },
+    {
+      "model_index": 16,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\capri.mps",
+      "repetition": 1,
+      "baseline_wall": 0.01698449999821605,
+      "candidate_wall": 0.016801999998278916,
+      "baseline_numerical": 0.0078845,
+      "candidate_numerical": 0.0078872
+    },
+    {
+      "model_index": 17,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\cycle.mps",
+      "repetition": 0,
+      "baseline_wall": 0.10143000000243774,
+      "candidate_wall": 0.10065770000073826,
+      "baseline_numerical": 0.0802754,
+      "candidate_numerical": 0.0807225
+    },
+    {
+      "model_index": 17,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\cycle.mps",
+      "repetition": 1,
+      "baseline_wall": 0.10043850000511156,
+      "candidate_wall": 0.10097749999840744,
+      "baseline_numerical": 0.08051559999999999,
+      "candidate_numerical": 0.0805566
+    },
+    {
+      "model_index": 18,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\czprob.mps",
+      "repetition": 0,
+      "baseline_wall": 0.07438939999701688,
+      "candidate_wall": 0.07292040000174893,
+      "baseline_numerical": 0.0572336,
+      "candidate_numerical": 0.0563086
+    },
+    {
+      "model_index": 18,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\czprob.mps",
+      "repetition": 1,
+      "baseline_wall": 0.07287489999725949,
+      "candidate_wall": 0.07310570000117877,
+      "baseline_numerical": 0.0561705,
+      "candidate_numerical": 0.0567631
+    },
+    {
+      "model_index": 19,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\d2q06c.mps",
+      "repetition": 0,
+      "baseline_wall": 0.23485239999718033,
+      "candidate_wall": 0.240362800002913,
+      "baseline_numerical": 0.2083973,
+      "candidate_numerical": 0.2119229
+    },
+    {
+      "model_index": 19,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\d2q06c.mps",
+      "repetition": 1,
+      "baseline_wall": 0.23789319999923464,
+      "candidate_wall": 0.23141349999787053,
+      "baseline_numerical": 0.2116768,
+      "candidate_numerical": 0.2051771
+    },
+    {
+      "model_index": 20,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\d6cube.mps",
+      "repetition": 0,
+      "baseline_wall": 0.1686351000025752,
+      "candidate_wall": 0.16771300000254996,
+      "baseline_numerical": 0.1377852,
+      "candidate_numerical": 0.1378981
+    },
+    {
+      "model_index": 20,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\d6cube.mps",
+      "repetition": 1,
+      "baseline_wall": 0.167049900002894,
+      "candidate_wall": 0.16775110000162385,
+      "baseline_numerical": 0.1377862,
+      "candidate_numerical": 0.1382436
+    },
+    {
+      "model_index": 21,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\degen2.mps",
+      "repetition": 0,
+      "baseline_wall": 0.024274199997307733,
+      "candidate_wall": 0.022632599997450598,
+      "baseline_numerical": 0.0127162,
+      "candidate_numerical": 0.0126443
+    },
+    {
+      "model_index": 21,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\degen2.mps",
+      "repetition": 1,
+      "baseline_wall": 0.0228108000010252,
+      "candidate_wall": 0.023750300002575386,
+      "baseline_numerical": 0.0128036,
+      "candidate_numerical": 0.0133986
+    },
+    {
+      "model_index": 22,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\degen3.mps",
+      "repetition": 0,
+      "baseline_wall": 0.10775209999701474,
+      "candidate_wall": 0.1106149000042933,
+      "baseline_numerical": 0.0882696,
+      "candidate_numerical": 0.0892678
+    },
+    {
+      "model_index": 22,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\degen3.mps",
+      "repetition": 1,
+      "baseline_wall": 0.10756930000206921,
+      "candidate_wall": 0.10805039999831934,
+      "baseline_numerical": 0.0877099,
+      "candidate_numerical": 0.0883296
+    },
+    {
+      "model_index": 23,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\dfl001.mps",
+      "repetition": 0,
+      "baseline_wall": 2.7684978999968735,
+      "candidate_wall": 2.8772065000011935,
+      "baseline_numerical": 2.7245523,
+      "candidate_numerical": 2.8346001
+    },
+    {
+      "model_index": 23,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\dfl001.mps",
+      "repetition": 1,
+      "baseline_wall": 2.7577756000027875,
+      "candidate_wall": 2.764465200001723,
+      "baseline_numerical": 2.715595,
+      "candidate_numerical": 2.7215105
+    },
+    {
+      "model_index": 24,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\e226.mps",
+      "repetition": 0,
+      "baseline_wall": 0.020699699998658616,
+      "candidate_wall": 0.019281999993836507,
+      "baseline_numerical": 0.0101264,
+      "candidate_numerical": 0.010206
+    },
+    {
+      "model_index": 24,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\e226.mps",
+      "repetition": 1,
+      "baseline_wall": 0.01933640000061132,
+      "candidate_wall": 0.01968269999633776,
+      "baseline_numerical": 0.0102087,
+      "candidate_numerical": 0.010317800000000002
+    },
+    {
+      "model_index": 25,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\etamacro.mps",
+      "repetition": 0,
+      "baseline_wall": 0.034205899995868094,
+      "candidate_wall": 0.03588470000249799,
+      "baseline_numerical": 0.024097800000000003,
+      "candidate_numerical": 0.024069
+    },
+    {
+      "model_index": 25,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\etamacro.mps",
+      "repetition": 1,
+      "baseline_wall": 0.034065399995597545,
+      "candidate_wall": 0.03430280000611674,
+      "baseline_numerical": 0.0238317,
+      "candidate_numerical": 0.0240788
+    },
+    {
+      "model_index": 26,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fffff800.mps",
+      "repetition": 0,
+      "baseline_wall": 0.03564570000162348,
+      "candidate_wall": 0.03500759999587899,
+      "baseline_numerical": 0.0234008,
+      "candidate_numerical": 0.023516
+    },
+    {
+      "model_index": 26,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fffff800.mps",
+      "repetition": 1,
+      "baseline_wall": 0.034519900000304915,
+      "candidate_wall": 0.03422699999646284,
+      "baseline_numerical": 0.0234954,
+      "candidate_numerical": 0.0234015
+    },
+    {
+      "model_index": 27,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\finnis.mps",
+      "repetition": 0,
+      "baseline_wall": 0.02431629999773577,
+      "candidate_wall": 0.022947199999180157,
+      "baseline_numerical": 0.0132878,
+      "candidate_numerical": 0.0134943
+    },
+    {
+      "model_index": 27,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\finnis.mps",
+      "repetition": 1,
+      "baseline_wall": 0.023544600000604987,
+      "candidate_wall": 0.023199000002932735,
+      "baseline_numerical": 0.0135521,
+      "candidate_numerical": 0.0134621
+    },
+    {
+      "model_index": 28,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit1d.mps",
+      "repetition": 0,
+      "baseline_wall": 0.04069889999664156,
+      "candidate_wall": 0.04278119999798946,
+      "baseline_numerical": 0.0276877,
+      "candidate_numerical": 0.0277381
+    },
+    {
+      "model_index": 28,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit1d.mps",
+      "repetition": 1,
+      "baseline_wall": 0.041043499993975274,
+      "candidate_wall": 0.04114409999601776,
+      "baseline_numerical": 0.0277268,
+      "candidate_numerical": 0.0277397
+    },
+    {
+      "model_index": 29,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit1p.mps",
+      "repetition": 0,
+      "baseline_wall": 0.09815379999781726,
+      "candidate_wall": 0.09390239999629557,
+      "baseline_numerical": 0.0835472,
+      "candidate_numerical": 0.07993229999999998
+    },
+    {
+      "model_index": 29,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit1p.mps",
+      "repetition": 1,
+      "baseline_wall": 0.09512639999593375,
+      "candidate_wall": 0.09375059999729274,
+      "baseline_numerical": 0.0815229,
+      "candidate_numerical": 0.0801715
+    },
+    {
+      "model_index": 30,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit2d.mps",
+      "repetition": 0,
+      "baseline_wall": 0.3963131000055,
+      "candidate_wall": 0.3944541999953799,
+      "baseline_numerical": 0.3360844,
+      "candidate_numerical": 0.335879
+    },
+    {
+      "model_index": 30,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit2d.mps",
+      "repetition": 1,
+      "baseline_wall": 0.47939580000092974,
+      "candidate_wall": 0.3952988999953959,
+      "baseline_numerical": 0.4167216,
+      "candidate_numerical": 0.3365969
+    },
+    {
+      "model_index": 31,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit2p.mps",
+      "repetition": 0,
+      "baseline_wall": 0.6089185000018915,
+      "candidate_wall": 35,
+      "baseline_numerical": 0.5650716,
+      "candidate_numerical": 5
+    },
+    {
+      "model_index": 31,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit2p.mps",
+      "repetition": 1,
+      "baseline_wall": 0.6324855999991996,
+      "candidate_wall": 35,
+      "baseline_numerical": 0.5892223,
+      "candidate_numerical": 5
+    },
+    {
+      "model_index": 32,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\forplan.mps",
+      "repetition": 0,
+      "baseline_wall": 0.03306960000190884,
+      "candidate_wall": 0.0311336000013398,
+      "baseline_numerical": 0.0211913,
+      "candidate_numerical": 0.0209241
+    },
+    {
+      "model_index": 32,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\forplan.mps",
+      "repetition": 1,
+      "baseline_wall": 0.032255300000542775,
+      "candidate_wall": 0.031253299996024,
+      "baseline_numerical": 0.0213017,
+      "candidate_numerical": 0.0208004
+    },
+    {
+      "model_index": 33,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ganges.mps",
+      "repetition": 0,
+      "baseline_wall": 0.04081360000418499,
+      "candidate_wall": 0.04976829999941401,
+      "baseline_numerical": 0.0261763,
+      "candidate_numerical": 0.035652
+    },
+    {
+      "model_index": 33,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ganges.mps",
+      "repetition": 1,
+      "baseline_wall": 0.04094170000462327,
+      "candidate_wall": 0.04026449999946635,
+      "baseline_numerical": 0.026626499999999997,
+      "candidate_numerical": 0.0265186
+    },
+    {
+      "model_index": 34,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\gfrd-pnc.mps",
+      "repetition": 0,
+      "baseline_wall": 0.030522599998221267,
+      "candidate_wall": 0.03269130000262521,
+      "baseline_numerical": 0.0196666,
+      "candidate_numerical": 0.0200463
+    },
+    {
+      "model_index": 34,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\gfrd-pnc.mps",
+      "repetition": 1,
+      "baseline_wall": 0.03159579999919515,
+      "candidate_wall": 0.031546500002150424,
+      "baseline_numerical": 0.0197892,
+      "candidate_numerical": 0.019891
+    },
+    {
+      "model_index": 35,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\greenbea.mps",
+      "repetition": 0,
+      "baseline_wall": 0.34179439999570604,
+      "candidate_wall": 0.3401490000032936,
+      "baseline_numerical": 0.3146705,
+      "candidate_numerical": 0.3151711
+    },
+    {
+      "model_index": 35,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\greenbea.mps",
+      "repetition": 1,
+      "baseline_wall": 0.33944590000464814,
+      "candidate_wall": 0.3396565000002738,
+      "baseline_numerical": 0.3143405,
+      "candidate_numerical": 0.3138878
+    },
+    {
+      "model_index": 36,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\greenbeb.mps",
+      "repetition": 0,
+      "baseline_wall": 0.22795799999585142,
+      "candidate_wall": 0.22715730000345502,
+      "baseline_numerical": 0.2018606,
+      "candidate_numerical": 0.2030463
+    },
+    {
+      "model_index": 36,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\greenbeb.mps",
+      "repetition": 1,
+      "baseline_wall": 0.22568289999617264,
+      "candidate_wall": 0.22577319999982137,
+      "baseline_numerical": 0.2015695,
+      "candidate_numerical": 0.2013291
+    },
+    {
+      "model_index": 37,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\grow15.mps",
+      "repetition": 0,
+      "baseline_wall": 0.028326899999228772,
+      "candidate_wall": 0.030339000004460104,
+      "baseline_numerical": 0.0179614,
+      "candidate_numerical": 0.0180054
+    },
+    {
+      "model_index": 37,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\grow15.mps",
+      "repetition": 1,
+      "baseline_wall": 0.028654900001129135,
+      "candidate_wall": 0.028819500003010035,
+      "baseline_numerical": 0.0179673,
+      "candidate_numerical": 0.0178132
+    },
+    {
+      "model_index": 38,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\grow22.mps",
+      "repetition": 0,
+      "baseline_wall": 0.043711300000722986,
+      "candidate_wall": 0.04208980000112206,
+      "baseline_numerical": 0.0299624,
+      "candidate_numerical": 0.0298634
+    },
+    {
+      "model_index": 38,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\grow22.mps",
+      "repetition": 1,
+      "baseline_wall": 0.04234619999624556,
+      "candidate_wall": 0.0424669999993057,
+      "baseline_numerical": 0.0301553,
+      "candidate_numerical": 0.0302855
+    },
+    {
+      "model_index": 39,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\grow7.mps",
+      "repetition": 0,
+      "baseline_wall": 0.019271700002718717,
+      "candidate_wall": 0.0172244999994291,
+      "baseline_numerical": 0.0085137,
+      "candidate_numerical": 0.008445
+    },
+    {
+      "model_index": 39,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\grow7.mps",
+      "repetition": 1,
+      "baseline_wall": 0.017249299999093637,
+      "candidate_wall": 0.01749990000098478,
+      "baseline_numerical": 0.008402,
+      "candidate_numerical": 0.008315
+    },
+    {
+      "model_index": 40,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\israel.mps",
+      "repetition": 0,
+      "baseline_wall": 0.0171009999976377,
+      "candidate_wall": 0.01923259999603033,
+      "baseline_numerical": 0.0085227,
+      "candidate_numerical": 0.0087241
+    },
+    {
+      "model_index": 40,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\israel.mps",
+      "repetition": 1,
+      "baseline_wall": 0.017404999998689163,
+      "candidate_wall": 0.01735940000071423,
+      "baseline_numerical": 0.0085015,
+      "candidate_numerical": 0.0085278
+    },
+    {
+      "model_index": 41,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\kb2.mps",
+      "repetition": 0,
+      "baseline_wall": 0.010703399995691143,
+      "candidate_wall": 0.009323900005256291,
+      "baseline_numerical": 0.001879,
+      "candidate_numerical": 0.0018768
+    },
+    {
+      "model_index": 41,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\kb2.mps",
+      "repetition": 1,
+      "baseline_wall": 0.009231199997884687,
+      "candidate_wall": 0.010020399997301865,
+      "baseline_numerical": 0.0018841,
+      "candidate_numerical": 0.0018943
+    },
+    {
+      "model_index": 42,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\lotfi.mps",
+      "repetition": 0,
+      "baseline_wall": 0.01589780000358587,
+      "candidate_wall": 0.014452799994614907,
+      "baseline_numerical": 0.0060936,
+      "candidate_numerical": 0.0062416
+    },
+    {
+      "model_index": 42,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\lotfi.mps",
+      "repetition": 1,
+      "baseline_wall": 0.014459599995461758,
+      "candidate_wall": 0.014370199998666067,
+      "baseline_numerical": 0.0061416,
+      "candidate_numerical": 0.0061498
+    },
+    {
+      "model_index": 43,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\maros-r7.mps",
+      "repetition": 0,
+      "baseline_wall": 0.3376795000003767,
+      "candidate_wall": 0.34272730000520824,
+      "baseline_numerical": 0.2706399,
+      "candidate_numerical": 0.2728273
+    },
+    {
+      "model_index": 43,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\maros-r7.mps",
+      "repetition": 1,
+      "baseline_wall": 0.33999000000039814,
+      "candidate_wall": 0.33573299999989104,
+      "baseline_numerical": 0.2722157,
+      "candidate_numerical": 0.2707127
+    },
+    {
+      "model_index": 44,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\maros.mps",
+      "repetition": 0,
+      "baseline_wall": 0.045320699995500036,
+      "candidate_wall": 0.044299499997578096,
+      "baseline_numerical": 0.0303492,
+      "candidate_numerical": 0.0306254
+    },
+    {
+      "model_index": 44,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\maros.mps",
+      "repetition": 1,
+      "baseline_wall": 0.04441999999835389,
+      "candidate_wall": 0.043520100000023376,
+      "baseline_numerical": 0.0303021,
+      "candidate_numerical": 0.0304255
+    },
+    {
+      "model_index": 45,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\modszk1.mps",
+      "repetition": 0,
+      "baseline_wall": 0.054194299998926,
+      "candidate_wall": 0.054478400001244154,
+      "baseline_numerical": 0.0410007,
+      "candidate_numerical": 0.0410188
+    },
+    {
+      "model_index": 45,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\modszk1.mps",
+      "repetition": 1,
+      "baseline_wall": 0.0530575000011595,
+      "candidate_wall": 0.05294669999420876,
+      "baseline_numerical": 0.0408618,
+      "candidate_numerical": 0.0410675
+    },
+    {
+      "model_index": 46,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\nesm.mps",
+      "repetition": 0,
+      "baseline_wall": 0.12420369999745162,
+      "candidate_wall": 0.125380799996492,
+      "baseline_numerical": 0.105889,
+      "candidate_numerical": 0.1054897
+    },
+    {
+      "model_index": 46,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\nesm.mps",
+      "repetition": 1,
+      "baseline_wall": 0.12216799999441719,
+      "candidate_wall": 0.1252948000037577,
+      "baseline_numerical": 0.1036311,
+      "candidate_numerical": 0.1066028
+    },
+    {
+      "model_index": 47,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\perold.mps",
+      "repetition": 0,
+      "baseline_wall": 0.0676716000016313,
+      "candidate_wall": 0.06614459999400424,
+      "baseline_numerical": 0.0538287,
+      "candidate_numerical": 0.0539525
+    },
+    {
+      "model_index": 47,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\perold.mps",
+      "repetition": 1,
+      "baseline_wall": 0.06684649999806425,
+      "candidate_wall": 0.06604199999856064,
+      "baseline_numerical": 0.0532438,
+      "candidate_numerical": 0.0537857
+    },
+    {
+      "model_index": 48,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\pilot.mps",
+      "repetition": 0,
+      "baseline_wall": 0.3343229000020074,
+      "candidate_wall": 0.3341123999998672,
+      "baseline_numerical": 0.3048023,
+      "candidate_numerical": 0.3063817
+    },
+    {
+      "model_index": 48,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\pilot.mps",
+      "repetition": 1,
+      "baseline_wall": 0.33798229999956675,
+      "candidate_wall": 0.3423209000029601,
+      "baseline_numerical": 0.3089409,
+      "candidate_numerical": 0.3142591
+    },
+    {
+      "model_index": 49,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\pilot4.mps",
+      "repetition": 0,
+      "baseline_wall": 0.05714869999792427,
+      "candidate_wall": 0.058069099999556784,
+      "baseline_numerical": 0.0454563,
+      "candidate_numerical": 0.0450768
+    },
+    {
+      "model_index": 49,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\pilot4.mps",
+      "repetition": 1,
+      "baseline_wall": 0.05651870000292547,
+      "candidate_wall": 0.05747970000084024,
+      "baseline_numerical": 0.045336,
+      "candidate_numerical": 0.0454391
+    },
+    {
+      "model_index": 50,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\pilot87.mps",
+      "repetition": 0,
+      "baseline_wall": 1.1910692999954335,
+      "candidate_wall": 1.1946954000013648,
+      "baseline_numerical": 1.1486147,
+      "candidate_numerical": 1.1549941
+    },
+    {
+      "model_index": 50,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\pilot87.mps",
+      "repetition": 1,
+      "baseline_wall": 1.1907489000004716,
+      "candidate_wall": 1.216101300000446,
+      "baseline_numerical": 1.1506305,
+      "candidate_numerical": 1.1742144
+    },
+    {
+      "model_index": 51,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\pilotnov.mps",
+      "repetition": 0,
+      "baseline_wall": 0.07715259999531554,
+      "candidate_wall": 0.07628480000130367,
+      "baseline_numerical": 0.0603121,
+      "candidate_numerical": 0.0606504
+    },
+    {
+      "model_index": 51,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\pilotnov.mps",
+      "repetition": 1,
+      "baseline_wall": 0.07561300000088522,
+      "candidate_wall": 0.07524450000346405,
+      "baseline_numerical": 0.0604501,
+      "candidate_numerical": 0.0599175
+    },
+    {
+      "model_index": 52,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\recipe.mps",
+      "repetition": 0,
+      "baseline_wall": 0.009522699998342432,
+      "candidate_wall": 0.01133770000160439,
+      "baseline_numerical": 0.0017871,
+      "candidate_numerical": 0.0018066
+    },
+    {
+      "model_index": 52,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\recipe.mps",
+      "repetition": 1,
+      "baseline_wall": 0.00995159999729367,
+      "candidate_wall": 0.009736899999552406,
+      "baseline_numerical": 0.0017897,
+      "candidate_numerical": 0.0017641
+    },
+    {
+      "model_index": 53,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sc105.mps",
+      "repetition": 0,
+      "baseline_wall": 0.010638800005835947,
+      "candidate_wall": 0.009124899996095337,
+      "baseline_numerical": 0.0016066,
+      "candidate_numerical": 0.001585
+    },
+    {
+      "model_index": 53,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sc105.mps",
+      "repetition": 1,
+      "baseline_wall": 0.009097500005736947,
+      "candidate_wall": 0.009452099999180064,
+      "baseline_numerical": 0.0015693,
+      "candidate_numerical": 0.0016305
+    },
+    {
+      "model_index": 54,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sc205.mps",
+      "repetition": 0,
+      "baseline_wall": 0.012256499998329673,
+      "candidate_wall": 0.010742800004663877,
+      "baseline_numerical": 0.0024488,
+      "candidate_numerical": 0.0024358
+    },
+    {
+      "model_index": 54,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sc205.mps",
+      "repetition": 1,
+      "baseline_wall": 0.010305900003004353,
+      "candidate_wall": 0.010446600004797801,
+      "baseline_numerical": 0.0024612999999999996,
+      "candidate_numerical": 0.0024292
+    },
+    {
+      "model_index": 55,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sc50a.mps",
+      "repetition": 0,
+      "baseline_wall": 0.008637899998575449,
+      "candidate_wall": 0.010582899994915351,
+      "baseline_numerical": 0.0010965,
+      "candidate_numerical": 0.0011158
+    },
+    {
+      "model_index": 55,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sc50a.mps",
+      "repetition": 1,
+      "baseline_wall": 0.008672699994349387,
+      "candidate_wall": 0.008648200004245155,
+      "baseline_numerical": 0.0010641,
+      "candidate_numerical": 0.0010527
+    },
+    {
+      "model_index": 56,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sc50b.mps",
+      "repetition": 0,
+      "baseline_wall": 0.009773500001756474,
+      "candidate_wall": 0.008680099999764934,
+      "baseline_numerical": 0.0010868,
+      "candidate_numerical": 0.0010314
+    },
+    {
+      "model_index": 56,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sc50b.mps",
+      "repetition": 1,
+      "baseline_wall": 0.008721399994101375,
+      "candidate_wall": 0.00860100000136299,
+      "baseline_numerical": 0.0010409,
+      "candidate_numerical": 0.0010297
+    },
+    {
+      "model_index": 57,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scagr25.mps",
+      "repetition": 0,
+      "baseline_wall": 0.020689600001787767,
+      "candidate_wall": 0.019143999998050276,
+      "baseline_numerical": 0.009559,
+      "candidate_numerical": 0.0096777
+    },
+    {
+      "model_index": 57,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scagr25.mps",
+      "repetition": 1,
+      "baseline_wall": 0.018624399999680463,
+      "candidate_wall": 0.0182792999985395,
+      "baseline_numerical": 0.0090352,
+      "candidate_numerical": 0.0090034
+    },
+    {
+      "model_index": 58,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scagr7.mps",
+      "repetition": 0,
+      "baseline_wall": 0.011518499995872844,
+      "candidate_wall": 0.012371000004350208,
+      "baseline_numerical": 0.0028635,
+      "candidate_numerical": 0.002795
+    },
+    {
+      "model_index": 58,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scagr7.mps",
+      "repetition": 1,
+      "baseline_wall": 0.01136949999636272,
+      "candidate_wall": 0.01189360000716988,
+      "baseline_numerical": 0.0029182,
+      "candidate_numerical": 0.0031906
+    },
+    {
+      "model_index": 59,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scfxm1.mps",
+      "repetition": 0,
+      "baseline_wall": 0.023463400000764523,
+      "candidate_wall": 0.02258060000167461,
+      "baseline_numerical": 0.0121717,
+      "candidate_numerical": 0.0130834
+    },
+    {
+      "model_index": 59,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scfxm1.mps",
+      "repetition": 1,
+      "baseline_wall": 0.021048300004622433,
+      "candidate_wall": 0.021512999999686144,
+      "baseline_numerical": 0.0120327,
+      "candidate_numerical": 0.0120672
+    },
+    {
+      "model_index": 60,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scfxm2.mps",
+      "repetition": 0,
+      "baseline_wall": 0.0387131000024965,
+      "candidate_wall": 0.03711480000492884,
+      "baseline_numerical": 0.0256561,
+      "candidate_numerical": 0.0251253
+    },
+    {
+      "model_index": 60,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scfxm2.mps",
+      "repetition": 1,
+      "baseline_wall": 0.036965600003895815,
+      "candidate_wall": 0.03688469999906374,
+      "baseline_numerical": 0.0254174,
+      "candidate_numerical": 0.0251809
+    },
+    {
+      "model_index": 61,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scfxm3.mps",
+      "repetition": 0,
+      "baseline_wall": 0.05005600000004051,
+      "candidate_wall": 0.05134339999494841,
+      "baseline_numerical": 0.0369467,
+      "candidate_numerical": 0.03679110000000001
+    },
+    {
+      "model_index": 61,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scfxm3.mps",
+      "repetition": 1,
+      "baseline_wall": 0.04914860000280896,
+      "candidate_wall": 0.04992559999664081,
+      "baseline_numerical": 0.0361926,
+      "candidate_numerical": 0.0360675
+    },
+    {
+      "model_index": 62,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scorpion.mps",
+      "repetition": 0,
+      "baseline_wall": 0.01346919999923557,
+      "candidate_wall": 0.01178329999675043,
+      "baseline_numerical": 0.0028346,
+      "candidate_numerical": 0.002867
+    },
+    {
+      "model_index": 62,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scorpion.mps",
+      "repetition": 1,
+      "baseline_wall": 0.011901099998794962,
+      "candidate_wall": 0.011635999995633028,
+      "baseline_numerical": 0.0028688,
+      "candidate_numerical": 0.0027913
+    },
+    {
+      "model_index": 63,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scrs8.mps",
+      "repetition": 0,
+      "baseline_wall": 0.0319524000005913,
+      "candidate_wall": 0.029990600000019185,
+      "baseline_numerical": 0.0192218,
+      "candidate_numerical": 0.019256099999999998
+    },
+    {
+      "model_index": 63,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scrs8.mps",
+      "repetition": 1,
+      "baseline_wall": 0.02959769999870332,
+      "candidate_wall": 0.03047359999618493,
+      "baseline_numerical": 0.0189946,
+      "candidate_numerical": 0.0190994
+    },
+    {
+      "model_index": 64,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scsd1.mps",
+      "repetition": 0,
+      "baseline_wall": 0.015241199995216448,
+      "candidate_wall": 0.017026900000928435,
+      "baseline_numerical": 0.00612,
+      "candidate_numerical": 0.0060285
+    },
+    {
+      "model_index": 64,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scsd1.mps",
+      "repetition": 1,
+      "baseline_wall": 0.017249399999855086,
+      "candidate_wall": 0.017005999994580634,
+      "baseline_numerical": 0.0068979,
+      "candidate_numerical": 0.0065133
+    },
+    {
+      "model_index": 65,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scsd6.mps",
+      "repetition": 0,
+      "baseline_wall": 0.028773799996997695,
+      "candidate_wall": 0.027070000003732275,
+      "baseline_numerical": 0.015347199999999998,
+      "candidate_numerical": 0.0159307
+    },
+    {
+      "model_index": 65,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scsd6.mps",
+      "repetition": 1,
+      "baseline_wall": 0.02538720000302419,
+      "candidate_wall": 0.02540900000167312,
+      "baseline_numerical": 0.0141783,
+      "candidate_numerical": 0.0148558
+    },
+    {
+      "model_index": 66,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scsd8.mps",
+      "repetition": 0,
+      "baseline_wall": 0.04289689999859547,
+      "candidate_wall": 0.04144120000273688,
+      "baseline_numerical": 0.0262338,
+      "candidate_numerical": 0.0263655
+    },
+    {
+      "model_index": 66,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scsd8.mps",
+      "repetition": 1,
+      "baseline_wall": 0.04386240000167163,
+      "candidate_wall": 0.043067600003269035,
+      "baseline_numerical": 0.0279858,
+      "candidate_numerical": 0.0270484
+    },
+    {
+      "model_index": 67,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sctap1.mps",
+      "repetition": 0,
+      "baseline_wall": 0.02101810000021942,
+      "candidate_wall": 0.021630999995977618,
+      "baseline_numerical": 0.0111671,
+      "candidate_numerical": 0.0106488
+    },
+    {
+      "model_index": 67,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sctap1.mps",
+      "repetition": 1,
+      "baseline_wall": 0.02036719999887282,
+      "candidate_wall": 0.019677599993883632,
+      "baseline_numerical": 0.0110595,
+      "candidate_numerical": 0.0107355
+    },
+    {
+      "model_index": 68,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sctap2.mps",
+      "repetition": 0,
+      "baseline_wall": 0.04343480000534328,
+      "candidate_wall": 0.04220960000384366,
+      "baseline_numerical": 0.0282606,
+      "candidate_numerical": 0.0285724
+    },
+    {
+      "model_index": 68,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sctap2.mps",
+      "repetition": 1,
+      "baseline_wall": 0.04702680000627879,
+      "candidate_wall": 0.04892810000455938,
+      "baseline_numerical": 0.0320085,
+      "candidate_numerical": 0.0330865
+    },
+    {
+      "model_index": 69,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sctap3.mps",
+      "repetition": 0,
+      "baseline_wall": 0.06348409999918658,
+      "candidate_wall": 0.06132870000146795,
+      "baseline_numerical": 0.044418200000000005,
+      "candidate_numerical": 0.044671
+    },
+    {
+      "model_index": 69,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sctap3.mps",
+      "repetition": 1,
+      "baseline_wall": 0.05605289999948582,
+      "candidate_wall": 0.05571010000130627,
+      "baseline_numerical": 0.0398724,
+      "candidate_numerical": 0.0396097
+    },
+    {
+      "model_index": 70,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\seba.mps",
+      "repetition": 0,
+      "baseline_wall": 0.013456299995596055,
+      "candidate_wall": 0.015846599999349564,
+      "baseline_numerical": 0.0026607,
+      "candidate_numerical": 0.0026362
+    },
+    {
+      "model_index": 70,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\seba.mps",
+      "repetition": 1,
+      "baseline_wall": 0.013504899994586594,
+      "candidate_wall": 0.013501500005077105,
+      "baseline_numerical": 0.0026615,
+      "candidate_numerical": 0.0025823
+    },
+    {
+      "model_index": 71,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\share1b.mps",
+      "repetition": 0,
+      "baseline_wall": 0.01671820000046864,
+      "candidate_wall": 0.01535600000352133,
+      "baseline_numerical": 0.0068638,
+      "candidate_numerical": 0.0068603
+    },
+    {
+      "model_index": 71,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\share1b.mps",
+      "repetition": 1,
+      "baseline_wall": 0.01521429999411339,
+      "candidate_wall": 0.015681600001698826,
+      "baseline_numerical": 0.0067742,
+      "candidate_numerical": 0.0068912
+    },
+    {
+      "model_index": 72,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\share2b.mps",
+      "repetition": 0,
+      "baseline_wall": 0.012866799996118061,
+      "candidate_wall": 0.011559099999431055,
+      "baseline_numerical": 0.0031535,
+      "candidate_numerical": 0.0031723999999999997
+    },
+    {
+      "model_index": 72,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\share2b.mps",
+      "repetition": 1,
+      "baseline_wall": 0.011255999997956678,
+      "candidate_wall": 0.011011599999619648,
+      "baseline_numerical": 0.0031421,
+      "candidate_numerical": 0.0031208
+    },
+    {
+      "model_index": 73,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\shell.mps",
+      "repetition": 0,
+      "baseline_wall": 0.034347900000284426,
+      "candidate_wall": 0.03740970000217203,
+      "baseline_numerical": 0.0223406,
+      "candidate_numerical": 0.0235325
+    },
+    {
+      "model_index": 73,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\shell.mps",
+      "repetition": 1,
+      "baseline_wall": 0.034856199999921955,
+      "candidate_wall": 0.036051499999302905,
+      "baseline_numerical": 0.0223443,
+      "candidate_numerical": 0.0234614
+    },
+    {
+      "model_index": 74,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship04l.mps",
+      "repetition": 0,
+      "baseline_wall": 0.03722800000105053,
+      "candidate_wall": 0.039441499997337814,
+      "baseline_numerical": 0.022832,
+      "candidate_numerical": 0.0260557
+    },
+    {
+      "model_index": 74,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship04l.mps",
+      "repetition": 1,
+      "baseline_wall": 0.036915500000759494,
+      "candidate_wall": 0.03679220000049099,
+      "baseline_numerical": 0.0233598,
+      "candidate_numerical": 0.023706899999999996
+    },
+    {
+      "model_index": 75,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship04s.mps",
+      "repetition": 0,
+      "baseline_wall": 0.02882559999852674,
+      "candidate_wall": 0.028457599997636862,
+      "baseline_numerical": 0.015006,
+      "candidate_numerical": 0.0164201
+    },
+    {
+      "model_index": 75,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship04s.mps",
+      "repetition": 1,
+      "baseline_wall": 0.042257499997504056,
+      "candidate_wall": 0.02744919999531703,
+      "baseline_numerical": 0.0246166,
+      "candidate_numerical": 0.0157726
+    },
+    {
+      "model_index": 76,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship08l.mps",
+      "repetition": 0,
+      "baseline_wall": 0.06494419999944512,
+      "candidate_wall": 0.07225710000057006,
+      "baseline_numerical": 0.0458684,
+      "candidate_numerical": 0.0495238
+    },
+    {
+      "model_index": 76,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship08l.mps",
+      "repetition": 1,
+      "baseline_wall": 0.06425279999530176,
+      "candidate_wall": 0.06434340000123484,
+      "baseline_numerical": 0.0458135,
+      "candidate_numerical": 0.0458022
+    },
+    {
+      "model_index": 77,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship08s.mps",
+      "repetition": 0,
+      "baseline_wall": 0.039922100004332606,
+      "candidate_wall": 0.03691409999737516,
+      "baseline_numerical": 0.0241934,
+      "candidate_numerical": 0.0226326
+    },
+    {
+      "model_index": 77,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship08s.mps",
+      "repetition": 1,
+      "baseline_wall": 0.03677540000353474,
+      "candidate_wall": 0.03876209999725688,
+      "baseline_numerical": 0.022789,
+      "candidate_numerical": 0.0234113
+    },
+    {
+      "model_index": 78,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship12l.mps",
+      "repetition": 0,
+      "baseline_wall": 0.07965869999316055,
+      "candidate_wall": 0.07825169999705395,
+      "baseline_numerical": 0.0567541,
+      "candidate_numerical": 0.0565608
+    },
+    {
+      "model_index": 78,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship12l.mps",
+      "repetition": 1,
+      "baseline_wall": 0.07932450000225799,
+      "candidate_wall": 0.07963010000094073,
+      "baseline_numerical": 0.0578243,
+      "candidate_numerical": 0.0581944
+    },
+    {
+      "model_index": 79,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship12s.mps",
+      "repetition": 0,
+      "baseline_wall": 0.03989740000542952,
+      "candidate_wall": 0.04151939999428578,
+      "baseline_numerical": 0.0237951,
+      "candidate_numerical": 0.0242551
+    },
+    {
+      "model_index": 79,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship12s.mps",
+      "repetition": 1,
+      "baseline_wall": 0.040563300004578196,
+      "candidate_wall": 0.03946469999937108,
+      "baseline_numerical": 0.0243967,
+      "candidate_numerical": 0.0239595
+    },
+    {
+      "model_index": 80,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sierra.mps",
+      "repetition": 0,
+      "baseline_wall": 0.06926620000012917,
+      "candidate_wall": 0.06842630000028294,
+      "baseline_numerical": 0.0519446,
+      "candidate_numerical": 0.051982600000000004
+    },
+    {
+      "model_index": 80,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sierra.mps",
+      "repetition": 1,
+      "baseline_wall": 0.06744500000058906,
+      "candidate_wall": 0.06807850000041071,
+      "baseline_numerical": 0.0516433,
+      "candidate_numerical": 0.0520757
+    },
+    {
+      "model_index": 81,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\stair.mps",
+      "repetition": 0,
+      "baseline_wall": 0.024607100000139326,
+      "candidate_wall": 0.02252839999709977,
+      "baseline_numerical": 0.012807,
+      "candidate_numerical": 0.0126762
+    },
+    {
+      "model_index": 81,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\stair.mps",
+      "repetition": 1,
+      "baseline_wall": 0.022377199995389674,
+      "candidate_wall": 0.022803100000601262,
+      "baseline_numerical": 0.0126215,
+      "candidate_numerical": 0.012747500000000002
+    },
+    {
+      "model_index": 82,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\standata.mps",
+      "repetition": 0,
+      "baseline_wall": 0.016066100004536565,
+      "candidate_wall": 0.017505700001493096,
+      "baseline_numerical": 0.0062206,
+      "candidate_numerical": 0.0060922
+    },
+    {
+      "model_index": 82,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\standata.mps",
+      "repetition": 1,
+      "baseline_wall": 0.01566849999653641,
+      "candidate_wall": 0.015848700000788085,
+      "baseline_numerical": 0.0061167,
+      "candidate_numerical": 0.0060686
+    },
+    {
+      "model_index": 83,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\standgub.mps",
+      "repetition": 0,
+      "baseline_wall": 0.017951999994693324,
+      "candidate_wall": 0.016198700002860278,
+      "baseline_numerical": 0.0063344,
+      "candidate_numerical": 0.0062982
+    },
+    {
+      "model_index": 83,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\standgub.mps",
+      "repetition": 1,
+      "baseline_wall": 0.015974900001310743,
+      "candidate_wall": 0.01596150000113994,
+      "baseline_numerical": 0.0061378,
+      "candidate_numerical": 0.0062075
+    },
+    {
+      "model_index": 84,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\standmps.mps",
+      "repetition": 0,
+      "baseline_wall": 0.02771490000304766,
+      "candidate_wall": 0.025754399997822475,
+      "baseline_numerical": 0.0152256,
+      "candidate_numerical": 0.0152612
+    },
+    {
+      "model_index": 84,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\standmps.mps",
+      "repetition": 1,
+      "baseline_wall": 0.02538990000175545,
+      "candidate_wall": 0.02587159999529831,
+      "baseline_numerical": 0.0151011,
+      "candidate_numerical": 0.0155118
+    },
+    {
+      "model_index": 85,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\stocfor1.mps",
+      "repetition": 0,
+      "baseline_wall": 0.00965870000072755,
+      "candidate_wall": 0.010856900000362657,
+      "baseline_numerical": 0.0017758,
+      "candidate_numerical": 0.0017933
+    },
+    {
+      "model_index": 85,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\stocfor1.mps",
+      "repetition": 1,
+      "baseline_wall": 0.009526900001219474,
+      "candidate_wall": 0.009770500000740867,
+      "baseline_numerical": 0.001811,
+      "candidate_numerical": 0.0017997
+    },
+    {
+      "model_index": 86,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\stocfor2.mps",
+      "repetition": 0,
+      "baseline_wall": 0.05683429999771761,
+      "candidate_wall": 0.055392599999322556,
+      "baseline_numerical": 0.0399718,
+      "candidate_numerical": 0.0400636
+    },
+    {
+      "model_index": 86,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\stocfor2.mps",
+      "repetition": 1,
+      "baseline_wall": 0.05594050000217976,
+      "candidate_wall": 0.055464800003392156,
+      "baseline_numerical": 0.0401032,
+      "candidate_numerical": 0.040157
+    },
+    {
+      "model_index": 87,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\tuff.mps",
+      "repetition": 0,
+      "baseline_wall": 0.028185899995150976,
+      "candidate_wall": 0.025513299995509442,
+      "baseline_numerical": 0.0146853,
+      "candidate_numerical": 0.0148254
+    },
+    {
+      "model_index": 87,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\tuff.mps",
+      "repetition": 1,
+      "baseline_wall": 0.024387799996475223,
+      "candidate_wall": 0.025915999998687766,
+      "baseline_numerical": 0.0144245,
+      "candidate_numerical": 0.0150344
+    },
+    {
+      "model_index": 88,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\vtpbase.mps",
+      "repetition": 0,
+      "baseline_wall": 0.011644000005617272,
+      "candidate_wall": 0.01136209999822313,
+      "baseline_numerical": 0.0021522,
+      "candidate_numerical": 0.0015702
+    },
+    {
+      "model_index": 88,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\vtpbase.mps",
+      "repetition": 1,
+      "baseline_wall": 0.01067239999974845,
+      "candidate_wall": 0.010477099996933248,
+      "baseline_numerical": 0.0018131,
+      "candidate_numerical": 0.0015618
+    },
+    {
+      "model_index": 89,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\wood1p.mps",
+      "repetition": 0,
+      "baseline_wall": 0.11833040000055917,
+      "candidate_wall": 0.11804440000560135,
+      "baseline_numerical": 0.0834024,
+      "candidate_numerical": 0.08476800000000001
+    },
+    {
+      "model_index": 89,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\wood1p.mps",
+      "repetition": 1,
+      "baseline_wall": 0.1201089000023785,
+      "candidate_wall": 0.11837390000437154,
+      "baseline_numerical": 0.0870374,
+      "candidate_numerical": 0.0849776
+    },
+    {
+      "model_index": 90,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\woodw.mps",
+      "repetition": 0,
+      "baseline_wall": 0.12222699999983888,
+      "candidate_wall": 0.1252879000021494,
+      "baseline_numerical": 0.092715,
+      "candidate_numerical": 0.0963307
+    },
+    {
+      "model_index": 90,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\woodw.mps",
+      "repetition": 1,
+      "baseline_wall": 0.11997469999914756,
+      "candidate_wall": 0.12242919999698643,
+      "baseline_numerical": 0.0915425,
+      "candidate_numerical": 0.0927315
+    }
+  ],
+  "shift_wall_ci95": [
+    0.999904673486395,
+    1.0488465980044912
+  ],
+  "aggregate_positive": false,
+  "adoption_gate_pass": false,
+  "final_stage_parity": false,
+  "reverse_confirmation": false,
+  "plan_sha256": "521201508c5be3adf870355a1aff5a5115a4471e7b75139f409873306dcc55ab",
+  "raw_sha256": "be386e6db3877d1e938aaee32a7dbb8aba0c96890ec37c5f9434ce99f6fdb138",
+  "small_schur_activated": [
+    {
+      "model_index": 31,
+      "repetition": 0,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit2p.mps",
+      "small_schur": {
+        "schema": 1,
+        "setups": 1,
+        "eligible": 1,
+        "original_dimension": 16525,
+        "reduced_dimension": 25,
+        "retained_rows": 3000,
+        "short_columns": 13500,
+        "long_columns": 25,
+        "assembly_pairs": 249939,
+        "factor_nonzeros": 325,
+        "factors": 22,
+        "factors_succeeded": 22,
+        "solves": 65,
+        "solves_succeeded": 65,
+        "full_attempted": 0,
+        "full_succeeded": 0,
+        "initialization": {
+          "started": 1,
+          "accepted": 1,
+          "rejected": 0,
+          "retried": 0,
+          "restored": 0
+        },
+        "iterations": {
+          "started": 21,
+          "accepted": 21,
+          "rejected": 0,
+          "retried": 0,
+          "restored": 0
+        }
+      },
+      "baseline_wall": 0.6089185000018915,
+      "candidate_wall": 35,
+      "baseline_numerical": 0.5650716,
+      "candidate_numerical": 5
+    },
+    {
+      "model_index": 31,
+      "repetition": 1,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit2p.mps",
+      "small_schur": {
+        "schema": 1,
+        "setups": 1,
+        "eligible": 1,
+        "original_dimension": 16525,
+        "reduced_dimension": 25,
+        "retained_rows": 3000,
+        "short_columns": 13500,
+        "long_columns": 25,
+        "assembly_pairs": 249939,
+        "factor_nonzeros": 325,
+        "factors": 22,
+        "factors_succeeded": 22,
+        "solves": 65,
+        "solves_succeeded": 65,
+        "full_attempted": 0,
+        "full_succeeded": 0,
+        "initialization": {
+          "started": 1,
+          "accepted": 1,
+          "rejected": 0,
+          "retried": 0,
+          "restored": 0
+        },
+        "iterations": {
+          "started": 21,
+          "accepted": 21,
+          "rejected": 0,
+          "retried": 0,
+          "restored": 0
+        }
+      },
+      "baseline_wall": 0.6324855999991996,
+      "candidate_wall": 35,
+      "baseline_numerical": 0.5892223,
+      "candidate_numerical": 5
+    }
+  ],
+  "small_schur_applied_runs": 2,
+  "small_schur_early_both_models": 1,
+  "small_schur_unaffected_pairs": 180,
+  "small_schur_exact_unaffected_pairs": 180,
+  "small_schur_totals": {
+    "assembly_pairs": 499878,
+    "eligible": 2,
+    "factor_nonzeros": 650,
+    "factors": 44,
+    "factors_succeeded": 44,
+    "full_attempted": 0,
+    "full_succeeded": 0,
+    "long_columns": 50,
+    "original_dimension": 33050,
+    "reduced_dimension": 50,
+    "retained_rows": 6000,
+    "setups": 2,
+    "short_columns": 27000,
+    "solves": 130,
+    "solves_succeeded": 130
+  },
+  "small_schur_group_totals": {
+    "initialization": {
+      "accepted": 2,
+      "rejected": 0,
+      "restored": 0,
+      "retried": 0,
+      "started": 2
+    },
+    "iterations": {
+      "accepted": 42,
+      "rejected": 0,
+      "restored": 0,
+      "retried": 0,
+      "started": 42
+    }
+  },
+  "scope_positive": false,
+  "first_evidence": null,
+  "public_wall_parity": false
+}

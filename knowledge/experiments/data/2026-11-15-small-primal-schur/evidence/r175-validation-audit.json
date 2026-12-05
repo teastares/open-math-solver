@@ -1,0 +1,208 @@
+{
+  "round": 175,
+  "purpose": "原始程序与数值合同的只读审计",
+  "new_solves": 0,
+  "protected_files_modified": 0,
+  "input_sha256": {
+    "plan": "521201508c5be3adf870355a1aff5a5115a4471e7b75139f409873306dcc55ab",
+    "raw": "be386e6db3877d1e938aaee32a7dbb8aba0c96890ec37c5f9434ce99f6fdb138",
+    "summary": "73de70b3510860b671858a4dd171f072876343a57039c9120eeeebe18eb5fa77"
+  },
+  "validator_chain": [
+    "knowledge/experiments/data/2026-10-12-halpern-ipm/v100-run.py:460",
+    "knowledge/experiments/data/2026-10-12-halpern-ipm/v66-run.py:217",
+    "knowledge/experiments/data/2026-10-12-halpern-ipm/v66-run.py:200"
+  ],
+  "original_process_valid": 544,
+  "original_process_total": 546,
+  "original_lp_quality_checks_passed": 546,
+  "sole_failure": "历史分解后端合同只接受 requested AAT 或 factorhighs，拒绝新标识 small_primal_schur",
+  "changed_records": [
+    {
+      "model_index": 31,
+      "repetition": 0,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit2p.mps",
+      "original_valid_process": false,
+      "original_quality_pass": false,
+      "original_quality_failure": "invalid_process",
+      "original_factor_path_valid": false,
+      "diagnostic_extended_process_valid": true,
+      "original_lp_quality_failure": null,
+      "new_backend": "small_primal_schur",
+      "actual_wall_seconds": 0.4414505999957328,
+      "actual_numerical_seconds": 0.396347,
+      "original_penalized_wall_seconds": 35,
+      "original_penalized_numerical_seconds": 5,
+      "primal_verification": {
+        "valid_input": true,
+        "feasible": true,
+        "objective_consistent": true,
+        "recomputed_objective": 68464.29329383206,
+        "max_row_violation": 2.036149027162537e-13,
+        "max_bound_violation": 0,
+        "max_integrality_violation": 0,
+        "errors": []
+      },
+      "lp_optimality": {
+        "valid_input": true,
+        "dual_feasible": true,
+        "gap_satisfied": true,
+        "numerically_optimal": true,
+        "max_dual_residual": 3.6357028498912314e-13,
+        "dual_objective_estimate": 68464.29329383207,
+        "corrected_dual_bound": null,
+        "objective_gap": 4.135358722123783e-12,
+        "relative_objective_gap": 6.040168565497099e-17,
+        "errors": []
+      },
+      "small_schur": {
+        "schema": 1,
+        "setups": 1,
+        "eligible": 1,
+        "original_dimension": 16525,
+        "reduced_dimension": 25,
+        "retained_rows": 3000,
+        "short_columns": 13500,
+        "long_columns": 25,
+        "assembly_pairs": 249939,
+        "factor_nonzeros": 325,
+        "factors": 22,
+        "factors_succeeded": 22,
+        "solves": 65,
+        "solves_succeeded": 65,
+        "full_attempted": 0,
+        "full_succeeded": 0,
+        "initialization": {
+          "started": 1,
+          "accepted": 1,
+          "rejected": 0,
+          "retried": 0,
+          "restored": 0
+        },
+        "iterations": {
+          "started": 21,
+          "accepted": 21,
+          "rejected": 0,
+          "retried": 0,
+          "restored": 0
+        }
+      }
+    },
+    {
+      "model_index": 31,
+      "repetition": 1,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit2p.mps",
+      "original_valid_process": false,
+      "original_quality_pass": false,
+      "original_quality_failure": "invalid_process",
+      "original_factor_path_valid": false,
+      "diagnostic_extended_process_valid": true,
+      "original_lp_quality_failure": null,
+      "new_backend": "small_primal_schur",
+      "actual_wall_seconds": 0.32051059999503195,
+      "actual_numerical_seconds": 0.2774937,
+      "original_penalized_wall_seconds": 35,
+      "original_penalized_numerical_seconds": 5,
+      "primal_verification": {
+        "valid_input": true,
+        "feasible": true,
+        "objective_consistent": true,
+        "recomputed_objective": 68464.29329383206,
+        "max_row_violation": 2.036149027162537e-13,
+        "max_bound_violation": 0,
+        "max_integrality_violation": 0,
+        "errors": []
+      },
+      "lp_optimality": {
+        "valid_input": true,
+        "dual_feasible": true,
+        "gap_satisfied": true,
+        "numerically_optimal": true,
+        "max_dual_residual": 3.6357028498912314e-13,
+        "dual_objective_estimate": 68464.29329383207,
+        "corrected_dual_bound": null,
+        "objective_gap": 4.135358722123783e-12,
+        "relative_objective_gap": 6.040168565497099e-17,
+        "errors": []
+      },
+      "small_schur": {
+        "schema": 1,
+        "setups": 1,
+        "eligible": 1,
+        "original_dimension": 16525,
+        "reduced_dimension": 25,
+        "retained_rows": 3000,
+        "short_columns": 13500,
+        "long_columns": 25,
+        "assembly_pairs": 249939,
+        "factor_nonzeros": 325,
+        "factors": 22,
+        "factors_succeeded": 22,
+        "solves": 65,
+        "solves_succeeded": 65,
+        "full_attempted": 0,
+        "full_succeeded": 0,
+        "initialization": {
+          "started": 1,
+          "accepted": 1,
+          "rejected": 0,
+          "retried": 0,
+          "restored": 0
+        },
+        "iterations": {
+          "started": 21,
+          "accepted": 21,
+          "rejected": 0,
+          "retried": 0,
+          "restored": 0
+        }
+      }
+    }
+  ],
+  "hypothetical_backend_registration": {
+    "kind": "只读诊断，原先冻结的主实验采用判定保持原值",
+    "all_other_checks_unchanged": true,
+    "report_mutations": 0,
+    "metrics": {
+      "baseline": {
+        "quality": 182,
+        "wall_sgm10": 0.10597677185185508,
+        "numerical_sgm10": 0.09048815950550262
+      },
+      "candidate": {
+        "quality": 182,
+        "wall_sgm10": 0.10354803155922161,
+        "numerical_sgm10": 0.0883120064330015
+      },
+      "highs": {
+        "quality": 182,
+        "wall_sgm10": 0.09138754049789596,
+        "numerical_sgm10": 0.07582696788243665
+      }
+    },
+    "paired_wall_shift_ci95": [
+      0.999172933589871,
+      1.0001174843508234
+    ],
+    "participating": [
+      {
+        "model_index": 31,
+        "repetition": 0,
+        "baseline_wall_seconds": 0.6089185000018915,
+        "candidate_wall_seconds": 0.4414505999957328,
+        "baseline_numerical_seconds": 0.5650716,
+        "candidate_numerical_seconds": 0.396347
+      },
+      {
+        "model_index": 31,
+        "repetition": 1,
+        "baseline_wall_seconds": 0.6324855999991996,
+        "candidate_wall_seconds": 0.32051059999503195,
+        "baseline_numerical_seconds": 0.5892223,
+        "candidate_numerical_seconds": 0.2774937
+      }
+    ]
+  },
+  "original_adoption_gate_pass": false,
+  "future_protocol_change": "在下一轮冻结前明确登记并核验小型 Schur 的实际 backend 和回退账本，保留原 LP 与预算验收"
+}

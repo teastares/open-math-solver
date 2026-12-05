@@ -1,0 +1,15 @@
+{
+  "round": 127,
+  "algorithm": "Normal数值输入所有权交接，移除均衡scratch的重复复制",
+  "previous_turn_classification": "progress：126生产自然分母、228组件、451自检及首次500负结果改变下一步，目标仍未达成",
+  "change": "仅Normal且equilibrate_kkt时将完整均衡factor_values_交给factor_exchange；原factor(span)和未均衡ax_不变。两个入口共用一个factor_impl，保持原验证、浮点次序、预算及因子失效规则",
+  "ownership": "在原input_values.assign位置，若内部旧owned输入已等长则vector.swap并显式把本次values span重绑到新owner；否则沿原copy建立第二块完整存储。首次不能无条件swap，否则KKT只构造resize一次的scratch会变空",
+  "failure": "验证前失败或首预算中断不改caller。warm交换之后，即使数值false、后续budget/分配异常，caller仍取得旧owned完整scratch，新输入归Normal且失败因子不可用；不回滚或复活旧因子。重试必须完整写全部nnz，回调不得改输入/Normal，视图不跨后续分解保留",
+  "consumer_audit": "Normal后续solve/恢复必须持有input_values；不能改成跨调用借span。KKT Normal分支成功即return、失败continue，下一trial完整重算均衡，局部factor_values指针无后用；结构fallback在构造阶段发生，保持原span。原ax_仍供正则与残差，禁止交换",
+  "default_and_math": "无新求解开关、无模型身份规则，无新数值算法或容差；所有backend_version保持。旧因子研究仍默认false，不将其净负收益带入本轮有效baseline的性能结论",
+  "cost": "首copy及原span API照付nnz复制，warm交接仅交换两个等长vector。不声称去除CHOLMOD内部复制，不把逻辑复制字节当DRAM实测；所有验证/装配/分解/求解及预算成本保留",
+  "validation": "保228旧组件及Normal所有原断言，新增copy/exchange逐位与多后端、cold/warm/跨API/失败/预算、KKT完整覆盖与正则重试；组件绿后按独立冻结micro-plan微测，收益不可辨认则不直接追加公开500",
+  "public_evaluation_if_earned": "若微测通过预定信号门，后续另冻原500共同资源/精度/顺序/gate/罚分；候选按已保留有效baseline关闭旧因子研究，明示配置及身份，不在结果后择优切换。当前尚未启动该公开评测",
+  "linkage_correction": "首次kernel120s超时后，诊断确认equilibrate=false旧copy路径首次multifrontal分解停留；llvm-nm及反汇编确认完整kernel先选入libhighs同名hipo::Factorise::run，并调用HighsTaskExecutor。私有串行内核及唯一PIMPL消费层用target PRIVATE hipo=solver_factor_hipo隔离，原Highs目标不变；不是提高timeout或跳过后端。此独立链接正确性修复需单独验证与记录，不冒充复制优化收益",
+  "goal_achieved": false
+}

@@ -1,0 +1,44 @@
+{
+  "round": 265,
+  "role": "clean_driver_machine_code_review",
+  "passed": true,
+  "native_solve_or_timing": false,
+  "inputs": {
+    "build/release/solver.exe": "0f855fea5515161f119d48dcbfbe32cb656a20b5548a2f6ecfac33643a51de06",
+    "build/openblas/openblas-0.3.33/src/solver_openblas_build-build/driver/level3/CMakeFiles/driver_level3.dir/CMakeFiles/dsyrk_LN.c.obj": "d9568466d755878d78c9d02c5d68adccd9b9c85839be01771efb2797b50ab2d7",
+    "build/openblas/openblas-0.3.33/src/solver_openblas_build-build/kernel/CMakeFiles/kernel_COOPERLAKE.dir/CMakeFiles/dscal_k_COOPERLAKE.c.obj": "ecd0b167b90fe41d650129a483943e8c177113333f586c62756fc8f805b9b361",
+    ".tools/solver-r265-20261205/candidate/dsyrk_LN.c.obj": "141118d7bf448513503164174fba73fda5e96cd2207cdf9bba3654cc89e01295",
+    ".tools/solver-r265-20261205/candidate/proof.json": "33efdfecaff751ebee316b4eafbc554a8c7411606d05560107657d95d0292740",
+    ".tools/solver-r265-20261205/kernel/generation.json": "13b4e9879da37afd53c06e1acc1c8ed995389790939b8d864a80b9cc344c72b0"
+  },
+  "tools": {
+    "llvm-objdump.exe": "c21f18afa9d9679941df90e957f584c50762e03505dcfbe1be1736d5a494277d",
+    "llvm-nm.exe": "782b029b55d009059826b9b762926b640daade08bad4c1085bd815c927736b10"
+  },
+  "artifact_sha256": {
+    "driver-stock": "c24da1057aff8c0ea3b4479dec554caf777339a4081cb241fa89c4dc5e4203a3",
+    "driver-candidate": "a92b994ca1e7b1a383eebfae7270ad35d5b8ece33e062de92bd3c7c20524f0ea",
+    "scale-cooperlake": "a0c589a842129dcd8345246c1f67a648d7e569541dd69eb0daa02c0bba2e459a"
+  },
+  "stock_driver_undefined_symbols": [
+    "dsyrk_kernel_L",
+    "gotoblas"
+  ],
+  "candidate_driver_undefined_symbols": [
+    "__cpu_model",
+    "dscal_k_COOPERLAKE",
+    "dsyrk_kernel_L",
+    "gotoblas",
+    "memset"
+  ],
+  "same_dynamic_fallback_scal_call": true,
+  "same_lower_syrk_kernel_callsites": 7,
+  "stock_cooperlake_unit_stride_zero_memset_callsites": 2,
+  "candidate_wide_zero_memset_callsites": 1,
+  "candidate_masked_512_bit_tail_stores": 1,
+  "candidate_caller_has_avx512_vector_operations": false,
+  "activation_probe_in_clean_object": false,
+  "candidate_clear_return_address": "0xe7f",
+  "candidate_join_after_stock_beta_clear": "0x204",
+  "scope": "Checked branch layout, linkage and zero-store machine instructions. Runtime coverage and factor/solve identity require the separate qualifier."
+}

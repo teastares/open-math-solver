@@ -1,0 +1,106 @@
+{
+  "round": 225,
+  "diagnostic_only": true,
+  "solver_runs": 0,
+  "passed": true,
+  "steps": {
+    "llvm-version": {
+      "command": [
+        "clang++.exe",
+        "--version"
+      ],
+      "returncode": 0
+    },
+    "compile-front": {
+      "command": [
+        "clang++.exe",
+        "-std=c++20",
+        "-O3",
+        "-flto=thin",
+        "-c",
+        "front.cpp",
+        "-o",
+        "front.o"
+      ],
+      "returncode": 0
+    },
+    "compile-core": {
+      "command": [
+        "clang++.exe",
+        "-std=c++20",
+        "-O3",
+        "-flto=thin",
+        "-c",
+        "solver-core.cpp",
+        "-o",
+        "solver-core.o"
+      ],
+      "returncode": 0
+    },
+    "compile-dependency": {
+      "command": [
+        "clang.exe",
+        "-O3",
+        "-c",
+        "locked-dependency.c",
+        "-o",
+        "locked-dependency.o"
+      ],
+      "returncode": 0
+    },
+    "archive-core": {
+      "command": [
+        "llvm-ar.exe",
+        "rcs",
+        "libcore.a",
+        "solver-core.o"
+      ],
+      "returncode": 0
+    },
+    "archive-dependency": {
+      "command": [
+        "llvm-ar.exe",
+        "rcs",
+        "libdependency.a",
+        "locked-dependency.o"
+      ],
+      "returncode": 0
+    },
+    "link": {
+      "command": [
+        "clang++.exe",
+        "-flto=thin",
+        "-fuse-ld=lld",
+        "-static",
+        "front.o",
+        "libcore.a",
+        "libdependency.a",
+        "-o",
+        "thinlto-smoke.exe"
+      ],
+      "returncode": 0
+    },
+    "run": {
+      "returncode": 0
+    }
+  },
+  "files": {
+    "archive-core.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "archive-dependency.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-core.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-dependency.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-front.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "front.cpp": "74fb47ccda5bd1cc200e7ad07ac49fe91a41311c83a12780c4fe8ecda1441704",
+    "front.o": "3f13d90b6bb437c1758128a5e63c40f24dbb7d97762f86c1021e34b145478a9d",
+    "libcore.a": "d533ae9ed0c5bfc2975ba5aef5a9aff255eb52b6d211e058d983953b41af4ca0",
+    "libdependency.a": "1dcfa3bc960f82813dccf450581ea46842ddb520aa71d01c80a03ba6fc1a3379",
+    "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "llvm-version.log": "fdff97846deed59bd6957899fdf3b25f8187f05c8818dd6bebff092fc2d515b6",
+    "locked-dependency.c": "1a804184af90398c04697d03098e3f920c01cfaf00fed0129f430046883a0270",
+    "locked-dependency.o": "2bb840a8739a1bb3438aefab79ee153b63cec0846df1e16c312593fa4468bef8",
+    "prove-link.py": "3e6f7b2212c673f232e5e32837f948adcce8162ba85c325a205b64b0f1a01d35",
+    "solver-core.cpp": "6821a589d273bf4c9fc94d70b50ac445e59ae81268030e33b63d09cdce0c2796",
+    "solver-core.o": "2a5ca1b85fbd66474ab936ba8a36a77308a2304dbb3074b841a18ace61093191",
+    "thinlto-smoke.exe": "639f201ae8a56357313781933a71e32a1ee2300f3cbbf24255c068d467b89d86"
+  }
+}

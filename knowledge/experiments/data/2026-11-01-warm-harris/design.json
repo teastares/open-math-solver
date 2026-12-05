@@ -1,0 +1,25 @@
+{
+  "round": 120,
+  "source": "include/solver/detail/warm_cleanup.hpp",
+  "scope": "仅已启用的dual_cleanup选列两遍Harris，默认false保持",
+  "backend_version_on": "ipm-ipx-crossover-cpu-0.6.0",
+  "backend_version_off": "ipm-ipx-crossover-cpu-0.4.0",
+  "pure_version": "ipm-cpu-0.54.0",
+  "mode_flag": "--ipm-warm-dual-cleanup",
+  "new_option_count": 0,
+  "not_added": [
+    "更新失败恢复",
+    "BFRT",
+    "Phase I",
+    "成本移动",
+    "tiny固定阈值",
+    "HSD交接变化",
+    "最终精度放宽"
+  ],
+  "bounds": "同一row BTRAN/LU，原64步/绝对期限/原模型终验；原相对dual容差后重建复验",
+  "tie_rule": "最大alpha；exact alpha同值最低global列",
+  "tests": "保原134+57，新增5组两遍/带内外/tiny必要/预算解析测试；CLI仅身份适配",
+  "public_protocol": "沿用统一重放工具与上一正确500计划，22/12/66/36/182/182、5/35秒/CPU1/seed0/原gate和罚分保持，不新增调参probe",
+  "implementation": "直接生产C++，实验路径仅转发",
+  "goal_achieved": false
+}

@@ -1,0 +1,40 @@
+{
+  "status": "后续独立候选，尚未实现，不改变本轮0步探测",
+  "evidence": "233候选4885次全在affine原始块拒绝、0节省；因子年龄全1，全部由0.1rhs forcing界主导，非strict floor",
+  "primary_next": {
+    "topic": "复用已付初P与真残差的限费用小窗口FG修正",
+    "proposal": "先独立固定1至2个FG修正步骤与费用上限，不重做初P；同一当前点五块原门槛检验，拒绝即完整fresh事务；先做解析低秩/强变化案例，再沿原gate公开协议",
+    "reason": "检验大残差是否位于低维可校正子空间；零步拒绝不能证明有限迭代无效，但不保证一两步足够",
+    "accounting": "精化P/column-A/true-A、MGS与真验全部计费；窗口内存按预算受限，不在旧P上盲跑原96步；费用不能从raw报告减回",
+    "sources": [
+      "https://www.cs.umd.edu/users/oleary/reprints/j55.pdf",
+      "https://petsc.org/main/manual/ksp/"
+    ]
+  },
+  "structural_candidate": {
+    "topic": "当前R外层消元，旧因子只近似Schur",
+    "formula": "Kcur=[rI,Gt;G,-Rcur]；q=a+Gt Rcur^-1 b；Scur=rI+Gt Rcur^-1 G；近似解Scur x=q后 z=Rcur^-1(Gx-b)",
+    "old_factor_role": "仅用旧完整K解[q;0]取x形成S_old^-1预条件，禁止覆盖oldFactor R/均衡/分解值",
+    "current_context": "独立currentR/r/currentd/常量/energy上下文；等式行需同一正dual正则或另拆块；新名义原始行闭合不等于原未正则物理行已通过，仍原五块真验",
+    "inference": "Bellavia等保当前对角和A的外三角，仅更新/近似Schur；本项目交换块次序先R消元是自行推导，非原文直接算法",
+    "source": "https://optimization-online.org/wp-content/uploads/2013/11/4141.pdf",
+    "citation": "Bellavia/De Simone/Di Serafino/Morini，2015修订，Updating Constraint Preconditioners for KKT Systems in Quadratic Programming via Low-Rank Corrections"
+  },
+  "ipx_comparison": {
+    "finding": "split normal每轮当前colscale缩放U/N，复用basis LU而非整旧KKT；应借鉴实际更新当前缩放的信息流",
+    "sources": [
+      "https://github.com/ERGO-Code/HiGHS/blob/v1.15.1/highs/ipm/ipx/splitted_normal_matrix.cc",
+      "https://webhomes.maths.ed.ac.uk/~gondzio/reports/BasisIPM.pdf"
+    ]
+  },
+  "later": "结构产生实际可接受候选后再做低秩更新和依据真实费用的在线选择；不照抄论文90%刷新线、固定秩/周期或IP-PMM前提",
+  "not_acceptable": [
+    "放宽原forcing或终验容差来制造reuse成功",
+    "仅在全0标签上学习是否探测并声称因子收益",
+    "按模型身份路由",
+    "改raw费用或丢弃拒绝行",
+    "只用旧profile代理冒称当前精确加速"
+  ],
+  "new_public_lp_runs": 0,
+  "goal_achieved": false
+}

@@ -1,0 +1,5 @@
+# 后续方向：用固定结构筛选矩阵表示
+
+在原物理顺序上计算了 90 个结构及 236 份冻结矩形的精确结构半带宽。每列的首尾行差给出其对 Gram 带宽的贡献，正则对角不增加带宽。将带存储槽数及稠密带 Cholesky 工作量与原超节点符号统计比较。两项均不超过原路径时，符合条件的模型为零。即使将两项的上限都放宽到原值两倍，也只覆盖 14 个模型、34 份捕获和原 AAT 分解阶段 5.48% 的耗时。让这些模型的整个分解阶段免费，按第 241 轮实测账本估算，整题仍为 94.916 毫秒，同批 HiGHS 为 90.276 毫秒。这是范围上限估算。本轮未计时带状内核，因此没有带状分解速度结论。[结构预筛原件](native/band-structure-screen.json) · [LAPACK 分解入口](https://www.netlib.org/lapack/explore-html/dc/d58/group__pbtrf_gafd2c3ba375ecee6dba1fba62696993e0.html) · [LAPACK 回代入口](https://www.netlib.org/lapack/explore-html/db/dec/group__pbtrs_ga1ccbe62287933e8bf693cc0e506d167f.html)
+
+下一步先检查更细粒度的结构表示。复用原分解的超节点与每列实际行集合，测量长条或不连续的局部更新中真正活跃的列和稠密填充的工作量。论文提出的活跃列 tile 提供可验证的机制，先用固定结构算清映射、额外存储和实际窗口可节省的工作，再决定是否做自主 C++ 数据布局。作者公开仓库提供接口与分平台预构建引擎，可作独立参考。用它的成绩判断本项目之前，应核实工作负载、线程、BLAS 和组装时的费用。高覆盖的候选仍沿用原真残差和固定公开 LP 计分。[作者技术报告](https://arxiv.org/abs/2609.29765) · [项目公开资料](https://github.com/esmail-abdulfattah/sTiles) · [原 AAT 阶段收益量级](../../2026-12-04-explicit-lower-gram/evidence/native/factor-window-projection.json)

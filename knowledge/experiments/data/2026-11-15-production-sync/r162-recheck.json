@@ -1,0 +1,189 @@
+{
+  "release_round": 162,
+  "source_archive_matches": {
+    "src/ipm.cpp": {
+      "sha256": "af2f289b8c83a73b61d96bdafa711b78b415aefa427a2386ccc0a068432c30b1",
+      "archive": "knowledge/experiments/data/2026-11-15-hsd-scaling-reuse/evidence/source/src/ipm.cpp"
+    },
+    "tests/test_ipm_kernel.cpp": {
+      "sha256": "cf4e694ecaabfe02c371040ddda4661010ebd541be7147df160b59746e1ad29f",
+      "archive": "knowledge/experiments/data/2026-11-15-hsd-scaling-reuse/evidence/source/tests/test_ipm_kernel.cpp"
+    },
+    "src/normal_cholesky.cpp": {
+      "sha256": "dd5d88877ee96f9529b0d62fe53f86c9f6d3bcb389e7b87f7dfd37d722523b25",
+      "archive": "knowledge/experiments/data/2026-11-15-compact-kkt-rhs/evidence/source/src/normal_cholesky.cpp"
+    },
+    "tests/test_normal_cholesky.cpp": {
+      "sha256": "af0c39953a548a08f91b9394951b46aaa9fa5635e21c82894c35432d693fec92",
+      "archive": "knowledge/experiments/data/2026-11-15-compact-kkt-rhs/evidence/source/tests/test_normal_cholesky.cpp"
+    },
+    "include/solver/detail/normal_gram_pattern.hpp": {
+      "sha256": "7fb092801eb6d8fb793b570ce537a5c93bd94c1290ccf09e9ef5370c71ab82a2",
+      "archive": "knowledge/experiments/data/2026-11-15-normal-symbolic-setup/evidence/source/include/solver/detail/normal_gram_pattern.hpp"
+    }
+  },
+  "production_compile_sources": [
+    "src/ipm.cpp",
+    "src/normal_cholesky.cpp",
+    "src/simplex.cpp",
+    "src/main.cpp"
+  ],
+  "experimental_compile_units": 0,
+  "rebuilt_sha256": "17445222e1d9110f9b759edd0eb063ec2dcf788e02770648c15d22eb6bb737ec",
+  "released_sha256": "cb6318158a3b207448a75a67c2739fd326ccf2c6c9d3b200680987a591d396c9",
+  "rebuild_different_bytes": 4,
+  "pe_timestamp_field_offsets": [
+    128,
+    29804036
+  ],
+  "ctest": {
+    "passed": 21,
+    "total": 21,
+    "seconds": 17.22,
+    "tests": [
+      "openblas",
+      "verification",
+      "lp_optimality",
+      "pdlp",
+      "pdlp_adversarial",
+      "pdlp_acceleration",
+      "pdlp_halpern",
+      "cold_simplex",
+      "ipm",
+      "ipm_kernel",
+      "ipm_coupled",
+      "regularized_ldl",
+      "sparse_lu",
+      "normal_cholesky",
+      "multifrontal_ldl",
+      "extended_ldl",
+      "backend",
+      "cli_and_benchmark",
+      "pdlp_comparison",
+      "comparison_protocol",
+      "modern_lp_data"
+    ]
+  },
+  "release_smokes": {
+    "ipm": {
+      "arguments": [
+        "solve",
+        "tests/fixtures/lp_min.lp",
+        "--threads",
+        "1",
+        "--time-limit",
+        "5",
+        "--backend",
+        "ipm",
+        "--ipm-method",
+        "homogeneous",
+        "--ipm-linear-accuracy",
+        "homogeneous_repair",
+        "--ipm-linear-solver",
+        "normal_cholmod_aat",
+        "--ipm-singleton-elimination",
+        "on",
+        "--ipm-kkt-equilibration",
+        "on"
+      ],
+      "status": "optimal",
+      "backend": "ipm",
+      "objective": 4.0000000041933585,
+      "verification": {
+        "valid_input": true,
+        "feasible": true,
+        "objective_consistent": true,
+        "recomputed_objective": 4.0000000041933585,
+        "max_row_violation": 0,
+        "max_bound_violation": 0,
+        "max_integrality_violation": 0,
+        "errors": []
+      },
+      "lp_optimality": {
+        "valid_input": true,
+        "dual_feasible": true,
+        "gap_satisfied": true,
+        "numerically_optimal": true,
+        "max_dual_residual": 0,
+        "dual_objective_estimate": 3.9999999908745902,
+        "corrected_dual_bound": 3.9999999908745902,
+        "objective_gap": 1.3318768754544408e-08,
+        "relative_objective_gap": 3.329692185145453e-09,
+        "errors": []
+      },
+      "ipm_factor_backend": "normal_cholmod_aat",
+      "ipm_factorizations": 6,
+      "simplex_iterations": null
+    },
+    "simplex": {
+      "arguments": [
+        "solve",
+        "tests/fixtures/lp_min.lp",
+        "--threads",
+        "1",
+        "--time-limit",
+        "5",
+        "--backend",
+        "simplex",
+        "--iteration-limit",
+        "64"
+      ],
+      "status": "optimal",
+      "backend": "simplex",
+      "objective": 4,
+      "verification": {
+        "valid_input": true,
+        "feasible": true,
+        "objective_consistent": true,
+        "recomputed_objective": 4,
+        "max_row_violation": 0,
+        "max_bound_violation": 0,
+        "max_integrality_violation": 0,
+        "errors": []
+      },
+      "lp_optimality": {
+        "valid_input": true,
+        "dual_feasible": true,
+        "gap_satisfied": true,
+        "numerically_optimal": true,
+        "max_dual_residual": 0,
+        "dual_objective_estimate": 4,
+        "corrected_dual_bound": 4,
+        "objective_gap": 0,
+        "relative_objective_gap": 0,
+        "errors": []
+      },
+      "ipm_factor_backend": null,
+      "ipm_factorizations": null,
+      "simplex_iterations": 2
+    },
+    "default_milp": {
+      "arguments": [
+        "solve",
+        "tests/fixtures/milp_min.lp",
+        "--threads",
+        "1",
+        "--time-limit",
+        "5"
+      ],
+      "status": "optimal",
+      "backend": "highs",
+      "objective": 2,
+      "verification": {
+        "valid_input": true,
+        "feasible": true,
+        "objective_consistent": true,
+        "recomputed_objective": 2,
+        "max_row_violation": 0,
+        "max_bound_violation": 0,
+        "max_integrality_violation": 0,
+        "errors": []
+      },
+      "lp_optimality": null,
+      "ipm_factor_backend": null,
+      "ipm_factorizations": null,
+      "simplex_iterations": 0
+    }
+  },
+  "new_public_benchmark_runs": 0
+}

@@ -1,0 +1,55 @@
+{
+  "round": 190,
+  "date": "2026-12-03",
+  "previous_goal_turn": "progress",
+  "problem": "R187成功分解2.3553574秒，保留阶数至少1000的297次占79.52%。90个AAT模型成功分解均为一轮初始化加每个外迭代一次。R189证明整段原位更新触达很少实际工作；仅消除失败分解的同批乐观墙钟投影0.86%。",
+  "candidate": "在双精度实数矩形AAT正规方程上，将标准CHOLMOD按列计数的加权消元树后序与当前AMD排列合成。矩形装配、外部坐标和原自然顺序因子合同一致。",
+  "arithmetic_class": "变更消元顺序会改变浮点加总与舍入。保留全部候选轨迹和原模型独立验收。旧基线须严格复现原历史。期待改善超节点实存和局部性，精确simplicial填充和基本flops理论保持。",
+  "fallback": "原绝对预算仍覆盖新增符号成本。可选后序不能使原容量限值变松。失败时原AMD路径保留；数值失败继续原正则与原方向恢复。",
+  "comparison_gate": {
+    "models": 91,
+    "repetitions": 2,
+    "arms": [
+      "standard",
+      "candidate",
+      "highs"
+    ],
+    "seed": 0,
+    "threads": 1,
+    "solve_seconds": 5,
+    "process_seconds": 35,
+    "quality_match_all": true,
+    "retain_failures": true,
+    "sgm_shift": 10,
+    "paired_wall_bootstrap": [
+      10000,
+      159
+    ],
+    "wall_and_numeric_improve": true,
+    "bootstrap95upper_lt_one": true,
+    "gates": [
+      "546首批",
+      "另冻反序546",
+      "原固定六阶段500"
+    ]
+  },
+  "research": [
+    {
+      "url": "https://raw.githubusercontent.com/DrTimothyAldenDavis/SuiteSparse/v7.14.1/CHOLMOD/Cholesky/cholmod_analyze.c",
+      "context": "锁定源码按列计数调用postorder并合成原顺序。精确simplicial填充和flops守恒，不排除实际超节点布局变化。"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DrTimothyAldenDavis/SuiteSparse/v7.14.1/CHOLMOD/Cholesky/cholmod_postorder.c",
+      "context": "复用上游权重后序与自然树合同，不另外设计模型路由。"
+    },
+    {
+      "url": "https://arxiv.org/abs/2508.04370",
+      "context": "HiPO将填充、数值分解与符号成本分开；其MATLAB或其他BLAS结果不替代本机端到端。"
+    },
+    {
+      "url": "https://arxiv.org/abs/2409.13090",
+      "context": "连续列和超节点存储影响真实稀疏分解时间，实际测试按矩阵和BLAS测量。"
+    }
+  ],
+  "alternatives": "R110统一ND、R111最小lnz搜索、R138超节点合并、R145–146宽POTRF、R158–159后备部分增广均已有实际记录；本轮后序不重复这些方案。"
+}

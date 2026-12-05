@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-15",
+  "source_manifest": "../2026-11-01-normal-input-exchange/final-sources.json",
+  "source_files_matched": 126,
+  "legacy_forwarders_matched": 15,
+  "ordinary_cmake_source_root": "E:/Documents/codes/solver",
+  "ordinary_cmake_actual_files": [
+    "E:/Documents/codes/solver/src/highs_backend.cpp",
+    "E:/Documents/codes/solver/src/ipm.cpp",
+    "E:/Documents/codes/solver/src/main.cpp",
+    "E:/Documents/codes/solver/src/normal_cholesky.cpp"
+  ],
+  "private_factorhighs_compilation_units": 19,
+  "experimental_translation_units": 0,
+  "default_cmake_benchmark_built": false,
+  "release_solver_sha256": "7c49de5db9dbc55450906c2b7cfa35aa50a08f0ea4d398fe188208993c6b0626",
+  "audit_build_solver_sha256": "f7e6a5639f78d68d2ddaf800ebd4ab0ac76f90c0ec65df6d6ef173fd9d42ac46",
+  "initial_ctest_total": 20,
+  "initial_ctest_failures": [
+    "modern_lp_data"
+  ],
+  "initial_ctest_first_error": "modern_lp_data: WinError 5 on creating a local temporary hard link",
+  "rerun_ctest_total": 20,
+  "rerun_ctest_passed": 20,
+  "rerun_ctest_seconds": 17.45,
+  "explicit_hsd_cli": {
+    "backend": "ipm",
+    "status": "optimal",
+    "objective": 2.666666666666667,
+    "verification_level": "primal_dual_residuals_checked",
+    "ipm_factorizations": 5,
+    "ipm_factor_backend": "normal_cholmod_aat"
+  },
+  "default_milp_cli": {
+    "backend": "highs",
+    "status": "optimal",
+    "objective": 2,
+    "verification_level": "primal_checked_backend_claim"
+  },
+  "recent_candidate_decisions": {
+    "kkt_equilibration_cache": "rejected",
+    "automatic_kkt_routing": "rejected",
+    "production_profile": "existing",
+    "fp32_schur": "rejected"
+  },
+  "migrated_numerical_changes": 0,
+  "public_performance_runs": 0
+}

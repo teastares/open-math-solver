@@ -1,0 +1,146 @@
+{
+  "round": 165,
+  "previous_goal_turn": "progress",
+  "production_published": false,
+  "public_runs": 546,
+  "production_executable": "cb6318158a3b207448a75a67c2739fd326ccf2c6c9d3b200680987a591d396c9",
+  "production_source": "af2f289b8c83a73b61d96bdafa711b78b415aefa427a2386ccc0a068432c30b1",
+  "candidate_executable": "a70c2b3efeed0565fa424a718b64e00d9e3437e5d0b740b2e6d2e86908bc8d5d",
+  "candidate_sources": {
+    "src/ipm.cpp": "99cb8af943944c85ad6dad37862296e8a5cee2605380515c3a8667ee0e3c8496",
+    "include/solver/detail/hsd_direction_mix.hpp": "33396ff591a589522291130b5ff7676c7586e926742ca2afc225922e1183788f",
+    "include/solver/detail/hsd_mix_segment.hpp": "0b82b8192ffd142e4ddce26820f06bf29c95d5737d7151898a8a34dac4414f1d"
+  },
+  "results": {
+    "round": 165,
+    "processes": 546,
+    "arms": {
+      "baseline": {
+        "valid": 182,
+        "quality": 182,
+        "models_all_repeats_quality": 91,
+        "wall_sgm10": 0.10436417656440745,
+        "numerical_sgm10": 0.08921852521975138
+      },
+      "candidate": {
+        "valid": 182,
+        "quality": 180,
+        "models_all_repeats_quality": 90,
+        "wall_sgm10": 0.24976283645624262,
+        "numerical_sgm10": 0.11151574967091794
+      },
+      "highs": {
+        "valid": 182,
+        "quality": 182,
+        "models_all_repeats_quality": 91,
+        "wall_sgm10": 0.09082410837730309,
+        "numerical_sgm10": 0.07600070505374314
+      }
+    },
+    "issues": [
+      {
+        "key": [
+          "candidate",
+          23,
+          0
+        ],
+        "process_valid": true,
+        "classification": "incomplete",
+        "source_intact": true,
+        "quality_failure": "incomplete"
+      },
+      {
+        "key": [
+          "candidate",
+          23,
+          1
+        ],
+        "process_valid": true,
+        "classification": "incomplete",
+        "source_intact": true,
+        "quality_failure": "incomplete"
+      }
+    ],
+    "shift_wall_ci95": [
+      1.000273851765816,
+      1.043078098818533
+    ],
+    "aggregate_positive": false,
+    "adoption_gate_pass": false,
+    "final_stage_parity": false,
+    "reverse_confirmation": false,
+    "plan_sha256": "9e9231dfcde25f65af9646baf604163f2f9ecfde98e4547b3188fd84862b5543",
+    "raw_sha256": "96667710e454ddcbb134199c6f07da20b614faa8e0e81908e7b1213319b737f8",
+    "mode": "live",
+    "first_evidence": null,
+    "combination_markers_complete": true,
+    "combination_totals": {
+      "points": 3500,
+      "no_bound_gain": 202,
+      "segment_reject": 1558,
+      "trial_bad": 0,
+      "centrality_reject": 438,
+      "newton_reject": 0,
+      "residual_reject": 10,
+      "accepted": 1292,
+      "budget_abort": 0,
+      "scans": 3298,
+      "coordinates": 18025764,
+      "direction_checks": 1302,
+      "verifications": 1302,
+      "strict_accepts": 106,
+      "forcing_accepts": 1186,
+      "committed": 1292,
+      "elapsed_ns": 1139789700,
+      "residual_gain_sum": 318.33964153946135,
+      "ideal_gain_sum": 427.6468052082858
+    },
+    "combination_issues": [],
+    "models_with_points": 91,
+    "models_with_accepted": 89,
+    "models_with_committed": 89,
+    "repetitions_with_valid_marker": 182,
+    "trace_changes_by_arm": {
+      "candidate": 178
+    }
+  },
+  "quality_failures": [
+    {
+      "input": "dfl001.mps",
+      "arm": "candidate",
+      "repetition": 0,
+      "status": "numerical_error",
+      "process_status": "incomplete",
+      "message": "联立NewtonFGMRES未达到完整五块精度",
+      "iterations": 38,
+      "factorizations": 44,
+      "elapsed_wall_seconds": 2.678218499997456,
+      "raw_numerical_seconds": 2.6491199,
+      "scored_wall_seconds": 35,
+      "scored_numerical_seconds": 5,
+      "committed": 16,
+      "strict_accepts": 0,
+      "forcing_accepts": 16
+    },
+    {
+      "input": "dfl001.mps",
+      "arm": "candidate",
+      "repetition": 1,
+      "status": "numerical_error",
+      "process_status": "incomplete",
+      "message": "联立NewtonFGMRES未达到完整五块精度",
+      "iterations": 38,
+      "factorizations": 44,
+      "elapsed_wall_seconds": 2.6219935000008263,
+      "raw_numerical_seconds": 2.5953493,
+      "scored_wall_seconds": 35,
+      "scored_numerical_seconds": 5,
+      "committed": 16,
+      "strict_accepts": 0,
+      "forcing_accepts": 16
+    }
+  ],
+  "fresh_full_protocol_runs": 0,
+  "production_official_relative_slower_pct": 15.19493815645312,
+  "result_sha256": "e0dd77751f191fd1d93d774be926328b962e8a74b6e74db22a8a52cb981eedb6"
+}

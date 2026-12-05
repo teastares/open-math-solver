@@ -1,0 +1,39 @@
+{
+  "round": 192,
+  "date": "2026-12-03",
+  "previous_goal_turn": "progress",
+  "hypothesis": "在既有齐次校正方向的一次到界扫描中保留原始与对偶上限。旧共同方向先得到可信临时点，只尝试较长一侧。按各侧正tau归一，再投到已舍入的共同tau。未变侧直接保留旧临时点。",
+  "guards": "双侧含tau正性界，对偶另含kappa。旧0.995和先窄化后乘不变。候选保持所有正锥坐标、比较当前工作模型的绝对物理间隙、齐次间隙、kappa及互补总量不劣、最小乘积/均值不减。随后复算变化侧新旧真实LD残差的无穷范数。要求至少一项真实残差或非中心廉价指标严格改善。原模型终验仍全做。",
+  "transaction": "试探不涉及额外分解或改变原校正方向/宽度。全部成本进入原预算，预算异常传播；拒绝只保留已完成的原共同步。两侧同长度无需另造候选。",
+  "arithmetic_class": "改变内点法轨迹的算术候选；完整候选轨迹差异保留。严格原共同原模型质量与原基线历史，不把候选差异误认定为实现等价。",
+  "comparison": {
+    "inputs": 91,
+    "repeats": 2,
+    "groups": [
+      "standard",
+      "candidate",
+      "Highs"
+    ],
+    "thread": 1,
+    "seed": 0,
+    "solve_seconds": 5,
+    "process_seconds": 35,
+    "sgm10": 10,
+    "fixed_quality": "全原罚分、共同精度、全182达标",
+    "speed": "端到端和数值SGM下降，模型配对墙钟95%上界小于1（10000，159）。首批过后独立反序，再原固定六阶段。"
+  },
+  "references": [
+    {
+      "url": "https://docs.mosek.com/whitepapers/homolo.pdf",
+      "note": "齐次模型同尺度τ、正κ和锥变量的原条件。分侧只是本实验，原模型检验不变。"
+    },
+    {
+      "url": "https://github.com/ERGO-Code/HiGHS/blob/v1.15.1/highs/ipm/hipo/ipm/Solver.cpp#L469-L579",
+      "note": "锁定 HiPO 中非齐次原始/对偶步的取界及提交素材；不把本实验的τ重归一或所有接受检查归给HiPO。"
+    },
+    {
+      "url": "https://www.sciencedirect.com/science/article/pii/0167637795000022",
+      "note": "广义HSD与中央邻域分析，只用来支撑保护实际残差及中心性，未宣称本候选具有论文收敛定理。"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "round": 250,
+  "passed": true,
+  "timed": false,
+  "policy": "nearest/even, 两步 p64、必要时再转换到 binary64",
+  "range": "规范有限 x87 幅值及有符号零，算术结果仍须为规范有限值或零。候选采用自己的保守范围。",
+  "oracle": {
+    "passed": true,
+    "x87_control_word": "0x037f",
+    "sum": 305838,
+    "product": 196615,
+    "widen": 131079,
+    "narrow": 196617,
+    "hand": 46,
+    "strict_updates": 65536
+  },
+  "pair": {
+    "passed": true,
+    "sum": {
+      "accepted": 61490,
+      "rejected": 6801,
+      "input_skipped": 11913
+    },
+    "wide_product": {
+      "accepted": 46532,
+      "rejected": 19008,
+      "input_skipped": 0
+    },
+    "binary64_product": {
+      "accepted": 24688,
+      "rejected": 8084,
+      "input_skipped": 0
+    }
+  },
+  "candidate_accepted_total": 132710,
+  "candidate_mismatches": 0,
+  "zero_sign_policy": "验证高位含零符号。低位为零时仅比较零值。",
+  "flags_equivalence_verified": false,
+  "compiler_version": "clang version 23.1.3 (https://github.com/llvm/llvm-project.git 0d261d1ca552c95a8f007e061c787ac7132fbcbc)",
+  "commands": {
+    "oracle_native_build": [
+      "E:\\Documents\\codes\\solver\\.tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+      "-std=c++20",
+      "-O2",
+      "-ffp-contract=off",
+      "-static",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "E:\\Documents\\codes\\solver\\.tools\\solver-r250-20261205\\oracle\\compare.cpp",
+      "-o",
+      "E:\\Documents\\codes\\solver\\.tools\\solver-r250-20261205\\oracle\\compare.exe"
+    ],
+    "oracle_native_run": [
+      "E:\\Documents\\codes\\solver\\.tools\\solver-r250-20261205\\oracle\\compare.exe"
+    ],
+    "candidate_pair_build": [
+      "E:\\Documents\\codes\\solver\\.tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+      "-std=c++20",
+      "-O3",
+      "-ffp-contract=off",
+      "-static",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "E:\\Documents\\codes\\solver\\.tools\\solver-r250-20261205\\oracle\\compare_pair.cpp",
+      "-o",
+      "E:\\Documents\\codes\\solver\\.tools\\solver-r250-20261205\\oracle\\compare_pair.exe"
+    ],
+    "candidate_pair_run": [
+      "E:\\Documents\\codes\\solver\\.tools\\solver-r250-20261205\\oracle\\compare_pair.exe"
+    ]
+  },
+  "terminal_exit_codes": {
+    "oracle_native_build": 0,
+    "oracle_native_run": 0,
+    "candidate_pair_build": 0,
+    "candidate_pair_run": 0
+  },
+  "initial_runtime_retry": {
+    "failed_exit_code": -1073741515,
+    "recovery": "初次动态运行缺少运行库，改为静态链接后运行通过。"
+  },
+  "references": [
+    "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html",
+    "https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html"
+  ],
+  "artifacts": {
+    ".tools/solver-r250-20261205/oracle/exact.hpp": "e2a5f814b977f7e1b5aaf6d4572cade864259edb0687e8bd8be30bc8eb250104",
+    ".tools/solver-r250-20261205/oracle/compare.cpp": "3f009a1ccd735e3fd2c3c0a7feaf262ab0ed006a058a586488d389d6ddc33bb9",
+    ".tools/solver-r250-20261205/oracle/compare_pair.cpp": "aea49ac51f127143ddbf2b2a52a992c1d2e9f694087ed16ce5d8d111a4cc680d",
+    ".tools/solver-r250-20261205/oracle/compare.exe": "4bf5bee6989a31d881bf474efe5f7ac481d3383a4c8282019e49a47aa2ce43a1",
+    ".tools/solver-r250-20261205/oracle/compare_pair.exe": "d47efa8ccb30e4023e09efc6b54d74dcc1b087208d691704cadbccbe4bec48c4",
+    ".tools/solver-r250-20261205/oracle/result.log": "16d6d8e06745e7bd80bc4efdb5690d2bffe7f98131039ccb113667bbfa786fb9",
+    ".tools/solver-r250-20261205/oracle/result-pair.log": "ced552b217bce7f4485abb4f1a191238a1236cf3c46280902f408265f16494b4",
+    ".tools/solver-r250-20261205/oracle/strict-native-disassembly.txt": "26f831237d55a17c693fffa28e505858b5cf257fad46a9c0fd368841b48a9522",
+    ".tools/solver-r250-20261205/oracle/proof.py": "5881f9cb6f05f462140bafc733632a853c42fe9e48025f8cf27eb7ed33dec105",
+    ".tools/solver-r250-20261205/pair/p64_pair.hpp": "c109e4684173f084f410ac94252d95b7b31d97063aec743b7a74c0056281461c",
+    ".tools/llvm-mingw-20261006-ucrt-x86_64/bin/clang++.exe": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+    ".tools/llvm-mingw-20261006-ucrt-x86_64/bin/llvm-objdump.exe": "c21f18afa9d9679941df90e957f584c50762e03505dcfbe1be1736d5a494277d"
+  }
+}

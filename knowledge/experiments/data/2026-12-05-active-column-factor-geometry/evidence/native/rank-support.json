@@ -1,0 +1,3783 @@
+{
+  "round": 246,
+  "model_passes": 90,
+  "model_count": 90,
+  "failed": [],
+  "geometry_only": true,
+  "stock": {
+    "updates": 14800,
+    "gemm_calls": 7767,
+    "syrk_slots": 8492065,
+    "gemm_slots": 1872115,
+    "syrk_terms": 195543961,
+    "gemm_terms": 39874364,
+    "syrk_diagonal_terms": 1861597,
+    "full_rank_columns": 72726,
+    "all_omittable_syrk_terms": 392202,
+    "all_omittable_gemm_terms": 1881176,
+    "end_trim_syrk_terms": 211168,
+    "end_trim_gemm_terms": 928263,
+    "events_with_trim": 1702,
+    "events_with_interior_gap": 896,
+    "whole_events_structural_zero": 0
+  },
+  "banked": {
+    "16": {
+      "syrk_terms": 177800902,
+      "syrk_calls": 20520,
+      "gemm_terms": 36102323,
+      "gemm_calls": 18772,
+      "front_cross_calls": 31594
+    },
+    "32": {
+      "syrk_terms": 183932246,
+      "syrk_calls": 16932,
+      "gemm_terms": 36942083,
+      "gemm_calls": 11034,
+      "front_cross_calls": 7609
+    },
+    "64": {
+      "syrk_terms": 189246230,
+      "syrk_calls": 15539,
+      "gemm_terms": 37459570,
+      "gemm_calls": 8745,
+      "front_cross_calls": 1779
+    }
+  },
+  "source_sha256": {
+    "plan.json": "0f7b14ec36e97140c021e4381988897254eb5e54182817c83e1929d9a3e6bb0e",
+    "runs.jsonl": "8a0ad2708d07dce5d987edb222bbae959ec74baf0b130d81a40a7d3ec66a073f"
+  },
+  "models": [
+    {
+      "model_index": 0,
+      "model": "25fv47.mps",
+      "case_id": "000-002",
+      "stock_xsize": 47794,
+      "exact_factor_nnz": 28200,
+      "stock": {
+        "updates": 231,
+        "gemm_calls": 146,
+        "syrk_slots": 33390,
+        "gemm_slots": 19622,
+        "syrk_terms": 381725,
+        "gemm_terms": 186210,
+        "syrk_diagonal_terms": 22017,
+        "full_rank_columns": 1393,
+        "all_omittable_syrk_terms": 3589,
+        "all_omittable_gemm_terms": 17167,
+        "end_trim_syrk_terms": 2928,
+        "end_trim_gemm_terms": 14102,
+        "events_with_trim": 29,
+        "events_with_interior_gap": 15,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 369724,
+          "syrk_calls": 294,
+          "gemm_terms": 162984,
+          "gemm_calls": 238,
+          "front_cross_calls": 111
+        },
+        "32": {
+          "syrk_terms": 377448,
+          "syrk_calls": 247,
+          "gemm_terms": 165497,
+          "gemm_calls": 161,
+          "front_cross_calls": 20
+        },
+        "64": {
+          "syrk_terms": 378136,
+          "syrk_calls": 235,
+          "gemm_terms": 168889,
+          "gemm_calls": 146,
+          "front_cross_calls": 4
+        }
+      }
+    },
+    {
+      "model_index": 1,
+      "model": "80bau3b.mps",
+      "case_id": "001-002",
+      "stock_xsize": 77840,
+      "exact_factor_nnz": 37828,
+      "stock": {
+        "updates": 1229,
+        "gemm_calls": 607,
+        "syrk_slots": 70586,
+        "gemm_slots": 16849,
+        "syrk_terms": 840956,
+        "gemm_terms": 175962,
+        "syrk_diagonal_terms": 39088,
+        "full_rank_columns": 3081,
+        "all_omittable_syrk_terms": 43952,
+        "all_omittable_gemm_terms": 34677,
+        "end_trim_syrk_terms": 14536,
+        "end_trim_gemm_terms": 19167,
+        "events_with_trim": 117,
+        "events_with_interior_gap": 42,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 642487,
+          "syrk_calls": 1342,
+          "gemm_terms": 123128,
+          "gemm_calls": 705,
+          "front_cross_calls": 226
+        },
+        "32": {
+          "syrk_terms": 729993,
+          "syrk_calls": 1268,
+          "gemm_terms": 132331,
+          "gemm_calls": 633,
+          "front_cross_calls": 52
+        },
+        "64": {
+          "syrk_terms": 788730,
+          "syrk_calls": 1238,
+          "gemm_terms": 133262,
+          "gemm_calls": 609,
+          "front_cross_calls": 9
+        }
+      }
+    },
+    {
+      "model_index": 2,
+      "model": "adlittle.mps",
+      "case_id": "002-002",
+      "stock_xsize": 781,
+      "exact_factor_nnz": 393,
+      "stock": {
+        "updates": 15,
+        "gemm_calls": 0,
+        "syrk_slots": 265,
+        "gemm_slots": 0,
+        "syrk_terms": 685,
+        "gemm_terms": 0,
+        "syrk_diagonal_terms": 200,
+        "full_rank_columns": 35,
+        "all_omittable_syrk_terms": 0,
+        "all_omittable_gemm_terms": 0,
+        "end_trim_syrk_terms": 0,
+        "end_trim_gemm_terms": 0,
+        "events_with_trim": 0,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 685,
+          "syrk_calls": 15
+        },
+        "32": {
+          "syrk_terms": 685,
+          "syrk_calls": 15
+        },
+        "64": {
+          "syrk_terms": 685,
+          "syrk_calls": 15
+        }
+      }
+    },
+    {
+      "model_index": 3,
+      "model": "afiro.mps",
+      "case_id": "003-002",
+      "stock_xsize": 49,
+      "exact_factor_nnz": 21,
+      "stock": {},
+      "banked": {
+        "16": {},
+        "32": {},
+        "64": {}
+      }
+    },
+    {
+      "model_index": 4,
+      "model": "agg.mps",
+      "case_id": "004-002",
+      "stock_xsize": 5455,
+      "exact_factor_nnz": 2904,
+      "stock": {
+        "updates": 38,
+        "gemm_calls": 23,
+        "syrk_slots": 1505,
+        "gemm_slots": 626,
+        "syrk_terms": 10460,
+        "gemm_terms": 6484,
+        "syrk_diagonal_terms": 1832,
+        "full_rank_columns": 318,
+        "all_omittable_syrk_terms": 272,
+        "all_omittable_gemm_terms": 222,
+        "end_trim_syrk_terms": 168,
+        "end_trim_gemm_terms": 110,
+        "events_with_trim": 7,
+        "events_with_interior_gap": 8,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 10188,
+          "syrk_calls": 41,
+          "gemm_terms": 5532,
+          "gemm_calls": 23,
+          "front_cross_calls": 3
+        },
+        "32": {
+          "syrk_terms": 10188,
+          "syrk_calls": 38,
+          "gemm_terms": 5532,
+          "gemm_calls": 23
+        },
+        "64": {
+          "syrk_terms": 10188,
+          "syrk_calls": 38,
+          "gemm_terms": 5532,
+          "gemm_calls": 23
+        }
+      }
+    },
+    {
+      "model_index": 5,
+      "model": "agg2.mps",
+      "case_id": "005-002",
+      "stock_xsize": 12525,
+      "exact_factor_nnz": 7466,
+      "stock": {
+        "updates": 73,
+        "gemm_calls": 49,
+        "syrk_slots": 4282,
+        "gemm_slots": 2419,
+        "syrk_terms": 55414,
+        "gemm_terms": 31321,
+        "syrk_diagonal_terms": 5325,
+        "full_rank_columns": 636,
+        "all_omittable_syrk_terms": 1780,
+        "all_omittable_gemm_terms": 2522,
+        "end_trim_syrk_terms": 937,
+        "end_trim_gemm_terms": 1557,
+        "events_with_trim": 24,
+        "events_with_interior_gap": 16,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 53617,
+          "syrk_calls": 81,
+          "front_cross_calls": 10,
+          "gemm_terms": 27819,
+          "gemm_calls": 55
+        },
+        "32": {
+          "syrk_terms": 53634,
+          "syrk_calls": 75,
+          "front_cross_calls": 2,
+          "gemm_terms": 28118,
+          "gemm_calls": 49
+        },
+        "64": {
+          "syrk_terms": 53634,
+          "syrk_calls": 73,
+          "gemm_terms": 28118,
+          "gemm_calls": 49
+        }
+      }
+    },
+    {
+      "model_index": 6,
+      "model": "agg3.mps",
+      "case_id": "006-002",
+      "stock_xsize": 12656,
+      "exact_factor_nnz": 7515,
+      "stock": {
+        "updates": 74,
+        "gemm_calls": 50,
+        "syrk_slots": 4322,
+        "gemm_slots": 2459,
+        "syrk_terms": 56033,
+        "gemm_terms": 32044,
+        "syrk_diagonal_terms": 5408,
+        "full_rank_columns": 644,
+        "all_omittable_syrk_terms": 2001,
+        "all_omittable_gemm_terms": 2685,
+        "end_trim_syrk_terms": 1053,
+        "end_trim_gemm_terms": 1631,
+        "events_with_trim": 27,
+        "events_with_interior_gap": 16,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 53857,
+          "syrk_calls": 82,
+          "front_cross_calls": 10,
+          "gemm_terms": 28236,
+          "gemm_calls": 56
+        },
+        "32": {
+          "syrk_terms": 54032,
+          "syrk_calls": 76,
+          "front_cross_calls": 2,
+          "gemm_terms": 28634,
+          "gemm_calls": 50
+        },
+        "64": {
+          "syrk_terms": 54032,
+          "syrk_calls": 74,
+          "gemm_terms": 28634,
+          "gemm_calls": 50
+        }
+      }
+    },
+    {
+      "model_index": 7,
+      "model": "bandm.mps",
+      "case_id": "007-002",
+      "stock_xsize": 6338,
+      "exact_factor_nnz": 3457,
+      "stock": {
+        "updates": 35,
+        "gemm_calls": 17,
+        "syrk_slots": 2189,
+        "gemm_slots": 702,
+        "syrk_terms": 25610,
+        "gemm_terms": 7365,
+        "syrk_diagonal_terms": 2468,
+        "full_rank_columns": 220,
+        "all_omittable_syrk_terms": 977,
+        "all_omittable_gemm_terms": 814,
+        "end_trim_syrk_terms": 757,
+        "end_trim_gemm_terms": 442,
+        "events_with_trim": 4,
+        "events_with_interior_gap": 3,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 23833,
+          "syrk_calls": 40,
+          "front_cross_calls": 6,
+          "gemm_terms": 5867,
+          "gemm_calls": 18
+        },
+        "32": {
+          "syrk_terms": 24633,
+          "syrk_calls": 36,
+          "gemm_terms": 6011,
+          "gemm_calls": 17,
+          "front_cross_calls": 1
+        },
+        "64": {
+          "syrk_terms": 24633,
+          "syrk_calls": 35,
+          "gemm_terms": 6011,
+          "gemm_calls": 17
+        }
+      }
+    },
+    {
+      "model_index": 8,
+      "model": "beaconfd.mps",
+      "case_id": "008-002",
+      "stock_xsize": 100,
+      "exact_factor_nnz": 24,
+      "stock": {},
+      "banked": {
+        "16": {},
+        "32": {},
+        "64": {}
+      }
+    },
+    {
+      "model_index": 9,
+      "model": "blend.mps",
+      "case_id": "009-002",
+      "stock_xsize": 1232,
+      "exact_factor_nnz": 641,
+      "stock": {
+        "updates": 5,
+        "gemm_calls": 1,
+        "syrk_slots": 342,
+        "gemm_slots": 16,
+        "syrk_terms": 1899,
+        "gemm_terms": 64,
+        "syrk_diagonal_terms": 261,
+        "full_rank_columns": 23,
+        "all_omittable_syrk_terms": 0,
+        "all_omittable_gemm_terms": 0,
+        "end_trim_syrk_terms": 0,
+        "end_trim_gemm_terms": 0,
+        "events_with_trim": 0,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 1899,
+          "syrk_calls": 5,
+          "gemm_terms": 64,
+          "gemm_calls": 1
+        },
+        "32": {
+          "syrk_terms": 1899,
+          "syrk_calls": 5,
+          "gemm_terms": 64,
+          "gemm_calls": 1
+        },
+        "64": {
+          "syrk_terms": 1899,
+          "syrk_calls": 5,
+          "gemm_terms": 64,
+          "gemm_calls": 1
+        }
+      }
+    },
+    {
+      "model_index": 10,
+      "model": "bnl1.mps",
+      "case_id": "010-002",
+      "stock_xsize": 20414,
+      "exact_factor_nnz": 10543,
+      "stock": {
+        "updates": 169,
+        "gemm_calls": 89,
+        "syrk_slots": 18775,
+        "gemm_slots": 3897,
+        "syrk_terms": 174941,
+        "gemm_terms": 30633,
+        "syrk_diagonal_terms": 10563,
+        "full_rank_columns": 687,
+        "all_omittable_syrk_terms": 15378,
+        "all_omittable_gemm_terms": 2226,
+        "end_trim_syrk_terms": 3311,
+        "end_trim_gemm_terms": 801,
+        "events_with_trim": 19,
+        "events_with_interior_gap": 17,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 133229,
+          "syrk_calls": 204,
+          "gemm_terms": 24564,
+          "gemm_calls": 102,
+          "front_cross_calls": 54
+        },
+        "32": {
+          "syrk_terms": 149053,
+          "syrk_calls": 180,
+          "gemm_terms": 25824,
+          "gemm_calls": 90,
+          "front_cross_calls": 11
+        },
+        "64": {
+          "syrk_terms": 159563,
+          "syrk_calls": 169,
+          "gemm_terms": 25824,
+          "gemm_calls": 89
+        }
+      }
+    },
+    {
+      "model_index": 11,
+      "model": "bnl2.mps",
+      "case_id": "011-002",
+      "stock_xsize": 115074,
+      "exact_factor_nnz": 57333,
+      "stock": {
+        "updates": 407,
+        "gemm_calls": 222,
+        "syrk_slots": 111477,
+        "gemm_slots": 13998,
+        "syrk_terms": 1550709,
+        "gemm_terms": 150833,
+        "syrk_diagonal_terms": 33204,
+        "full_rank_columns": 1415,
+        "all_omittable_syrk_terms": 12100,
+        "all_omittable_gemm_terms": 10857,
+        "end_trim_syrk_terms": 11247,
+        "end_trim_gemm_terms": 7331,
+        "events_with_trim": 37,
+        "events_with_interior_gap": 15,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 1204096,
+          "syrk_calls": 539,
+          "gemm_terms": 123701,
+          "gemm_calls": 319,
+          "front_cross_calls": 396
+        },
+        "32": {
+          "syrk_terms": 1336675,
+          "syrk_calls": 453,
+          "gemm_terms": 130444,
+          "gemm_calls": 247,
+          "front_cross_calls": 92
+        },
+        "64": {
+          "syrk_terms": 1464012,
+          "syrk_calls": 421,
+          "gemm_terms": 135082,
+          "gemm_calls": 227,
+          "front_cross_calls": 19
+        }
+      }
+    },
+    {
+      "model_index": 12,
+      "model": "boeing1.mps",
+      "case_id": "012-002",
+      "stock_xsize": 12724,
+      "exact_factor_nnz": 7377,
+      "stock": {
+        "updates": 103,
+        "gemm_calls": 62,
+        "syrk_slots": 4856,
+        "gemm_slots": 3659,
+        "syrk_terms": 47163,
+        "gemm_terms": 38154,
+        "syrk_diagonal_terms": 6690,
+        "full_rank_columns": 779,
+        "all_omittable_syrk_terms": 980,
+        "all_omittable_gemm_terms": 2866,
+        "end_trim_syrk_terms": 492,
+        "end_trim_gemm_terms": 1608,
+        "events_with_trim": 14,
+        "events_with_interior_gap": 10,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 46183,
+          "syrk_calls": 109,
+          "gemm_terms": 35288,
+          "gemm_calls": 70,
+          "front_cross_calls": 7
+        },
+        "32": {
+          "syrk_terms": 46183,
+          "syrk_calls": 104,
+          "gemm_terms": 35288,
+          "gemm_calls": 62,
+          "front_cross_calls": 1
+        },
+        "64": {
+          "syrk_terms": 46183,
+          "syrk_calls": 103,
+          "gemm_terms": 35288,
+          "gemm_calls": 62
+        }
+      }
+    },
+    {
+      "model_index": 13,
+      "model": "boeing2.mps",
+      "case_id": "013-002",
+      "stock_xsize": 4305,
+      "exact_factor_nnz": 2083,
+      "stock": {
+        "updates": 39,
+        "gemm_calls": 20,
+        "syrk_slots": 1604,
+        "gemm_slots": 373,
+        "syrk_terms": 13500,
+        "gemm_terms": 1825,
+        "syrk_diagonal_terms": 1580,
+        "full_rank_columns": 187,
+        "all_omittable_syrk_terms": 132,
+        "all_omittable_gemm_terms": 196,
+        "end_trim_syrk_terms": 8,
+        "end_trim_gemm_terms": 0,
+        "events_with_trim": 2,
+        "events_with_interior_gap": 2,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 13368,
+          "syrk_calls": 43,
+          "gemm_terms": 1583,
+          "gemm_calls": 20,
+          "front_cross_calls": 4
+        },
+        "32": {
+          "syrk_terms": 13368,
+          "syrk_calls": 39,
+          "gemm_terms": 1583,
+          "gemm_calls": 20
+        },
+        "64": {
+          "syrk_terms": 13368,
+          "syrk_calls": 39,
+          "gemm_terms": 1583,
+          "gemm_calls": 20
+        }
+      }
+    },
+    {
+      "model_index": 14,
+      "model": "bore3d.mps",
+      "case_id": "014-002",
+      "stock_xsize": 736,
+      "exact_factor_nnz": 359,
+      "stock": {
+        "updates": 1,
+        "gemm_calls": false,
+        "syrk_slots": 21,
+        "gemm_slots": 0,
+        "syrk_terms": 21,
+        "gemm_terms": 0,
+        "syrk_diagonal_terms": 6,
+        "full_rank_columns": 1,
+        "all_omittable_syrk_terms": 0,
+        "all_omittable_gemm_terms": 0,
+        "end_trim_syrk_terms": 0,
+        "end_trim_gemm_terms": 0,
+        "events_with_trim": false,
+        "events_with_interior_gap": false,
+        "whole_events_structural_zero": false
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 21,
+          "syrk_calls": true
+        },
+        "32": {
+          "syrk_terms": 21,
+          "syrk_calls": true
+        },
+        "64": {
+          "syrk_terms": 21,
+          "syrk_calls": true
+        }
+      }
+    },
+    {
+      "model_index": 15,
+      "model": "brandy.mps",
+      "case_id": "015-002",
+      "stock_xsize": 3653,
+      "exact_factor_nnz": 1925,
+      "stock": {
+        "updates": 9,
+        "gemm_calls": 0,
+        "syrk_slots": 2260,
+        "gemm_slots": 0,
+        "syrk_terms": 13348,
+        "gemm_terms": 0,
+        "syrk_diagonal_terms": 985,
+        "full_rank_columns": 44,
+        "all_omittable_syrk_terms": 0,
+        "all_omittable_gemm_terms": 0,
+        "end_trim_syrk_terms": 0,
+        "end_trim_gemm_terms": 0,
+        "events_with_trim": 0,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 11937,
+          "syrk_calls": 16,
+          "front_cross_calls": 8
+        },
+        "32": {
+          "syrk_terms": 13183,
+          "syrk_calls": 10,
+          "front_cross_calls": 1
+        },
+        "64": {
+          "syrk_terms": 13348,
+          "syrk_calls": 9
+        }
+      }
+    },
+    {
+      "model_index": 16,
+      "model": "capri.mps",
+      "case_id": "016-002",
+      "stock_xsize": 7279,
+      "exact_factor_nnz": 3295,
+      "stock": {
+        "updates": 18,
+        "gemm_calls": 4,
+        "syrk_slots": 3729,
+        "gemm_slots": 82,
+        "syrk_terms": 36861,
+        "gemm_terms": 232,
+        "syrk_diagonal_terms": 2059,
+        "full_rank_columns": 91,
+        "all_omittable_syrk_terms": 986,
+        "all_omittable_gemm_terms": 77,
+        "end_trim_syrk_terms": 7,
+        "end_trim_gemm_terms": 77,
+        "events_with_trim": 1,
+        "events_with_interior_gap": 2,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 25090,
+          "syrk_calls": 27,
+          "front_cross_calls": 13,
+          "gemm_terms": 155,
+          "gemm_calls": 4
+        },
+        "32": {
+          "syrk_terms": 34650,
+          "syrk_calls": 22,
+          "front_cross_calls": 4,
+          "gemm_terms": 155,
+          "gemm_calls": 4
+        },
+        "64": {
+          "syrk_terms": 35875,
+          "syrk_calls": 18,
+          "gemm_terms": 155,
+          "gemm_calls": 4
+        }
+      }
+    },
+    {
+      "model_index": 17,
+      "model": "cycle.mps",
+      "case_id": "017-002",
+      "stock_xsize": 41838,
+      "exact_factor_nnz": 26595,
+      "stock": {
+        "updates": 285,
+        "gemm_calls": 188,
+        "syrk_slots": 24451,
+        "gemm_slots": 12526,
+        "syrk_terms": 217953,
+        "gemm_terms": 123678,
+        "syrk_diagonal_terms": 21222,
+        "full_rank_columns": 2763,
+        "all_omittable_syrk_terms": 9473,
+        "all_omittable_gemm_terms": 7488,
+        "end_trim_syrk_terms": 5902,
+        "end_trim_gemm_terms": 6485,
+        "events_with_trim": 58,
+        "events_with_interior_gap": 17,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 195845,
+          "syrk_calls": 349,
+          "gemm_terms": 112155,
+          "gemm_calls": 275,
+          "front_cross_calls": 73
+        },
+        "32": {
+          "syrk_terms": 204976,
+          "syrk_calls": 290,
+          "gemm_terms": 112828,
+          "gemm_calls": 190,
+          "front_cross_calls": 5
+        },
+        "64": {
+          "syrk_terms": 208480,
+          "syrk_calls": 285,
+          "gemm_terms": 112844,
+          "gemm_calls": 188
+        }
+      }
+    },
+    {
+      "model_index": 18,
+      "model": "czprob.mps",
+      "case_id": "018-002",
+      "stock_xsize": 3553,
+      "exact_factor_nnz": 2856,
+      "stock": {
+        "updates": 600,
+        "gemm_calls": 184,
+        "syrk_slots": 6631,
+        "gemm_slots": 559,
+        "syrk_terms": 7655,
+        "gemm_terms": 681,
+        "syrk_diagonal_terms": 2363,
+        "full_rank_columns": 649,
+        "all_omittable_syrk_terms": 47,
+        "all_omittable_gemm_terms": 121,
+        "end_trim_syrk_terms": 47,
+        "end_trim_gemm_terms": 121,
+        "events_with_trim": 3,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 7608,
+          "syrk_calls": 600,
+          "gemm_terms": 560,
+          "gemm_calls": 184
+        },
+        "32": {
+          "syrk_terms": 7608,
+          "syrk_calls": 600,
+          "gemm_terms": 560,
+          "gemm_calls": 184
+        },
+        "64": {
+          "syrk_terms": 7608,
+          "syrk_calls": 600,
+          "gemm_terms": 560,
+          "gemm_calls": 184
+        }
+      }
+    },
+    {
+      "model_index": 19,
+      "model": "d2q06c.mps",
+      "case_id": "019-002",
+      "stock_xsize": 171719,
+      "exact_factor_nnz": 99636,
+      "stock": {
+        "updates": 681,
+        "gemm_calls": 442,
+        "syrk_slots": 132266,
+        "gemm_slots": 66536,
+        "syrk_terms": 2623901,
+        "gemm_terms": 955751,
+        "syrk_diagonal_terms": 78704,
+        "full_rank_columns": 4513,
+        "all_omittable_syrk_terms": 29884,
+        "all_omittable_gemm_terms": 86657,
+        "end_trim_syrk_terms": 16736,
+        "end_trim_gemm_terms": 55860,
+        "events_with_trim": 171,
+        "events_with_interior_gap": 87,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 2499472,
+          "syrk_calls": 848,
+          "gemm_terms": 834830,
+          "gemm_calls": 777,
+          "front_cross_calls": 440
+        },
+        "32": {
+          "syrk_terms": 2578885,
+          "syrk_calls": 734,
+          "gemm_terms": 852453,
+          "gemm_calls": 515,
+          "front_cross_calls": 97
+        },
+        "64": {
+          "syrk_terms": 2593231,
+          "syrk_calls": 697,
+          "gemm_terms": 857218,
+          "gemm_calls": 455,
+          "front_cross_calls": 19
+        }
+      }
+    },
+    {
+      "model_index": 20,
+      "model": "d6cube.mps",
+      "case_id": "020-002",
+      "stock_xsize": 115284,
+      "exact_factor_nnz": 54620,
+      "stock": {
+        "updates": 16,
+        "gemm_calls": 5,
+        "syrk_slots": 99296,
+        "gemm_slots": 1798,
+        "syrk_terms": 1289215,
+        "gemm_terms": 12499,
+        "syrk_diagonal_terms": 13810,
+        "full_rank_columns": 110,
+        "all_omittable_syrk_terms": 65,
+        "all_omittable_gemm_terms": 2637,
+        "end_trim_syrk_terms": 55,
+        "end_trim_gemm_terms": 2133,
+        "events_with_trim": 3,
+        "events_with_interior_gap": 1,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 1057518,
+          "syrk_calls": 88,
+          "front_cross_calls": 374,
+          "gemm_terms": 9382,
+          "gemm_calls": 30
+        },
+        "32": {
+          "syrk_terms": 1223534,
+          "syrk_calls": 50,
+          "gemm_terms": 9862,
+          "gemm_calls": 17,
+          "front_cross_calls": 94
+        },
+        "64": {
+          "syrk_terms": 1276126,
+          "syrk_calls": 30,
+          "gemm_terms": 9862,
+          "gemm_calls": 10,
+          "front_cross_calls": 22
+        }
+      }
+    },
+    {
+      "model_index": 21,
+      "model": "degen2.mps",
+      "case_id": "021-002",
+      "stock_xsize": 28266,
+      "exact_factor_nnz": 14603,
+      "stock": {
+        "updates": 115,
+        "gemm_calls": 44,
+        "syrk_slots": 35409,
+        "gemm_slots": 2436,
+        "syrk_terms": 338626,
+        "gemm_terms": 13523,
+        "syrk_diagonal_terms": 12048,
+        "full_rank_columns": 388,
+        "all_omittable_syrk_terms": 640,
+        "all_omittable_gemm_terms": 4207,
+        "end_trim_syrk_terms": 607,
+        "end_trim_gemm_terms": 3633,
+        "events_with_trim": 5,
+        "events_with_interior_gap": 4,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 279450,
+          "syrk_calls": 183,
+          "gemm_terms": 9142,
+          "gemm_calls": 69,
+          "front_cross_calls": 121
+        },
+        "32": {
+          "syrk_terms": 318514,
+          "syrk_calls": 138,
+          "gemm_terms": 9280,
+          "gemm_calls": 51,
+          "front_cross_calls": 28
+        },
+        "64": {
+          "syrk_terms": 333488,
+          "syrk_calls": 120,
+          "gemm_terms": 9316,
+          "gemm_calls": 44,
+          "front_cross_calls": 5
+        }
+      }
+    },
+    {
+      "model_index": 22,
+      "model": "degen3.mps",
+      "case_id": "022-002",
+      "stock_xsize": 198814,
+      "exact_factor_nnz": 122253,
+      "stock": {
+        "updates": 713,
+        "gemm_calls": 411,
+        "syrk_slots": 550129,
+        "gemm_slots": 130043,
+        "syrk_terms": 6453386,
+        "gemm_terms": 1354242,
+        "syrk_diagonal_terms": 115029,
+        "full_rank_columns": 2696,
+        "all_omittable_syrk_terms": 60600,
+        "all_omittable_gemm_terms": 146272,
+        "end_trim_syrk_terms": 29585,
+        "end_trim_gemm_terms": 120247,
+        "events_with_trim": 49,
+        "events_with_interior_gap": 28,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 5246543,
+          "syrk_calls": 1408,
+          "front_cross_calls": 2063,
+          "gemm_terms": 1085789,
+          "gemm_calls": 1493
+        },
+        "32": {
+          "syrk_terms": 5682389,
+          "syrk_calls": 1003,
+          "front_cross_calls": 527,
+          "gemm_terms": 1136368,
+          "gemm_calls": 814
+        },
+        "64": {
+          "syrk_terms": 6199269,
+          "syrk_calls": 798,
+          "front_cross_calls": 106,
+          "gemm_terms": 1184623,
+          "gemm_calls": 525
+        }
+      }
+    },
+    {
+      "model_index": 23,
+      "model": "dfl001.mps",
+      "case_id": "023-002",
+      "stock_xsize": 2500458,
+      "exact_factor_nnz": 1233557,
+      "stock": {
+        "updates": 1070,
+        "gemm_calls": 684,
+        "syrk_slots": 3991119,
+        "gemm_slots": 411587,
+        "syrk_terms": 116512167,
+        "gemm_terms": 6851847,
+        "syrk_diagonal_terms": 450107,
+        "full_rank_columns": 6734,
+        "all_omittable_syrk_terms": 45341,
+        "all_omittable_gemm_terms": 1212496,
+        "end_trim_syrk_terms": 11253,
+        "end_trim_gemm_terms": 444134,
+        "events_with_trim": 281,
+        "events_with_interior_gap": 232,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 105197141,
+          "syrk_calls": 2357,
+          "front_cross_calls": 15388,
+          "gemm_terms": 4998494,
+          "gemm_calls": 3684
+        },
+        "32": {
+          "syrk_terms": 108660005,
+          "syrk_calls": 1643,
+          "front_cross_calls": 3805,
+          "gemm_terms": 5316570,
+          "gemm_calls": 1768
+        },
+        "64": {
+          "syrk_terms": 111996356,
+          "syrk_calls": 1314,
+          "gemm_terms": 5504783,
+          "gemm_calls": 1070,
+          "front_cross_calls": 939
+        }
+      }
+    },
+    {
+      "model_index": 24,
+      "model": "e226.mps",
+      "case_id": "024-002",
+      "stock_xsize": 4789,
+      "exact_factor_nnz": 2976,
+      "stock": {
+        "updates": 39,
+        "gemm_calls": 24,
+        "syrk_slots": 1419,
+        "gemm_slots": 1514,
+        "syrk_terms": 14740,
+        "gemm_terms": 12997,
+        "syrk_diagonal_terms": 2301,
+        "full_rank_columns": 270,
+        "all_omittable_syrk_terms": 350,
+        "all_omittable_gemm_terms": 711,
+        "end_trim_syrk_terms": 227,
+        "end_trim_gemm_terms": 435,
+        "events_with_trim": 8,
+        "events_with_interior_gap": 3,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 14390,
+          "syrk_calls": 40,
+          "gemm_terms": 11669,
+          "gemm_calls": 27,
+          "front_cross_calls": 1
+        },
+        "32": {
+          "syrk_terms": 14390,
+          "syrk_calls": 39,
+          "gemm_terms": 11673,
+          "gemm_calls": 24
+        },
+        "64": {
+          "syrk_terms": 14390,
+          "syrk_calls": 39,
+          "gemm_terms": 11673,
+          "gemm_calls": 24
+        }
+      }
+    },
+    {
+      "model_index": 25,
+      "model": "etamacro.mps",
+      "case_id": "025-002",
+      "stock_xsize": 23210,
+      "exact_factor_nnz": 11093,
+      "stock": {
+        "updates": 26,
+        "gemm_calls": 12,
+        "syrk_slots": 13238,
+        "gemm_slots": 1552,
+        "syrk_terms": 186904,
+        "gemm_terms": 15385,
+        "syrk_diagonal_terms": 7230,
+        "full_rank_columns": 236,
+        "all_omittable_syrk_terms": 173,
+        "all_omittable_gemm_terms": 1145,
+        "end_trim_syrk_terms": 0,
+        "end_trim_gemm_terms": 0,
+        "events_with_trim": 0,
+        "events_with_interior_gap": 5,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 163481,
+          "syrk_calls": 51,
+          "front_cross_calls": 48,
+          "gemm_terms": 13403,
+          "gemm_calls": 22
+        },
+        "32": {
+          "syrk_terms": 181514,
+          "syrk_calls": 35,
+          "front_cross_calls": 11,
+          "gemm_terms": 14024,
+          "gemm_calls": 14
+        },
+        "64": {
+          "syrk_terms": 185147,
+          "syrk_calls": 28,
+          "gemm_terms": 14240,
+          "gemm_calls": 12,
+          "front_cross_calls": 2
+        }
+      }
+    },
+    {
+      "model_index": 26,
+      "model": "fffff800.mps",
+      "case_id": "026-002",
+      "stock_xsize": 13246,
+      "exact_factor_nnz": 8333,
+      "stock": {
+        "updates": 145,
+        "gemm_calls": 80,
+        "syrk_slots": 14979,
+        "gemm_slots": 11395,
+        "syrk_terms": 93717,
+        "gemm_terms": 28613,
+        "syrk_diagonal_terms": 6953,
+        "full_rank_columns": 394,
+        "all_omittable_syrk_terms": 172,
+        "all_omittable_gemm_terms": 624,
+        "end_trim_syrk_terms": 172,
+        "end_trim_gemm_terms": 624,
+        "events_with_trim": 2,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 90659,
+          "syrk_calls": 188,
+          "gemm_terms": 27605,
+          "gemm_calls": 140,
+          "front_cross_calls": 51
+        },
+        "32": {
+          "syrk_terms": 92875,
+          "syrk_calls": 153,
+          "gemm_terms": 27989,
+          "gemm_calls": 80,
+          "front_cross_calls": 8
+        },
+        "64": {
+          "syrk_terms": 93545,
+          "syrk_calls": 145,
+          "gemm_terms": 27989,
+          "gemm_calls": 80
+        }
+      }
+    },
+    {
+      "model_index": 27,
+      "model": "finnis.mps",
+      "case_id": "027-002",
+      "stock_xsize": 8020,
+      "exact_factor_nnz": 3966,
+      "stock": {
+        "updates": 116,
+        "gemm_calls": 50,
+        "syrk_slots": 5074,
+        "gemm_slots": 543,
+        "syrk_terms": 33639,
+        "gemm_terms": 2427,
+        "syrk_diagonal_terms": 3800,
+        "full_rank_columns": 476,
+        "all_omittable_syrk_terms": 2276,
+        "all_omittable_gemm_terms": 583,
+        "end_trim_syrk_terms": 2218,
+        "end_trim_gemm_terms": 332,
+        "events_with_trim": 24,
+        "events_with_interior_gap": 11,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 26520,
+          "syrk_calls": 126,
+          "gemm_terms": 1726,
+          "gemm_calls": 53,
+          "front_cross_calls": 10
+        },
+        "32": {
+          "syrk_terms": 31363,
+          "syrk_calls": 116,
+          "gemm_terms": 1726,
+          "gemm_calls": 50
+        },
+        "64": {
+          "syrk_terms": 31363,
+          "syrk_calls": 116,
+          "gemm_terms": 1726,
+          "gemm_calls": 50
+        }
+      }
+    },
+    {
+      "model_index": 28,
+      "model": "fit1d.mps",
+      "case_id": "028-002",
+      "stock_xsize": 576,
+      "exact_factor_nnz": 296,
+      "stock": {},
+      "banked": {
+        "16": {},
+        "32": {},
+        "64": {}
+      }
+    },
+    {
+      "model_index": 29,
+      "model": "fit1p.mps",
+      "case_id": "029-002",
+      "stock_xsize": 393129,
+      "exact_factor_nnz": 196878,
+      "stock": {},
+      "banked": {
+        "16": {},
+        "32": {},
+        "64": {}
+      }
+    },
+    {
+      "model_index": 30,
+      "model": "fit2d.mps",
+      "case_id": "030-002",
+      "stock_xsize": 625,
+      "exact_factor_nnz": 324,
+      "stock": {},
+      "banked": {
+        "16": {},
+        "32": {},
+        "64": {}
+      }
+    },
+    {
+      "model_index": 32,
+      "model": "forplan.mps",
+      "case_id": "032-002",
+      "stock_xsize": 4882,
+      "exact_factor_nnz": 2512,
+      "stock": {
+        "updates": 9,
+        "gemm_calls": 2,
+        "syrk_slots": 2580,
+        "gemm_slots": 7,
+        "syrk_terms": 17813,
+        "gemm_terms": 10,
+        "syrk_diagonal_terms": 1119,
+        "full_rank_columns": 44,
+        "all_omittable_syrk_terms": 1,
+        "all_omittable_gemm_terms": 3,
+        "end_trim_syrk_terms": 1,
+        "end_trim_gemm_terms": 3,
+        "events_with_trim": 1,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 16727,
+          "syrk_calls": 17,
+          "front_cross_calls": 11,
+          "gemm_terms": 7,
+          "gemm_calls": 2
+        },
+        "32": {
+          "syrk_terms": 17677,
+          "syrk_calls": 12,
+          "front_cross_calls": 3,
+          "gemm_terms": 7,
+          "gemm_calls": 2
+        },
+        "64": {
+          "syrk_terms": 17812,
+          "syrk_calls": 9,
+          "gemm_terms": 7,
+          "gemm_calls": 2
+        }
+      }
+    },
+    {
+      "model_index": 33,
+      "model": "ganges.mps",
+      "case_id": "033-002",
+      "stock_xsize": 10833,
+      "exact_factor_nnz": 6740,
+      "stock": {
+        "updates": 95,
+        "gemm_calls": 39,
+        "syrk_slots": 3490,
+        "gemm_slots": 1035,
+        "syrk_terms": 25984,
+        "gemm_terms": 8401,
+        "syrk_diagonal_terms": 4704,
+        "full_rank_columns": 670,
+        "all_omittable_syrk_terms": 1255,
+        "all_omittable_gemm_terms": 476,
+        "end_trim_syrk_terms": 566,
+        "end_trim_gemm_terms": 175,
+        "events_with_trim": 9,
+        "events_with_interior_gap": 6,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 24655,
+          "syrk_calls": 97,
+          "front_cross_calls": 2,
+          "gemm_terms": 6446,
+          "gemm_calls": 39
+        },
+        "32": {
+          "syrk_terms": 24729,
+          "syrk_calls": 95,
+          "gemm_terms": 6446,
+          "gemm_calls": 39
+        },
+        "64": {
+          "syrk_terms": 24729,
+          "syrk_calls": 95,
+          "gemm_terms": 6446,
+          "gemm_calls": 39
+        }
+      }
+    },
+    {
+      "model_index": 34,
+      "model": "gfrd-pnc.mps",
+      "case_id": "034-002",
+      "stock_xsize": 4150,
+      "exact_factor_nnz": 1254,
+      "stock": {
+        "updates": 118,
+        "gemm_calls": 29,
+        "syrk_slots": 433,
+        "gemm_slots": 59,
+        "syrk_terms": 2524,
+        "gemm_terms": 325,
+        "syrk_diagonal_terms": 1128,
+        "full_rank_columns": 413,
+        "all_omittable_syrk_terms": 1144,
+        "all_omittable_gemm_terms": 187,
+        "end_trim_syrk_terms": 801,
+        "end_trim_gemm_terms": 179,
+        "events_with_trim": 28,
+        "events_with_interior_gap": 9,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 1380,
+          "syrk_calls": 118,
+          "gemm_terms": 83,
+          "gemm_calls": 29
+        },
+        "32": {
+          "syrk_terms": 1380,
+          "syrk_calls": 118,
+          "gemm_terms": 83,
+          "gemm_calls": 29
+        },
+        "64": {
+          "syrk_terms": 1380,
+          "syrk_calls": 118,
+          "gemm_terms": 83,
+          "gemm_calls": 29
+        }
+      }
+    },
+    {
+      "model_index": 35,
+      "model": "greenbea.mps",
+      "case_id": "035-002",
+      "stock_xsize": 44233,
+      "exact_factor_nnz": 31109,
+      "stock": {
+        "updates": 774,
+        "gemm_calls": 497,
+        "syrk_slots": 62102,
+        "gemm_slots": 33561,
+        "syrk_terms": 279465,
+        "gemm_terms": 153157,
+        "syrk_diagonal_terms": 25834,
+        "full_rank_columns": 2313,
+        "all_omittable_syrk_terms": 2532,
+        "all_omittable_gemm_terms": 3126,
+        "end_trim_syrk_terms": 2304,
+        "end_trim_gemm_terms": 2235,
+        "events_with_trim": 32,
+        "events_with_interior_gap": 6,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 273045,
+          "syrk_calls": 943,
+          "gemm_terms": 143496,
+          "gemm_calls": 741,
+          "front_cross_calls": 178
+        },
+        "32": {
+          "syrk_terms": 276933,
+          "syrk_calls": 779,
+          "gemm_terms": 144003,
+          "gemm_calls": 498,
+          "front_cross_calls": 5
+        },
+        "64": {
+          "syrk_terms": 276933,
+          "syrk_calls": 774,
+          "gemm_terms": 144003,
+          "gemm_calls": 497
+        }
+      }
+    },
+    {
+      "model_index": 36,
+      "model": "greenbeb.mps",
+      "case_id": "036-002",
+      "stock_xsize": 42826,
+      "exact_factor_nnz": 29560,
+      "stock": {
+        "updates": 706,
+        "gemm_calls": 434,
+        "syrk_slots": 60189,
+        "gemm_slots": 31490,
+        "syrk_terms": 258246,
+        "gemm_terms": 133847,
+        "syrk_diagonal_terms": 24423,
+        "full_rank_columns": 2247,
+        "all_omittable_syrk_terms": 1556,
+        "all_omittable_gemm_terms": 3650,
+        "end_trim_syrk_terms": 1385,
+        "end_trim_gemm_terms": 3019,
+        "events_with_trim": 27,
+        "events_with_interior_gap": 6,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 250864,
+          "syrk_calls": 860,
+          "gemm_terms": 125204,
+          "gemm_calls": 659,
+          "front_cross_calls": 160
+        },
+        "32": {
+          "syrk_terms": 256228,
+          "syrk_calls": 712,
+          "gemm_terms": 125973,
+          "gemm_calls": 435,
+          "front_cross_calls": 6
+        },
+        "64": {
+          "syrk_terms": 256690,
+          "syrk_calls": 706,
+          "gemm_terms": 125973,
+          "gemm_calls": 434
+        }
+      }
+    },
+    {
+      "model_index": 37,
+      "model": "grow15.mps",
+      "case_id": "037-002",
+      "stock_xsize": 10528,
+      "exact_factor_nnz": 6039,
+      "stock": {
+        "updates": 39,
+        "gemm_calls": 22,
+        "syrk_slots": 2138,
+        "gemm_slots": 1432,
+        "syrk_terms": 33108,
+        "gemm_terms": 21912,
+        "syrk_diagonal_terms": 5240,
+        "full_rank_columns": 604,
+        "all_omittable_syrk_terms": 1896,
+        "all_omittable_gemm_terms": 288,
+        "end_trim_syrk_terms": 1896,
+        "end_trim_gemm_terms": 288,
+        "events_with_trim": 15,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 31212,
+          "syrk_calls": 40,
+          "gemm_terms": 16536,
+          "gemm_calls": 22,
+          "front_cross_calls": 1
+        },
+        "32": {
+          "syrk_terms": 31212,
+          "syrk_calls": 39,
+          "gemm_terms": 16536,
+          "gemm_calls": 22
+        },
+        "64": {
+          "syrk_terms": 31212,
+          "syrk_calls": 39,
+          "gemm_terms": 16536,
+          "gemm_calls": 22
+        }
+      }
+    },
+    {
+      "model_index": 38,
+      "model": "grow22.mps",
+      "case_id": "038-002",
+      "stock_xsize": 15643,
+      "exact_factor_nnz": 8988,
+      "stock": {
+        "updates": 60,
+        "gemm_calls": 34,
+        "syrk_slots": 3269,
+        "gemm_slots": 2134,
+        "syrk_terms": 50459,
+        "gemm_terms": 33694,
+        "syrk_diagonal_terms": 8017,
+        "full_rank_columns": 930,
+        "all_omittable_syrk_terms": 3072,
+        "all_omittable_gemm_terms": 336,
+        "end_trim_syrk_terms": 3072,
+        "end_trim_gemm_terms": 336,
+        "events_with_trim": 23,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 47387,
+          "syrk_calls": 61,
+          "gemm_terms": 24883,
+          "gemm_calls": 34,
+          "front_cross_calls": 1
+        },
+        "32": {
+          "syrk_terms": 47387,
+          "syrk_calls": 60,
+          "gemm_terms": 24883,
+          "gemm_calls": 34
+        },
+        "64": {
+          "syrk_terms": 47387,
+          "syrk_calls": 60,
+          "gemm_terms": 24883,
+          "gemm_calls": 34
+        }
+      }
+    },
+    {
+      "model_index": 39,
+      "model": "grow7.mps",
+      "case_id": "039-002",
+      "stock_xsize": 4768,
+      "exact_factor_nnz": 2679,
+      "stock": {
+        "updates": 15,
+        "gemm_calls": 8,
+        "syrk_slots": 926,
+        "gemm_slots": 544,
+        "syrk_terms": 13716,
+        "gemm_terms": 7704,
+        "syrk_diagonal_terms": 2040,
+        "full_rank_columns": 220,
+        "all_omittable_syrk_terms": 632,
+        "all_omittable_gemm_terms": 96,
+        "end_trim_syrk_terms": 632,
+        "end_trim_gemm_terms": 96,
+        "events_with_trim": 5,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 13084,
+          "syrk_calls": 16,
+          "gemm_terms": 5912,
+          "gemm_calls": 8,
+          "front_cross_calls": 1
+        },
+        "32": {
+          "syrk_terms": 13084,
+          "syrk_calls": 15,
+          "gemm_terms": 5912,
+          "gemm_calls": 8
+        },
+        "64": {
+          "syrk_terms": 13084,
+          "syrk_calls": 15,
+          "gemm_terms": 5912,
+          "gemm_calls": 8
+        }
+      }
+    },
+    {
+      "model_index": 40,
+      "model": "israel.mps",
+      "case_id": "040-002",
+      "stock_xsize": 23423,
+      "exact_factor_nnz": 11505,
+      "stock": {
+        "updates": 3,
+        "gemm_calls": 0,
+        "syrk_slots": 15478,
+        "gemm_slots": 0,
+        "syrk_terms": 82441,
+        "gemm_terms": 0,
+        "syrk_diagonal_terms": 1616,
+        "full_rank_columns": 16,
+        "all_omittable_syrk_terms": 0,
+        "all_omittable_gemm_terms": 0,
+        "end_trim_syrk_terms": 0,
+        "end_trim_gemm_terms": 0,
+        "events_with_trim": 0,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 58921,
+          "syrk_calls": 20,
+          "front_cross_calls": 57
+        },
+        "32": {
+          "syrk_terms": 64313,
+          "syrk_calls": 11,
+          "front_cross_calls": 15
+        },
+        "64": {
+          "syrk_terms": 82441,
+          "syrk_calls": 6,
+          "front_cross_calls": 3
+        }
+      }
+    },
+    {
+      "model_index": 41,
+      "model": "kb2.mps",
+      "case_id": "041-002",
+      "stock_xsize": 1369,
+      "exact_factor_nnz": 669,
+      "stock": {},
+      "banked": {
+        "16": {},
+        "32": {},
+        "64": {}
+      }
+    },
+    {
+      "model_index": 42,
+      "model": "lotfi.mps",
+      "case_id": "042-002",
+      "stock_xsize": 2310,
+      "exact_factor_nnz": 1080,
+      "stock": {
+        "updates": 42,
+        "gemm_calls": 16,
+        "syrk_slots": 883,
+        "gemm_slots": 54,
+        "syrk_terms": 4918,
+        "gemm_terms": 58,
+        "syrk_diagonal_terms": 732,
+        "full_rank_columns": 93,
+        "all_omittable_syrk_terms": 708,
+        "all_omittable_gemm_terms": 0,
+        "end_trim_syrk_terms": 561,
+        "end_trim_gemm_terms": 0,
+        "events_with_trim": 2,
+        "events_with_interior_gap": 1,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 4106,
+          "syrk_calls": 45,
+          "gemm_terms": 58,
+          "gemm_calls": 16,
+          "front_cross_calls": 3
+        },
+        "32": {
+          "syrk_terms": 4210,
+          "syrk_calls": 42,
+          "gemm_terms": 58,
+          "gemm_calls": 16
+        },
+        "64": {
+          "syrk_terms": 4210,
+          "syrk_calls": 42,
+          "gemm_terms": 58,
+          "gemm_calls": 16
+        }
+      }
+    },
+    {
+      "model_index": 43,
+      "model": "maros-r7.mps",
+      "case_id": "043-002",
+      "stock_xsize": 685482,
+      "exact_factor_nnz": 512273,
+      "stock": {
+        "updates": 241,
+        "gemm_calls": 179,
+        "syrk_slots": 495187,
+        "gemm_slots": 648141,
+        "syrk_terms": 21081034,
+        "gemm_terms": 23739567,
+        "syrk_diagonal_terms": 380162,
+        "full_rank_columns": 6060,
+        "all_omittable_syrk_terms": 18675,
+        "all_omittable_gemm_terms": 33606,
+        "end_trim_syrk_terms": 18675,
+        "end_trim_gemm_terms": 33606,
+        "events_with_trim": 32,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 20774692,
+          "syrk_calls": 811,
+          "front_cross_calls": 1871,
+          "gemm_terms": 23271488,
+          "gemm_calls": 3221
+        },
+        "32": {
+          "syrk_terms": 20920433,
+          "syrk_calls": 474,
+          "front_cross_calls": 454,
+          "gemm_terms": 23466546,
+          "gemm_calls": 1045
+        },
+        "64": {
+          "syrk_terms": 21029862,
+          "syrk_calls": 312,
+          "front_cross_calls": 98,
+          "gemm_terms": 23603198,
+          "gemm_calls": 396
+        }
+      }
+    },
+    {
+      "model_index": 44,
+      "model": "maros.mps",
+      "case_id": "044-002",
+      "stock_xsize": 16454,
+      "exact_factor_nnz": 10170,
+      "stock": {
+        "updates": 149,
+        "gemm_calls": 90,
+        "syrk_slots": 7378,
+        "gemm_slots": 4416,
+        "syrk_terms": 72915,
+        "gemm_terms": 44626,
+        "syrk_diagonal_terms": 8931,
+        "full_rank_columns": 1065,
+        "all_omittable_syrk_terms": 2625,
+        "all_omittable_gemm_terms": 4260,
+        "end_trim_syrk_terms": 1881,
+        "end_trim_gemm_terms": 3844,
+        "events_with_trim": 33,
+        "events_with_interior_gap": 3,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 67077,
+          "syrk_calls": 163,
+          "front_cross_calls": 17,
+          "gemm_terms": 39437,
+          "gemm_calls": 101
+        },
+        "32": {
+          "syrk_terms": 70290,
+          "syrk_calls": 152,
+          "gemm_terms": 39752,
+          "gemm_calls": 90,
+          "front_cross_calls": 3
+        },
+        "64": {
+          "syrk_terms": 70290,
+          "syrk_calls": 149,
+          "gemm_terms": 39752,
+          "gemm_calls": 90
+        }
+      }
+    },
+    {
+      "model_index": 45,
+      "model": "modszk1.mps",
+      "case_id": "045-002",
+      "stock_xsize": 14551,
+      "exact_factor_nnz": 7916,
+      "stock": {
+        "updates": 94,
+        "gemm_calls": 37,
+        "syrk_slots": 5442,
+        "gemm_slots": 652,
+        "syrk_terms": 60730,
+        "gemm_terms": 4621,
+        "syrk_diagonal_terms": 7520,
+        "full_rank_columns": 752,
+        "all_omittable_syrk_terms": 6,
+        "all_omittable_gemm_terms": 46,
+        "end_trim_syrk_terms": 6,
+        "end_trim_gemm_terms": 46,
+        "events_with_trim": 2,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 57604,
+          "syrk_calls": 108,
+          "front_cross_calls": 14,
+          "gemm_terms": 4545,
+          "gemm_calls": 39
+        },
+        "32": {
+          "syrk_terms": 60724,
+          "syrk_calls": 94,
+          "gemm_terms": 4575,
+          "gemm_calls": 37
+        },
+        "64": {
+          "syrk_terms": 60724,
+          "syrk_calls": 94,
+          "gemm_terms": 4575,
+          "gemm_calls": 37
+        }
+      }
+    },
+    {
+      "model_index": 46,
+      "model": "nesm.mps",
+      "case_id": "046-002",
+      "stock_xsize": 34061,
+      "exact_factor_nnz": 19337,
+      "stock": {
+        "updates": 237,
+        "gemm_calls": 156,
+        "syrk_slots": 14087,
+        "gemm_slots": 15614,
+        "syrk_terms": 204424,
+        "gemm_terms": 236265,
+        "syrk_diagonal_terms": 20251,
+        "full_rank_columns": 1829,
+        "all_omittable_syrk_terms": 11366,
+        "all_omittable_gemm_terms": 21816,
+        "end_trim_syrk_terms": 7496,
+        "end_trim_gemm_terms": 15699,
+        "events_with_trim": 44,
+        "events_with_interior_gap": 23,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 183330,
+          "syrk_calls": 266,
+          "gemm_terms": 188295,
+          "gemm_calls": 213,
+          "front_cross_calls": 37
+        },
+        "32": {
+          "syrk_terms": 189146,
+          "syrk_calls": 241,
+          "gemm_terms": 195354,
+          "gemm_calls": 158,
+          "front_cross_calls": 4
+        },
+        "64": {
+          "syrk_terms": 193058,
+          "syrk_calls": 237,
+          "gemm_terms": 195468,
+          "gemm_calls": 156
+        }
+      }
+    },
+    {
+      "model_index": 47,
+      "model": "perold.mps",
+      "case_id": "047-002",
+      "stock_xsize": 37300,
+      "exact_factor_nnz": 19821,
+      "stock": {
+        "updates": 106,
+        "gemm_calls": 54,
+        "syrk_slots": 38378,
+        "gemm_slots": 8040,
+        "syrk_terms": 347774,
+        "gemm_terms": 68514,
+        "syrk_diagonal_terms": 15261,
+        "full_rank_columns": 715,
+        "all_omittable_syrk_terms": 4503,
+        "all_omittable_gemm_terms": 9418,
+        "end_trim_syrk_terms": 2675,
+        "end_trim_gemm_terms": 6606,
+        "events_with_trim": 24,
+        "events_with_interior_gap": 11,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 302525,
+          "syrk_calls": 171,
+          "gemm_terms": 56876,
+          "gemm_calls": 92,
+          "front_cross_calls": 130
+        },
+        "32": {
+          "syrk_terms": 325543,
+          "syrk_calls": 129,
+          "gemm_terms": 58134,
+          "gemm_calls": 63,
+          "front_cross_calls": 29
+        },
+        "64": {
+          "syrk_terms": 339226,
+          "syrk_calls": 110,
+          "gemm_terms": 58198,
+          "gemm_calls": 54,
+          "front_cross_calls": 4
+        }
+      }
+    },
+    {
+      "model_index": 48,
+      "model": "pilot.mps",
+      "case_id": "048-002",
+      "stock_xsize": 297905,
+      "exact_factor_nnz": 166913,
+      "stock": {
+        "updates": 293,
+        "gemm_calls": 182,
+        "syrk_slots": 523563,
+        "gemm_slots": 79229,
+        "syrk_terms": 7270300,
+        "gemm_terms": 978985,
+        "syrk_diagonal_terms": 89608,
+        "full_rank_columns": 1865,
+        "all_omittable_syrk_terms": 28023,
+        "all_omittable_gemm_terms": 55387,
+        "end_trim_syrk_terms": 9365,
+        "end_trim_gemm_terms": 31721,
+        "events_with_trim": 38,
+        "events_with_interior_gap": 16,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 6779666,
+          "syrk_calls": 682,
+          "gemm_terms": 848896,
+          "gemm_calls": 713,
+          "front_cross_calls": 1989
+        },
+        "32": {
+          "syrk_terms": 7046129,
+          "syrk_calls": 463,
+          "gemm_terms": 883477,
+          "gemm_calls": 375,
+          "front_cross_calls": 484
+        },
+        "64": {
+          "syrk_terms": 7224195,
+          "syrk_calls": 361,
+          "gemm_terms": 893991,
+          "gemm_calls": 253,
+          "front_cross_calls": 115
+        }
+      }
+    },
+    {
+      "model_index": 49,
+      "model": "pilot4.mps",
+      "case_id": "049-002",
+      "stock_xsize": 24394,
+      "exact_factor_nnz": 12616,
+      "stock": {
+        "updates": 128,
+        "gemm_calls": 69,
+        "syrk_slots": 29017,
+        "gemm_slots": 3363,
+        "syrk_terms": 184340,
+        "gemm_terms": 8321,
+        "syrk_diagonal_terms": 7008,
+        "full_rank_columns": 374,
+        "all_omittable_syrk_terms": 157,
+        "all_omittable_gemm_terms": 219,
+        "end_trim_syrk_terms": 91,
+        "end_trim_gemm_terms": 66,
+        "events_with_trim": 11,
+        "events_with_interior_gap": 5,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 150852,
+          "syrk_calls": 185,
+          "front_cross_calls": 107,
+          "gemm_terms": 7999,
+          "gemm_calls": 86
+        },
+        "32": {
+          "syrk_terms": 170681,
+          "syrk_calls": 144,
+          "front_cross_calls": 20,
+          "gemm_terms": 8000,
+          "gemm_calls": 69
+        },
+        "64": {
+          "syrk_terms": 180953,
+          "syrk_calls": 132,
+          "front_cross_calls": 4,
+          "gemm_terms": 8000,
+          "gemm_calls": 69
+        }
+      }
+    },
+    {
+      "model_index": 50,
+      "model": "pilot87.mps",
+      "case_id": "050-002",
+      "stock_xsize": 623947,
+      "exact_factor_nnz": 361070,
+      "stock": {
+        "updates": 587,
+        "gemm_calls": 400,
+        "syrk_slots": 1750760,
+        "gemm_slots": 231026,
+        "syrk_terms": 31475974,
+        "gemm_terms": 3361590,
+        "syrk_diagonal_terms": 205055,
+        "full_rank_columns": 3103,
+        "all_omittable_syrk_terms": 8578,
+        "all_omittable_gemm_terms": 93074,
+        "end_trim_syrk_terms": 4090,
+        "end_trim_gemm_terms": 56789,
+        "events_with_trim": 48,
+        "events_with_interior_gap": 28,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 28665279,
+          "syrk_calls": 1475,
+          "front_cross_calls": 6647,
+          "gemm_terms": 2875259,
+          "gemm_calls": 1801
+        },
+        "32": {
+          "syrk_terms": 29675432,
+          "syrk_calls": 984,
+          "front_cross_calls": 1635,
+          "gemm_terms": 3035180,
+          "gemm_calls": 854
+        },
+        "64": {
+          "syrk_terms": 30402536,
+          "syrk_calls": 753,
+          "front_cross_calls": 399,
+          "gemm_terms": 3146064,
+          "gemm_calls": 562
+        }
+      }
+    },
+    {
+      "model_index": 51,
+      "model": "pilotnov.mps",
+      "case_id": "051-002",
+      "stock_xsize": 79990,
+      "exact_factor_nnz": 43698,
+      "stock": {
+        "updates": 214,
+        "gemm_calls": 116,
+        "syrk_slots": 85242,
+        "gemm_slots": 25579,
+        "syrk_terms": 1090079,
+        "gemm_terms": 202143,
+        "syrk_diagonal_terms": 29983,
+        "full_rank_columns": 1096,
+        "all_omittable_syrk_terms": 18122,
+        "all_omittable_gemm_terms": 32083,
+        "end_trim_syrk_terms": 10459,
+        "end_trim_gemm_terms": 24907,
+        "events_with_trim": 42,
+        "events_with_interior_gap": 27,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 951327,
+          "syrk_calls": 357,
+          "front_cross_calls": 318,
+          "gemm_terms": 141179,
+          "gemm_calls": 300
+        },
+        "32": {
+          "syrk_terms": 996624,
+          "syrk_calls": 263,
+          "gemm_terms": 156147,
+          "gemm_calls": 158,
+          "front_cross_calls": 68
+        },
+        "64": {
+          "syrk_terms": 1055892,
+          "syrk_calls": 223,
+          "gemm_terms": 163262,
+          "gemm_calls": 119,
+          "front_cross_calls": 10
+        }
+      }
+    },
+    {
+      "model_index": 52,
+      "model": "recipe.mps",
+      "case_id": "052-002",
+      "stock_xsize": 197,
+      "exact_factor_nnz": 108,
+      "stock": {},
+      "banked": {
+        "16": {},
+        "32": {},
+        "64": {}
+      }
+    },
+    {
+      "model_index": 53,
+      "model": "sc105.mps",
+      "case_id": "053-002",
+      "stock_xsize": 793,
+      "exact_factor_nnz": 368,
+      "stock": {
+        "updates": 1,
+        "gemm_calls": false,
+        "syrk_slots": 91,
+        "gemm_slots": 0,
+        "syrk_terms": 1001,
+        "gemm_terms": 0,
+        "syrk_diagonal_terms": 143,
+        "full_rank_columns": 11,
+        "all_omittable_syrk_terms": 0,
+        "all_omittable_gemm_terms": 0,
+        "end_trim_syrk_terms": 0,
+        "end_trim_gemm_terms": 0,
+        "events_with_trim": false,
+        "events_with_interior_gap": false,
+        "whole_events_structural_zero": false
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 1001,
+          "syrk_calls": true
+        },
+        "32": {
+          "syrk_terms": 1001,
+          "syrk_calls": true
+        },
+        "64": {
+          "syrk_terms": 1001,
+          "syrk_calls": true
+        }
+      }
+    },
+    {
+      "model_index": 54,
+      "model": "sc205.mps",
+      "case_id": "054-002",
+      "stock_xsize": 1602,
+      "exact_factor_nnz": 879,
+      "stock": {
+        "updates": 9,
+        "gemm_calls": 4,
+        "syrk_slots": 287,
+        "gemm_slots": 84,
+        "syrk_terms": 3199,
+        "gemm_terms": 574,
+        "syrk_diagonal_terms": 553,
+        "full_rank_columns": 70,
+        "all_omittable_syrk_terms": 9,
+        "all_omittable_gemm_terms": 0,
+        "end_trim_syrk_terms": 9,
+        "end_trim_gemm_terms": 0,
+        "events_with_trim": 1,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 3190,
+          "syrk_calls": 9,
+          "gemm_terms": 508,
+          "gemm_calls": 4
+        },
+        "32": {
+          "syrk_terms": 3190,
+          "syrk_calls": 9,
+          "gemm_terms": 508,
+          "gemm_calls": 4
+        },
+        "64": {
+          "syrk_terms": 3190,
+          "syrk_calls": 9,
+          "gemm_terms": 508,
+          "gemm_calls": 4
+        }
+      }
+    },
+    {
+      "model_index": 55,
+      "model": "sc50a.mps",
+      "case_id": "055-002",
+      "stock_xsize": 235,
+      "exact_factor_nnz": 109,
+      "stock": {
+        "updates": 1,
+        "gemm_calls": false,
+        "syrk_slots": 6,
+        "gemm_slots": 0,
+        "syrk_terms": 12,
+        "gemm_terms": 0,
+        "syrk_diagonal_terms": 6,
+        "full_rank_columns": 2,
+        "all_omittable_syrk_terms": 0,
+        "all_omittable_gemm_terms": 0,
+        "end_trim_syrk_terms": 0,
+        "end_trim_gemm_terms": 0,
+        "events_with_trim": false,
+        "events_with_interior_gap": false,
+        "whole_events_structural_zero": false
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 12,
+          "syrk_calls": true
+        },
+        "32": {
+          "syrk_terms": 12,
+          "syrk_calls": true
+        },
+        "64": {
+          "syrk_terms": 12,
+          "syrk_calls": true
+        }
+      }
+    },
+    {
+      "model_index": 56,
+      "model": "sc50b.mps",
+      "case_id": "056-002",
+      "stock_xsize": 225,
+      "exact_factor_nnz": 101,
+      "stock": {},
+      "banked": {
+        "16": {},
+        "32": {},
+        "64": {}
+      }
+    },
+    {
+      "model_index": 57,
+      "model": "scagr25.mps",
+      "case_id": "057-002",
+      "stock_xsize": 4219,
+      "exact_factor_nnz": 2140,
+      "stock": {
+        "updates": 39,
+        "gemm_calls": 6,
+        "syrk_slots": 713,
+        "gemm_slots": 42,
+        "syrk_terms": 6354,
+        "gemm_terms": 111,
+        "syrk_diagonal_terms": 1451,
+        "full_rank_columns": 211,
+        "all_omittable_syrk_terms": 1054,
+        "all_omittable_gemm_terms": 0,
+        "end_trim_syrk_terms": 1054,
+        "end_trim_gemm_terms": 0,
+        "events_with_trim": 7,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 5300,
+          "syrk_calls": 39,
+          "gemm_terms": 54,
+          "gemm_calls": 6
+        },
+        "32": {
+          "syrk_terms": 5300,
+          "syrk_calls": 39,
+          "gemm_terms": 54,
+          "gemm_calls": 6
+        },
+        "64": {
+          "syrk_terms": 5300,
+          "syrk_calls": 39,
+          "gemm_terms": 54,
+          "gemm_calls": 6
+        }
+      }
+    },
+    {
+      "model_index": 58,
+      "model": "scagr7.mps",
+      "case_id": "058-002",
+      "stock_xsize": 1045,
+      "exact_factor_nnz": 487,
+      "stock": {
+        "updates": 8,
+        "gemm_calls": 0,
+        "syrk_slots": 138,
+        "gemm_slots": 0,
+        "syrk_terms": 975,
+        "gemm_terms": 0,
+        "syrk_diagonal_terms": 230,
+        "full_rank_columns": 34,
+        "all_omittable_syrk_terms": 343,
+        "all_omittable_gemm_terms": 0,
+        "end_trim_syrk_terms": 343,
+        "end_trim_gemm_terms": 0,
+        "events_with_trim": 2,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 632,
+          "syrk_calls": 8
+        },
+        "32": {
+          "syrk_terms": 632,
+          "syrk_calls": 8
+        },
+        "64": {
+          "syrk_terms": 632,
+          "syrk_calls": 8
+        }
+      }
+    },
+    {
+      "model_index": 59,
+      "model": "scfxm1.mps",
+      "case_id": "059-002",
+      "stock_xsize": 7219,
+      "exact_factor_nnz": 3562,
+      "stock": {
+        "updates": 51,
+        "gemm_calls": 25,
+        "syrk_slots": 2403,
+        "gemm_slots": 919,
+        "syrk_terms": 20671,
+        "gemm_terms": 11179,
+        "syrk_diagonal_terms": 3109,
+        "full_rank_columns": 402,
+        "all_omittable_syrk_terms": 3656,
+        "all_omittable_gemm_terms": 2587,
+        "end_trim_syrk_terms": 2328,
+        "end_trim_gemm_terms": 2587,
+        "events_with_trim": 12,
+        "events_with_interior_gap": 4,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 16240,
+          "syrk_calls": 57,
+          "front_cross_calls": 6,
+          "gemm_terms": 6964,
+          "gemm_calls": 25
+        },
+        "32": {
+          "syrk_terms": 17015,
+          "syrk_calls": 51,
+          "gemm_terms": 6964,
+          "gemm_calls": 25
+        },
+        "64": {
+          "syrk_terms": 17015,
+          "syrk_calls": 51,
+          "gemm_terms": 6964,
+          "gemm_calls": 25
+        }
+      }
+    },
+    {
+      "model_index": 60,
+      "model": "scfxm2.mps",
+      "case_id": "060-002",
+      "stock_xsize": 14369,
+      "exact_factor_nnz": 7380,
+      "stock": {
+        "updates": 124,
+        "gemm_calls": 73,
+        "syrk_slots": 4371,
+        "gemm_slots": 2679,
+        "syrk_terms": 44497,
+        "gemm_terms": 25376,
+        "syrk_diagonal_terms": 7045,
+        "full_rank_columns": 1042,
+        "all_omittable_syrk_terms": 5087,
+        "all_omittable_gemm_terms": 3334,
+        "end_trim_syrk_terms": 3750,
+        "end_trim_gemm_terms": 3170,
+        "events_with_trim": 32,
+        "events_with_interior_gap": 12,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 39057,
+          "syrk_calls": 130,
+          "front_cross_calls": 6,
+          "gemm_terms": 18831,
+          "gemm_calls": 76
+        },
+        "32": {
+          "syrk_terms": 39410,
+          "syrk_calls": 124,
+          "gemm_terms": 18871,
+          "gemm_calls": 73
+        },
+        "64": {
+          "syrk_terms": 39410,
+          "syrk_calls": 124,
+          "gemm_terms": 18871,
+          "gemm_calls": 73
+        }
+      }
+    },
+    {
+      "model_index": 61,
+      "model": "scfxm3.mps",
+      "case_id": "061-002",
+      "stock_xsize": 21348,
+      "exact_factor_nnz": 11218,
+      "stock": {
+        "updates": 198,
+        "gemm_calls": 120,
+        "syrk_slots": 6368,
+        "gemm_slots": 4446,
+        "syrk_terms": 64873,
+        "gemm_terms": 41735,
+        "syrk_diagonal_terms": 10821,
+        "full_rank_columns": 1687,
+        "all_omittable_syrk_terms": 7372,
+        "all_omittable_gemm_terms": 4730,
+        "end_trim_syrk_terms": 5916,
+        "end_trim_gemm_terms": 4558,
+        "events_with_trim": 52,
+        "events_with_interior_gap": 16,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 57148,
+          "syrk_calls": 206,
+          "front_cross_calls": 8,
+          "gemm_terms": 32272,
+          "gemm_calls": 126
+        },
+        "32": {
+          "syrk_terms": 57501,
+          "syrk_calls": 198,
+          "gemm_terms": 32312,
+          "gemm_calls": 120
+        },
+        "64": {
+          "syrk_terms": 57501,
+          "syrk_calls": 198,
+          "gemm_terms": 32312,
+          "gemm_calls": 120
+        }
+      }
+    },
+    {
+      "model_index": 62,
+      "model": "scorpion.mps",
+      "case_id": "062-002",
+      "stock_xsize": 1119,
+      "exact_factor_nnz": 554,
+      "stock": {
+        "updates": 9,
+        "gemm_calls": 2,
+        "syrk_slots": 182,
+        "gemm_slots": 17,
+        "syrk_terms": 1671,
+        "gemm_terms": 101,
+        "syrk_diagonal_terms": 392,
+        "full_rank_columns": 63,
+        "all_omittable_syrk_terms": 275,
+        "all_omittable_gemm_terms": 0,
+        "end_trim_syrk_terms": 110,
+        "end_trim_gemm_terms": 0,
+        "events_with_trim": 1,
+        "events_with_interior_gap": 1,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 1396,
+          "syrk_calls": 9,
+          "gemm_terms": 101,
+          "gemm_calls": 2
+        },
+        "32": {
+          "syrk_terms": 1396,
+          "syrk_calls": 9,
+          "gemm_terms": 101,
+          "gemm_calls": 2
+        },
+        "64": {
+          "syrk_terms": 1396,
+          "syrk_calls": 9,
+          "gemm_terms": 101,
+          "gemm_calls": 2
+        }
+      }
+    },
+    {
+      "model_index": 63,
+      "model": "scrs8.mps",
+      "case_id": "063-002",
+      "stock_xsize": 3976,
+      "exact_factor_nnz": 2151,
+      "stock": {
+        "updates": 47,
+        "gemm_calls": 16,
+        "syrk_slots": 2207,
+        "gemm_slots": 703,
+        "syrk_terms": 13871,
+        "gemm_terms": 821,
+        "syrk_diagonal_terms": 1286,
+        "full_rank_columns": 95,
+        "all_omittable_syrk_terms": 171,
+        "all_omittable_gemm_terms": 0,
+        "end_trim_syrk_terms": 0,
+        "end_trim_gemm_terms": 0,
+        "events_with_trim": 0,
+        "events_with_interior_gap": 1,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 13385,
+          "syrk_calls": 51,
+          "front_cross_calls": 4,
+          "gemm_terms": 821,
+          "gemm_calls": 16
+        },
+        "32": {
+          "syrk_terms": 13700,
+          "syrk_calls": 47,
+          "gemm_terms": 821,
+          "gemm_calls": 16
+        },
+        "64": {
+          "syrk_terms": 13700,
+          "syrk_calls": 47,
+          "gemm_terms": 821,
+          "gemm_calls": 16
+        }
+      }
+    },
+    {
+      "model_index": 64,
+      "model": "scsd1.mps",
+      "case_id": "064-002",
+      "stock_xsize": 2404,
+      "exact_factor_nnz": 1401,
+      "stock": {
+        "updates": 14,
+        "gemm_calls": 6,
+        "syrk_slots": 746,
+        "gemm_slots": 567,
+        "syrk_terms": 2587,
+        "gemm_terms": 684,
+        "syrk_diagonal_terms": 469,
+        "full_rank_columns": 47,
+        "all_omittable_syrk_terms": 0,
+        "all_omittable_gemm_terms": 0,
+        "end_trim_syrk_terms": 0,
+        "end_trim_gemm_terms": 0,
+        "events_with_trim": 0,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 2587,
+          "syrk_calls": 14,
+          "gemm_terms": 684,
+          "gemm_calls": 6
+        },
+        "32": {
+          "syrk_terms": 2587,
+          "syrk_calls": 14,
+          "gemm_terms": 684,
+          "gemm_calls": 6
+        },
+        "64": {
+          "syrk_terms": 2587,
+          "syrk_calls": 14,
+          "gemm_terms": 684,
+          "gemm_calls": 6
+        }
+      }
+    },
+    {
+      "model_index": 65,
+      "model": "scsd6.mps",
+      "case_id": "065-002",
+      "stock_xsize": 3565,
+      "exact_factor_nnz": 2545,
+      "stock": {
+        "updates": 55,
+        "gemm_calls": 22,
+        "syrk_slots": 3668,
+        "gemm_slots": 2070,
+        "syrk_terms": 9140,
+        "gemm_terms": 2538,
+        "syrk_diagonal_terms": 1546,
+        "full_rank_columns": 149,
+        "all_omittable_syrk_terms": 0,
+        "all_omittable_gemm_terms": 0,
+        "end_trim_syrk_terms": 0,
+        "end_trim_gemm_terms": 0,
+        "events_with_trim": 0,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 9140,
+          "syrk_calls": 60,
+          "front_cross_calls": 5,
+          "gemm_terms": 2538,
+          "gemm_calls": 22
+        },
+        "32": {
+          "syrk_terms": 9140,
+          "syrk_calls": 55,
+          "gemm_terms": 2538,
+          "gemm_calls": 22
+        },
+        "64": {
+          "syrk_terms": 9140,
+          "syrk_calls": 55,
+          "gemm_terms": 2538,
+          "gemm_calls": 22
+        }
+      }
+    },
+    {
+      "model_index": 66,
+      "model": "scsd8.mps",
+      "case_id": "066-002",
+      "stock_xsize": 7979,
+      "exact_factor_nnz": 5916,
+      "stock": {
+        "updates": 41,
+        "gemm_calls": 0,
+        "syrk_slots": 2255,
+        "gemm_slots": 0,
+        "syrk_terms": 20735,
+        "gemm_terms": 0,
+        "syrk_diagonal_terms": 3770,
+        "full_rank_columns": 377,
+        "all_omittable_syrk_terms": 330,
+        "all_omittable_gemm_terms": 0,
+        "end_trim_syrk_terms": 330,
+        "end_trim_gemm_terms": 0,
+        "events_with_trim": 1,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 20405,
+          "syrk_calls": 41
+        },
+        "32": {
+          "syrk_terms": 20405,
+          "syrk_calls": 41
+        },
+        "64": {
+          "syrk_terms": 20405,
+          "syrk_calls": 41
+        }
+      }
+    },
+    {
+      "model_index": 67,
+      "model": "sctap1.mps",
+      "case_id": "067-002",
+      "stock_xsize": 6226,
+      "exact_factor_nnz": 2330,
+      "stock": {
+        "updates": 63,
+        "gemm_calls": 26,
+        "syrk_slots": 1714,
+        "gemm_slots": 271,
+        "syrk_terms": 15075,
+        "gemm_terms": 1972,
+        "syrk_diagonal_terms": 2575,
+        "full_rank_columns": 359,
+        "all_omittable_syrk_terms": 414,
+        "all_omittable_gemm_terms": 675,
+        "end_trim_syrk_terms": 96,
+        "end_trim_gemm_terms": 250,
+        "events_with_trim": 9,
+        "events_with_interior_gap": 10,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 14171,
+          "syrk_calls": 67,
+          "gemm_terms": 1270,
+          "gemm_calls": 26,
+          "front_cross_calls": 4
+        },
+        "32": {
+          "syrk_terms": 14661,
+          "syrk_calls": 63,
+          "gemm_terms": 1270,
+          "gemm_calls": 26
+        },
+        "64": {
+          "syrk_terms": 14661,
+          "syrk_calls": 63,
+          "gemm_terms": 1270,
+          "gemm_calls": 26
+        }
+      }
+    },
+    {
+      "model_index": 68,
+      "model": "sctap2.mps",
+      "case_id": "068-002",
+      "stock_xsize": 33833,
+      "exact_factor_nnz": 11816,
+      "stock": {
+        "updates": 269,
+        "gemm_calls": 154,
+        "syrk_slots": 10918,
+        "gemm_slots": 4678,
+        "syrk_terms": 160314,
+        "gemm_terms": 61738,
+        "syrk_diagonal_terms": 16980,
+        "full_rank_columns": 1914,
+        "all_omittable_syrk_terms": 9005,
+        "all_omittable_gemm_terms": 16954,
+        "end_trim_syrk_terms": 8013,
+        "end_trim_gemm_terms": 13625,
+        "events_with_trim": 40,
+        "events_with_interior_gap": 46,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 128600,
+          "syrk_calls": 290,
+          "gemm_terms": 37307,
+          "gemm_calls": 168,
+          "front_cross_calls": 29
+        },
+        "32": {
+          "syrk_terms": 147246,
+          "syrk_calls": 275,
+          "gemm_terms": 37307,
+          "gemm_calls": 155,
+          "front_cross_calls": 6
+        },
+        "64": {
+          "syrk_terms": 151309,
+          "syrk_calls": 269,
+          "gemm_terms": 37343,
+          "gemm_calls": 154
+        }
+      }
+    },
+    {
+      "model_index": 69,
+      "model": "sctap3.mps",
+      "case_id": "069-002",
+      "stock_xsize": 43416,
+      "exact_factor_nnz": 16008,
+      "stock": {
+        "updates": 367,
+        "gemm_calls": 203,
+        "syrk_slots": 12724,
+        "gemm_slots": 6362,
+        "syrk_terms": 190511,
+        "gemm_terms": 84976,
+        "syrk_diagonal_terms": 22578,
+        "full_rank_columns": 2633,
+        "all_omittable_syrk_terms": 8788,
+        "all_omittable_gemm_terms": 14359,
+        "end_trim_syrk_terms": 6266,
+        "end_trim_gemm_terms": 9993,
+        "events_with_trim": 61,
+        "events_with_interior_gap": 69,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 169705,
+          "syrk_calls": 392,
+          "gemm_terms": 65381,
+          "gemm_calls": 216,
+          "front_cross_calls": 29
+        },
+        "32": {
+          "syrk_terms": 179992,
+          "syrk_calls": 371,
+          "gemm_terms": 66085,
+          "gemm_calls": 203,
+          "front_cross_calls": 4
+        },
+        "64": {
+          "syrk_terms": 181723,
+          "syrk_calls": 367,
+          "gemm_terms": 66085,
+          "gemm_calls": 203
+        }
+      }
+    },
+    {
+      "model_index": 70,
+      "model": "seba.mps",
+      "case_id": "070-002",
+      "stock_xsize": 4,
+      "exact_factor_nnz": 3,
+      "stock": {},
+      "banked": {
+        "16": {},
+        "32": {},
+        "64": {}
+      }
+    },
+    {
+      "model_index": 71,
+      "model": "share1b.mps",
+      "case_id": "071-002",
+      "stock_xsize": 1919,
+      "exact_factor_nnz": 1004,
+      "stock": {
+        "updates": 21,
+        "gemm_calls": 9,
+        "syrk_slots": 357,
+        "gemm_slots": 122,
+        "syrk_terms": 3490,
+        "gemm_terms": 676,
+        "syrk_diagonal_terms": 707,
+        "full_rank_columns": 109,
+        "all_omittable_syrk_terms": 322,
+        "all_omittable_gemm_terms": 12,
+        "end_trim_syrk_terms": 10,
+        "end_trim_gemm_terms": 12,
+        "events_with_trim": 1,
+        "events_with_interior_gap": 1,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 3168,
+          "syrk_calls": 21,
+          "gemm_terms": 664,
+          "gemm_calls": 9
+        },
+        "32": {
+          "syrk_terms": 3168,
+          "syrk_calls": 21,
+          "gemm_terms": 664,
+          "gemm_calls": 9
+        },
+        "64": {
+          "syrk_terms": 3168,
+          "syrk_calls": 21,
+          "gemm_terms": 664,
+          "gemm_calls": 9
+        }
+      }
+    },
+    {
+      "model_index": 72,
+      "model": "share2b.mps",
+      "case_id": "072-002",
+      "stock_xsize": 3257,
+      "exact_factor_nnz": 1910,
+      "stock": {
+        "updates": 15,
+        "gemm_calls": 5,
+        "syrk_slots": 1876,
+        "gemm_slots": 461,
+        "syrk_terms": 9082,
+        "gemm_terms": 3458,
+        "syrk_diagonal_terms": 1005,
+        "full_rank_columns": 75,
+        "all_omittable_syrk_terms": 945,
+        "all_omittable_gemm_terms": 972,
+        "end_trim_syrk_terms": 945,
+        "end_trim_gemm_terms": 972,
+        "events_with_trim": 2,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 8032,
+          "syrk_calls": 21,
+          "front_cross_calls": 6,
+          "gemm_terms": 2432,
+          "gemm_calls": 6
+        },
+        "32": {
+          "syrk_terms": 8137,
+          "syrk_calls": 15,
+          "gemm_terms": 2486,
+          "gemm_calls": 5
+        },
+        "64": {
+          "syrk_terms": 8137,
+          "syrk_calls": 15,
+          "gemm_terms": 2486,
+          "gemm_calls": 5
+        }
+      }
+    },
+    {
+      "model_index": 73,
+      "model": "shell.mps",
+      "case_id": "073-002",
+      "stock_xsize": 5129,
+      "exact_factor_nnz": 2107,
+      "stock": {
+        "updates": 120,
+        "gemm_calls": 53,
+        "syrk_slots": 2076,
+        "gemm_slots": 457,
+        "syrk_terms": 15254,
+        "gemm_terms": 1281,
+        "syrk_diagonal_terms": 2222,
+        "full_rank_columns": 299,
+        "all_omittable_syrk_terms": 1594,
+        "all_omittable_gemm_terms": 304,
+        "end_trim_syrk_terms": 641,
+        "end_trim_gemm_terms": 160,
+        "events_with_trim": 12,
+        "events_with_interior_gap": 9,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 12571,
+          "syrk_calls": 123,
+          "gemm_terms": 919,
+          "gemm_calls": 53,
+          "front_cross_calls": 3
+        },
+        "32": {
+          "syrk_terms": 13660,
+          "syrk_calls": 120,
+          "gemm_terms": 919,
+          "gemm_calls": 53
+        },
+        "64": {
+          "syrk_terms": 13660,
+          "syrk_calls": 120,
+          "gemm_terms": 919,
+          "gemm_calls": 53
+        }
+      }
+    },
+    {
+      "model_index": 74,
+      "model": "ship04l.mps",
+      "case_id": "074-002",
+      "stock_xsize": 3384,
+      "exact_factor_nnz": 2627,
+      "stock": {
+        "updates": 285,
+        "gemm_calls": 59,
+        "syrk_slots": 8460,
+        "gemm_slots": 602,
+        "syrk_terms": 9015,
+        "gemm_terms": 722,
+        "syrk_diagonal_terms": 2104,
+        "full_rank_columns": 345,
+        "all_omittable_syrk_terms": 366,
+        "all_omittable_gemm_terms": 96,
+        "end_trim_syrk_terms": 366,
+        "end_trim_gemm_terms": 96,
+        "events_with_trim": 3,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 8649,
+          "syrk_calls": 285,
+          "gemm_terms": 626,
+          "gemm_calls": 59
+        },
+        "32": {
+          "syrk_terms": 8649,
+          "syrk_calls": 285,
+          "gemm_terms": 626,
+          "gemm_calls": 59
+        },
+        "64": {
+          "syrk_terms": 8649,
+          "syrk_calls": 285,
+          "gemm_terms": 626,
+          "gemm_calls": 59
+        }
+      }
+    },
+    {
+      "model_index": 75,
+      "model": "ship04s.mps",
+      "case_id": "075-002",
+      "stock_xsize": 2441,
+      "exact_factor_nnz": 1681,
+      "stock": {
+        "updates": 163,
+        "gemm_calls": 37,
+        "syrk_slots": 4656,
+        "gemm_slots": 360,
+        "syrk_terms": 5211,
+        "gemm_terms": 480,
+        "syrk_diagonal_terms": 1261,
+        "full_rank_columns": 223,
+        "all_omittable_syrk_terms": 366,
+        "all_omittable_gemm_terms": 96,
+        "end_trim_syrk_terms": 366,
+        "end_trim_gemm_terms": 96,
+        "events_with_trim": 3,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 4845,
+          "syrk_calls": 163,
+          "gemm_terms": 384,
+          "gemm_calls": 37
+        },
+        "32": {
+          "syrk_terms": 4845,
+          "syrk_calls": 163,
+          "gemm_terms": 384,
+          "gemm_calls": 37
+        },
+        "64": {
+          "syrk_terms": 4845,
+          "syrk_calls": 163,
+          "gemm_terms": 384,
+          "gemm_calls": 37
+        }
+      }
+    },
+    {
+      "model_index": 76,
+      "model": "ship08l.mps",
+      "case_id": "076-002",
+      "stock_xsize": 6080,
+      "exact_factor_nnz": 4433,
+      "stock": {
+        "updates": 566,
+        "gemm_calls": 218,
+        "syrk_slots": 10874,
+        "gemm_slots": 3943,
+        "syrk_terms": 13578,
+        "gemm_terms": 4643,
+        "syrk_diagonal_terms": 3786,
+        "full_rank_columns": 748,
+        "all_omittable_syrk_terms": 596,
+        "all_omittable_gemm_terms": 651,
+        "end_trim_syrk_terms": 596,
+        "end_trim_gemm_terms": 651,
+        "events_with_trim": 10,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 12982,
+          "syrk_calls": 566,
+          "gemm_terms": 3992,
+          "gemm_calls": 218
+        },
+        "32": {
+          "syrk_terms": 12982,
+          "syrk_calls": 566,
+          "gemm_terms": 3992,
+          "gemm_calls": 218
+        },
+        "64": {
+          "syrk_terms": 12982,
+          "syrk_calls": 566,
+          "gemm_terms": 3992,
+          "gemm_calls": 218
+        }
+      }
+    },
+    {
+      "model_index": 77,
+      "model": "ship08s.mps",
+      "case_id": "077-002",
+      "stock_xsize": 3751,
+      "exact_factor_nnz": 2124,
+      "stock": {
+        "updates": 182,
+        "gemm_calls": 68,
+        "syrk_slots": 3501,
+        "gemm_slots": 1129,
+        "syrk_terms": 6197,
+        "gemm_terms": 1824,
+        "syrk_diagonal_terms": 1725,
+        "full_rank_columns": 360,
+        "all_omittable_syrk_terms": 588,
+        "all_omittable_gemm_terms": 646,
+        "end_trim_syrk_terms": 588,
+        "end_trim_gemm_terms": 646,
+        "events_with_trim": 10,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 5609,
+          "syrk_calls": 182,
+          "gemm_terms": 1178,
+          "gemm_calls": 68
+        },
+        "32": {
+          "syrk_terms": 5609,
+          "syrk_calls": 182,
+          "gemm_terms": 1178,
+          "gemm_calls": 68
+        },
+        "64": {
+          "syrk_terms": 5609,
+          "syrk_calls": 182,
+          "gemm_terms": 1178,
+          "gemm_calls": 68
+        }
+      }
+    },
+    {
+      "model_index": 78,
+      "model": "ship12l.mps",
+      "case_id": "078-002",
+      "stock_xsize": 7779,
+      "exact_factor_nnz": 5521,
+      "stock": {
+        "updates": 545,
+        "gemm_calls": 130,
+        "syrk_slots": 14797,
+        "gemm_slots": 1802,
+        "syrk_terms": 16212,
+        "gemm_terms": 2010,
+        "syrk_diagonal_terms": 4108,
+        "full_rank_columns": 736,
+        "all_omittable_syrk_terms": 606,
+        "all_omittable_gemm_terms": 96,
+        "end_trim_syrk_terms": 606,
+        "end_trim_gemm_terms": 96,
+        "events_with_trim": 9,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 15606,
+          "syrk_calls": 545,
+          "gemm_terms": 1914,
+          "gemm_calls": 130
+        },
+        "32": {
+          "syrk_terms": 15606,
+          "syrk_calls": 545,
+          "gemm_terms": 1914,
+          "gemm_calls": 130
+        },
+        "64": {
+          "syrk_terms": 15606,
+          "syrk_calls": 545,
+          "gemm_terms": 1914,
+          "gemm_calls": 130
+        }
+      }
+    },
+    {
+      "model_index": 79,
+      "model": "ship12s.mps",
+      "case_id": "079-002",
+      "stock_xsize": 4481,
+      "exact_factor_nnz": 2271,
+      "stock": {
+        "updates": 94,
+        "gemm_calls": 19,
+        "syrk_slots": 2504,
+        "gemm_slots": 268,
+        "syrk_terms": 3899,
+        "gemm_terms": 476,
+        "syrk_diagonal_terms": 1210,
+        "full_rank_columns": 283,
+        "all_omittable_syrk_terms": 606,
+        "all_omittable_gemm_terms": 96,
+        "end_trim_syrk_terms": 606,
+        "end_trim_gemm_terms": 96,
+        "events_with_trim": 9,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 3293,
+          "syrk_calls": 94,
+          "gemm_terms": 380,
+          "gemm_calls": 19
+        },
+        "32": {
+          "syrk_terms": 3293,
+          "syrk_calls": 94,
+          "gemm_terms": 380,
+          "gemm_calls": 19
+        },
+        "64": {
+          "syrk_terms": 3293,
+          "syrk_calls": 94,
+          "gemm_terms": 380,
+          "gemm_calls": 19
+        }
+      }
+    },
+    {
+      "model_index": 80,
+      "model": "sierra.mps",
+      "case_id": "080-002",
+      "stock_xsize": 23967,
+      "exact_factor_nnz": 10047,
+      "stock": {
+        "updates": 499,
+        "gemm_calls": 259,
+        "syrk_slots": 8624,
+        "gemm_slots": 2283,
+        "syrk_terms": 105405,
+        "gemm_terms": 18274,
+        "syrk_diagonal_terms": 10998,
+        "full_rank_columns": 1429,
+        "all_omittable_syrk_terms": 5096,
+        "all_omittable_gemm_terms": 3360,
+        "end_trim_syrk_terms": 3495,
+        "end_trim_gemm_terms": 1724,
+        "events_with_trim": 36,
+        "events_with_interior_gap": 24,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 72057,
+          "syrk_calls": 516,
+          "gemm_terms": 9469,
+          "gemm_calls": 265,
+          "front_cross_calls": 21
+        },
+        "32": {
+          "syrk_terms": 92989,
+          "syrk_calls": 503,
+          "gemm_terms": 9635,
+          "gemm_calls": 259,
+          "front_cross_calls": 4
+        },
+        "64": {
+          "syrk_terms": 100309,
+          "syrk_calls": 499,
+          "gemm_terms": 9635,
+          "gemm_calls": 259
+        }
+      }
+    },
+    {
+      "model_index": 81,
+      "model": "stair.mps",
+      "case_id": "081-002",
+      "stock_xsize": 33252,
+      "exact_factor_nnz": 17243,
+      "stock": {
+        "updates": 24,
+        "gemm_calls": 3,
+        "syrk_slots": 61182,
+        "gemm_slots": 1016,
+        "syrk_terms": 247845,
+        "gemm_terms": 14180,
+        "syrk_diagonal_terms": 6373,
+        "full_rank_columns": 102,
+        "all_omittable_syrk_terms": 139,
+        "all_omittable_gemm_terms": 1014,
+        "end_trim_syrk_terms": 3,
+        "end_trim_gemm_terms": 86,
+        "events_with_trim": 1,
+        "events_with_interior_gap": 1,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 174634,
+          "syrk_calls": 105,
+          "front_cross_calls": 232,
+          "gemm_terms": 11054,
+          "gemm_calls": 8
+        },
+        "32": {
+          "syrk_terms": 210833,
+          "syrk_calls": 57,
+          "front_cross_calls": 48,
+          "gemm_terms": 13102,
+          "gemm_calls": 5
+        },
+        "64": {
+          "syrk_terms": 247706,
+          "syrk_calls": 39,
+          "front_cross_calls": 15,
+          "gemm_terms": 13166,
+          "gemm_calls": 3
+        }
+      }
+    },
+    {
+      "model_index": 82,
+      "model": "standata.mps",
+      "case_id": "082-002",
+      "stock_xsize": 4620,
+      "exact_factor_nnz": 1774,
+      "stock": {
+        "updates": 59,
+        "gemm_calls": 25,
+        "syrk_slots": 857,
+        "gemm_slots": 207,
+        "syrk_terms": 10432,
+        "gemm_terms": 2451,
+        "syrk_diagonal_terms": 1944,
+        "full_rank_columns": 292,
+        "all_omittable_syrk_terms": 688,
+        "all_omittable_gemm_terms": 1264,
+        "end_trim_syrk_terms": 276,
+        "end_trim_gemm_terms": 384,
+        "events_with_trim": 4,
+        "events_with_interior_gap": 5,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 9744,
+          "syrk_calls": 59,
+          "gemm_terms": 1155,
+          "gemm_calls": 25
+        },
+        "32": {
+          "syrk_terms": 9744,
+          "syrk_calls": 59,
+          "gemm_terms": 1155,
+          "gemm_calls": 25
+        },
+        "64": {
+          "syrk_terms": 9744,
+          "syrk_calls": 59,
+          "gemm_terms": 1155,
+          "gemm_calls": 25
+        }
+      }
+    },
+    {
+      "model_index": 83,
+      "model": "standgub.mps",
+      "case_id": "083-002",
+      "stock_xsize": 4620,
+      "exact_factor_nnz": 1774,
+      "stock": {
+        "updates": 59,
+        "gemm_calls": 25,
+        "syrk_slots": 857,
+        "gemm_slots": 207,
+        "syrk_terms": 10432,
+        "gemm_terms": 2451,
+        "syrk_diagonal_terms": 1944,
+        "full_rank_columns": 292,
+        "all_omittable_syrk_terms": 688,
+        "all_omittable_gemm_terms": 1264,
+        "end_trim_syrk_terms": 276,
+        "end_trim_gemm_terms": 384,
+        "events_with_trim": 4,
+        "events_with_interior_gap": 5,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 9744,
+          "syrk_calls": 59,
+          "gemm_terms": 1155,
+          "gemm_calls": 25
+        },
+        "32": {
+          "syrk_terms": 9744,
+          "syrk_calls": 59,
+          "gemm_terms": 1155,
+          "gemm_calls": 25
+        },
+        "64": {
+          "syrk_terms": 9744,
+          "syrk_calls": 59,
+          "gemm_terms": 1155,
+          "gemm_calls": 25
+        }
+      }
+    },
+    {
+      "model_index": 84,
+      "model": "standmps.mps",
+      "case_id": "084-002",
+      "stock_xsize": 7344,
+      "exact_factor_nnz": 3184,
+      "stock": {
+        "updates": 172,
+        "gemm_calls": 86,
+        "syrk_slots": 2154,
+        "gemm_slots": 854,
+        "syrk_terms": 20589,
+        "gemm_terms": 3466,
+        "syrk_diagonal_terms": 3018,
+        "full_rank_columns": 500,
+        "all_omittable_syrk_terms": 364,
+        "all_omittable_gemm_terms": 52,
+        "end_trim_syrk_terms": 364,
+        "end_trim_gemm_terms": 52,
+        "events_with_trim": 6,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 19445,
+          "syrk_calls": 176,
+          "gemm_terms": 3202,
+          "gemm_calls": 86,
+          "front_cross_calls": 4
+        },
+        "32": {
+          "syrk_terms": 20225,
+          "syrk_calls": 172,
+          "gemm_terms": 3202,
+          "gemm_calls": 86
+        },
+        "64": {
+          "syrk_terms": 20225,
+          "syrk_calls": 172,
+          "gemm_terms": 3202,
+          "gemm_calls": 86
+        }
+      }
+    },
+    {
+      "model_index": 85,
+      "model": "stocfor1.mps",
+      "case_id": "085-002",
+      "stock_xsize": 958,
+      "exact_factor_nnz": 497,
+      "stock": {
+        "updates": 6,
+        "gemm_calls": 0,
+        "syrk_slots": 309,
+        "gemm_slots": 0,
+        "syrk_terms": 2019,
+        "gemm_terms": 0,
+        "syrk_diagonal_terms": 306,
+        "full_rank_columns": 27,
+        "all_omittable_syrk_terms": 0,
+        "all_omittable_gemm_terms": 0,
+        "end_trim_syrk_terms": 0,
+        "end_trim_gemm_terms": 0,
+        "events_with_trim": 0,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 2019,
+          "syrk_calls": 6
+        },
+        "32": {
+          "syrk_terms": 2019,
+          "syrk_calls": 6
+        },
+        "64": {
+          "syrk_terms": 2019,
+          "syrk_calls": 6
+        }
+      }
+    },
+    {
+      "model_index": 86,
+      "model": "stocfor2.mps",
+      "case_id": "086-002",
+      "stock_xsize": 60454,
+      "exact_factor_nnz": 39466,
+      "stock": {
+        "updates": 296,
+        "gemm_calls": 196,
+        "syrk_slots": 31783,
+        "gemm_slots": 23897,
+        "syrk_terms": 457922,
+        "gemm_terms": 323381,
+        "syrk_diagonal_terms": 34946,
+        "full_rank_columns": 2922,
+        "all_omittable_syrk_terms": 4451,
+        "all_omittable_gemm_terms": 15959,
+        "end_trim_syrk_terms": 4157,
+        "end_trim_gemm_terms": 15247,
+        "events_with_trim": 50,
+        "events_with_interior_gap": 7,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 438640,
+          "syrk_calls": 360,
+          "gemm_terms": 298332,
+          "gemm_calls": 313,
+          "front_cross_calls": 90
+        },
+        "32": {
+          "syrk_terms": 453120,
+          "syrk_calls": 312,
+          "gemm_terms": 302175,
+          "gemm_calls": 218,
+          "front_cross_calls": 18
+        },
+        "64": {
+          "syrk_terms": 453471,
+          "syrk_calls": 298,
+          "gemm_terms": 302536,
+          "gemm_calls": 196,
+          "front_cross_calls": 2
+        }
+      }
+    },
+    {
+      "model_index": 87,
+      "model": "tuff.mps",
+      "case_id": "087-002",
+      "stock_xsize": 5491,
+      "exact_factor_nnz": 3883,
+      "stock": {
+        "updates": 48,
+        "gemm_calls": 13,
+        "syrk_slots": 17789,
+        "gemm_slots": 757,
+        "syrk_terms": 38608,
+        "gemm_terms": 4443,
+        "syrk_diagonal_terms": 2620,
+        "full_rank_columns": 121,
+        "all_omittable_syrk_terms": 0,
+        "all_omittable_gemm_terms": 0,
+        "end_trim_syrk_terms": 0,
+        "end_trim_gemm_terms": 0,
+        "events_with_trim": 0,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 38279,
+          "syrk_calls": 96,
+          "gemm_terms": 4373,
+          "gemm_calls": 25,
+          "front_cross_calls": 63
+        },
+        "32": {
+          "syrk_terms": 38608,
+          "syrk_calls": 63,
+          "gemm_terms": 4443,
+          "gemm_calls": 14,
+          "front_cross_calls": 15
+        },
+        "64": {
+          "syrk_terms": 38608,
+          "syrk_calls": 48,
+          "gemm_terms": 4443,
+          "gemm_calls": 13
+        }
+      }
+    },
+    {
+      "model_index": 88,
+      "model": "vtpbase.mps",
+      "case_id": "088-002",
+      "stock_xsize": 388,
+      "exact_factor_nnz": 192,
+      "stock": {
+        "updates": 1,
+        "gemm_calls": false,
+        "syrk_slots": 10,
+        "gemm_slots": 0,
+        "syrk_terms": 120,
+        "gemm_terms": 0,
+        "syrk_diagonal_terms": 48,
+        "full_rank_columns": 12,
+        "all_omittable_syrk_terms": 0,
+        "all_omittable_gemm_terms": 0,
+        "end_trim_syrk_terms": 0,
+        "end_trim_gemm_terms": 0,
+        "events_with_trim": false,
+        "events_with_interior_gap": false,
+        "whole_events_structural_zero": false
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 120,
+          "syrk_calls": true
+        },
+        "32": {
+          "syrk_terms": 120,
+          "syrk_calls": true
+        },
+        "64": {
+          "syrk_terms": 120,
+          "syrk_calls": true
+        }
+      }
+    },
+    {
+      "model_index": 89,
+      "model": "wood1p.mps",
+      "case_id": "089-002",
+      "stock_xsize": 21764,
+      "exact_factor_nnz": 12223,
+      "stock": {
+        "updates": 3,
+        "gemm_calls": 0,
+        "syrk_slots": 12942,
+        "gemm_slots": 0,
+        "syrk_terms": 181116,
+        "gemm_terms": 0,
+        "syrk_diagonal_terms": 3688,
+        "full_rank_columns": 38,
+        "all_omittable_syrk_terms": 0,
+        "all_omittable_gemm_terms": 0,
+        "end_trim_syrk_terms": 0,
+        "end_trim_gemm_terms": 0,
+        "events_with_trim": 0,
+        "events_with_interior_gap": 0,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 173876,
+          "syrk_calls": 19,
+          "front_cross_calls": 52
+        },
+        "32": {
+          "syrk_terms": 181116,
+          "syrk_calls": 11,
+          "front_cross_calls": 15
+        },
+        "64": {
+          "syrk_terms": 181116,
+          "syrk_calls": 6,
+          "front_cross_calls": 3
+        }
+      }
+    },
+    {
+      "model_index": 90,
+      "model": "woodw.mps",
+      "case_id": "090-002",
+      "stock_xsize": 36462,
+      "exact_factor_nnz": 23599,
+      "stock": {
+        "updates": 184,
+        "gemm_calls": 127,
+        "syrk_slots": 23510,
+        "gemm_slots": 19345,
+        "syrk_terms": 294577,
+        "gemm_terms": 221833,
+        "syrk_diagonal_terms": 20745,
+        "full_rank_columns": 1525,
+        "all_omittable_syrk_terms": 2264,
+        "all_omittable_gemm_terms": 17334,
+        "end_trim_syrk_terms": 1456,
+        "end_trim_gemm_terms": 12933,
+        "events_with_trim": 23,
+        "events_with_interior_gap": 10,
+        "whole_events_structural_zero": 0
+      },
+      "banked": {
+        "16": {
+          "syrk_terms": 283046,
+          "syrk_calls": 236,
+          "front_cross_calls": 71,
+          "gemm_terms": 194088,
+          "gemm_calls": 252
+        },
+        "32": {
+          "syrk_terms": 290738,
+          "syrk_calls": 195,
+          "front_cross_calls": 12,
+          "gemm_terms": 203278,
+          "gemm_calls": 150
+        },
+        "64": {
+          "syrk_terms": 292313,
+          "syrk_calls": 185,
+          "gemm_terms": 204499,
+          "gemm_calls": 127,
+          "front_cross_calls": 1
+        }
+      }
+    }
+  ]
+}

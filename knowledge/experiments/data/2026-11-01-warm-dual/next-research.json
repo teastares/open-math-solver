@@ -1,0 +1,32 @@
+{
+  "scope": "下一轮候选研究，尚未实现，不改本轮已冻结数学",
+  "sources": [
+    {
+      "url": "https://github.com/ERGO-Code/HiGHS/blob/v1.15.1/highs/ipm/basiclu/basiclu_update.h",
+      "fact": "BASICLU_ERROR_singular_update表示新因子数值奇异；未进行更新，旧因子仍有效。成功更新的PIVOT_ERROR/MAX_ETA提供稳定性信息。"
+    },
+    {
+      "url": "https://github.com/ERGO-Code/HiGHS/blob/v1.15.1/highs/ipm/basiclu/lu_update.c",
+      "fact": "newpiv==0或abs(newpiv)<abstol返回-6；不把所有-6误判为调用次序错误"
+    },
+    {
+      "url": "https://github.com/ERGO-Code/HiGHS/blob/v1.15.1/highs/ipm/ipx/basiclu_wrapper.cc",
+      "fact": "IPX wrapper显式处理singular_update，并读pivot_error和max_eta，不仅按固定更新数检查稳定性"
+    },
+    {
+      "url": "https://github.com/ERGO-Code/HiGHS/blob/v1.15.1/highs/simplex/HEkkDualRow.cpp",
+      "fact": "后续查稳健比值选择与BFRT边界，不将简单最小比值等同完整上游实现"
+    }
+  ],
+  "hypothesis": "在保持原完整对偶容差的前提下研究两遍Harris型候选带和可证主元资格，避免在零价比值中仅按列序选到不稳定主元。更新恢复需明确同一旧基仍有效、绝对预算和重分解/重试上限。",
+  "free_information": "已算rN/row coefficients/原始界/容差及BASICLU错误码和稳定性指标；新增扫描与恢复均计费",
+  "first_test_requirements": [
+    "精确比值并列但主元差异",
+    "极小但数学必要的合法主元不能仅按样本删除",
+    "rN有小容差负值与价步0但原始位移非0",
+    "BASICLU返回-6时旧基有效性和一次有界恢复",
+    "最终原模型验收不放宽"
+  ],
+  "no_model_name_routing": true,
+  "new_public_runs": 0
+}

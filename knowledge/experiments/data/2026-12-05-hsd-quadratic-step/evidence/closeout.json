@@ -1,0 +1,137 @@
+{
+  "round": 247,
+  "decision": "not_adopted",
+  "reason": "首批三组各 182/182 达标，候选端到端比正式构建慢 22.9153%，未通过公开性能门。",
+  "production_adopted": false,
+  "formal": {
+    "round": 230,
+    "manifest_sha256": "2ef9065d68ef775b2b2e4fca192439302fa80d8ef9b2b6fe3b961e1c9d4f896c",
+    "solver_sha256": "0f855fea5515161f119d48dcbfbe32cb656a20b5548a2f6ecfac33643a51de06",
+    "source_checks": 159,
+    "release_file_checks": 5
+  },
+  "registered_sources": {
+    "round": 247,
+    "stage": "source_preregistered",
+    "formal": "E:\\Documents\\codes\\solver\\src\\ipm.cpp",
+    "formal_sha256": "ae6c0528b67aaa349387fa1ff2120d592fb724a2b6f6bf18fe6323bc25102aea",
+    "candidate": "E:\\Documents\\codes\\solver\\.tools\\solver-r247-20261205\\source\\src\\ipm.cpp",
+    "candidate_sha256": "2df6b0acc4714f26fa5b9d96462d6d2d637df4abc4aad9c43b3a4e53bb31984e",
+    "header": "E:\\Documents\\codes\\solver\\.tools\\solver-r247-20261205\\source\\include\\solver\\detail\\ipm_quadratic_arc.hpp",
+    "header_sha256": "00e6235f5c82aea98fd203a6bd2429d70a55271adddc33f457578da0ec53bda4",
+    "source_patch_sha256": "f093140aea92fead7608ec3a40b7392c3da35de90ba48daa8e4499dc04f6fbb7",
+    "source_patch_hunks": 7
+  },
+  "build": {
+    "initial_build_rejected": true,
+    "initial_proof_sha256": "dbc97193d2c1a58e01985387f75f128192661922d3b7194d5995b4f03d6ed58c",
+    "mismatch_records": 3,
+    "initial_compile_exit": 0,
+    "training": {
+      "processes": 20,
+      "raw_profiles": 20,
+      "unrecorded_raw_profiles": [],
+      "malformed_final_record": false,
+      "runs_sha256": "e9efcc85768d723664f18c204a7c9239d003b8437d3ac753745098bebf59ee80",
+      "proof_sha256": "316ed41e3d595ab3b53875eac6bfe0e86fbd4ca4fb30462f4770ef89f076e754"
+    },
+    "refreshed_profile": {
+      "proof_sha256": "8bbd8549143b6a9324131bbc4f85c8c10ebabf9c5189a12a3dae2877225e0588",
+      "profile_sha256": "6e6ec1df8cda76477648cee19a4595014fd6dd3bde4c4a7b085b2968e83e1a49",
+      "total_records": 1470,
+      "unchanged_records": 1467
+    },
+    "final_build": {
+      "proof_sha256": "44881b3eb8d1ff193b37ec5ac47a2a9c17453cb39b31c1118dfb3f70c026cc08",
+      "candidate_sha256": "a846f5393c9daf816a44a6aa167ed98597f98ba8a4100c9aa94b20f741702f52"
+    }
+  },
+  "components": {
+    "scalar_checks": 98639,
+    "grid_coordinates": 32856,
+    "scalar_proof_sha256": "0a632d20b586f2f989e02f0284b2bb415b20cd793f5444c3ca3f6c44ab68f3d9"
+  },
+  "qualification": {
+    "native": {
+      "passed": true,
+      "proof_sha256": "b3a7d6b9f19944e993f8042deb9d768ce96f69c4bcbfd1ba65f9b804ffd03ffc",
+      "ctest_passed": 27,
+      "ctest_count": 27,
+      "fixture_passed": true
+    },
+    "numerical": {
+      "processes": 20,
+      "raw_sha256": "ecaccfdd1c413252741fac4fefe3e02b4513f792aadb80aee4e88854d3efdfe1",
+      "malformed_final_record": false,
+      "quality_passes": 20,
+      "passed": true,
+      "proof_sha256": "e8111046b2783b6b0a5661bf94e1b28addca969b7c20f69bc1d68e3cb0f52826",
+      "accepted_pairs": 10,
+      "exact_pairs": 2
+    }
+  },
+  "public": {
+    "stage": "full_lp_primary",
+    "plan_sha256": "2d99a728faacda13f67416f9e8a274afa44286c2385b3c4c99c5ebb86f91443e",
+    "planned": 546,
+    "scored": true,
+    "processes": 546,
+    "raw_sha256": "53ffbc3a9190c5216ada68e1b440a880f632d4cc9c80bb261c9338cea52ea9f3",
+    "malformed_final_record": false,
+    "arms": {
+      "baseline": {
+        "valid": 182,
+        "quality": 182,
+        "models_all_repeats_quality": 91,
+        "wall_sgm10": 0.09584426369593355,
+        "numerical_sgm10": 0.08121511578908241
+      },
+      "candidate": {
+        "valid": 182,
+        "quality": 182,
+        "models_all_repeats_quality": 91,
+        "wall_sgm10": 0.1178072724683705,
+        "numerical_sgm10": 0.10339382642955722
+      },
+      "highs": {
+        "valid": 182,
+        "quality": 182,
+        "models_all_repeats_quality": 91,
+        "wall_sgm10": 0.09001709793910732,
+        "numerical_sgm10": 0.07602609959725184
+      }
+    },
+    "summary_sha256": "eb838d05334aa83b68ce185e19a228672c3046a6e0265073aebccf7c0e21d5be",
+    "replay_proof_sha256": "e320468313eff51c5eb7c1aac395188c166d1726e09dda78ddab23f1ea775e2c",
+    "shift_wall_ci95": [
+      1.0012340080555222,
+      1.0034343259849936
+    ],
+    "candidate_exact_pairs": 0,
+    "public_performance_gate_pass": false,
+    "adoption_gate_pass": false
+  },
+  "public_confirmation": null,
+  "followup": {
+    "audit": {
+      "proof_sha256": "64c64a9cd5387a2ad9215174f253fb07a99f7f0ecdaf4fa9b8c58e2af3d60e0d",
+      "physical_runs": 546
+    },
+    "observer": {
+      "build_sha256": "bcc2fd5b9c07ae5107bb17fac04c8db37b99784a28601de2d84bb49e535dd2ad",
+      "diagnostic_only": true,
+      "processes": 91,
+      "raw_sha256": "91c3ef3490b378d0528e9c0673930620238747908afea8c4cd4e38f84146b038",
+      "malformed_final_record": false,
+      "attempts": 1761,
+      "accepted": 1422,
+      "models_accepting": 91,
+      "import_audit_sha256": "09bbd45b4fb4cc2f1cede66ded8306f641009390f42d51387caa62fe0b74f847",
+      "first_parser_proof_sha256": "0b3f5fdab0ecd79fee7001f5cfc673d151b3247838574b8ffd9eefddf8014de6",
+      "proof_sha256": "4b6d6424b7be6a85de154e42f77206e1387c3032df4016b843483fc0d7d36214",
+      "exact_scored_reports": 91,
+      "planned": 91
+    }
+  },
+  "latest_scored_public_round": 247
+}

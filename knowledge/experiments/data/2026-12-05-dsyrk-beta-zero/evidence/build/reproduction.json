@@ -1,0 +1,163 @@
+{
+  "round": 265,
+  "role": "independent_rebuild",
+  "timed": false,
+  "passed": true,
+  "original_build_proof_sha256": "33efdfecaff751ebee316b4eafbc554a8c7411606d05560107657d95d0292740",
+  "compiler_argv": [
+    "E:\\Documents\\codes\\solver\\.tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang.exe",
+    "-IE:/Documents/codes/solver/build/openblas/openblas-0.3.33/src/solver_openblas_build",
+    "-IE:/Documents/codes/solver/build/openblas/openblas-0.3.33/src/solver_openblas_build-build",
+    "-DHAVE_C11",
+    "-DUSE_LOCKING",
+    "-DMS_ABI",
+    "-Wall",
+    "-m64",
+    "-DSMALL_MATRIX_OPT",
+    "-DDYNAMIC_ARCH",
+    "-DNO_LAPACKE",
+    "-DNO_WARMUP",
+    "-DMAX_CPU_NUMBER=12",
+    "-DMAX_PARALLEL_NUMBER=1",
+    "-DNO_AFFINITY",
+    "-DVERSION=\"0.3.33\"",
+    "-DBUILD_SINGLE",
+    "-DBUILD_DOUBLE",
+    "-DBUILD_COMPLEX",
+    "-DBUILD_COMPLEX16",
+    "-O3",
+    "-DNDEBUG",
+    "-MD",
+    "-MT",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r265-20261205\\reproduction\\dsyrk_LN.c.obj",
+    "-MF",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r265-20261205\\reproduction\\dsyrk_LN.c.obj.d",
+    "-o",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r265-20261205\\reproduction\\dsyrk_LN.c.obj",
+    "-c",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r265-20261205\\kernel\\dsyrk_LN.c"
+  ],
+  "raw_independent_object_sha256": "aceb35736ed95c21ed718530ed88372c0125490e3cd2879f5867107b126ee8ca",
+  "prior_coff_timestamp": 1796424269,
+  "independent_coff_timestamp": 1796424351,
+  "timestamp_offset": [
+    4,
+    8
+  ],
+  "normalized_object_sha256": "0013d70ffa63e9ab7e4b39e9a70e5a61b22c5d71f7e98e0e5040106631a7f22e",
+  "reproduced_object_sha256": "141118d7bf448513503164174fba73fda5e96cd2207cdf9bba3654cc89e01295",
+  "reproduced_archive_sha256": "e1ad57f5b209aa9164b4323ab6d16a0950fc42b6ab8dc329273fedcda9c84c98",
+  "archive_byte_identical": true,
+  "binaries": {
+    "native": {
+      "path": "E:\\Documents\\codes\\solver\\.tools\\solver-r265-20261205\\reproduction\\native.exe",
+      "sha256": "8cd4f5bd25e69ab153784d34fcafdd6ff5fcad2a9cf2e3ed5559fd9033ec5d3e",
+      "argv": [
+        "E:\\Documents\\codes\\solver\\.tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+        "E:\\Documents\\codes\\solver\\.tools\\solver-r258-20261205\\native-build\\replay.obj",
+        "-o",
+        "E:\\Documents\\codes\\solver\\.tools\\solver-r265-20261205\\reproduction\\native.exe",
+        "-static",
+        "-Wl,-Map,E:\\Documents\\codes\\solver\\.tools\\solver-r265-20261205\\reproduction\\native.map",
+        "E:\\Documents\\codes\\solver\\.tools\\solver-r258-20261205\\stock-relink\\libsolver_cholmod_aat_suffix.a",
+        "E:\\Documents\\codes\\solver\\build\\release\\_deps\\suitesparse-build\\CHOLMOD\\libcholmod.a",
+        "E:\\Documents\\codes\\solver\\build\\release\\_deps\\suitesparse-build\\AMD\\libamd.a",
+        "E:\\Documents\\codes\\solver\\build\\release\\_deps\\suitesparse-build\\COLAMD\\libcolamd.a",
+        "E:\\Documents\\codes\\solver\\build\\release\\_deps\\suitesparse-build\\SuiteSparse_config\\libsuitesparseconfig.a",
+        "E:\\Documents\\codes\\solver\\.tools\\solver-r265-20261205\\reproduction\\libopenblas.a",
+        "-lpthread"
+      ],
+      "map": "E:\\Documents\\codes\\solver\\.tools\\solver-r265-20261205\\reproduction\\native.map",
+      "map_sha256": "87c7aab0237500e099d74faf32bbfd73468f0398150794e4453df5ce32fccf7a",
+      "openblas_argument_indices": [
+        11
+      ],
+      "dsyrk_LN_rva": 837536,
+      "dsyrk_LN_sections": [
+        [
+          837536,
+          3873
+        ]
+      ],
+      "normalized_image_sha256": "131070baa9c6bdd612f132424fb3b348e32c432e838c4885d49a320c7fa011c6",
+      "normalization_offsets": [
+        128,
+        23743492
+      ]
+    },
+    "formal": {
+      "path": "E:\\Documents\\codes\\solver\\.tools\\solver-r265-20261205\\reproduction\\solver-r265.exe",
+      "sha256": "28fc5e4c29792a579bdae35c534029928bde21930aa1aed014ea12de2b0ac10f",
+      "argv": [
+        "E:\\Documents\\codes\\solver\\.tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+        "-O3",
+        "-DNDEBUG",
+        "-static",
+        "-municode",
+        "-Wl,-Map,E:\\Documents\\codes\\solver\\.tools\\solver-r265-20261205\\reproduction\\solver-r265.map",
+        "CMakeFiles/solver_cli_main.dir/src/main.cpp.obj",
+        "CMakeFiles/solver_ipm_shared.dir/src/ipm.cpp.obj",
+        "-o",
+        "E:\\Documents\\codes\\solver\\.tools\\solver-r265-20261205\\reproduction\\solver-r265.exe",
+        "-Wl,--out-implib,E:\\Documents\\codes\\solver\\.tools\\solver-r265-20261205\\reproduction\\solver-r265.dll.a",
+        "-Wl,--major-image-version,0,--minor-image-version,0",
+        "libsolver_highs.a",
+        "_deps/qdldl-build/out/libqdldl.a",
+        "libsolver_qdldl_extended.a",
+        "_deps/suitesparse-build/AMD/libamd.a",
+        "libsolver_sparse_lu.a",
+        "libsolver_normal_cholesky.a",
+        "libsolver_multifrontal_ldl.a",
+        "bin/libhighs.a",
+        "libsolver_pdlp.a",
+        "libsolver_ipm.a",
+        "libsolver_qdldl_extended.a",
+        "libsolver_sparse_lu.a",
+        "libsolver_normal_cholesky.a",
+        "libsolver_cholmod_aat_suffix.a",
+        "_deps/suitesparse-build/CHOLMOD/libcholmod.a",
+        "_deps/suitesparse-build/AMD/libamd.a",
+        "_deps/suitesparse-build/COLAMD/libcolamd.a",
+        "_deps/suitesparse-build/SuiteSparse_config/libsuitesparseconfig.a",
+        "E:\\Documents\\codes\\solver\\.tools\\solver-r265-20261205\\reproduction\\libopenblas.a",
+        "libsolver_multifrontal_ldl.a",
+        "_deps/qdldl-build/out/libqdldl.a",
+        "libsolver_factorhighs_kernel.a",
+        "E:\\Documents\\codes\\solver\\.tools\\solver-r265-20261205\\reproduction\\libopenblas.a",
+        "libsolver_simplex.a",
+        "bin/libhighs.a",
+        "bin/libhighs_extras.a",
+        "-lpthread",
+        "libsolver_core.a",
+        "-lkernel32",
+        "-luser32",
+        "-lgdi32",
+        "-lwinspool",
+        "-lshell32",
+        "-lole32",
+        "-loleaut32",
+        "-luuid",
+        "-lcomdlg32",
+        "-ladvapi32"
+      ],
+      "map": "E:\\Documents\\codes\\solver\\.tools\\solver-r265-20261205\\reproduction\\solver-r265.map",
+      "map_sha256": "cdc4a73734bf0301acd6ffbdfdc1d4281613958a489847f111a9c677cb5a2171",
+      "openblas_argument_indices": [
+        30,
+        34
+      ],
+      "dsyrk_LN_rva": 5187504,
+      "dsyrk_LN_sections": [
+        [
+          5187504,
+          3873
+        ]
+      ],
+      "normalized_image_sha256": "f78046af753571ae189aaf3fdeb29ea856edc7ca02e431bc6c29399fc9f93672",
+      "normalization_offsets": [
+        128,
+        29847556
+      ]
+    }
+  }
+}

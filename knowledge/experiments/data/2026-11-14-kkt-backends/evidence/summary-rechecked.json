@@ -1,0 +1,3886 @@
+{
+  "runs": 546,
+  "valid": 546,
+  "arms": {
+    "normal": {
+      "runs": 182,
+      "passed": 182,
+      "valid": 182,
+      "wall_sgm10": 0.11303505147654645,
+      "numerical_sgm10": 0.09745313109973135,
+      "quality_failures": {},
+      "factor_backends": {
+        "normal_cholmod_aat": 180,
+        "factorhighs": 2
+      }
+    },
+    "augmented": {
+      "runs": 182,
+      "passed": 174,
+      "valid": 182,
+      "wall_sgm10": 0.8006413933735158,
+      "numerical_sgm10": 0.2769283281850923,
+      "quality_failures": {
+        "incomplete": 8
+      },
+      "factor_backends": {
+        "factorhighs": 182
+      }
+    },
+    "highs": {
+      "runs": 182,
+      "passed": 182,
+      "valid": 182,
+      "wall_sgm10": 0.0901812938133251,
+      "numerical_sgm10": 0.07532936359792847,
+      "quality_failures": {},
+      "factor_backends": {
+        "unset": 182
+      }
+    }
+  },
+  "retrospective_per_model": {
+    "runs": 182,
+    "passed": 182,
+    "valid": 182,
+    "wall_sgm10": 0.1124512454313243,
+    "numerical_sgm10": 0.09690421471095853,
+    "quality_failures": {},
+    "factor_backends": {
+      "normal_cholmod_aat": 166,
+      "factorhighs": 16
+    }
+  },
+  "choices": {
+    "normal": 84,
+    "augmented": 7
+  },
+  "both_ipm_arms_pass_every_repeat": 87,
+  "median_augmented_over_normal_for_both": 1.1798315889829063,
+  "retrospective_excess_over_highs_pct": 24.694646390966525,
+  "details": [
+    {
+      "model_index": 0,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\25fv47.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.08092535228601141,
+        "augmented": 0.11481135487925306,
+        "highs": 0.07818707201847282
+      },
+      "iterations": {
+        "normal": [
+          22,
+          22
+        ],
+        "augmented": [
+          22,
+          22
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          23,
+          23
+        ],
+        "augmented": [
+          23,
+          23
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 1,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\80bau3b.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.43247286475574065,
+        "augmented": 0.5976041775372534,
+        "highs": 0.08684054731683566
+      },
+      "iterations": {
+        "normal": [
+          41,
+          41
+        ],
+        "augmented": [
+          41,
+          41
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          42,
+          42
+        ],
+        "augmented": [
+          42,
+          42
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 2,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\adlittle.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.01123213072125277,
+        "augmented": 0.01151436018664239,
+        "highs": 0.009350267983750046
+      },
+      "iterations": {
+        "normal": [
+          13,
+          13
+        ],
+        "augmented": [
+          13,
+          13
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          14,
+          14
+        ],
+        "augmented": [
+          14,
+          14
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 3,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\afiro.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.009005725488047438,
+        "augmented": 0.009111682572905243,
+        "highs": 0.008616930597941214
+      },
+      "iterations": {
+        "normal": [
+          7,
+          7
+        ],
+        "augmented": [
+          7,
+          7
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          8,
+          8
+        ],
+        "augmented": [
+          8,
+          8
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 4,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\agg.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.017121312313413413,
+        "augmented": 0.019600410248700358,
+        "highs": 0.011728583927177124
+      },
+      "iterations": {
+        "normal": [
+          22,
+          22
+        ],
+        "augmented": [
+          22,
+          22
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          23,
+          23
+        ],
+        "augmented": [
+          23,
+          23
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 5,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\agg2.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.02501618601230607,
+        "augmented": 0.02872466725455626,
+        "highs": 0.01348388206606689
+      },
+      "iterations": {
+        "normal": [
+          21,
+          21
+        ],
+        "augmented": [
+          21,
+          21
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          22,
+          22
+        ],
+        "augmented": [
+          22,
+          22
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 6,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\agg3.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.024362367580578727,
+        "augmented": 0.02762200727896041,
+        "highs": 0.013443166573772296
+      },
+      "iterations": {
+        "normal": [
+          21,
+          21
+        ],
+        "augmented": [
+          21,
+          21
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          22,
+          22
+        ],
+        "augmented": [
+          22,
+          22
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 7,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\bandm.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.018680035106155367,
+        "augmented": 0.022231684484564588,
+        "highs": 0.01536142169674279
+      },
+      "iterations": {
+        "normal": [
+          16,
+          16
+        ],
+        "augmented": [
+          16,
+          16
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          17,
+          17
+        ],
+        "augmented": [
+          17,
+          17
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 8,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\beaconfd.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.0118464808954858,
+        "augmented": 0.012010032737060979,
+        "highs": 0.011454584852208217
+      },
+      "iterations": {
+        "normal": [
+          7,
+          7
+        ],
+        "augmented": [
+          7,
+          7
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          8,
+          8
+        ],
+        "augmented": [
+          8,
+          8
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 9,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\blend.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.01028917423548091,
+        "augmented": 0.010651344176485895,
+        "highs": 0.009911556253505203
+      },
+      "iterations": {
+        "normal": [
+          10,
+          10
+        ],
+        "augmented": [
+          10,
+          10
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          11,
+          11
+        ],
+        "augmented": [
+          11,
+          11
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 10,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\bnl1.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.09041424309259015,
+        "augmented": 0.12371344519635104,
+        "highs": 0.024826915775519567
+      },
+      "iterations": {
+        "normal": [
+          62,
+          62
+        ],
+        "augmented": [
+          62,
+          62
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          63,
+          63
+        ],
+        "augmented": [
+          63,
+          63
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 11,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\bnl2.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.1363186000003678,
+        "augmented": 0.19905228556890128,
+        "highs": 0.046071211316105865
+      },
+      "iterations": {
+        "normal": [
+          33,
+          33
+        ],
+        "augmented": [
+          33,
+          33
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          34,
+          34
+        ],
+        "augmented": [
+          34,
+          34
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 12,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\boeing1.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.027842373025883504,
+        "augmented": 0.030919419085499996,
+        "highs": 0.01627300853735467
+      },
+      "iterations": {
+        "normal": [
+          17,
+          17
+        ],
+        "augmented": [
+          17,
+          17
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          18,
+          18
+        ],
+        "augmented": [
+          18,
+          18
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 13,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\boeing2.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.015649869214928815,
+        "augmented": 0.017582862150478364,
+        "highs": 0.01099956461153314
+      },
+      "iterations": {
+        "normal": [
+          18,
+          18
+        ],
+        "augmented": [
+          18,
+          18
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          19,
+          19
+        ],
+        "augmented": [
+          19,
+          19
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 14,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\bore3d.mps",
+      "choice": "augmented",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.013287195393892396,
+        "augmented": 0.013178438122735914,
+        "highs": 0.011238998132270153
+      },
+      "iterations": {
+        "normal": [
+          19,
+          19
+        ],
+        "augmented": [
+          19,
+          19
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          20,
+          20
+        ],
+        "augmented": [
+          20,
+          20
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 15,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\brandy.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.01744955167119059,
+        "augmented": 0.021023848358568943,
+        "highs": 0.014682542082977083
+      },
+      "iterations": {
+        "normal": [
+          18,
+          18
+        ],
+        "augmented": [
+          17,
+          17
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          19,
+          19
+        ],
+        "augmented": [
+          18,
+          18
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 16,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\capri.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.01844709163406821,
+        "augmented": 0.02002490697151423,
+        "highs": 0.01263168380111441
+      },
+      "iterations": {
+        "normal": [
+          19,
+          19
+        ],
+        "augmented": [
+          19,
+          19
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          20,
+          20
+        ],
+        "augmented": [
+          20,
+          20
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 17,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\cycle.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.10984854998905413,
+        "augmented": 0.18109859665746905,
+        "highs": 0.1235429797743055
+      },
+      "iterations": {
+        "normal": [
+          29,
+          29
+        ],
+        "augmented": [
+          29,
+          29
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          30,
+          30
+        ],
+        "augmented": [
+          30,
+          30
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 18,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\czprob.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.0774020888729905,
+        "augmented": 0.09666438994401624,
+        "highs": 0.029788239972882213
+      },
+      "iterations": {
+        "normal": [
+          26,
+          26
+        ],
+        "augmented": [
+          26,
+          26
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          27,
+          27
+        ],
+        "augmented": [
+          27,
+          27
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 19,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\d2q06c.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.2626110803830343,
+        "augmented": 0.46906080891137425,
+        "highs": 0.33216736944664427
+      },
+      "iterations": {
+        "normal": [
+          31,
+          31
+        ],
+        "augmented": [
+          32,
+          32
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          32,
+          32
+        ],
+        "augmented": [
+          33,
+          33
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 20,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\d6cube.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.18596669817823763,
+        "augmented": 0.2650339000061331,
+        "highs": 0.08662144992391359
+      },
+      "iterations": {
+        "normal": [
+          18,
+          18
+        ],
+        "augmented": [
+          18,
+          18
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          24,
+          24
+        ],
+        "augmented": [
+          19,
+          19
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 21,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\degen2.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.024355878885998893,
+        "augmented": 0.030447232685314598,
+        "highs": 0.01793402786875833
+      },
+      "iterations": {
+        "normal": [
+          11,
+          11
+        ],
+        "augmented": [
+          11,
+          11
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          12,
+          12
+        ],
+        "augmented": [
+          12,
+          12
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 22,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\degen3.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal"
+      ],
+      "wall_sgm10": {
+        "normal": 0.12127952185505643,
+        "augmented": 35.0,
+        "highs": 0.10152389138157544
+      },
+      "iterations": {
+        "normal": [
+          15,
+          15
+        ],
+        "augmented": [
+          14,
+          14
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          21,
+          21
+        ],
+        "augmented": [
+          16,
+          16
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 23,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\dfl001.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal"
+      ],
+      "wall_sgm10": {
+        "normal": 2.8621931359450645,
+        "augmented": 35.0,
+        "highs": 3.1524413609942785
+      },
+      "iterations": {
+        "normal": [
+          42,
+          42
+        ],
+        "augmented": [
+          36,
+          36
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          47,
+          47
+        ],
+        "augmented": [
+          38,
+          38
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 24,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\e226.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.021024911136861592,
+        "augmented": 0.02499537312475672,
+        "highs": 0.013168875080459892
+      },
+      "iterations": {
+        "normal": [
+          24,
+          24
+        ],
+        "augmented": [
+          24,
+          24
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          25,
+          25
+        ],
+        "augmented": [
+          25,
+          25
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 25,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\etamacro.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.03567332587161859,
+        "augmented": 0.05301726977210043,
+        "highs": 0.015221105486993517
+      },
+      "iterations": {
+        "normal": [
+          25,
+          25
+        ],
+        "augmented": [
+          25,
+          25
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          27,
+          27
+        ],
+        "augmented": [
+          26,
+          26
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 26,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fffff800.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.03708301848830532,
+        "augmented": 0.0561419963561976,
+        "highs": 0.0167772500677173
+      },
+      "iterations": {
+        "normal": [
+          24,
+          24
+        ],
+        "augmented": [
+          24,
+          24
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          25,
+          25
+        ],
+        "augmented": [
+          25,
+          25
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 27,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\finnis.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.024847179565597954,
+        "augmented": 0.027496612954078,
+        "highs": 0.013453723979638468
+      },
+      "iterations": {
+        "normal": [
+          20,
+          20
+        ],
+        "augmented": [
+          20,
+          20
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          21,
+          21
+        ],
+        "augmented": [
+          21,
+          21
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 28,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit1d.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.04546118962604435,
+        "augmented": 0.05502872110059992,
+        "highs": 0.01955462834832339
+      },
+      "iterations": {
+        "normal": [
+          13,
+          13
+        ],
+        "augmented": [
+          13,
+          13
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          14,
+          14
+        ],
+        "augmented": [
+          14,
+          14
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 29,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit1p.mps",
+      "choice": "augmented",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.12401306632259027,
+        "augmented": 0.07372795658785938,
+        "highs": 0.030337182922472176
+      },
+      "iterations": {
+        "normal": [
+          16,
+          16
+        ],
+        "augmented": [
+          16,
+          16
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          17,
+          17
+        ],
+        "augmented": [
+          17,
+          17
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 30,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit2d.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.43087912169130094,
+        "augmented": 0.6520630420253184,
+        "highs": 0.1294164422582027
+      },
+      "iterations": {
+        "normal": [
+          17,
+          17
+        ],
+        "augmented": [
+          17,
+          17
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          18,
+          18
+        ],
+        "augmented": [
+          18,
+          18
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 31,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit2p.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.5692871375015524,
+        "augmented": 0.582006309450711,
+        "highs": 0.3975957143405302
+      },
+      "iterations": {
+        "normal": [
+          21,
+          21
+        ],
+        "augmented": [
+          21,
+          21
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          22,
+          22
+        ],
+        "augmented": [
+          22,
+          22
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 32,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\forplan.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.037740044974587605,
+        "augmented": 0.04835641220733127,
+        "highs": 0.0141318008712972
+      },
+      "iterations": {
+        "normal": [
+          37,
+          37
+        ],
+        "augmented": [
+          37,
+          37
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          38,
+          38
+        ],
+        "augmented": [
+          38,
+          38
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 33,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ganges.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.04435541932390575,
+        "augmented": 0.04682829208391178,
+        "highs": 0.02301545034637601
+      },
+      "iterations": {
+        "normal": [
+          15,
+          15
+        ],
+        "augmented": [
+          15,
+          15
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          16,
+          16
+        ],
+        "augmented": [
+          16,
+          16
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 34,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\gfrd-pnc.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.03472778727680049,
+        "augmented": 0.04029625269255606,
+        "highs": 0.014638260067706063
+      },
+      "iterations": {
+        "normal": [
+          26,
+          26
+        ],
+        "augmented": [
+          26,
+          26
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          28,
+          28
+        ],
+        "augmented": [
+          27,
+          27
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 35,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\greenbea.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.37795161181624015,
+        "augmented": 0.4826826459370269,
+        "highs": 0.12485551649364991
+      },
+      "iterations": {
+        "normal": [
+          56,
+          56
+        ],
+        "augmented": [
+          56,
+          56
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          61,
+          61
+        ],
+        "augmented": [
+          57,
+          57
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 36,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\greenbeb.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal"
+      ],
+      "wall_sgm10": {
+        "normal": 0.25364116019030675,
+        "augmented": 35.0,
+        "highs": 0.1952207275229902
+      },
+      "iterations": {
+        "normal": [
+          50,
+          50
+        ],
+        "augmented": [
+          45,
+          45
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          51,
+          51
+        ],
+        "augmented": [
+          47,
+          47
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 37,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\grow15.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.031383129464609257,
+        "augmented": 0.035834889829485995,
+        "highs": 0.029941794445183127
+      },
+      "iterations": {
+        "normal": [
+          13,
+          13
+        ],
+        "augmented": [
+          13,
+          13
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          14,
+          14
+        ],
+        "augmented": [
+          14,
+          14
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 38,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\grow22.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.047060094794691046,
+        "augmented": 0.054980481498913825,
+        "highs": 0.05064375067998071
+      },
+      "iterations": {
+        "normal": [
+          15,
+          15
+        ],
+        "augmented": [
+          15,
+          15
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          16,
+          16
+        ],
+        "augmented": [
+          16,
+          16
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 39,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\grow7.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.01882554138027235,
+        "augmented": 0.021260673353110906,
+        "highs": 0.015302974277542975
+      },
+      "iterations": {
+        "normal": [
+          12,
+          12
+        ],
+        "augmented": [
+          12,
+          12
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          13,
+          13
+        ],
+        "augmented": [
+          13,
+          13
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 40,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\israel.mps",
+      "choice": "augmented",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.019345416435766,
+        "augmented": 0.018764019448282012,
+        "highs": 0.011250362954716823
+      },
+      "iterations": {
+        "normal": [
+          20,
+          20
+        ],
+        "augmented": [
+          20,
+          20
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          21,
+          21
+        ],
+        "augmented": [
+          21,
+          21
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 41,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\kb2.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.01016523280225574,
+        "augmented": 0.010946908792234717,
+        "highs": 0.00855823041683141
+      },
+      "iterations": {
+        "normal": [
+          16,
+          16
+        ],
+        "augmented": [
+          16,
+          16
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          17,
+          17
+        ],
+        "augmented": [
+          17,
+          17
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 42,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\lotfi.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.015479829673143885,
+        "augmented": 0.01740895527749781,
+        "highs": 0.010432986539723198
+      },
+      "iterations": {
+        "normal": [
+          14,
+          14
+        ],
+        "augmented": [
+          14,
+          14
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          15,
+          15
+        ],
+        "augmented": [
+          15,
+          15
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 43,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\maros-r7.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.37819110402128,
+        "augmented": 0.5889311960206598,
+        "highs": 0.3754520716582216
+      },
+      "iterations": {
+        "normal": [
+          13,
+          13
+        ],
+        "augmented": [
+          13,
+          13
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          14,
+          14
+        ],
+        "augmented": [
+          14,
+          14
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 44,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\maros.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.04843768062357957,
+        "augmented": 0.06660143740777963,
+        "highs": 0.034923708138812834
+      },
+      "iterations": {
+        "normal": [
+          23,
+          23
+        ],
+        "augmented": [
+          23,
+          23
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          25,
+          25
+        ],
+        "augmented": [
+          24,
+          24
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 45,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\modszk1.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.057280981524024874,
+        "augmented": 0.07073599943348488,
+        "highs": 0.019422089503840657
+      },
+      "iterations": {
+        "normal": [
+          26,
+          26
+        ],
+        "augmented": [
+          26,
+          26
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          31,
+          31
+        ],
+        "augmented": [
+          27,
+          27
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 46,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\nesm.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.13598429583290114,
+        "augmented": 0.17175119618242532,
+        "highs": 0.08956885549833074
+      },
+      "iterations": {
+        "normal": [
+          33,
+          33
+        ],
+        "augmented": [
+          33,
+          33
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          34,
+          34
+        ],
+        "augmented": [
+          34,
+          34
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 47,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\perold.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.07571252013933086,
+        "augmented": 0.10568539589892026,
+        "highs": 0.03936518422045032
+      },
+      "iterations": {
+        "normal": [
+          35,
+          35
+        ],
+        "augmented": [
+          35,
+          35
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          36,
+          36
+        ],
+        "augmented": [
+          36,
+          36
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 48,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\pilot.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.3828895581057556,
+        "augmented": 0.5644676961385223,
+        "highs": 0.4557948959726387
+      },
+      "iterations": {
+        "normal": [
+          41,
+          41
+        ],
+        "augmented": [
+          41,
+          41
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          42,
+          42
+        ],
+        "augmented": [
+          42,
+          42
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 49,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\pilot4.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.06473519105283794,
+        "augmented": 0.07545723240564324,
+        "highs": 0.02495164343774808
+      },
+      "iterations": {
+        "normal": [
+          39,
+          39
+        ],
+        "augmented": [
+          39,
+          39
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          40,
+          40
+        ],
+        "augmented": [
+          40,
+          40
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 50,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\pilot87.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 1.349416152397006,
+        "augmented": 2.2467818701540314,
+        "highs": 1.506160625266878
+      },
+      "iterations": {
+        "normal": [
+          72,
+          72
+        ],
+        "augmented": [
+          76,
+          76
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          73,
+          73
+        ],
+        "augmented": [
+          77,
+          77
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 51,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\pilotnov.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.08358839521877147,
+        "augmented": 0.1394266266598756,
+        "highs": 0.08269575049607233
+      },
+      "iterations": {
+        "normal": [
+          19,
+          19
+        ],
+        "augmented": [
+          19,
+          19
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          20,
+          20
+        ],
+        "augmented": [
+          20,
+          20
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 52,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\recipe.mps",
+      "choice": "augmented",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.010731529389616488,
+        "augmented": 0.010726768026974596,
+        "highs": 0.009823383425409738
+      },
+      "iterations": {
+        "normal": [
+          7,
+          7
+        ],
+        "augmented": [
+          7,
+          7
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          8,
+          8
+        ],
+        "augmented": [
+          8,
+          8
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 53,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sc105.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.010281023030527484,
+        "augmented": 0.010342264247583633,
+        "highs": 0.008968233203126588
+      },
+      "iterations": {
+        "normal": [
+          10,
+          10
+        ],
+        "augmented": [
+          10,
+          10
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          11,
+          11
+        ],
+        "augmented": [
+          11,
+          11
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 54,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sc205.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.011184727756364542,
+        "augmented": 0.011338028624127427,
+        "highs": 0.00971602536704302
+      },
+      "iterations": {
+        "normal": [
+          10,
+          10
+        ],
+        "augmented": [
+          10,
+          10
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          11,
+          11
+        ],
+        "augmented": [
+          11,
+          11
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 55,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sc50a.mps",
+      "choice": "augmented",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.009542324903370149,
+        "augmented": 0.00929992468533904,
+        "highs": 0.008668375287862035
+      },
+      "iterations": {
+        "normal": [
+          8,
+          8
+        ],
+        "augmented": [
+          8,
+          8
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          9,
+          9
+        ],
+        "augmented": [
+          9,
+          9
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 56,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sc50b.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.009350531463704986,
+        "augmented": 0.00994995667256952,
+        "highs": 0.008401585731187091
+      },
+      "iterations": {
+        "normal": [
+          8,
+          8
+        ],
+        "augmented": [
+          8,
+          8
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          9,
+          9
+        ],
+        "augmented": [
+          9,
+          9
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 57,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scagr25.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.01927417256132053,
+        "augmented": 0.021740565331991278,
+        "highs": 0.013516360368925551
+      },
+      "iterations": {
+        "normal": [
+          17,
+          17
+        ],
+        "augmented": [
+          17,
+          17
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          18,
+          18
+        ],
+        "augmented": [
+          18,
+          18
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 58,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scagr7.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.011494567785820115,
+        "augmented": 0.012388924211943935,
+        "highs": 0.009915369726537972
+      },
+      "iterations": {
+        "normal": [
+          16,
+          16
+        ],
+        "augmented": [
+          16,
+          16
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          17,
+          17
+        ],
+        "augmented": [
+          17,
+          17
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 59,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scfxm1.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.02327548503758365,
+        "augmented": 0.027463056517546585,
+        "highs": 0.014511456080752818
+      },
+      "iterations": {
+        "normal": [
+          21,
+          21
+        ],
+        "augmented": [
+          21,
+          21
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          22,
+          22
+        ],
+        "augmented": [
+          22,
+          22
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 60,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scfxm2.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.0404501484738653,
+        "augmented": 0.05502987207642206,
+        "highs": 0.021626783586581336
+      },
+      "iterations": {
+        "normal": [
+          25,
+          25
+        ],
+        "augmented": [
+          25,
+          25
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          26,
+          26
+        ],
+        "augmented": [
+          26,
+          26
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 61,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scfxm3.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.0565348865089298,
+        "augmented": 0.07746372393143733,
+        "highs": 0.02933587114235104
+      },
+      "iterations": {
+        "normal": [
+          24,
+          24
+        ],
+        "augmented": [
+          24,
+          24
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          25,
+          25
+        ],
+        "augmented": [
+          25,
+          25
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 62,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scorpion.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.012600793060995489,
+        "augmented": 0.013875896484267123,
+        "highs": 0.010733320388406537
+      },
+      "iterations": {
+        "normal": [
+          10,
+          10
+        ],
+        "augmented": [
+          10,
+          10
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          11,
+          11
+        ],
+        "augmented": [
+          11,
+          11
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 63,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scrs8.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.03294519027896987,
+        "augmented": 0.041550112354832365,
+        "highs": 0.01589058168271171
+      },
+      "iterations": {
+        "normal": [
+          29,
+          29
+        ],
+        "augmented": [
+          29,
+          29
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          30,
+          30
+        ],
+        "augmented": [
+          30,
+          30
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 64,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scsd1.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.016464156159901808,
+        "augmented": 0.01941891150906786,
+        "highs": 0.011431816608781026
+      },
+      "iterations": {
+        "normal": [
+          6,
+          6
+        ],
+        "augmented": [
+          6,
+          6
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          7,
+          7
+        ],
+        "augmented": [
+          7,
+          7
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 65,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scsd6.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.026201617177108852,
+        "augmented": 0.03276648347001763,
+        "highs": 0.015115869409538407
+      },
+      "iterations": {
+        "normal": [
+          8,
+          8
+        ],
+        "augmented": [
+          8,
+          8
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          9,
+          9
+        ],
+        "augmented": [
+          9,
+          9
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 66,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scsd8.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.042700271747347536,
+        "augmented": 0.061542315947629156,
+        "highs": 0.03219381245230802
+      },
+      "iterations": {
+        "normal": [
+          10,
+          10
+        ],
+        "augmented": [
+          10,
+          10
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          11,
+          11
+        ],
+        "augmented": [
+          11,
+          11
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 67,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sctap1.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.02097166590427307,
+        "augmented": 0.024478736615989437,
+        "highs": 0.0126349315698146
+      },
+      "iterations": {
+        "normal": [
+          20,
+          20
+        ],
+        "augmented": [
+          20,
+          20
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          21,
+          21
+        ],
+        "augmented": [
+          21,
+          21
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 68,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sctap2.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.045301716530647004,
+        "augmented": 0.05468782182513607,
+        "highs": 0.019965625254963586
+      },
+      "iterations": {
+        "normal": [
+          13,
+          13
+        ],
+        "augmented": [
+          13,
+          13
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          14,
+          14
+        ],
+        "augmented": [
+          14,
+          14
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 69,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sctap3.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.05911170362687099,
+        "augmented": 0.07158944092341964,
+        "highs": 0.02337967683337206
+      },
+      "iterations": {
+        "normal": [
+          13,
+          13
+        ],
+        "augmented": [
+          13,
+          13
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          14,
+          14
+        ],
+        "augmented": [
+          14,
+          14
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 70,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\seba.mps",
+      "choice": "augmented",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.014387449164484877,
+        "augmented": 0.013770830150914517,
+        "highs": 0.013818440279689027
+      },
+      "iterations": {
+        "normal": [
+          5,
+          5
+        ],
+        "augmented": [
+          5,
+          5
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          6,
+          6
+        ],
+        "augmented": [
+          6,
+          6
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 71,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\share1b.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.01609154201292727,
+        "augmented": 0.017794825490531165,
+        "highs": 0.010313379409384687
+      },
+      "iterations": {
+        "normal": [
+          25,
+          25
+        ],
+        "augmented": [
+          25,
+          25
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          26,
+          26
+        ],
+        "augmented": [
+          26,
+          26
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 72,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\share2b.mps",
+      "choice": "augmented",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.013134788982765159,
+        "augmented": 0.011943726615918939,
+        "highs": 0.009538809894525793
+      },
+      "iterations": {
+        "normal": [
+          13,
+          13
+        ],
+        "augmented": [
+          13,
+          13
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          14,
+          14
+        ],
+        "augmented": [
+          14,
+          14
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 73,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\shell.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.03773799519783587,
+        "augmented": 0.046391238230787404,
+        "highs": 0.01858658807620249
+      },
+      "iterations": {
+        "normal": [
+          18,
+          18
+        ],
+        "augmented": [
+          18,
+          18
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          19,
+          19
+        ],
+        "augmented": [
+          19,
+          19
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 74,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship04l.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.03800405675312069,
+        "augmented": 0.05377841727444621,
+        "highs": 0.0170585174827368
+      },
+      "iterations": {
+        "normal": [
+          13,
+          13
+        ],
+        "augmented": [
+          13,
+          13
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          14,
+          14
+        ],
+        "augmented": [
+          14,
+          14
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 75,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship04s.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.032309074132362774,
+        "augmented": 0.03970379395901165,
+        "highs": 0.015033375219592271
+      },
+      "iterations": {
+        "normal": [
+          13,
+          13
+        ],
+        "augmented": [
+          13,
+          13
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          14,
+          14
+        ],
+        "augmented": [
+          14,
+          14
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 76,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship08l.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.06913802386032161,
+        "augmented": 0.10295974901250657,
+        "highs": 0.027235427538333076
+      },
+      "iterations": {
+        "normal": [
+          17,
+          17
+        ],
+        "augmented": [
+          17,
+          17
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          18,
+          18
+        ],
+        "augmented": [
+          18,
+          18
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 77,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship08s.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.040705924305769955,
+        "augmented": 0.056406030433612725,
+        "highs": 0.019333764458008797
+      },
+      "iterations": {
+        "normal": [
+          17,
+          17
+        ],
+        "augmented": [
+          17,
+          17
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          21,
+          21
+        ],
+        "augmented": [
+          18,
+          18
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 78,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship12l.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal"
+      ],
+      "wall_sgm10": {
+        "normal": 0.08327381949455023,
+        "augmented": 35.0,
+        "highs": 0.03294278865531291
+      },
+      "iterations": {
+        "normal": [
+          15,
+          15
+        ],
+        "augmented": [
+          14,
+          14
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          20,
+          20
+        ],
+        "augmented": [
+          16,
+          16
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 79,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship12s.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.04212063272110545,
+        "augmented": 0.05641828866352305,
+        "highs": 0.02087809643023244
+      },
+      "iterations": {
+        "normal": [
+          14,
+          14
+        ],
+        "augmented": [
+          14,
+          14
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          16,
+          16
+        ],
+        "augmented": [
+          15,
+          15
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 80,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sierra.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.0722978071748484,
+        "augmented": 0.08445645275997242,
+        "highs": 0.022917459606967876
+      },
+      "iterations": {
+        "normal": [
+          20,
+          20
+        ],
+        "augmented": [
+          20,
+          20
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          22,
+          22
+        ],
+        "augmented": [
+          21,
+          21
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 81,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\stair.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.024360935610054334,
+        "augmented": 0.02517301622935945,
+        "highs": 0.017258526626303047
+      },
+      "iterations": {
+        "normal": [
+          14,
+          14
+        ],
+        "augmented": [
+          14,
+          14
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          15,
+          15
+        ],
+        "augmented": [
+          15,
+          15
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 82,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\standata.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.01664885012966508,
+        "augmented": 0.017472352093180932,
+        "highs": 0.012993046971641211
+      },
+      "iterations": {
+        "normal": [
+          7,
+          7
+        ],
+        "augmented": [
+          7,
+          7
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          8,
+          8
+        ],
+        "augmented": [
+          8,
+          8
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 83,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\standgub.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.0168102971042148,
+        "augmented": 0.017947169085331813,
+        "highs": 0.012721879782399463
+      },
+      "iterations": {
+        "normal": [
+          7,
+          7
+        ],
+        "augmented": [
+          7,
+          7
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          8,
+          8
+        ],
+        "augmented": [
+          8,
+          8
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 84,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\standmps.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.027509175673199705,
+        "augmented": 0.03245619444612112,
+        "highs": 0.013743353233857957
+      },
+      "iterations": {
+        "normal": [
+          14,
+          14
+        ],
+        "augmented": [
+          14,
+          14
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          15,
+          15
+        ],
+        "augmented": [
+          15,
+          15
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 85,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\stocfor1.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.010678330884218523,
+        "augmented": 0.010690819384190874,
+        "highs": 0.010263636657225626
+      },
+      "iterations": {
+        "normal": [
+          10,
+          10
+        ],
+        "augmented": [
+          10,
+          10
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          11,
+          11
+        ],
+        "augmented": [
+          11,
+          11
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 86,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\stocfor2.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.059686594924074805,
+        "augmented": 0.06546468275688272,
+        "highs": 0.02866545992606568
+      },
+      "iterations": {
+        "normal": [
+          20,
+          20
+        ],
+        "augmented": [
+          20,
+          20
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          25,
+          25
+        ],
+        "augmented": [
+          21,
+          21
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 87,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\tuff.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.02555868054270702,
+        "augmented": 0.030560912828203723,
+        "highs": 0.01488613170795889
+      },
+      "iterations": {
+        "normal": [
+          19,
+          19
+        ],
+        "augmented": [
+          19,
+          19
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          20,
+          20
+        ],
+        "augmented": [
+          20,
+          20
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 88,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\vtpbase.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.01025079116705353,
+        "augmented": 0.0106932696974672,
+        "highs": 0.009272525707550926
+      },
+      "iterations": {
+        "normal": [
+          11,
+          11
+        ],
+        "augmented": [
+          11,
+          11
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          12,
+          12
+        ],
+        "augmented": [
+          12,
+          12
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 89,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\wood1p.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.12902099920947827,
+        "augmented": 0.16619312474113235,
+        "highs": 0.06438062846196216
+      },
+      "iterations": {
+        "normal": [
+          15,
+          15
+        ],
+        "augmented": [
+          15,
+          15
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          20,
+          20
+        ],
+        "augmented": [
+          16,
+          16
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "model_index": 90,
+      "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\woodw.mps",
+      "choice": "normal",
+      "qualified": [
+        "normal",
+        "augmented"
+      ],
+      "wall_sgm10": {
+        "normal": 0.13409570275759022,
+        "augmented": 0.19490534327688291,
+        "highs": 0.05485088027479419
+      },
+      "iterations": {
+        "normal": [
+          24,
+          24
+        ],
+        "augmented": [
+          24,
+          24
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      },
+      "factors": {
+        "normal": [
+          25,
+          25
+        ],
+        "augmented": [
+          25,
+          25
+        ],
+        "highs": [
+          null,
+          null
+        ]
+      }
+    }
+  ],
+  "raw_sha256": "064b9006bcfd3203baf681a1f4783144901f8ddaa5b89317125908c56aa5d7cd",
+  "plan_sha256": "bd17fbcb547372c708e18af4c713a16ee5f124b7ad72748331ae0bc8fa727960",
+  "reclassified_rows": 182,
+  "additional_solver_runs": 0,
+  "preserved_original_summary": true
+}

@@ -1,0 +1,40 @@
+{
+  "round": 191,
+  "date": "2026-12-03",
+  "previous_goal_turn": "progress",
+  "hypothesis": "原模型联合验算用一次CSC数值遍历同时生成各原始行活动和各列转置积。相同矩阵项的加载可复用，两个结果仍各自按原顺序在long double逐项乘加。",
+  "cost": "额外每列long double转置暂存及资格检查真实计时；不跳过模型结构校验、原有限检查、原先行后列的对偶估计、去常数目标及独立终验。不是消除全部矩阵检查。",
+  "classification": "保算式实现。两侧每条完整非计时轨迹（原规范已有动态预算例外）严格相同。使用异常与正常样例的两个实际构建逐字段比较。",
+  "build": "同一正常构建图、同一link目标。仅solver_core令 SOLVER_FUSED_LP_VERIFICATION 已具名候选 ON；OFF 是默认。各自冻结源、构建图和实际二进制，恢复精确C80标准进行同期对照。不能以测试宏的另一份核心代替实测。",
+  "comparison": {
+    "models": 91,
+    "repeats": 2,
+    "groups": [
+      "standard",
+      "candidate",
+      "highs"
+    ],
+    "threads": 1,
+    "seed": 0,
+    "solve_seconds": 5,
+    "process_seconds": 35,
+    "quality": "原共同精度，全部182达标，失败原样计费",
+    "sgm_shift": 10,
+    "requirement": "候选双SGM都低于同期标准，模型配对移位墙钟95%上界低于1；10000抽样，seed159。首次通过才另冻独立反序批，再按原六阶段500。"
+  },
+  "research": [
+    {
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/cpe.6236",
+      "use": "一手联合正向与转置稀疏乘积研究支持共享矩阵内存流；其多线程及可能不同舍入策略不是本候选。"
+    },
+    {
+      "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2003/5350.html",
+      "use": "作者报告说明重复加载稀疏矩阵可用联合处理减少；此处 Ax 与 Aᵀy 是两个独立输出，并不求 AᵀAx。"
+    },
+    {
+      "url": "https://github.com/ERGO-Code/HiGHS/blob/v1.15.1/highs/lp_data/HighsSolution.cpp",
+      "use": "锁定本地HiGHS源码分别核对原始与对偶条件；保持原模型独立终验，本轮只改我方实际验算遍历。"
+    }
+  ],
+  "motivation": "R190实测表明修改成功分解布局未稳定缩小差距，较慢模型中分解之外仍有固定验算工作。原R156曾复用验算固定结构，机制不涉及将两次数值稀疏遍历合成。"
+}

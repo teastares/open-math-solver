@@ -1,0 +1,101 @@
+--- a/src/normal_cholesky.cpp
++++ b/src/normal_cholesky.cpp
+@@ -532,9 +532,16 @@
+   Index factor_nnz = 0;
+   Index modified_pivots = 0;
+ 
++  template <bool Mapped, bool PhysicalRows>
++  bool solve_core(const NormalSolveInput& input, std::span<double> output,
++                  const std::function<void()>& budget_check, bool batched_budget) const;
++
+   template <bool Mapped>
+   bool solve_worker(const NormalSolveInput& input, std::span<double> output,
+-                    const std::function<void()>& budget_check, bool batched_budget) const;
++                    const std::function<void()>& budget_check, bool batched_budget) const {
++    if (rectangular) return solve_core<Mapped, true>(input, output, budget_check, batched_budget);
++    return solve_core<Mapped, false>(input, output, budget_check, batched_budget);
++  }
+ 
+   Index slot(Index row, Index col) const {
+     if (row > col) std::swap(row, col);
+@@ -808,15 +815,17 @@
+       rectangular_sources.reserve(rectangular_nonzeros);
+       for (std::size_t col = 0; col < columns.size(); ++col) {
+         check(budget_check);
+-        auto ordered = columns[col];
+-        std::sort(ordered.begin(), ordered.end(), [&](const Entry& a, const Entry& b) {
+-          return inverse[static_cast<std::size_t>(a.row)] < inverse[static_cast<std::size_t>(b.row)];
+-        });
++        auto& column = columns[col];
++        // 回代保留原条目次序。矩形 CSC 的行号排序使用独立副本。
++        for (auto& entry : column) {
++          entry.row = inverse[static_cast<std::size_t>(entry.row)];
++        }
++        auto ordered = column;
++        std::sort(ordered.begin(), ordered.end(), [](const Entry& a, const Entry& b) { return a.row < b.row; });
+         rectangular_matrix.startVec(static_cast<Index>(col));
+         for (std::size_t entry = 0; entry < ordered.size(); ++entry) {
+           if ((entry & 4095) == 0) check(budget_check);
+-          rectangular_matrix.insertBackByOuterInner(static_cast<Index>(col),
+-              inverse[static_cast<std::size_t>(ordered[entry].row)]) = 1;
++          rectangular_matrix.insertBackByOuterInner(static_cast<Index>(col), ordered[entry].row) = 1;
+           rectangular_sources.push_back(ordered[entry].source);
+         }
+       }
+@@ -1110,8 +1119,8 @@
+   return impl_->solve_worker<true>(input, output, budget_check, batched_budget);
+ }
+ 
+-template <bool Mapped>
+-bool NormalCholesky::Impl::solve_worker(const NormalSolveInput& input, std::span<double> output,
++template <bool Mapped, bool PhysicalRows>
++bool NormalCholesky::Impl::solve_core(const NormalSolveInput& input, std::span<double> output,
+     const std::function<void()>& budget_check, bool batched_budget) const {
+ #ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+   normal_storage_observation::PhaseScope whole_worker_observation(
+@@ -1186,7 +1195,8 @@
+   for (std::size_t row = 0; row < retained; ++row) {
+     double value;
+     if (!read(state.dual_coordinates[row], state.dual_external_coordinates[row], value)) return false;
+-    reduced_rhs[row] = -static_cast<long double>(value);
++    const auto rhs_row = PhysicalRows ? static_cast<std::size_t>(state.inverse[row]) : row;
++    reduced_rhs[rhs_row] = -static_cast<long double>(value);
+   }
+ #ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+   dual_rhs_init_observation.finish();
+@@ -1214,7 +1224,8 @@
+ #ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+   primal_reduce_observation.finish();
+ #endif
+-  if (state.extended || state.max_refinement_steps > 0) {
++  // 构造函数已限制扩展精度和校正仅使用逻辑行存储。
++  if (!PhysicalRows && (state.extended || state.max_refinement_steps > 0)) {
+ #ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+     normal_storage_observation::ConstructionScope permuted_observation(
+         normal_storage_observation::Site::permuted_extended, retained, sizeof(long double), Mapped);
+@@ -1298,9 +1309,11 @@
+       normal_storage_observation::Phase::permuted_convert, Mapped, dual_coordinates.size(), columns.size());
+ #endif
+   for (std::size_t row = 0; row < retained; ++row) {
+-    const long double value = state.multifrontal ? reduced_rhs[row] *
+-        state.factor_scaling[static_cast<std::size_t>(state.inverse[row])] : reduced_rhs[row];
+-    if (!representable(value, permuted[state.inverse[row]])) return false;
++    const Index physical_row = state.inverse[row];
++    const auto rhs_row = PhysicalRows ? static_cast<std::size_t>(physical_row) : row;
++    const long double value = state.multifrontal ? reduced_rhs[rhs_row] *
++        state.factor_scaling[static_cast<std::size_t>(physical_row)] : reduced_rhs[rhs_row];
++    if (!representable(value, permuted[physical_row])) return false;
+   }
+ #ifdef SOLVER_NORMAL_STORAGE_OBSERVATION
+   permuted_convert_observation.finish();
+@@ -1355,7 +1368,9 @@
+     long double value = rounded;
+     for (const auto& entry : state.columns[col]) {
+       if (v105_batched_budget) v105_budget_tick();
+-      value -= static_cast<long double>(state.input_values[static_cast<std::size_t>(entry.source)]) * schur_solution[static_cast<std::size_t>(state.inverse[static_cast<std::size_t>(entry.row)])];
++      const Index physical_row = PhysicalRows ? entry.row : state.inverse[static_cast<std::size_t>(entry.row)];
++      value -= static_cast<long double>(state.input_values[static_cast<std::size_t>(entry.source)]) *
++          schur_solution[static_cast<std::size_t>(physical_row)];
+     }
+     if (state.inverse_primal_ready) value *= state.inverse_primal_diagonal[col];
+     else value /= state.input_values[static_cast<std::size_t>(state.primal_diagonal[col])];

@@ -1,0 +1,50 @@
+{
+  "round": 188,
+  "date": "2026-12-03",
+  "stage": "首次测量前",
+  "hypothesis": "后代更新的行映射全部连续且目标行列及 BLAS 步长合法时，使用同一 BLAS 在因子面板累减可少写读临时面板与散加。全盘规模收益需实测。",
+  "arithmetic_class": "算术调度候选。alpha=-1,beta=1 会改变乘加和分块舍入，5块残差、预算、独立验算及失败处罚沿用原规则。",
+  "eligibility": "CPU、实数双精度、私有 AAT 装配、现有映射逐项连续、正的尺寸、目标行列和步长可表示。所有满足条件的 K 均可触发，不按模型名、已知答案或性能阈值选择。",
+  "implementation": "独立候选构建目标编译正式 Normal CPP 与私有 CHOLMOD worker。真实性能构建无额外探针。测试观察目标覆盖分支。标准目标仍编译原 worker。",
+  "geometry": "r0 起点指向 Lx+psx+r0*nsrow+r0，SYRK 更新 ndrow1 阶下三角，GEMM 更新其下 ndrow3×ndrow1 块，两者目标列跨度 nsrow；后代与目标来自不同超节点面板。",
+  "numerical_gate": "必须通过正定 Gram 重建误差、步长与非零起点、SYRK/GEMM、有洞映射回落、非正定原失败位置及缩宽和再次完整分解。进入真实对照前检查标准身份、实际链接及编译配置。",
+  "public_gate": {
+    "models": 91,
+    "repeats": 2,
+    "arms": [
+      "原生产C80",
+      "候选",
+      "原HiGHS"
+    ],
+    "seed": 0,
+    "threads": 1,
+    "numeric_wall_solve_seconds": 5,
+    "subprocess_wall_seconds": 35,
+    "quality": "原共同精度、失败罚分和独立验证。各候选全部182达标，原基线严格核验历史非计时轨迹。候选保留并报告独立逐条完整轨迹和差异，算术变化容许与基线不同。",
+    "speed": "端到端和数值 SGM10 同时低于同期基线。模型配对移位墙钟比 95% 上界低于 1，10000 次抽样，seed159。首批过门才进行另冻反序546，复验过门才进行原固定六阶段500。",
+    "measurement": "资格检查、后备路径、失败重试全部计费。测量开始后保持原输入、硬件、时限、次数、评分和决策阈值。"
+  },
+  "research": [
+    {
+      "url": "https://conferences.computer.org/sc-wpub/pdfs/SC-W2024-6oZmigAQfgJ1GhPL0yE3pS/555400a703/555400a703.pdf#page=2",
+      "contribution": "Karsavuran、Ng、Peyton 在 RLB 方法中用连续行块的 SYRK/GEMM 直接更新因子存储。这是相关算法依据，本文的 GPU 加速数字与当前 CPU 评估无关。"
+    },
+    {
+      "url": "https://github.com/ERGO-Code/HiGHS/blob/v1.15.1/highs/ipm/hipo/factorhighs/DenseFactHybrid.cpp",
+      "contribution": "由锁定的本地源码核对：常规 Schur 布局 beta=1 直接写目标，P 布局用 beta=0 临时缓冲。"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Reference-LAPACK/lapack/v3.12.1/BLAS/SRC/dsyrk.f",
+      "contribution": "下三角 SYRK 支持 C=alpha*A*A^T+beta*C，须使用面板列跨度。"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Reference-LAPACK/lapack/v3.12.1/BLAS/SRC/dgemm.f",
+      "contribution": "GEMM 源与目标不交叠，beta=1 更新交叉块。"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DrTimothyAldenDavis/SuiteSparse/v7.14.1/CHOLMOD/Supernodal/t_cholmod_super_numeric_worker.c",
+      "contribution": "原 CPU 后代更新先写临时 C，随后从原 RelativeMap 做下三角/交叉散加。"
+    }
+  ],
+  "prior_rounds": "R138宽度时间、R145紧凑POTRF、R146递归POTRF、R161手写K=1外积、R180/182目标槽缓存均保留原结果。本轮改变标准 BLAS 输出地址和累加边界。"
+}

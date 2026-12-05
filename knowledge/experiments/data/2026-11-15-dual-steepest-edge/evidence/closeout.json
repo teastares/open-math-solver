@@ -1,0 +1,587 @@
+{
+  "round": 169,
+  "previous_goal_turn": "progress",
+  "production_published": false,
+  "public_runs": 546,
+  "standard_executable": "76ea3fc02f9d6f4e5c17d3e5c625594553eea42b7d585eefae091723e067126c",
+  "ipm_baseline_executable": "cb6318158a3b207448a75a67c2739fd326ccf2c6c9d3b200680987a591d396c9",
+  "candidate_executable": "425c712ef6c260b9d8f412c20686da8c5587cbb59bd856e34b490e29189dd696",
+  "candidate_sources": {
+    "include/solver/detail/warm_cleanup.hpp": "b95807dd65fd697b623470a20a170f3df99987e6e8a172406e7325d86ac706b7",
+    "include/solver/detail/cold_simplex.hpp": "7e424890be370578e77c933b7e9ed991b5124aa71ae020fb938c233aa5da1996",
+    "src/simplex.cpp": "a53b349abd4ed29765759e25535d2727bfa8825f19eadd38cc729258392f676c",
+    "tests/test_cold_simplex.cpp": "0378dba8939b6b5d0c4003eb70138b8fc2178fbd3ccd417ed324c74f4dade271",
+    "include/solver/detail/dual_edge_weights.hpp": "1e61afca6ec553fcf8a5a871544216354c261a2cf3e57f1b86ccbb5ff23720c8"
+  },
+  "previous_sources": {
+    "include/solver/detail/warm_cleanup.hpp": "67789539175d234a179a46d7e69c295167e82facf9a5245f7148af9515782c31",
+    "include/solver/detail/cold_simplex.hpp": "6cd14d1d1fe5de12bec6e869212c90cce9d0cf4d177021b408dbbaa7b15ada24",
+    "src/simplex.cpp": "f4303b40debcfc2588b098f8c151bc8138c13a2c5080f3a0902dbb3f1f11189a",
+    "tests/test_cold_simplex.cpp": "dd859ea6bdbdded6cb3686f1fa0583a267b1effdc94d307f99bd57319c687206"
+  },
+  "result_sha256": "2b5c793cabeaa96b092a5b905af7bafca151ba4b56f97c5db4665880e72deaaf",
+  "results": {
+    "round": 169,
+    "processes": 546,
+    "arms": {
+      "harris": {
+        "valid": 182,
+        "quality": 8,
+        "models_all_repeats_quality": 4,
+        "statuses": {
+          "iteration_limit": 170,
+          "optimal": 8,
+          "numerical_error": 2,
+          "unresolved": 2
+        },
+        "quality_failures": {
+          "incomplete": 174
+        },
+        "wall_sgm10": 32.122703690173495,
+        "numerical_sgm10": 4.735086396295513,
+        "work": {
+          "steps": 11402,
+          "pivots": 11404,
+          "dual_pivots": 10522,
+          "feasibility_steps": 5182,
+          "rebuild_started": 1188,
+          "rebuild_completed": 1188,
+          "selections": 0,
+          "changed_rows": 0,
+          "feasibility_selections": 0,
+          "objective_selections": 0,
+          "norm_solves_started": 0,
+          "norm_solves_completed": 0,
+          "updates": 0,
+          "diagonal_updates": 0,
+          "rejected": 0,
+          "disabled": 0,
+          "work_seconds": 2.0168742,
+          "pricing_seconds": 0.24411,
+          "dse_seconds": 0
+        }
+      },
+      "dse": {
+        "valid": 182,
+        "quality": 8,
+        "models_all_repeats_quality": 4,
+        "statuses": {
+          "iteration_limit": 172,
+          "optimal": 8,
+          "numerical_error": 2
+        },
+        "quality_failures": {
+          "incomplete": 174
+        },
+        "wall_sgm10": 32.12274437094102,
+        "numerical_sgm10": 4.735089474783941,
+        "work": {
+          "steps": 11408,
+          "pivots": 11408,
+          "dual_pivots": 10528,
+          "feasibility_steps": 5184,
+          "rebuild_started": 1182,
+          "rebuild_completed": 1182,
+          "selections": 10528,
+          "changed_rows": 5436,
+          "feasibility_selections": 5184,
+          "objective_selections": 5344,
+          "norm_solves_started": 9782,
+          "norm_solves_completed": 9782,
+          "updates": 10528,
+          "diagonal_updates": 746,
+          "rejected": 0,
+          "disabled": 22,
+          "work_seconds": 2.1333279,
+          "pricing_seconds": 0.2303158,
+          "dse_seconds": 0.1775819
+        }
+      },
+      "highs": {
+        "valid": 182,
+        "quality": 182,
+        "models_all_repeats_quality": 91,
+        "statuses": {
+          "optimal": 182
+        },
+        "quality_failures": {},
+        "wall_sgm10": 0.09270677071126668,
+        "numerical_sgm10": 0.07708318453208582
+      }
+    },
+    "issues": [],
+    "historic_differences": [],
+    "trajectory_differences": [],
+    "quality_regressions": [],
+    "coverage": {
+      "gained": [],
+      "lost": [],
+      "unchanged_success": [
+        {
+          "model_index": 3,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\afiro.mps"
+        },
+        {
+          "model_index": 52,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\recipe.mps"
+        },
+        {
+          "model_index": 55,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sc50a.mps"
+        },
+        {
+          "model_index": 56,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sc50b.mps"
+        }
+      ],
+      "unchanged_incomplete": [
+        {
+          "model_index": 0,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\25fv47.mps"
+        },
+        {
+          "model_index": 1,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\80bau3b.mps"
+        },
+        {
+          "model_index": 2,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\adlittle.mps"
+        },
+        {
+          "model_index": 4,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\agg.mps"
+        },
+        {
+          "model_index": 5,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\agg2.mps"
+        },
+        {
+          "model_index": 6,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\agg3.mps"
+        },
+        {
+          "model_index": 7,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\bandm.mps"
+        },
+        {
+          "model_index": 8,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\beaconfd.mps"
+        },
+        {
+          "model_index": 9,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\blend.mps"
+        },
+        {
+          "model_index": 10,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\bnl1.mps"
+        },
+        {
+          "model_index": 11,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\bnl2.mps"
+        },
+        {
+          "model_index": 12,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\boeing1.mps"
+        },
+        {
+          "model_index": 13,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\boeing2.mps"
+        },
+        {
+          "model_index": 14,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\bore3d.mps"
+        },
+        {
+          "model_index": 15,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\brandy.mps"
+        },
+        {
+          "model_index": 16,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\capri.mps"
+        },
+        {
+          "model_index": 17,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\cycle.mps"
+        },
+        {
+          "model_index": 18,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\czprob.mps"
+        },
+        {
+          "model_index": 19,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\d2q06c.mps"
+        },
+        {
+          "model_index": 20,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\d6cube.mps"
+        },
+        {
+          "model_index": 21,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\degen2.mps"
+        },
+        {
+          "model_index": 22,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\degen3.mps"
+        },
+        {
+          "model_index": 23,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\dfl001.mps"
+        },
+        {
+          "model_index": 24,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\e226.mps"
+        },
+        {
+          "model_index": 25,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\etamacro.mps"
+        },
+        {
+          "model_index": 26,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fffff800.mps"
+        },
+        {
+          "model_index": 27,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\finnis.mps"
+        },
+        {
+          "model_index": 28,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit1d.mps"
+        },
+        {
+          "model_index": 29,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit1p.mps"
+        },
+        {
+          "model_index": 30,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit2d.mps"
+        },
+        {
+          "model_index": 31,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\fit2p.mps"
+        },
+        {
+          "model_index": 32,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\forplan.mps"
+        },
+        {
+          "model_index": 33,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ganges.mps"
+        },
+        {
+          "model_index": 34,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\gfrd-pnc.mps"
+        },
+        {
+          "model_index": 35,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\greenbea.mps"
+        },
+        {
+          "model_index": 36,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\greenbeb.mps"
+        },
+        {
+          "model_index": 37,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\grow15.mps"
+        },
+        {
+          "model_index": 38,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\grow22.mps"
+        },
+        {
+          "model_index": 39,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\grow7.mps"
+        },
+        {
+          "model_index": 40,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\israel.mps"
+        },
+        {
+          "model_index": 41,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\kb2.mps"
+        },
+        {
+          "model_index": 42,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\lotfi.mps"
+        },
+        {
+          "model_index": 43,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\maros-r7.mps"
+        },
+        {
+          "model_index": 44,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\maros.mps"
+        },
+        {
+          "model_index": 45,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\modszk1.mps"
+        },
+        {
+          "model_index": 46,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\nesm.mps"
+        },
+        {
+          "model_index": 47,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\perold.mps"
+        },
+        {
+          "model_index": 48,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\pilot.mps"
+        },
+        {
+          "model_index": 49,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\pilot4.mps"
+        },
+        {
+          "model_index": 50,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\pilot87.mps"
+        },
+        {
+          "model_index": 51,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\pilotnov.mps"
+        },
+        {
+          "model_index": 53,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sc105.mps"
+        },
+        {
+          "model_index": 54,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sc205.mps"
+        },
+        {
+          "model_index": 57,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scagr25.mps"
+        },
+        {
+          "model_index": 58,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scagr7.mps"
+        },
+        {
+          "model_index": 59,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scfxm1.mps"
+        },
+        {
+          "model_index": 60,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scfxm2.mps"
+        },
+        {
+          "model_index": 61,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scfxm3.mps"
+        },
+        {
+          "model_index": 62,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scorpion.mps"
+        },
+        {
+          "model_index": 63,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scrs8.mps"
+        },
+        {
+          "model_index": 64,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scsd1.mps"
+        },
+        {
+          "model_index": 65,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scsd6.mps"
+        },
+        {
+          "model_index": 66,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\scsd8.mps"
+        },
+        {
+          "model_index": 67,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sctap1.mps"
+        },
+        {
+          "model_index": 68,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sctap2.mps"
+        },
+        {
+          "model_index": 69,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sctap3.mps"
+        },
+        {
+          "model_index": 70,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\seba.mps"
+        },
+        {
+          "model_index": 71,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\share1b.mps"
+        },
+        {
+          "model_index": 72,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\share2b.mps"
+        },
+        {
+          "model_index": 73,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\shell.mps"
+        },
+        {
+          "model_index": 74,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship04l.mps"
+        },
+        {
+          "model_index": 75,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship04s.mps"
+        },
+        {
+          "model_index": 76,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship08l.mps"
+        },
+        {
+          "model_index": 77,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship08s.mps"
+        },
+        {
+          "model_index": 78,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship12l.mps"
+        },
+        {
+          "model_index": 79,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\ship12s.mps"
+        },
+        {
+          "model_index": 80,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\sierra.mps"
+        },
+        {
+          "model_index": 81,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\stair.mps"
+        },
+        {
+          "model_index": 82,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\standata.mps"
+        },
+        {
+          "model_index": 83,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\standgub.mps"
+        },
+        {
+          "model_index": 84,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\standmps.mps"
+        },
+        {
+          "model_index": 85,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\stocfor1.mps"
+        },
+        {
+          "model_index": 86,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\stocfor2.mps"
+        },
+        {
+          "model_index": 87,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\tuff.mps"
+        },
+        {
+          "model_index": 88,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\vtpbase.mps"
+        },
+        {
+          "model_index": 89,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\wood1p.mps"
+        },
+        {
+          "model_index": 90,
+          "input": "E:\\Documents\\codes\\solver\\.deps\\netlib\\woodw.mps"
+        }
+      ]
+    },
+    "adoption_gate_pass": false,
+    "reverse_confirmation": false,
+    "plan_sha256": "79064c71f7ff64b3f2848ac795c5caf4a0eaefa1ddb935698ae35bf9d61dd0b5",
+    "raw_sha256": "192e0c548d0eaa45cd07a49e1011b0f7057b2e75ca1861b5a1769eb85bb69791",
+    "paired_work": {
+      "models": 91,
+      "estimate": 1.0829513037977518,
+      "interval95": [
+        1.0665640314288298,
+        1.0998761295433663
+      ]
+    },
+    "paired_pricing": {
+      "models": 85,
+      "estimate": 0.8810122157021111,
+      "interval95": [
+        0.8101638672341147,
+        0.9464769572908047
+      ]
+    },
+    "paired_work_still_incomplete": {
+      "models": 87,
+      "estimate": 1.0849032854285332,
+      "interval95": [
+        1.0676467372118765,
+        1.1024085384858697
+      ]
+    },
+    "paired_shifted_wall": {
+      "models": 91,
+      "estimate": 1.0000009657681952,
+      "interval95": [
+        0.9999966925694503,
+        1.0000058811779367
+      ]
+    }
+  },
+  "adoption_rule": "固定 91 个模型两次重复。所有进程有效，Harris 与第 167 轮已发布路径和 HiGHS 历史轨迹一致；候选未改变实际离基行须复现原路径。采用要求两次都通过原模型验收的模型数增加，无旧成功流失或新数值、验收、预算异常，HiGHS 全部达标且原共同精度下目标一致，候选改变实际离基行且全套按原失败罚秒计分的墙钟 SGM10 严格下降。反序复验需要同一候选与独立的两批采用判定。适用范围限显式自主冷启动。",
+  "adoption_criteria": {
+    "valid_and_compatible": true,
+    "retained_models": true,
+    "gained_models": false,
+    "all_highs_valid": true,
+    "changed_row": true,
+    "wall_sgm10_reduced": false
+  },
+  "paired_steps": {
+    "all": {
+      "pairs": 182,
+      "models": 91,
+      "steps": {
+        "same": 178,
+        "higher": 4
+      },
+      "gained": 0,
+      "lost": 0,
+      "changed_rows": 5436
+    },
+    "weighted": {
+      "pairs": 170,
+      "models": 85,
+      "steps": {
+        "same": 166,
+        "higher": 4
+      },
+      "gained": 0,
+      "lost": 0,
+      "changed_rows": 5436
+    },
+    "changed": {
+      "pairs": 158,
+      "models": 79,
+      "steps": {
+        "same": 154,
+        "higher": 4
+      },
+      "gained": 0,
+      "lost": 0,
+      "changed_rows": 5436
+    },
+    "unchanged": {
+      "pairs": 24,
+      "models": 12,
+      "steps": {
+        "same": 24
+      },
+      "gained": 0,
+      "lost": 0,
+      "changed_rows": 0
+    }
+  },
+  "status_changes": [
+    {
+      "before": "unresolved",
+      "after": "iteration_limit",
+      "runs": 2
+    }
+  ],
+  "official_ipm_relative_slower_pct": 15.19493815645312
+}

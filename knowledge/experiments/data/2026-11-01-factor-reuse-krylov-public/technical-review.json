@@ -1,0 +1,40 @@
+{
+  "phase": "本轮一手代码与报告复核",
+  "primary_sources": [
+    {
+      "url": "https://raw.githubusercontent.com/ERGO-Code/HiGHS/v1.15.1/highs/ipm/hipo/ipm/Solver.cpp",
+      "fact": "锁定HiPO每外层prepareIter清空线性求解状态并重算当前缩放，不等同跨IPM点冻结数值KKT"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ERGO-Code/HiGHS/v1.15.1/highs/ipm/hipo/ipm/FactorHiGHSSolver.cpp",
+      "fact": "当前数值分别写入增广/Normal通道再分解"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ERGO-Code/HiGHS/v1.15.1/highs/ipm/hipo/ipm/Refine.cpp",
+      "fact": "以原6x6系统残差与分量后向误差保留改善候选；不等于本项目五块strict/forcing"
+    },
+    {
+      "url": "https://arxiv.org/html/2508.04370v1",
+      "fact": "Zanetti/Gondzio作者技术报告讨论反复回代成本及分解的BLAS/并行费用；不能只数少一次factor"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ERGO-Code/HiGHS/master/highs/ipm/ipx/splitted_normal_matrix.cc",
+      "fact": "访问时当前IPX源码以新colscale作用于U与非基N；动态master素材不替代锁定依赖"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/oxfordcontrol/Clarabel.rs/v0.11.1/src/solver/core/kktsolvers/direct/quasidef/directldlkktsolver.rs",
+      "fact": "更新当前cone块再正则分解，分解后恢复残差用内部KKT对角；IR的true仅表示结果有限，不是我方严格通过"
+    },
+    {
+      "url": "https://optimization-online.org/wp-content/uploads/2013/11/4141.pdf",
+      "fact": "作者2015修订稿研究在约束预条件器中保留块结构并更新Schur近似"
+    },
+    {
+      "url": "https://optimization-online.org/wp-content/uploads/2014/03/4283.pdf",
+      "fact": "作者2015修订稿讨论非零正则块的预条件更新；其假设/消元顺序需核对"
+    }
+  ],
+  "source_attribution": "以上为一手材料事实；当前R外消元和等效Hhybrid公式为本项目推导，不称论文直接实现",
+  "implementation_boundary": "第123生产算法未在本阶段修改，不将CR/CG的SPD假设套到完整不定HSD系统",
+  "empirical_boundary": "一步失败不能证明矩阵变化高秩，也不能证明两步或结构方法无效；不靠增加预算/放宽门槛制造本轮收益"
+}

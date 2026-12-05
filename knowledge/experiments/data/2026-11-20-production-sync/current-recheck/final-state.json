@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "source_files": 148,
+  "production_sources_match_accepted_parent": true,
+  "standard_sha256": "c80ed62fd53482656c4a31f4c17c43b98c2a357082b5dcf4295ed02b840466c3",
+  "adopted_implementation_inventory": [
+    {
+      "accepted_rounds": [
+        136,
+        137
+      ],
+      "scope": "矩形AAT后缀装配和双精度专用内核",
+      "production": [
+        "src/normal_cholesky.cpp",
+        "third_party/cholmod/aat_suffix.cmake"
+      ]
+    },
+    {
+      "accepted_rounds": [
+        153
+      ],
+      "scope": "齐次内点五块最大残差归约",
+      "production": [
+        "include/solver/detail/ipm_coupled.hpp"
+      ]
+    },
+    {
+      "accepted_rounds": [
+        157
+      ],
+      "scope": "正规方程符号图及容量预检",
+      "production": [
+        "src/normal_cholesky.cpp",
+        "include/solver/detail/normal_gram_pattern.hpp"
+      ]
+    },
+    {
+      "accepted_rounds": [
+        160,
+        162
+      ],
+      "scope": "KKT邻接与右端复用、齐次缩放复用",
+      "production": [
+        "src/ipm.cpp",
+        "src/normal_cholesky.cpp"
+      ]
+    },
+    {
+      "accepted_rounds": [
+        150,
+        152,
+        167
+      ],
+      "scope": "正式冷启动单纯形、增量换基与行式定价",
+      "production": [
+        "src/simplex.cpp",
+        "include/solver/detail/cold_simplex.hpp",
+        "include/solver/detail/warm_cleanup.hpp"
+      ]
+    }
+  ],
+  "retained_optional_not_adopted_for_speed": [
+    "small_primal_schur",
+    "leaf_normal_elimination",
+    "factor_reuse"
+  ],
+  "rejected_caches_restored_rounds": [
+    180,
+    182
+  ],
+  "pending_entry32_preserved_in_temp_only": true,
+  "new_public_lp_performance_runs": 0,
+  "binary_archive_boundary": "本包不复制exe或obj；本地可信与重建原件保留，校验结果绑定完整文件SHA及已解析PE差异。"
+}

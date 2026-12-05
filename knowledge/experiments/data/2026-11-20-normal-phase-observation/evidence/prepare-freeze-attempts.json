@@ -1,0 +1,12 @@
+{
+  "first_attempt": {
+    "script": "prepare-freeze-initial.py",
+    "script_sha256": "bbb2359d46d0516b7cf726851e710b1fec1e2949611ad609a43c0844ad09575b",
+    "exit_code": 1,
+    "failure": "误期望selftest.json；22项自测实际结果在已有stdout日志及进程result中",
+    "plan_created": false,
+    "observer_processes": 0,
+    "stderr_original_capture": "原工具调用输出保留，首次未预先重定向独立日志"
+  },
+  "correction": "绑定真实selftest-attempt1-result.json退出码和log SHA，并解析日志末行22项通过；不重复测试或求解"
+}

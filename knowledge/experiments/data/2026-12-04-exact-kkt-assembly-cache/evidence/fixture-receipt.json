@@ -1,0 +1,58 @@
+{
+  "generator": {
+    "source": "ipm.candidate.cpp",
+    "source_sha256": "ce668a7f03735077a19a780804a859e110ed5c56538439eea1cec731f8012765",
+    "generated": "fixture-native.cpp",
+    "fixture_hooks": [
+      "scale_recompute",
+      "off_diagonal_update",
+      "diagonal_update"
+    ]
+  },
+  "native_source_sha256": "d6d1c3783d4c41214642b64bcb6dfbec46a80950f569d5a4c505e0e654dbbca2",
+  "runs": [
+    {
+      "flags": [
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-finput-charset=UTF-8",
+        "-O2",
+        "-frounding-math"
+      ],
+      "result": {
+        "assertions": 884,
+        "budget_prefixes": 12,
+        "rounding_changes": 4,
+        "double_digits": 53,
+        "long_double_digits": 64,
+        "status": "passed"
+      },
+      "name": "strict-rounding",
+      "binary_sha256": "98d482ad55ef47cefc0bded90dfe2f89d6d716d99f70ca2b9f82020b40abd461"
+    },
+    {
+      "flags": [
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-finput-charset=UTF-8",
+        "-O3",
+        "-DNDEBUG"
+      ],
+      "result": {
+        "assertions": 884,
+        "budget_prefixes": 12,
+        "rounding_changes": 4,
+        "double_digits": 53,
+        "long_double_digits": 64,
+        "status": "passed"
+      },
+      "name": "release-optimization",
+      "binary_sha256": "cb6e934a5b8f0ff4218bc1c29c45c2142e614c205e68f41f4da6b6b47e226174"
+    }
+  ],
+  "compiler": "clang version 23.1.3 (https://github.com/llvm/llvm-project.git 0d261d1ca552c95a8f007e061c787ac7132fbcbc)"
+}

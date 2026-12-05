@@ -1,0 +1,142 @@
+{
+  "passed": true,
+  "source_files": 148,
+  "production_sources_match_accepted_parent": true,
+  "standard_sha256": "c80ed62fd53482656c4a31f4c17c43b98c2a357082b5dcf4295ed02b840466c3",
+  "adopted_implementation_inventory": [
+    {
+      "accepted_rounds": [
+        136,
+        137
+      ],
+      "scope": "矩形AAT后缀装配和双精度专用内核",
+      "production": [
+        "src/normal_cholesky.cpp",
+        "third_party/cholmod/aat_suffix.cmake"
+      ],
+      "functions": {
+        "136": [
+          "CholmodFactor::cache_rectangular_transpose",
+          "build_transpose_pattern"
+        ],
+        "137": [
+          "solver_cholmod_aat_suffix生成器",
+          "专用double装配worker"
+        ]
+      },
+      "current_file_sha256": {
+        "src/normal_cholesky.cpp": "21f715e6cbfba09001f5a3bb2be6950d9368c0b3fa0f0c82ce389732e36152cd",
+        "third_party/cholmod/aat_suffix.cmake": "bd92f8ce00e7da276424cb0489218ef1822b20c735435e9763e3a8728256b950"
+      }
+    },
+    {
+      "accepted_rounds": [
+        153
+      ],
+      "scope": "齐次内点五块最大残差归约",
+      "production": [
+        "include/solver/detail/ipm_coupled.hpp"
+      ],
+      "functions": {
+        "153": [
+          "detail::coupled::solve/assess"
+        ]
+      },
+      "current_file_sha256": {
+        "include/solver/detail/ipm_coupled.hpp": "a6d4df777d53d81e2813ad1b72edb1bb20b6955ebb204b1e439dd96b3f862021"
+      }
+    },
+    {
+      "accepted_rounds": [
+        157
+      ],
+      "scope": "正规方程符号图及容量预检",
+      "production": [
+        "src/normal_cholesky.cpp",
+        "include/solver/detail/normal_gram_pattern.hpp"
+      ],
+      "functions": {
+        "157": [
+          "build_normal_gram_pattern",
+          "AMD容量证书"
+        ]
+      },
+      "current_file_sha256": {
+        "src/normal_cholesky.cpp": "21f715e6cbfba09001f5a3bb2be6950d9368c0b3fa0f0c82ce389732e36152cd",
+        "include/solver/detail/normal_gram_pattern.hpp": "7fb092801eb6d8fb793b570ce537a5c93bd94c1290ccf09e9ef5370c71ab82a2"
+      }
+    },
+    {
+      "accepted_rounds": [
+        160,
+        162
+      ],
+      "scope": "KKT邻接与右端复用、齐次缩放复用",
+      "production": [
+        "src/ipm.cpp",
+        "src/normal_cholesky.cpp"
+      ],
+      "functions": {
+        "160": [
+          "canonicalize/ConeRows",
+          "KktFactor",
+          "NormalSolveInput的已舍入RHS复用"
+        ],
+        "162": [
+          "finish_cached_homogeneous_scaling",
+          "cache_scaling"
+        ]
+      },
+      "current_file_sha256": {
+        "src/ipm.cpp": "3f02fffaa1bb27ad13b2be98a93825871e0c7614e185b00c1ff0e18a6cab0f8c",
+        "src/normal_cholesky.cpp": "21f715e6cbfba09001f5a3bb2be6950d9368c0b3fa0f0c82ce389732e36152cd"
+      }
+    },
+    {
+      "accepted_rounds": [
+        150,
+        152,
+        167
+      ],
+      "scope": "正式冷启动单纯形、增量换基与行式定价",
+      "production": [
+        "src/simplex.cpp",
+        "include/solver/detail/cold_simplex.hpp",
+        "include/solver/detail/warm_cleanup.hpp"
+      ],
+      "functions": {
+        "167": [
+          "cold_simplex::run",
+          "warm_cleanup::RowPrice"
+        ]
+      },
+      "current_file_sha256": {
+        "src/simplex.cpp": "f4303b40debcfc2588b098f8c151bc8138c13a2c5080f3a0902dbb3f1f11189a",
+        "include/solver/detail/cold_simplex.hpp": "6cd14d1d1fe5de12bec6e869212c90cce9d0cf4d177021b408dbbaa7b15ada24",
+        "include/solver/detail/warm_cleanup.hpp": "67789539175d234a179a46d7e69c295167e82facf9a5245f7148af9515782c31"
+      }
+    }
+  ],
+  "retained_optional_not_adopted_for_speed": [
+    "small_primal_schur",
+    "leaf_normal_elimination",
+    "factor_reuse"
+  ],
+  "default_backend": "highs",
+  "forwarding_entries": 15,
+  "experimental_compile_units": 0,
+  "independent_readonly_reviewers": 3,
+  "independent_review_conclusion": "未发现已验收成果仅滞留实验目录；正式CMake入口均已接通；R186必须隔离后交付",
+  "pending_round": 186,
+  "pending_status": "已保留源码/构建/组件和夹具证据，尚未运行91模型成本门；本次不判定速度成功或失败",
+  "restored_existing_source_files": 7,
+  "removed_pending_added_files": 1,
+  "quarantined_unregistered_build_artifacts": 3,
+  "normal_build_runs": 1,
+  "ctest_runs": 1,
+  "ctest_passed": 25,
+  "ctest_seconds": 18.48,
+  "standard_and_rebuilt_fixture_calls": 6,
+  "new_public_lp_performance_runs": 0,
+  "all_other_executable_bytes_identical_except_two_parsed_timestamp_fields": true
+}

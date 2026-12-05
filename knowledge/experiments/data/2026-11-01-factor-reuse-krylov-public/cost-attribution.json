@@ -1,0 +1,91 @@
+{
+  "source": "正式四性能段233候选的4885份实际探测证据，未追加LP",
+  "probe_events": 4885,
+  "accepted_pairs": 0,
+  "all_affine_bounded_rejected": true,
+  "completed_one_fg_full_fee_events": 4885,
+  "latest_epoch_events": 4885,
+  "initial_forcing_measure": {
+    "count": 4885,
+    "minimum": 3.449017281561815,
+    "median": 544399.7718316595,
+    "p90": 36363291134.265785,
+    "maximum": 6.570701919247539E+17
+  },
+  "candidate_forcing_measure": {
+    "count": 4885,
+    "minimum": 1.497077247453685,
+    "median": 121294.64602132395,
+    "p90": 1242121037.2376769,
+    "maximum": 8925472813098021.0
+  },
+  "candidate_over_initial_measure": {
+    "count": 4885,
+    "minimum": 1.0272199769416198E-07,
+    "median": 0.18849677094720693,
+    "p90": 0.9781706143213409,
+    "maximum": 5.719238354987848
+  },
+  "forcing_measure_improved": 4597,
+  "forcing_measure_worsened": 288,
+  "forcing_measure_unchanged": 0,
+  "candidate_strict_measure_improved": 4597,
+  "candidate_forcing_failure_counts_by_physical_block": [
+    311,
+    4885,
+    220,
+    0,
+    0
+  ],
+  "candidate_forcing_dominant_counts_by_physical_block": [
+    0,
+    4885,
+    0,
+    0,
+    0
+  ],
+  "physical_block_order": [
+    "dual",
+    "primal",
+    "gap",
+    "primal_complementarity",
+    "tau_kappa_complementarity"
+  ],
+  "primal_strict_floor_hits": 0,
+  "distinct_sha_models": 99,
+  "models_with_positive_factor_savings": 0,
+  "final_91_work": {
+    "ipm_iterations": 1839,
+    "ipm_homogeneous_constant_solves": 3587,
+    "ipm_homogeneous_direction_solves": 7901,
+    "ipm_homogeneous_scaled_products": 9838,
+    "ipm_homogeneous_scaled_inexact_returns": 3338,
+    "ipm_refinement_steps": 2504,
+    "ipm_homogeneous_scaled_refinement_steps": 2475,
+    "ipm_factorizations": 1972
+  },
+  "zero_step_final_91_work": {
+    "ipm_iterations": 1839,
+    "ipm_homogeneous_constant_solves": 3587,
+    "ipm_homogeneous_direction_solves": 6153,
+    "ipm_homogeneous_scaled_products": 6342,
+    "ipm_homogeneous_scaled_inexact_returns": 3338,
+    "ipm_refinement_steps": 756,
+    "ipm_homogeneous_scaled_refinement_steps": 727,
+    "ipm_factorizations": 1972
+  },
+  "good_baseline_final_91_work": {
+    "ipm_iterations": 1839,
+    "ipm_homogeneous_constant_solves": 1839,
+    "ipm_homogeneous_direction_solves": 4405,
+    "ipm_homogeneous_scaled_products": 4594,
+    "ipm_homogeneous_scaled_inexact_returns": 3338,
+    "ipm_refinement_steps": 756,
+    "ipm_homogeneous_scaled_refinement_steps": 727,
+    "ipm_factorizations": 1972
+  },
+  "quantile": "排序后下标floor(p*(n-1))，不插值；按本轮所有实际探测加权",
+  "reconstruction": "forcing块以序列化double的defect/max(strict_tol,0.1*rhs_norm)重算，互补仍strict；不是重新求解",
+  "lesson": "一步能改善部分残差但没有一次通过原门槛，不扩大预算或放宽精度来掩盖零节省；下一独立结构候选保当前R外消元、旧因子只近似Schur，且重新明确近似能量合同",
+  "new_public_lp_runs": 0
+}

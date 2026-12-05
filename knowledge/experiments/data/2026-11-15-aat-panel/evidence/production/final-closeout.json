@@ -1,0 +1,87 @@
+{
+  "round": 137,
+  "status": "adopted",
+  "normal_ctest_passed": 20,
+  "isolated_processes": 546,
+  "profile_processes": 182,
+  "independent_production_processes": 546,
+  "confirmed_nontiming_pairs": 182,
+  "production_nontiming_matches": 182,
+  "official_processes": 500,
+  "official_terminal_quality": {
+    "highs": 91,
+    "diagnostic_on": 91
+  },
+  "official_candidate_wall_sgm10_seconds": 0.11086087626764018,
+  "official_highs_wall_sgm10_seconds": 0.09096772451459977,
+  "official_candidate_relative_slower_pct": 21.8683624980063,
+  "goal_achieved": false,
+  "raw_archive": {
+    "paired/runs.jsonl": {
+      "sha256": "560bd3b7e6ac51b0220572db1d2a657e674740222acc0b87f181b2e3975b2fef",
+      "archive_sha256": "444b1bc896f1e9a5fd4e0f297b849e4f9a74d6953baafce04eef2feedd717c98"
+    },
+    "profile/runs.jsonl": {
+      "sha256": "9fd3e5b1402efd7d9e56d4489c94f07cbcf807a12aeb50455d722986e40d5329",
+      "archive_sha256": "adca62a7b1d0cb3b852b89e1fb54c04de7c55578f1fc6a426d0348918f0b3dfe"
+    },
+    "production/confirmation/runs.jsonl": {
+      "sha256": "dc22cc19a94330bd538b6584958219372765a350187c64a1c61097a0f8048d5a",
+      "archive_sha256": "d7b3fe989b471785f86b14a14ac243a4743f3c097020dfdad4bfafc8797fa32c"
+    },
+    "production/public/compatibility-development/runs.jsonl": {
+      "sha256": "15e4d7bb9de4d59de4136ab7059cc19691d9a2ef279d76d3e0e95afea8308480",
+      "archive_sha256": "d85c6b2f1bf9f9d2d6eb2e0108383181e1baaa51666b20e2695757fc9e23cca4"
+    },
+    "production/public/compatibility-probe/runs.jsonl": {
+      "sha256": "66dca1d2c7fd1bd9c113aa938d6027c4a0f7e80aa1f9d6ca9bbe6f91d206b6db",
+      "archive_sha256": "dc3ac1b2863a54a0e69c32463fd455147ac7f3e518e2c3b4b87fec50efe3f204"
+    },
+    "production/public/development/runs.jsonl": {
+      "sha256": "f3acf2c96b24d93de6f8e778676e16bc491a5c16cdb6fb719947494861ad9672",
+      "archive_sha256": "46abaf87955b0e7ee507d01ec8e5340a2668e50fd894e1797a99dca95d3cf13b"
+    },
+    "production/public/highs/runs.jsonl": {
+      "sha256": "34b62f09ea4f1e70cb8a5593652d906d0585735226d8c969c50e3d1d9f997123",
+      "archive_sha256": "8cfbbf634c60ad6198f5696f1038ed7d03a7fcabe9a1f73cd6a2f3b6bf2399c1"
+    },
+    "production/public/netlib/runs.jsonl": {
+      "sha256": "c23bed907dd7ee834e1e7b01eec706b022024599bddce5a8f2de38469241431f",
+      "archive_sha256": "abdc33cb2b236d7abca095aa9f9c59ea6071282381be6775a0e639880ac2d498"
+    },
+    "production/public/probe/runs.jsonl": {
+      "sha256": "71ccd578c3397bee614771de6c86c65932c1a88a93da1c4fb6470f1f7e668eeb",
+      "archive_sha256": "e26d229ad2f9887e4908b15259039f007de9d5500ce8c91664af105632b92a84"
+    }
+  },
+  "deployment": {
+    "source_is_authoritative": true,
+    "source_path": "E:/Documents/codes/solver/third_party/cholmod/aat_suffix.cmake",
+    "production_source": "bd92f8ce00e7da276424cb0489218ef1822b20c735435e9763e3a8728256b950",
+    "previous_production_source": "d06a0f4601877efe54b4d76e27fd7f720ccbeb5aa1b78518a14657d1c90f501a",
+    "generated_numeric_worker": "786b26e96c29436747ee77e7ac3d8aa4b1a4fe49fd707ae7c3af41676ff0f393",
+    "executable_path": "E:/Documents/codes/solver/build/release/solver.exe",
+    "production_executable": "6bcc879eadffb145eae455c40ef769a116a1a1d55ef1e7aeea5660fb7ceeb61d",
+    "previous_executable_backup_path": "E:/Documents/codes/solver/build/release/solver-r136.backup.exe",
+    "previous_production_executable": "2bac7cb0b505609398e69918e93bb8af363f6d217cfefb35c292fe7f42ff7fd1",
+    "other_production_sources": {
+      "CMakeLists.txt": "0370329dc1ca9143cfd72cb6cde67ab1d1254fae57f1ef237bee8d09dfe35025",
+      "src/normal_cholesky.cpp": "75e260126ef9f41f8a0463e0ad06cc106e41f0e5885ba8d956241bcaf25d7370",
+      "src/cholmod_aat_pattern.hpp": "c6e35eb13bfb41322ec1d7c23e28a2661f2916393107a574cca93fd136351da8",
+      "third_party/cholmod/NOTICE.txt": "164e9c1cf2395c7a6e610fd6041f1a805f68ca27ddaf7263b20b71352f175ded"
+    },
+    "crossed_six_stage_acceptance": true,
+    "lp_smoke": {
+      "status": "optimal",
+      "objective": 4.0000000041933585,
+      "factor_backend": "normal_cholmod_aat",
+      "factorizations": 6,
+      "verification": "primal_dual_residuals_checked"
+    },
+    "milp_smoke": {
+      "status": "optimal",
+      "backend": "highs",
+      "objective": 2
+    }
+  }
+}

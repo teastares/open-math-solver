@@ -1,0 +1,26 @@
+{
+  "round": 127,
+  "primary_sources": [
+    {
+      "url": "https://raw.githubusercontent.com/ERGO-Code/HiGHS/v1.15.1/highs/ipm/ipx/kkt_solver_basis.cc",
+      "fact": "在rhs不再需要时move为lhs，体现显式所有权复用；没有本项目copy/swap性能保证"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/oxfordcontrol/Clarabel.rs/v0.11.1/src/solver/core/kktsolvers/direct/quasidef/directldlkktsolver.rs",
+      "fact": "持有并更新KKT数值，输入所有者及生命周期不能省略"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DrTimothyAldenDavis/SuiteSparse/v7.14.1/CHOLMOD/Cholesky/cholmod_factorize.c",
+      "fact": "SuiteSparse固定发布中的CHOLMOD仍可能为分解创建输入临时副本，本项目只消除适配层重复复制；不是消除库内所有内存搬运"
+    }
+  ],
+  "local_source": "KKT均衡装配完整写factor_values_，Normal factor随后assign；所有权交换与旧copy共用算术体属于本项目工程实现",
+  "counterexamples": [
+    "首次尚无等长owned输入不能swap，否则KKT下一轮越界",
+    "小矩阵copy可能极便宜，额外分支/观测和缓存差异可抹去收益，需冻结完整流程微测",
+    "旧v99 profile不是当前占比，不从其阶段时间承诺23%收益"
+  ],
+  "validation_history": "首次13目标构建成功、完整CTest18/20：Normal新预算nnz清零断言错误已改同cutoff旧copy前缀对照；kernel120秒Timeout经两次固定10秒诊断及反汇编确认误链Highs TaskGroup。private namespace隔离后超时消失，到166组再发现新增retry夹具sqrt舍入假设不成立，换为可解析2^40全一Gram零pivot，旧断言及精度不变。第五次完整CTest20/20、18.24秒，kernel167+63=230、Normal新增3组/CLI69通过，全部失败和诊断源保留",
+  "dependencies_changed": false,
+  "goal_achieved": false
+}

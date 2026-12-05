@@ -1,0 +1,14 @@
+{
+  "round": 202,
+  "hypothesis": "使用初始化投影后的正锥坐标做一次居中平移，可减少后续外层迭代及分解。",
+  "scope": "第一轮齐次内点迭代。在原初始化与第一个终验之后、该轮分解之前尝试；无模型名分派。等式行及 x 保持。",
+  "method": "计算 s、z、tau、kappa 各互补对的总量和最小乘积。用 0.5*C/Z 与 0.5*C/S 分别平移 s 与 tau、z 与 kappa。",
+  "safeguards": "用已窄化的候选坐标计算完整互补量。最小乘积除以总互补量须严格增大；真实 primal、dual、gap 全块无穷范数乘 tau 后除以总互补量不得增大。Ax 共用；额外计算一次 Aᵀz，接受时保留该结果。拒绝恢复原坐标，预算异常原样传递。",
+  "resources": "固定的 91 个公开 LP，各重复两次、三组，单 CPU 线程、种子 0、5 秒求解与 35 秒进程预算；共同原模型质量、罚分及原采用门。",
+  "sources": [
+    "https://github.com/ERGO-Code/HiGHS/blob/v1.15.1/highs/ipm/hipo/ipm/Solver.cpp#L770-L805",
+    "https://github.com/ERGO-Code/HiGHS/blob/v1.15.1/highs/ipm/ipx/ipm.cc#L194-L307",
+    "https://docs.mosek.com/whitepapers/homolo.pdf",
+    "https://doi.org/10.1137/0802028"
+  ]
+}

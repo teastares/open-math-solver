@@ -1,0 +1,100 @@
+--- a/lapack/potrf/potrf_L_single.c
++++ b/lapack/potrf/potrf_L_single.c
+@@ -78,6 +78,76 @@
+ #define SA	sa
+ #endif
+ 
++#if defined(DOUBLE) && !defined(COMPLEX) && defined(ARCH_X86_64) && \
++    defined(DYNAMIC_ARCH) && !defined(SMP) && \
++    (!defined(DYNAMIC_LIST) || defined(DYN_COOPERLAKE))
++
++#include <executor.h>
++
++extern int dgemm_itcopy_COOPERLAKE(BLASLONG, BLASLONG, double *, BLASLONG, double *);
++extern int dgemm_otcopy_COOPERLAKE(BLASLONG, BLASLONG, double *, BLASLONG, double *);
++extern int dtrsm_kernel_RN_COOPERLAKE(BLASLONG, BLASLONG, BLASLONG, double,
++                                     double *, double *, double *, BLASLONG, BLASLONG);
++
++struct r263_panel {
++  double *a;
++  double *triangular;
++  double *packed_columns;
++  BLASLONG lda;
++  BLASLONG first;
++  BLASLONG rank;
++  BLASLONG rows;
++  BLASLONG strip_rows;
++  unsigned lanes;
++};
++
++static double *r263_packed_rows(const struct r263_panel *p, unsigned task, void *scratch) {
++  // 同一工作线程按步长 lanes 取条带，两个阶段沿用同一条带缓冲。
++  return (double *) scratch + (task / p->lanes) * p->strip_rows * p->rank;
++}
++
++static void r263_panel_solve(void *context, unsigned task, unsigned lane, void *scratch) {
++  const struct r263_panel *p = context;
++  const BLASLONG begin = (BLASLONG)task * p->strip_rows;
++  const BLASLONG rows = MIN(p->strip_rows, p->rows - begin);
++  const BLASLONG at = p->first + p->rank + begin;
++  double *x = p->a + at + p->first * p->lda;
++  double *packed = r263_packed_rows(p, task, scratch);
++  (void)lane;
++  GEMM_ITCOPY(p->rank, rows, x, p->lda, packed);
++  TRSM_KERNEL(rows, p->rank, p->rank, dm1, packed, p->triangular, x, p->lda, 0);
++  GEMM_OTCOPY(p->rank, rows, x, p->lda, p->packed_columns + p->rank * begin);
++}
++
++static void r263_panel_update(void *context, unsigned task, unsigned lane, void *scratch) {
++  const struct r263_panel *p = context;
++  const BLASLONG begin = (BLASLONG)task * p->strip_rows;
++  const BLASLONG rows = MIN(p->strip_rows, p->rows - begin);
++  const BLASLONG start = p->first + p->rank;
++  (void)lane;
++  SYRK_KERNEL_L(rows, p->rows, p->rank, dm1, r263_packed_rows(p, task, scratch),
++                p->packed_columns, p->a + start + begin + start * p->lda, p->lda, begin);
++}
++
++static int r263_panel_parallel(double *a, BLASLONG lda, BLASLONG j, BLASLONG rank,
++                               BLASLONG rows, BLASLONG width, double *sb, double *sb2) {
++  if (GEMM_P != 192 || GEMM_Q != 384 || GEMM_UNROLL_M != 16 || GEMM_UNROLL_N != 2 ||
++      rows <= GEMM_P || rank < 64 || rank > GEMM_Q || width != rows ||
++      GEMM_ITCOPY != dgemm_itcopy_COOPERLAKE || GEMM_OTCOPY != dgemm_otcopy_COOPERLAKE ||
++      TRSM_KERNEL != dtrsm_kernel_RN_COOPERLAKE) return 0;
++  const unsigned tiles = (unsigned)((rows + GEMM_P - 1) / GEMM_P);
++  const unsigned lanes = MIN(tiles, solver_r263_lanes());
++  if (lanes < 2) return 0;
++  struct r263_panel p = {a, sb, sb2, lda, j, rank, rows, GEMM_P, lanes};
++  const size_t per_lane = (size_t)((tiles + lanes - 1) / lanes) * GEMM_P * rank * sizeof(double);
++  if (!solver_r263_run_pair(tiles, per_lane, r263_panel_solve, r263_panel_update, &p)) return 0;
++  solver_r263_note_potrf(tiles);
++  return 1;
++}
++
++#define SOLVER_R263_PANEL 1
++#endif
++
+ blasint CNAME(blas_arg_t *args, BLASLONG *range_m, BLASLONG *range_n, FLOAT *sa, FLOAT *sb, BLASLONG myid) {
+ 
+   BLASLONG  n, lda;
+@@ -136,6 +206,9 @@
+       min_j = n - j - bk;
+       if (min_j > REAL_GEMM_R) min_j = REAL_GEMM_R;
+ 
++#if defined(SOLVER_R263_PANEL) && !defined(SHARED_ARRAY)
++      if (range_n || !r263_panel_parallel(a, lda, j, bk, n - j - bk, min_j, sb, sb2)) {
++#endif
+       for (is = j + bk; is < n; is += GEMM_P) {
+ 	min_i = n - is;
+ 	if (min_i > GEMM_P) min_i = GEMM_P;
+@@ -188,6 +261,10 @@
+ 		      is - j - bk);
+ #endif
+       }
++
++#if defined(SOLVER_R263_PANEL) && !defined(SHARED_ARRAY)
++      }
++#endif
+ 
+       for(js = j + bk + min_j; js < n; js += REAL_GEMM_R){
+ 	min_j = n - js;

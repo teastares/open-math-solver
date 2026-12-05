@@ -1,0 +1,63 @@
+{
+  "round": 265,
+  "phase": "native_single_core",
+  "reverse": true,
+  "passed": true,
+  "plan_sha256": "1bd5cc1383a7b47b3c4e4670fcd75540496adf5675b570ff5826280b12a21f29",
+  "raw_sha256": "d83e287054aa6fce507935108e77bfa3e65dd0729839009bd42475051f1aaad8",
+  "run_token": "e8d28644f4bd4735bdb73f991b9dd75f",
+  "analysis_token": "00efeecc6abc4f0aa17709037ce1702b",
+  "counts": {
+    "numeric": {
+      "attempted": 236,
+      "exact": 236,
+      "factor_images": 708,
+      "factor_bytes": 431215584
+    },
+    "failure": {
+      "attempted": 13,
+      "exact": 13,
+      "factor_images": 26,
+      "factor_bytes": 23748632
+    }
+  },
+  "metrics": {
+    "cold_factor": {
+      "baseline_ns": 189028300,
+      "candidate_ns": 190719700,
+      "candidate_over_baseline": 1.0089478665363862,
+      "model_ci95": [
+        0.9714472306901237,
+        1.023881713329499
+      ],
+      "models": 90,
+      "faster": 50,
+      "slower": 40
+    },
+    "warm_factor": {
+      "baseline_ns": 151466750.0,
+      "candidate_ns": 148174000.0,
+      "candidate_over_baseline": 0.9782609054462448,
+      "model_ci95": [
+        0.9544874389277362,
+        0.9871307585336422
+      ],
+      "models": 90,
+      "faster": 66,
+      "slower": 22
+    },
+    "warm_complete": {
+      "baseline_ns": 170168600.0,
+      "candidate_ns": 166681000.0,
+      "candidate_over_baseline": 0.979505032068196,
+      "model_ci95": [
+        0.9584712387329133,
+        0.9876956691332273
+      ],
+      "models": 90,
+      "faster": 66,
+      "slower": 23
+    }
+  },
+  "issues": []
+}

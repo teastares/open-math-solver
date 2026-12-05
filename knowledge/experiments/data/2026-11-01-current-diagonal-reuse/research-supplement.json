@@ -1,0 +1,25 @@
+{
+  "round": 124,
+  "primary_sources": [
+    {
+      "url": "https://petsc.org/release/manualpages/PC/PCFieldSplitSetSchurPre/",
+      "version": "PETSc3.26.1访问时官方文档",
+      "fact": "明确区分Schur算子与由用户矩阵或近似构造的Schur预条件器，full显式Schur通常昂贵"
+    },
+    {
+      "url": "https://petsc.org/release/manualpages/KSP/KSPFGMRES/",
+      "version": "PETSc3.26.1",
+      "fact": "仅支持右预条件，FGMRES允许可变/非线性预条件器，普通GMRES的线性前提不能无条件套用"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2104.12916v3",
+      "version": "作者2021-12-24 v3",
+      "fact": "在特殊约化系统里复用不变子系统分解，CG及谱结论依赖H正定与满秩假设，不直接涵盖本不定HSD"
+    }
+  ],
+  "own_bordered_proof": "J为currentR作用，f=(-c,b)/d,g=(c,b)/d,w=Jf，D本点固定正；对应[[J^-1,-f],[-g^T,D+g^T*w]]，精确固定可逆J时整体可逆，修改了scalar对角；lambda/d互补恢复为正对角变换",
+  "own_gap_defect": "epsilon=1-g^T*w-D；若e=f-Kcur*w，则epsilon=wx^T ex-wz^T ez，理想currentR wrapper的ez=0，仍需物理gap真验",
+  "source_scope": "固定公开normal_cholmod_aat回代无RHS自适应IR；normal_refined等可能随RHS变化，代码不依赖统一线性/可逆保证",
+  "test_learning": "新组件不得要求既有raw Normal P等于精确名义逆；应独立核对q和对同q的真实旧P作用、当前名义下块及完整物理门槛。已发生的新增测试假设失败与源码快照必须保存",
+  "goal_achieved": false
+}

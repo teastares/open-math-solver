@@ -1,0 +1,30 @@
+{
+  "implemented": false,
+  "trigger": "4885次完整单步affine探测均原始块失败，0次factor节省；4597次forcing改善仍不达门槛，证明当前固定一步路线费用不回本",
+  "candidate": "当前R保持外消元，旧因子仅近似当前Schur逆；同点整组回退和原物理五块门槛",
+  "own_derivation": [
+    "Kcur=[rcur I,Gt;G,-Rcur], G为m x n，Rcur正对角",
+    "q=a+Gt*(b/Rcur)",
+    "用旧完整K.solve([q;0])取x，即旧Schur逆作用；不修改旧K的r/R/均衡/singleton或epoch",
+    "z=(G*x-b)/Rcur；当前名义下块闭合，上块缺陷为q-Scur*x",
+    "Scur=rcur I+Gt*Rcur^-1*G，只有此Schur在rcur>0/Rcur>0时可引用SPD性质"
+  ],
+  "context": "另建当前点r/R/缩放/d快照供常量和方向统一使用，不覆盖旧因子；保留LD分子与除法及所有预算扫描",
+  "energy_risk": [
+    "wrapper等效Hhybrid=rold I+Gt*(Rold^-1-Rcur^-1)*G，可能不定",
+    "1+rcur||vx||^2+vz^T Rcur vz只能先视为正的近似预条件分母，不能宣称是wrapper的精确HSD Schur分母",
+    "标量反例G=1、r=1、Rold=100、Rcur=0.1使Hhybrid=-8.99；d=1、c=8.99、b=1、constant_rhs=[-8.99;1]给v=[1;0]，自然分母-7.99而current正能量为2",
+    "需在实现前明确近似分母的新合同并验证原完整五块strict/forcing；未正则物理下块仍有dual_regularization*z缺陷"
+  ],
+  "cost": "每次P新增一次Gt与一次G稀疏遍历及O(n+m)组装/除法；含常量的完整pair至多5个P时最多10次外部稀疏遍历，独立账本和真实总时间必须包含",
+  "first_validation": [
+    "独立手算同R与G=0退化对照",
+    "真实KktFactor的非单位均衡/单例/等式正则与完整反置换",
+    "Hhybrid不定及近似/精确分母不等反例",
+    "各额外稀疏遍历与扫描的全部预算中断、费用前缀及世代归属",
+    "完整pair拒绝后同点fresh重做；全部原组件与CLI保持"
+  ],
+  "evaluation": "组件通过后另行冻结原公开协议及新费用合同；不按模型名字选择，不把公共探测工作藏进旧上限，不将旧证据原件重写",
+  "not_doing": "不在全零接受标签上单独学习关闭探测替代新收益，不宣称加一步已证明任何scaling law",
+  "goal_achieved": false
+}

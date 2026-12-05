@@ -16,6 +16,7 @@
 #include <string_view>
 #include <type_traits>
 #include <utility>
+#include <variant>
 #include <vector>
 
 namespace solver::detail::ipm_coupled {
@@ -25,6 +26,7 @@ using Budget = std::function<void()>;
 using Preconditioner = std::function<std::vector<double>(std::span<const double>, bool refinement)>;
 using ProductDouble = std::function<void(std::span<const double>, std::vector<long double>&)>;
 using ProductWide = std::function<void(std::span<const long double>, std::vector<long double>&)>;
+using DeferredDirection = std::variant<std::vector<double>, std::vector<long double>>;
 inline constexpr bool wide_supported =
     std::numeric_limits<long double>::digits > std::numeric_limits<double>::digits;
 
@@ -167,12 +169,16 @@ struct Assessment {
 // T默认取strict五块门槛；显式forcing_weights时只将搜索尺度换为同一F。
 // 真实strict/forcing验收仍用原门槛；Arnoldi作用于T^-1 A P T。
 // 每个周期的基点固定，重启保留全部完整真验中max-block-ratio最小的物理LD点。
-inline std::vector<long double> solve(const Layout& layout, std::span<const double> rhs,
+template<bool defer_initial = false>
+inline auto solve(const Layout& layout, std::span<const double> rhs,
     const std::array<double, 5>& tolerances, const Preconditioner& precondition,
     const ProductDouble& column_multiply, const ProductWide& true_multiply,
     Work& work, const Budget& check = {}, const InitialForcing* initial = nullptr, bool allow_candidates = false,
     bool forcing_weights = false, bool hardware_axpy = false, bool initial_only = false,
-    std::size_t krylov_budget = max_window * max_cycles, bool reduce_block_maxima = true) {
+    std::size_t krylov_budget = max_window * max_cycles, bool reduce_block_maxima = true,
+    const ProductDouble& initial_multiply = {})
+    -> std::conditional_t<defer_initial, DeferredDirection, std::vector<long double>> {
+  using Direction = std::conditional_t<defer_initial, DeferredDirection, std::vector<long double>>;
   solver::detail::ipm_profile::Scope v112_coupled_scope(solver::detail::ipm_profile::Stage::coupled);
   work = Work{};
   work.status = "running";
@@ -197,6 +203,9 @@ inline std::vector<long double> solve(const Layout& layout, std::span<const doub
     throw std::invalid_argument("候选forcing必须提供原完整右端块范数");
   if (rhs.size() != dimension || !precondition || !column_multiply || !true_multiply)
     throw std::invalid_argument("联立Newton右端、回调或维数无效");
+  if constexpr (defer_initial) {
+    if (!initial_multiply) throw std::invalid_argument("联立Newton缺少首次双存储真乘积");
+  }
   for (double value : tolerances)
     if (!(value > 0) || !std::isfinite(value))
       throw std::invalid_argument("联立Newton五块门槛必须有限正");
@@ -215,11 +224,10 @@ inline std::vector<long double> solve(const Layout& layout, std::span<const doub
     implementation::finite(result, work, check);
     return result;
   };
-  const auto product = [&]<typename Scalar>(std::span<const Scalar> value, std::vector<long double>& image) {
+  const auto product = [&](const auto& multiply, auto value, std::vector<long double>& image) {
     implementation::budget(check);
     ++work.products_started;
-    if constexpr (std::is_same_v<Scalar, double>) column_multiply(value, image);
-    else true_multiply(value, image);
+    multiply(value, image);
     ++work.products_completed;
     implementation::budget(check);
     if (image.size() != dimension) throw std::invalid_argument("联立Newton五块乘积维数不一致");
@@ -229,11 +237,11 @@ inline std::vector<long double> solve(const Layout& layout, std::span<const doub
     }
     implementation::budget(check);
   };
-  const auto assess = [&](std::span<const long double> direction, std::array<long double, 5>* defects = nullptr) {
+  const auto assess = [&](const auto& multiply, auto direction, std::array<long double, 5>* defects) {
     implementation::budget(check);
     ++work.true_checks_started;
     implementation::Assessment result;
-    product(direction, result.residual);
+    product(multiply, direction, result.residual);
     if (!reduce_block_maxima) {
       for (std::size_t i = 0; i < dimension; ++i) {
         implementation::coordinate_budget(i, check);
@@ -274,9 +282,7 @@ inline std::vector<long double> solve(const Layout& layout, std::span<const doub
     ++work.true_checks_completed;
     return result;
   };
-  // 只有初P结果做一次预算化提升；Arnoldi列Z保持double，不额外复制大向量。
-  auto best = [&] {
-    const auto initial = apply(rhs, false);
+  const auto promote = [&](std::span<const double> initial) {
     std::vector<long double> promoted(dimension);
     for (std::size_t i = 0; i < dimension; ++i) {
       implementation::coordinate_budget(i, check);
@@ -284,9 +290,26 @@ inline std::vector<long double> solve(const Layout& layout, std::span<const doub
     }
     implementation::budget(check);
     return promoted;
-  }();
+  };
+  std::vector<double> first;
+  std::vector<long double> best;
   std::array<long double, 5> initial_defects{};
-  auto best_assessment = assess(best, work.initial_forcing ? &initial_defects : nullptr);
+  const auto defect_output = work.initial_forcing ? &initial_defects : nullptr;
+  auto best_assessment = [&] {
+    if constexpr (defer_initial) {
+      // 首次真验只读已经舍入的 double 坐标，原算子逐项以宽精度运算。
+      first = apply(rhs, false);
+      implementation::budget(check);
+      return assess(initial_multiply, std::span<const double>(first), defect_output);
+    } else {
+      best = promote(apply(rhs, false));
+      return assess(true_multiply, std::span<const long double>(best), defect_output);
+    }
+  }();
+  const auto accepted_initial = [&]() -> Direction {
+    if constexpr (defer_initial) return std::move(first);
+    else return std::move(best);
+  };
   work.initial_measure = best_assessment.measure;
   work.final_measure = best_assessment.measure;
   work.block_measures = best_assessment.blocks;
@@ -299,7 +322,7 @@ inline std::vector<long double> solve(const Layout& layout, std::span<const doub
   };
   if (best_assessment.measure <= 1) {
     if (work.initial_forcing) work.initial_forcing->decision = "strict_initial";
-    accept(); return best;
+    accept(); return accepted_initial();
   }
   if (work.initial_forcing) {
     auto& proof = *work.initial_forcing;
@@ -317,13 +340,18 @@ inline std::vector<long double> solve(const Layout& layout, std::span<const doub
       proof.decision = "returned";
       work.status = "forced_initial";
       ++work.initial_forcing_returns;
-      return best;
+      return accepted_initial();
     }
   }
   if (initial_only) {
     implementation::budget(check);
     work.status = "initial_rejected";
     throw InitialRejected{};
+  }
+  if constexpr (defer_initial) {
+    // 宽精度基点只在搜索前构造。真验的初始残差继续供原搜索使用。
+    best = promote(first);
+    std::vector<double>().swap(first);
   }
   std::array<long double, 5> search_scales{};
   for (std::size_t block = 0; block < 5; ++block) {
@@ -364,7 +392,7 @@ inline std::vector<long double> solve(const Layout& layout, std::span<const doub
       }
       directions.push_back(apply(physical_rhs, true));
       std::vector<long double> image;
-      product(std::span<const double>(directions.back()), image);
+      product(column_multiply, std::span<const double>(directions.back()), image);
       std::vector<double> value(dimension);
       for (std::size_t i = 0; i < dimension; ++i) {
         implementation::coordinate_budget(i, check);
@@ -439,7 +467,8 @@ inline std::vector<long double> solve(const Layout& layout, std::span<const doub
           candidate[i] = value;
         }
         std::array<long double, 5> candidate_defects{};
-        auto checked = assess(candidate, allow_candidates ? &candidate_defects : nullptr);
+        auto checked = assess(true_multiply, std::span<const long double>(candidate),
+            allow_candidates ? &candidate_defects : nullptr);
         const long double best_measure_before = best_assessment.measure;
         const bool candidate_improved = checked.measure < best_assessment.measure;
         if (candidate_improved) {

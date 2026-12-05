@@ -1,0 +1,3774 @@
+{
+  "round": 217,
+  "stage": "fixture",
+  "diagnostic_only": true,
+  "processes": 12,
+  "input_epoch_count": 6,
+  "eligible_epoch_count": 6,
+  "totals": {
+    "baseline_qualified": 6,
+    "candidate_submitted": 6,
+    "candidate_native_complete": 6,
+    "candidate_validation_error": 0,
+    "direct_rhs_pass": 80,
+    "correction_attempts": 10,
+    "correction_rhs_saved": 10,
+    "perturbed_repeat": 0,
+    "direct_qualified": 5,
+    "direct_paired_qualified": 5,
+    "one_correction_qualified": 6,
+    "one_correction_paired_qualified": 6
+  },
+  "timing_scope": {
+    "baseline": "首个 CHOLMOD 臂；因子、因子检查和三个回代；验证未单独测时",
+    "candidate": "分别保留组装、因子、三个 RHS、回代、恢复、校正与验算",
+    "one_time": "90 模型分区计一次；结构筛查单列，与候选 assembly/AMD/analysis 重叠"
+  },
+  "partition_once_ns": {
+    "gate_total_ns": 162449100,
+    "screen_total_ns": 176305600,
+    "gate_for_inactive_ns": 30968300
+  },
+  "partition_models": [
+    {
+      "model": "25fv47.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        88,
+        403,
+        404,
+        406,
+        553,
+        581,
+        809,
+        817,
+        1270,
+        1419
+      ],
+      "gate_total_ns": 1845900,
+      "screen_total_ns": 1791500
+    },
+    {
+      "model": "80bau3b.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        6795,
+        6798,
+        6799
+      ],
+      "gate_total_ns": 7488300,
+      "screen_total_ns": 2049600
+    },
+    {
+      "model": "adlittle.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        89,
+        90,
+        91,
+        92,
+        93,
+        94
+      ],
+      "gate_total_ns": 211600,
+      "screen_total_ns": 55400
+    },
+    {
+      "model": "afiro.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        5,
+        6
+      ],
+      "gate_total_ns": 74500,
+      "screen_total_ns": 66800
+    },
+    {
+      "model": "agg.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        12,
+        18,
+        63,
+        71,
+        72,
+        85,
+        86
+      ],
+      "gate_total_ns": 284600,
+      "screen_total_ns": 252300
+    },
+    {
+      "model": "agg2.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        40,
+        128,
+        156,
+        172,
+        180,
+        181,
+        218,
+        227,
+        231,
+        243
+      ],
+      "gate_total_ns": 519200,
+      "screen_total_ns": 726400
+    },
+    {
+      "model": "agg3.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        44,
+        208,
+        209,
+        210,
+        218,
+        219,
+        220,
+        221,
+        227,
+        231,
+        233,
+        236,
+        238,
+        241,
+        243,
+        244,
+        245,
+        246,
+        247
+      ],
+      "gate_total_ns": 560600,
+      "screen_total_ns": 583100
+    },
+    {
+      "model": "bandm.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        24,
+        61,
+        197,
+        198,
+        207,
+        310
+      ],
+      "gate_total_ns": 435400,
+      "screen_total_ns": 319900
+    },
+    {
+      "model": "beaconfd.mps",
+      "eligible": false,
+      "structural_status": "no_mixed_core",
+      "retained_columns": [],
+      "gate_total_ns": 90800,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "blend.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        39,
+        40,
+        42
+      ],
+      "gate_total_ns": 288400,
+      "screen_total_ns": 82700
+    },
+    {
+      "model": "bnl1.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        236,
+        523,
+        537,
+        543,
+        613,
+        614
+      ],
+      "gate_total_ns": 1123500,
+      "screen_total_ns": 734500
+    },
+    {
+      "model": "bnl2.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        257,
+        258,
+        360,
+        386,
+        387,
+        511,
+        573,
+        597,
+        600,
+        604,
+        636,
+        803,
+        804,
+        805,
+        806,
+        986,
+        988,
+        1032,
+        1123,
+        1256,
+        1279,
+        1284,
+        1431,
+        1432,
+        1433,
+        1562,
+        1838,
+        1839,
+        1840,
+        1841,
+        2102,
+        2103,
+        2108,
+        2109,
+        2110,
+        2112,
+        2113,
+        2116,
+        2118
+      ],
+      "gate_total_ns": 2148300,
+      "screen_total_ns": 1838200
+    },
+    {
+      "model": "boeing1.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        0,
+        350,
+        355
+      ],
+      "gate_total_ns": 686900,
+      "screen_total_ns": 731300
+    },
+    {
+      "model": "boeing2.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        115,
+        120,
+        122,
+        124
+      ],
+      "gate_total_ns": 271400,
+      "screen_total_ns": 218200
+    },
+    {
+      "model": "bore3d.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "gate_total_ns": 174200,
+      "screen_total_ns": 51500
+    },
+    {
+      "model": "brandy.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149
+      ],
+      "gate_total_ns": 473700,
+      "screen_total_ns": 366100
+    },
+    {
+      "model": "capri.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        65,
+        97,
+        179,
+        180,
+        183,
+        187,
+        189,
+        190,
+        191,
+        193,
+        194,
+        195,
+        196,
+        198,
+        200,
+        201,
+        202
+      ],
+      "gate_total_ns": 445100,
+      "screen_total_ns": 276200
+    },
+    {
+      "model": "cycle.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        579
+      ],
+      "gate_total_ns": 1742500,
+      "screen_total_ns": 2241500
+    },
+    {
+      "model": "czprob.mps",
+      "eligible": false,
+      "structural_status": "no_mixed_core",
+      "retained_columns": [],
+      "gate_total_ns": 1545800,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "d2q06c.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        3,
+        32,
+        117,
+        732,
+        1416,
+        1417,
+        1418,
+        1471,
+        2044,
+        2073,
+        2541
+      ],
+      "gate_total_ns": 6640800,
+      "screen_total_ns": 6326900
+    },
+    {
+      "model": "d6cube.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        1266,
+        3799,
+        3822
+      ],
+      "gate_total_ns": 10047900,
+      "screen_total_ns": 3490700
+    },
+    {
+      "model": "degen2.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        21,
+        25,
+        29,
+        30,
+        31,
+        40,
+        43,
+        50,
+        208,
+        213,
+        370,
+        371,
+        429,
+        451,
+        452,
+        459,
+        460,
+        461,
+        466,
+        467,
+        468
+      ],
+      "gate_total_ns": 986000,
+      "screen_total_ns": 1146400
+    },
+    {
+      "model": "degen3.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        70,
+        125,
+        147,
+        148,
+        163,
+        164,
+        281,
+        284,
+        293,
+        336,
+        358,
+        437,
+        479,
+        494,
+        815,
+        848,
+        849,
+        850,
+        952,
+        1255,
+        1659,
+        1662,
+        1668,
+        1679,
+        1680,
+        1692,
+        1693,
+        1706,
+        1707,
+        1708,
+        1716
+      ],
+      "gate_total_ns": 3341200,
+      "screen_total_ns": 10091400
+    },
+    {
+      "model": "dfl001.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        703,
+        761,
+        968,
+        969,
+        992,
+        1321,
+        1329,
+        1330,
+        1410,
+        1740,
+        1776,
+        2123,
+        2131,
+        2272,
+        2355,
+        2374,
+        2420,
+        2586,
+        2587,
+        2697,
+        3049,
+        3133,
+        3174,
+        3276,
+        3589,
+        3918,
+        3982,
+        4047,
+        4175,
+        4190,
+        4193,
+        4401,
+        4447,
+        4526,
+        4556,
+        4575,
+        4609,
+        4628,
+        4701,
+        4778,
+        4785,
+        4834,
+        5125,
+        5126,
+        5163,
+        5333,
+        5518,
+        5520,
+        5692,
+        6226,
+        6281,
+        6306,
+        6850,
+        6887,
+        6914,
+        6985,
+        7815,
+        8132,
+        8133,
+        8247,
+        8248,
+        8292,
+        8835,
+        9239
+      ],
+      "gate_total_ns": 22109200,
+      "screen_total_ns": 11024800
+    },
+    {
+      "model": "e226.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        44,
+        45,
+        235,
+        236,
+        238,
+        245
+      ],
+      "gate_total_ns": 462500,
+      "screen_total_ns": 432600
+    },
+    {
+      "model": "etamacro.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        29,
+        37,
+        46,
+        57,
+        58,
+        59,
+        60,
+        61,
+        417,
+        424,
+        427,
+        428,
+        429,
+        433,
+        434,
+        435,
+        459,
+        466
+      ],
+      "gate_total_ns": 658200,
+      "screen_total_ns": 450200
+    },
+    {
+      "model": "fffff800.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        487,
+        488,
+        489
+      ],
+      "gate_total_ns": 845700,
+      "screen_total_ns": 1103200
+    },
+    {
+      "model": "finnis.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        40,
+        57,
+        58,
+        145,
+        174,
+        187,
+        216,
+        221,
+        232,
+        237,
+        255,
+        260,
+        264,
+        288,
+        315,
+        371
+      ],
+      "gate_total_ns": 482900,
+      "screen_total_ns": 333600
+    },
+    {
+      "model": "fit1d.mps",
+      "eligible": false,
+      "structural_status": "no_two_dual_interiors",
+      "retained_columns": [],
+      "gate_total_ns": 1727000,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "fit1p.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        1653,
+        1654,
+        1655,
+        1657,
+        1658,
+        1659,
+        1661,
+        1662,
+        1663,
+        1664,
+        1665,
+        1666,
+        1667,
+        1669,
+        1670,
+        1671,
+        1672,
+        1673,
+        1674,
+        1675,
+        1676
+      ],
+      "gate_total_ns": 1860400,
+      "screen_total_ns": 2728400
+    },
+    {
+      "model": "fit2d.mps",
+      "eligible": false,
+      "structural_status": "no_two_dual_interiors",
+      "retained_columns": [],
+      "gate_total_ns": 11185300,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "forplan.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        162,
+        163,
+        358,
+        359,
+        360,
+        361
+      ],
+      "gate_total_ns": 653900,
+      "screen_total_ns": 585100
+    },
+    {
+      "model": "ganges.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        643,
+        644,
+        645,
+        646,
+        647,
+        648,
+        649,
+        650
+      ],
+      "gate_total_ns": 711000,
+      "screen_total_ns": 611300
+    },
+    {
+      "model": "gfrd-pnc.mps",
+      "eligible": false,
+      "structural_status": "no_mixed_core",
+      "retained_columns": [],
+      "gate_total_ns": 407200,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "greenbea.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        2975,
+        2976,
+        2987,
+        2988
+      ],
+      "gate_total_ns": 2649300,
+      "screen_total_ns": 3930900
+    },
+    {
+      "model": "greenbeb.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        2967,
+        2968,
+        2979,
+        2980
+      ],
+      "gate_total_ns": 2766800,
+      "screen_total_ns": 3975700
+    },
+    {
+      "model": "grow15.mps",
+      "eligible": false,
+      "structural_status": "no_mixed_core",
+      "retained_columns": [],
+      "gate_total_ns": 626700,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "grow22.mps",
+      "eligible": false,
+      "structural_status": "no_mixed_core",
+      "retained_columns": [],
+      "gate_total_ns": 896600,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "grow7.mps",
+      "eligible": false,
+      "structural_status": "no_mixed_core",
+      "retained_columns": [],
+      "gate_total_ns": 406000,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "israel.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        28,
+        109,
+        110,
+        111,
+        115,
+        116,
+        117,
+        118,
+        119,
+        121
+      ],
+      "gate_total_ns": 677200,
+      "screen_total_ns": 578400
+    },
+    {
+      "model": "kb2.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        33,
+        34
+      ],
+      "gate_total_ns": 127300,
+      "screen_total_ns": 59700
+    },
+    {
+      "model": "lotfi.mps",
+      "eligible": false,
+      "structural_status": "no_mixed_core",
+      "retained_columns": [],
+      "gate_total_ns": 277400,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "maros-r7.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        4023,
+        4024,
+        4025,
+        4026,
+        4027,
+        4028
+      ],
+      "gate_total_ns": 12100400,
+      "screen_total_ns": 41488800
+    },
+    {
+      "model": "maros.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        258,
+        265,
+        266,
+        463,
+        473,
+        701,
+        702,
+        703
+      ],
+      "gate_total_ns": 930500,
+      "screen_total_ns": 976600
+    },
+    {
+      "model": "modszk1.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        775,
+        1144,
+        1360,
+        1450,
+        1451,
+        1452,
+        1453,
+        1454,
+        1455,
+        1456,
+        1457,
+        1458,
+        1459,
+        1464
+      ],
+      "gate_total_ns": 919600,
+      "screen_total_ns": 524400
+    },
+    {
+      "model": "nesm.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        2045
+      ],
+      "gate_total_ns": 1736000,
+      "screen_total_ns": 1576300
+    },
+    {
+      "model": "perold.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        488,
+        498,
+        499,
+        500,
+        695,
+        751,
+        992,
+        993,
+        1110
+      ],
+      "gate_total_ns": 1308800,
+      "screen_total_ns": 1108200
+    },
+    {
+      "model": "pilot.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        305,
+        1146,
+        1164,
+        1165,
+        1366,
+        1367,
+        1368,
+        1369,
+        1575,
+        1576,
+        1610,
+        1833,
+        1856,
+        1952,
+        2105,
+        2126,
+        2127,
+        2128,
+        2130,
+        2134,
+        2183,
+        2315,
+        2380,
+        2381,
+        2387,
+        2388,
+        2389,
+        2390,
+        2394,
+        2395,
+        2399,
+        2400,
+        2401,
+        2411,
+        2414,
+        2415,
+        2416,
+        2427,
+        2428,
+        2439,
+        2449,
+        2511,
+        2566,
+        2592,
+        2593,
+        2596,
+        2597,
+        2600,
+        2601,
+        2610,
+        2612,
+        2689,
+        2690,
+        2770,
+        2771,
+        2928,
+        2929,
+        2930,
+        2931,
+        2932,
+        2938,
+        2939,
+        2943,
+        2944,
+        2945,
+        2946,
+        2948,
+        2952,
+        2953,
+        2954,
+        2955,
+        2956,
+        2957,
+        2958,
+        2959,
+        2975
+      ],
+      "gate_total_ns": 5864500,
+      "screen_total_ns": 15756200
+    },
+    {
+      "model": "pilot4.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        203,
+        204,
+        206,
+        247,
+        369,
+        500,
+        507,
+        570,
+        618,
+        619,
+        620,
+        740,
+        775,
+        776,
+        777,
+        781,
+        782,
+        783,
+        793,
+        801
+      ],
+      "gate_total_ns": 895400,
+      "screen_total_ns": 1096800
+    },
+    {
+      "model": "pilot87.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        122,
+        123,
+        160,
+        161,
+        207,
+        208,
+        270,
+        271,
+        272,
+        276,
+        277,
+        519,
+        521,
+        566,
+        601,
+        651,
+        686,
+        722,
+        758,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1008,
+        1446,
+        1449,
+        1781,
+        1796,
+        2209,
+        2234,
+        2259,
+        2321,
+        2336,
+        2337,
+        2338,
+        2339,
+        2438,
+        2466,
+        2626,
+        2663,
+        2678,
+        2824,
+        2864,
+        3066,
+        3067,
+        3068,
+        3069,
+        3070,
+        3071,
+        3074,
+        3081,
+        3086,
+        3087,
+        3088,
+        3089,
+        3090,
+        3091,
+        3092,
+        3093,
+        3094,
+        3095,
+        3096,
+        3097,
+        3098,
+        3099,
+        3119,
+        3120,
+        3121,
+        3132,
+        3133,
+        3134,
+        3135,
+        3136,
+        4133,
+        4134,
+        4150,
+        4151,
+        4152,
+        4153,
+        4154,
+        4155,
+        4156,
+        4157,
+        4158,
+        4162,
+        4163,
+        4164,
+        4165,
+        4166,
+        4167,
+        4168,
+        4169,
+        4170,
+        4171,
+        4172,
+        4173,
+        4175,
+        4176,
+        4177,
+        4178,
+        4179,
+        4180,
+        4181,
+        4185,
+        4186,
+        4187,
+        4188,
+        4189,
+        4190,
+        4191,
+        4192,
+        4193,
+        4194,
+        4195,
+        4196,
+        4197,
+        4300,
+        4301,
+        4302,
+        4303,
+        4306,
+        4307
+      ],
+      "gate_total_ns": 15448900,
+      "screen_total_ns": 33455100
+    },
+    {
+      "model": "pilotnov.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        79,
+        82,
+        101,
+        121,
+        122,
+        248,
+        388,
+        389,
+        390,
+        404,
+        473,
+        522,
+        528,
+        529,
+        530,
+        618,
+        671,
+        1168,
+        1200,
+        1202,
+        1290,
+        1352,
+        1353,
+        1444,
+        1445,
+        1661,
+        1662,
+        1668,
+        1673,
+        1678,
+        1684,
+        1685,
+        1686,
+        1687,
+        1688,
+        1689,
+        1726,
+        1729,
+        1733
+      ],
+      "gate_total_ns": 2158900,
+      "screen_total_ns": 2343300
+    },
+    {
+      "model": "recipe.mps",
+      "eligible": false,
+      "structural_status": "no_mixed_core",
+      "retained_columns": [],
+      "gate_total_ns": 85900,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "sc105.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "gate_total_ns": 117300,
+      "screen_total_ns": 35100
+    },
+    {
+      "model": "sc205.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        36,
+        65
+      ],
+      "gate_total_ns": 153800,
+      "screen_total_ns": 71700
+    },
+    {
+      "model": "sc50a.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        9
+      ],
+      "gate_total_ns": 88400,
+      "screen_total_ns": 20000
+    },
+    {
+      "model": "sc50b.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        14
+      ],
+      "gate_total_ns": 90800,
+      "screen_total_ns": 18900
+    },
+    {
+      "model": "scagr25.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        265,
+        266,
+        267
+      ],
+      "gate_total_ns": 338100,
+      "screen_total_ns": 219800
+    },
+    {
+      "model": "scagr7.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        79,
+        80
+      ],
+      "gate_total_ns": 198600,
+      "screen_total_ns": 68000
+    },
+    {
+      "model": "scfxm1.mps",
+      "eligible": false,
+      "structural_status": "no_mixed_core",
+      "retained_columns": [],
+      "gate_total_ns": 446600,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "scfxm2.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        468
+      ],
+      "gate_total_ns": 611000,
+      "screen_total_ns": 837100
+    },
+    {
+      "model": "scfxm3.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        822
+      ],
+      "gate_total_ns": 819200,
+      "screen_total_ns": 1167200
+    },
+    {
+      "model": "scorpion.mps",
+      "eligible": false,
+      "structural_status": "no_mixed_core",
+      "retained_columns": [],
+      "gate_total_ns": 201200,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "scrs8.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        778
+      ],
+      "gate_total_ns": 609000,
+      "screen_total_ns": 188500
+    },
+    {
+      "model": "scsd1.mps",
+      "eligible": false,
+      "structural_status": "no_mixed_core",
+      "retained_columns": [],
+      "gate_total_ns": 602900,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "scsd6.mps",
+      "eligible": false,
+      "structural_status": "no_mixed_core",
+      "retained_columns": [],
+      "gate_total_ns": 780600,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "scsd8.mps",
+      "eligible": false,
+      "structural_status": "no_mixed_core",
+      "retained_columns": [],
+      "gate_total_ns": 1149000,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "sctap1.mps",
+      "eligible": false,
+      "structural_status": "no_mixed_core",
+      "retained_columns": [],
+      "gate_total_ns": 431300,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "sctap2.mps",
+      "eligible": false,
+      "structural_status": "no_mixed_core",
+      "retained_columns": [],
+      "gate_total_ns": 1352000,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "sctap3.mps",
+      "eligible": false,
+      "structural_status": "no_mixed_core",
+      "retained_columns": [],
+      "gate_total_ns": 1907200,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "seba.mps",
+      "eligible": false,
+      "structural_status": "no_two_dual_interiors",
+      "retained_columns": [],
+      "gate_total_ns": 53100,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "share1b.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        108,
+        137
+      ],
+      "gate_total_ns": 261000,
+      "screen_total_ns": 129300
+    },
+    {
+      "model": "share2b.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        58,
+        59,
+        67,
+        68
+      ],
+      "gate_total_ns": 273800,
+      "screen_total_ns": 133500
+    },
+    {
+      "model": "shell.mps",
+      "eligible": false,
+      "structural_status": "no_mixed_core",
+      "retained_columns": [],
+      "gate_total_ns": 798100,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "ship04l.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        112,
+        114,
+        515,
+        518
+      ],
+      "gate_total_ns": 970500,
+      "screen_total_ns": 291700
+    },
+    {
+      "model": "ship04s.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        68,
+        70,
+        351,
+        354
+      ],
+      "gate_total_ns": 659000,
+      "screen_total_ns": 159800
+    },
+    {
+      "model": "ship08l.mps",
+      "eligible": false,
+      "structural_status": "no_mixed_core",
+      "retained_columns": [],
+      "gate_total_ns": 1318400,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "ship08s.mps",
+      "eligible": false,
+      "structural_status": "no_mixed_core",
+      "retained_columns": [],
+      "gate_total_ns": 839500,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "ship12l.mps",
+      "eligible": false,
+      "structural_status": "no_mixed_core",
+      "retained_columns": [],
+      "gate_total_ns": 1663000,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "ship12s.mps",
+      "eligible": false,
+      "structural_status": "no_mixed_core",
+      "retained_columns": [],
+      "gate_total_ns": 892500,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "sierra.mps",
+      "eligible": false,
+      "structural_status": "no_mixed_core",
+      "retained_columns": [],
+      "gate_total_ns": 1284200,
+      "screen_total_ns": 0
+    },
+    {
+      "model": "stair.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        15,
+        16,
+        37,
+        39,
+        118,
+        224,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        261
+      ],
+      "gate_total_ns": 527800,
+      "screen_total_ns": 856700
+    },
+    {
+      "model": "standata.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        329,
+        330,
+        332,
+        333,
+        334
+      ],
+      "gate_total_ns": 367500,
+      "screen_total_ns": 129500
+    },
+    {
+      "model": "standgub.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        329,
+        330,
+        332,
+        333,
+        334
+      ],
+      "gate_total_ns": 367800,
+      "screen_total_ns": 130300
+    },
+    {
+      "model": "standmps.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        0,
+        1,
+        460,
+        461,
+        464,
+        465,
+        614,
+        615,
+        929,
+        930,
+        932,
+        933,
+        934
+      ],
+      "gate_total_ns": 664600,
+      "screen_total_ns": 255400
+    },
+    {
+      "model": "stocfor1.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        21,
+        42,
+        55
+      ],
+      "gate_total_ns": 234400,
+      "screen_total_ns": 70800
+    },
+    {
+      "model": "stocfor2.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        486,
+        726,
+        845,
+        846,
+        847,
+        851
+      ],
+      "gate_total_ns": 891600,
+      "screen_total_ns": 1808700
+    },
+    {
+      "model": "tuff.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        18,
+        146,
+        213,
+        333
+      ],
+      "gate_total_ns": 781000,
+      "screen_total_ns": 583600
+    },
+    {
+      "model": "vtpbase.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        36
+      ],
+      "gate_total_ns": 135900,
+      "screen_total_ns": 24600
+    },
+    {
+      "model": "wood1p.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        124,
+        138,
+        148,
+        156,
+        170,
+        178,
+        241,
+        242,
+        243
+      ],
+      "gate_total_ns": 3413900,
+      "screen_total_ns": 9894300
+    },
+    {
+      "model": "woodw.mps",
+      "eligible": true,
+      "structural_status": "ok",
+      "retained_columns": [
+        2106,
+        3829,
+        3830,
+        4061,
+        4062,
+        4066,
+        4067
+      ],
+      "gate_total_ns": 3748400,
+      "screen_total_ns": 1630900
+    }
+  ],
+  "raw_sha256": "8d05c7993ba0133471996f1ba5e1932b90243118a8e27becd29631eaa704759d",
+  "plan_sha256": "6ccefa526f9211ab4cde6a43f93f09a25ba54ed5e0de12dbf7f62248b53dcd61",
+  "case_records": [
+    {
+      "model": "afiro.mps",
+      "model_index": 3,
+      "epoch": 2,
+      "eligible": true,
+      "structural_status": "ok",
+      "arms": {
+        "baseline": {
+          "qualified": true,
+          "measured": [
+            {
+              "factor_ns": 18800,
+              "factor_check_ns": 200,
+              "triangular_ns": 16300,
+              "total_numeric_ns": 35300
+            },
+            {
+              "factor_ns": 300,
+              "factor_check_ns": 0,
+              "triangular_ns": 600,
+              "total_numeric_ns": 900
+            },
+            {
+              "factor_ns": 400,
+              "factor_check_ns": 0,
+              "triangular_ns": 600,
+              "total_numeric_ns": 1000
+            },
+            {
+              "factor_ns": 300,
+              "factor_check_ns": 0,
+              "triangular_ns": 600,
+              "total_numeric_ns": 900
+            },
+            {
+              "factor_ns": 400,
+              "factor_check_ns": 0,
+              "triangular_ns": 300,
+              "total_numeric_ns": 700
+            }
+          ],
+          "symbolic_ns": 23700,
+          "phase_ns": {
+            "first": 35300,
+            "stable": 900.0
+          },
+          "validation_error": null
+        },
+        "candidate": {
+          "qualified": true,
+          "structure": {
+            "dimension": 9,
+            "kept_primal": 2,
+            "eliminated_primal": 8,
+            "eliminated_pairs": 52,
+            "eliminated_regularizers": 7,
+            "upper_nnz": 25,
+            "assembly_pattern_ns": 9500,
+            "amd_ns": 5800,
+            "analysis_ns": 32400,
+            "amd_lnz": 18,
+            "amd_ldl_work": 82,
+            "predicted_factor_nnz": 27
+          },
+          "measured": [
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 25300,
+              "one_correction_numeric_ns": 25300,
+              "direct_charged_ns": 29000,
+              "one_correction_charged_ns": 29000,
+              "direct_assessment_ns": 3700,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 600,
+                "factor_ns": 21700,
+                "rhs_assembly_ns": 100,
+                "solve_ns": 2100,
+                "recovery_ns": 800,
+                "update_ns": 0,
+                "assessment_ns": 3700
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 5400,
+              "one_correction_numeric_ns": 5400,
+              "direct_charged_ns": 8400,
+              "one_correction_charged_ns": 8400,
+              "direct_assessment_ns": 3000,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 400,
+                "factor_ns": 3900,
+                "rhs_assembly_ns": 0,
+                "solve_ns": 700,
+                "recovery_ns": 400,
+                "update_ns": 0,
+                "assessment_ns": 3000
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 3900,
+              "one_correction_numeric_ns": 3900,
+              "direct_charged_ns": 6500,
+              "one_correction_charged_ns": 6500,
+              "direct_assessment_ns": 2600,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 200,
+                "factor_ns": 2600,
+                "rhs_assembly_ns": 100,
+                "solve_ns": 700,
+                "recovery_ns": 300,
+                "update_ns": 0,
+                "assessment_ns": 2600
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 6100,
+              "one_correction_numeric_ns": 6100,
+              "direct_charged_ns": 8900,
+              "one_correction_charged_ns": 8900,
+              "direct_assessment_ns": 2800,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 200,
+                "factor_ns": 4900,
+                "rhs_assembly_ns": 0,
+                "solve_ns": 600,
+                "recovery_ns": 400,
+                "update_ns": 0,
+                "assessment_ns": 2800
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 3400,
+              "one_correction_numeric_ns": 3400,
+              "direct_charged_ns": 6000,
+              "one_correction_charged_ns": 6000,
+              "direct_assessment_ns": 2600,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 200,
+                "factor_ns": 2200,
+                "rhs_assembly_ns": 100,
+                "solve_ns": 600,
+                "recovery_ns": 300,
+                "update_ns": 0,
+                "assessment_ns": 2600
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            }
+          ],
+          "failure": "",
+          "native_complete": true,
+          "validation_error": null,
+          "direct": {
+            "qualified": true,
+            "numeric_ns": {
+              "first": 25300,
+              "stable": 4650.0
+            },
+            "charged_ns": {
+              "first": 29000,
+              "stable": 7450.0
+            },
+            "ratio_matched_numeric": {
+              "first": 0.71671388101983,
+              "stable": 5.166666666666667
+            },
+            "ratio_with_candidate_assessment": {
+              "first": 0.8215297450424929,
+              "stable": 8.277777777777779
+            }
+          },
+          "one_correction": {
+            "qualified": true,
+            "numeric_ns": {
+              "first": 25300,
+              "stable": 4650.0
+            },
+            "charged_ns": {
+              "first": 29000,
+              "stable": 7450.0
+            },
+            "ratio_matched_numeric": {
+              "first": 0.71671388101983,
+              "stable": 5.166666666666667
+            },
+            "ratio_with_candidate_assessment": {
+              "first": 0.8215297450424929,
+              "stable": 8.277777777777779
+            }
+          }
+        }
+      },
+      "processes": {
+        "baseline": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_wall_ns": 15067800
+        },
+        "candidate": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_wall_ns": 14015700
+        }
+      }
+    },
+    {
+      "model": "afiro.mps",
+      "model_index": 3,
+      "epoch": 8,
+      "eligible": true,
+      "structural_status": "ok",
+      "arms": {
+        "candidate": {
+          "qualified": true,
+          "structure": {
+            "dimension": 9,
+            "kept_primal": 2,
+            "eliminated_primal": 8,
+            "eliminated_pairs": 52,
+            "eliminated_regularizers": 7,
+            "upper_nnz": 25,
+            "assembly_pattern_ns": 9600,
+            "amd_ns": 6400,
+            "analysis_ns": 31600,
+            "amd_lnz": 18,
+            "amd_ldl_work": 82,
+            "predicted_factor_nnz": 27
+          },
+          "measured": [
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 25100,
+              "one_correction_numeric_ns": 25100,
+              "direct_charged_ns": 28800,
+              "one_correction_charged_ns": 28800,
+              "direct_assessment_ns": 3700,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 700,
+                "factor_ns": 21400,
+                "rhs_assembly_ns": 100,
+                "solve_ns": 2100,
+                "recovery_ns": 800,
+                "update_ns": 0,
+                "assessment_ns": 3700
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 5500,
+              "one_correction_numeric_ns": 5500,
+              "direct_charged_ns": 8100,
+              "one_correction_charged_ns": 8100,
+              "direct_assessment_ns": 2600,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 400,
+                "factor_ns": 3800,
+                "rhs_assembly_ns": 0,
+                "solve_ns": 700,
+                "recovery_ns": 600,
+                "update_ns": 0,
+                "assessment_ns": 2600
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 3900,
+              "one_correction_numeric_ns": 3900,
+              "direct_charged_ns": 6500,
+              "one_correction_charged_ns": 6500,
+              "direct_assessment_ns": 2600,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 300,
+                "factor_ns": 2500,
+                "rhs_assembly_ns": 0,
+                "solve_ns": 700,
+                "recovery_ns": 400,
+                "update_ns": 0,
+                "assessment_ns": 2600
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 6200,
+              "one_correction_numeric_ns": 6200,
+              "direct_charged_ns": 8900,
+              "one_correction_charged_ns": 8900,
+              "direct_assessment_ns": 2700,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 200,
+                "factor_ns": 4800,
+                "rhs_assembly_ns": 100,
+                "solve_ns": 600,
+                "recovery_ns": 500,
+                "update_ns": 0,
+                "assessment_ns": 2700
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 3600,
+              "one_correction_numeric_ns": 3600,
+              "direct_charged_ns": 6000,
+              "one_correction_charged_ns": 6000,
+              "direct_assessment_ns": 2400,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 200,
+                "factor_ns": 2200,
+                "rhs_assembly_ns": 100,
+                "solve_ns": 600,
+                "recovery_ns": 500,
+                "update_ns": 0,
+                "assessment_ns": 2400
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            }
+          ],
+          "failure": "",
+          "native_complete": true,
+          "validation_error": null,
+          "direct": {
+            "qualified": true,
+            "numeric_ns": {
+              "first": 25100,
+              "stable": 4700.0
+            },
+            "charged_ns": {
+              "first": 28800,
+              "stable": 7300.0
+            },
+            "ratio_matched_numeric": {
+              "first": 0.7723076923076924,
+              "stable": 5.529411764705882
+            },
+            "ratio_with_candidate_assessment": {
+              "first": 0.8861538461538462,
+              "stable": 8.588235294117647
+            }
+          },
+          "one_correction": {
+            "qualified": true,
+            "numeric_ns": {
+              "first": 25100,
+              "stable": 4700.0
+            },
+            "charged_ns": {
+              "first": 28800,
+              "stable": 7300.0
+            },
+            "ratio_matched_numeric": {
+              "first": 0.7723076923076924,
+              "stable": 5.529411764705882
+            },
+            "ratio_with_candidate_assessment": {
+              "first": 0.8861538461538462,
+              "stable": 8.588235294117647
+            }
+          }
+        },
+        "baseline": {
+          "qualified": true,
+          "measured": [
+            {
+              "factor_ns": 17000,
+              "factor_check_ns": 200,
+              "triangular_ns": 15300,
+              "total_numeric_ns": 32500
+            },
+            {
+              "factor_ns": 400,
+              "factor_check_ns": 0,
+              "triangular_ns": 500,
+              "total_numeric_ns": 900
+            },
+            {
+              "factor_ns": 400,
+              "factor_check_ns": 0,
+              "triangular_ns": 500,
+              "total_numeric_ns": 900
+            },
+            {
+              "factor_ns": 300,
+              "factor_check_ns": 100,
+              "triangular_ns": 400,
+              "total_numeric_ns": 800
+            },
+            {
+              "factor_ns": 300,
+              "factor_check_ns": 0,
+              "triangular_ns": 300,
+              "total_numeric_ns": 600
+            }
+          ],
+          "symbolic_ns": 22900,
+          "phase_ns": {
+            "first": 32500,
+            "stable": 850.0
+          },
+          "validation_error": null
+        }
+      },
+      "processes": {
+        "candidate": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_wall_ns": 14246500
+        },
+        "baseline": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_wall_ns": 13505700
+        }
+      }
+    },
+    {
+      "model": "dfl001.mps",
+      "model_index": 23,
+      "epoch": 2,
+      "eligible": true,
+      "structural_status": "ok",
+      "arms": {
+        "baseline": {
+          "qualified": true,
+          "measured": [
+            {
+              "factor_ns": 26790500,
+              "factor_check_ns": 476300,
+              "triangular_ns": 1073000,
+              "total_numeric_ns": 28339800
+            },
+            {
+              "factor_ns": 23241600,
+              "factor_check_ns": 546300,
+              "triangular_ns": 967400,
+              "total_numeric_ns": 24755300
+            },
+            {
+              "factor_ns": 22806400,
+              "factor_check_ns": 473600,
+              "triangular_ns": 978400,
+              "total_numeric_ns": 24258400
+            },
+            {
+              "factor_ns": 23008500,
+              "factor_check_ns": 511000,
+              "triangular_ns": 949400,
+              "total_numeric_ns": 24468900
+            },
+            {
+              "factor_ns": 22591000,
+              "factor_check_ns": 426800,
+              "triangular_ns": 946700,
+              "total_numeric_ns": 23964500
+            }
+          ],
+          "symbolic_ns": 1522500,
+          "phase_ns": {
+            "first": 28339800,
+            "stable": 24363650.0
+          },
+          "validation_error": null
+        },
+        "candidate": {
+          "qualified": true,
+          "structure": {
+            "dimension": 3721,
+            "kept_primal": 64,
+            "eliminated_primal": 9259,
+            "eliminated_pairs": 81444,
+            "eliminated_regularizers": 3657,
+            "upper_nnz": 39689,
+            "assembly_pattern_ns": 7018100,
+            "amd_ns": 6690100,
+            "analysis_ns": 5128300,
+            "amd_lnz": 1221577,
+            "amd_ldl_work": 1012680065,
+            "predicted_factor_nnz": 1225242
+          },
+          "measured": [
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 49494400,
+              "one_correction_numeric_ns": 49494400,
+              "direct_charged_ns": 50985400,
+              "one_correction_charged_ns": 50985400,
+              "direct_assessment_ns": 1491000,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 337400,
+                "factor_ns": 44409200,
+                "rhs_assembly_ns": 5900,
+                "solve_ns": 4430100,
+                "recovery_ns": 311800,
+                "update_ns": 0,
+                "assessment_ns": 1491000
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 46169800,
+              "one_correction_numeric_ns": 46169800,
+              "direct_charged_ns": 47663400,
+              "one_correction_charged_ns": 47663400,
+              "direct_assessment_ns": 1493600,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 327400,
+                "factor_ns": 41134600,
+                "rhs_assembly_ns": 4700,
+                "solve_ns": 4394600,
+                "recovery_ns": 308500,
+                "update_ns": 0,
+                "assessment_ns": 1493600
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 46762000,
+              "one_correction_numeric_ns": 46762000,
+              "direct_charged_ns": 48257800,
+              "one_correction_charged_ns": 48257800,
+              "direct_assessment_ns": 1495800,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 327000,
+                "factor_ns": 41716200,
+                "rhs_assembly_ns": 5400,
+                "solve_ns": 4406000,
+                "recovery_ns": 307400,
+                "update_ns": 0,
+                "assessment_ns": 1495800
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 46666700,
+              "one_correction_numeric_ns": 46666700,
+              "direct_charged_ns": 48158100,
+              "one_correction_charged_ns": 48158100,
+              "direct_assessment_ns": 1491400,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 322500,
+                "factor_ns": 41604600,
+                "rhs_assembly_ns": 5100,
+                "solve_ns": 4426700,
+                "recovery_ns": 307800,
+                "update_ns": 0,
+                "assessment_ns": 1491400
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 46563800,
+              "one_correction_numeric_ns": 46563800,
+              "direct_charged_ns": 48051900,
+              "one_correction_charged_ns": 48051900,
+              "direct_assessment_ns": 1488100,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 329600,
+                "factor_ns": 41517700,
+                "rhs_assembly_ns": 4900,
+                "solve_ns": 4404800,
+                "recovery_ns": 306800,
+                "update_ns": 0,
+                "assessment_ns": 1488100
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            }
+          ],
+          "failure": "",
+          "native_complete": true,
+          "validation_error": null,
+          "direct": {
+            "qualified": true,
+            "numeric_ns": {
+              "first": 49494400,
+              "stable": 46615250.0
+            },
+            "charged_ns": {
+              "first": 50985400,
+              "stable": 48105000.0
+            },
+            "ratio_matched_numeric": {
+              "first": 1.746462572071786,
+              "stable": 1.9133114291167375
+            },
+            "ratio_with_candidate_assessment": {
+              "first": 1.799074093677443,
+              "stable": 1.974457850116875
+            }
+          },
+          "one_correction": {
+            "qualified": true,
+            "numeric_ns": {
+              "first": 49494400,
+              "stable": 46615250.0
+            },
+            "charged_ns": {
+              "first": 50985400,
+              "stable": 48105000.0
+            },
+            "ratio_matched_numeric": {
+              "first": 1.746462572071786,
+              "stable": 1.9133114291167375
+            },
+            "ratio_with_candidate_assessment": {
+              "first": 1.799074093677443,
+              "stable": 1.974457850116875
+            }
+          }
+        }
+      },
+      "processes": {
+        "baseline": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_wall_ns": 276446700
+        },
+        "candidate": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_wall_ns": 280271400
+        }
+      }
+    },
+    {
+      "model": "dfl001.mps",
+      "model_index": 23,
+      "epoch": 16,
+      "eligible": true,
+      "structural_status": "ok",
+      "arms": {
+        "candidate": {
+          "qualified": true,
+          "structure": {
+            "dimension": 3721,
+            "kept_primal": 64,
+            "eliminated_primal": 9259,
+            "eliminated_pairs": 81444,
+            "eliminated_regularizers": 3657,
+            "upper_nnz": 39689,
+            "assembly_pattern_ns": 7062000,
+            "amd_ns": 6615400,
+            "analysis_ns": 5133600,
+            "amd_lnz": 1221577,
+            "amd_ldl_work": 1012680065,
+            "predicted_factor_nnz": 1225242
+          },
+          "measured": [
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 49542000,
+              "one_correction_numeric_ns": 49542000,
+              "direct_charged_ns": 51038300,
+              "one_correction_charged_ns": 51038300,
+              "direct_assessment_ns": 1496300,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 353300,
+                "factor_ns": 44477600,
+                "rhs_assembly_ns": 5900,
+                "solve_ns": 4390500,
+                "recovery_ns": 314700,
+                "update_ns": 0,
+                "assessment_ns": 1496300
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 46749700,
+              "one_correction_numeric_ns": 46749700,
+              "direct_charged_ns": 48240600,
+              "one_correction_charged_ns": 48240600,
+              "direct_assessment_ns": 1490900,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 324200,
+                "factor_ns": 41708000,
+                "rhs_assembly_ns": 5500,
+                "solve_ns": 4397600,
+                "recovery_ns": 314400,
+                "update_ns": 0,
+                "assessment_ns": 1490900
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 46206700,
+              "one_correction_numeric_ns": 46206700,
+              "direct_charged_ns": 47695700,
+              "one_correction_charged_ns": 47695700,
+              "direct_assessment_ns": 1489000,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 320100,
+                "factor_ns": 41204300,
+                "rhs_assembly_ns": 5400,
+                "solve_ns": 4365600,
+                "recovery_ns": 311300,
+                "update_ns": 0,
+                "assessment_ns": 1489000
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 46324300,
+              "one_correction_numeric_ns": 46324300,
+              "direct_charged_ns": 47814000,
+              "one_correction_charged_ns": 47814000,
+              "direct_assessment_ns": 1489700,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 322600,
+                "factor_ns": 41187700,
+                "rhs_assembly_ns": 7800,
+                "solve_ns": 4494700,
+                "recovery_ns": 311500,
+                "update_ns": 0,
+                "assessment_ns": 1489700
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 46054300,
+              "one_correction_numeric_ns": 46054300,
+              "direct_charged_ns": 47540800,
+              "one_correction_charged_ns": 47540800,
+              "direct_assessment_ns": 1486500,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 326300,
+                "factor_ns": 40973000,
+                "rhs_assembly_ns": 5400,
+                "solve_ns": 4444800,
+                "recovery_ns": 304800,
+                "update_ns": 0,
+                "assessment_ns": 1486500
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            }
+          ],
+          "failure": "",
+          "native_complete": true,
+          "validation_error": null,
+          "direct": {
+            "qualified": true,
+            "numeric_ns": {
+              "first": 49542000,
+              "stable": 46265500.0
+            },
+            "charged_ns": {
+              "first": 51038300,
+              "stable": 47754850.0
+            },
+            "ratio_matched_numeric": {
+              "first": 1.8789110795907067,
+              "stable": 1.924893958273959
+            },
+            "ratio_with_candidate_assessment": {
+              "first": 1.9356591852059741,
+              "stable": 1.986858939021067
+            }
+          },
+          "one_correction": {
+            "qualified": true,
+            "numeric_ns": {
+              "first": 49542000,
+              "stable": 46265500.0
+            },
+            "charged_ns": {
+              "first": 51038300,
+              "stable": 47754850.0
+            },
+            "ratio_matched_numeric": {
+              "first": 1.8789110795907067,
+              "stable": 1.924893958273959
+            },
+            "ratio_with_candidate_assessment": {
+              "first": 1.9356591852059741,
+              "stable": 1.986858939021067
+            }
+          }
+        },
+        "baseline": {
+          "qualified": true,
+          "measured": [
+            {
+              "factor_ns": 24907700,
+              "factor_check_ns": 491100,
+              "triangular_ns": 968600,
+              "total_numeric_ns": 26367400
+            },
+            {
+              "factor_ns": 22890000,
+              "factor_check_ns": 411300,
+              "triangular_ns": 913300,
+              "total_numeric_ns": 24214600
+            },
+            {
+              "factor_ns": 22469400,
+              "factor_check_ns": 475800,
+              "triangular_ns": 950600,
+              "total_numeric_ns": 23895800
+            },
+            {
+              "factor_ns": 22819000,
+              "factor_check_ns": 418600,
+              "triangular_ns": 914900,
+              "total_numeric_ns": 24152500
+            },
+            {
+              "factor_ns": 22492500,
+              "factor_check_ns": 492000,
+              "triangular_ns": 933700,
+              "total_numeric_ns": 23918200
+            }
+          ],
+          "symbolic_ns": 1430400,
+          "phase_ns": {
+            "first": 26367400,
+            "stable": 24035350.0
+          },
+          "validation_error": null
+        }
+      },
+      "processes": {
+        "candidate": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_wall_ns": 279010800
+        },
+        "baseline": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_wall_ns": 270931100
+        }
+      }
+    },
+    {
+      "model": "fit1p.mps",
+      "model_index": 29,
+      "epoch": 2,
+      "eligible": true,
+      "structural_status": "ok",
+      "arms": {
+        "baseline": {
+          "qualified": true,
+          "measured": [
+            {
+              "factor_ns": 2702600,
+              "factor_check_ns": 51300,
+              "triangular_ns": 127100,
+              "total_numeric_ns": 2881000
+            },
+            {
+              "factor_ns": 2266400,
+              "factor_check_ns": 51600,
+              "triangular_ns": 106400,
+              "total_numeric_ns": 2424400
+            },
+            {
+              "factor_ns": 2272600,
+              "factor_check_ns": 51500,
+              "triangular_ns": 106600,
+              "total_numeric_ns": 2430700
+            },
+            {
+              "factor_ns": 2273500,
+              "factor_check_ns": 51400,
+              "triangular_ns": 106100,
+              "total_numeric_ns": 2431000
+            },
+            {
+              "factor_ns": 2267000,
+              "factor_check_ns": 51500,
+              "triangular_ns": 106300,
+              "total_numeric_ns": 2424800
+            }
+          ],
+          "symbolic_ns": 149300,
+          "phase_ns": {
+            "first": 2881000,
+            "stable": 2427750.0
+          },
+          "validation_error": null
+        },
+        "candidate": {
+          "qualified": true,
+          "structure": {
+            "dimension": 648,
+            "kept_primal": 21,
+            "eliminated_primal": 1656,
+            "eliminated_pairs": 52738,
+            "eliminated_regularizers": 627,
+            "upper_nnz": 56869,
+            "assembly_pattern_ns": 3660300,
+            "amd_ns": 422900,
+            "analysis_ns": 1795700,
+            "amd_lnz": 91182,
+            "amd_ldl_work": 16647154,
+            "predicted_factor_nnz": 83287
+          },
+          "measured": [
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 2746000,
+              "one_correction_numeric_ns": 2746000,
+              "direct_charged_ns": 3077400,
+              "one_correction_charged_ns": 3077400,
+              "direct_assessment_ns": 331400,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 273500,
+                "factor_ns": 2271800,
+                "rhs_assembly_ns": 1500,
+                "solve_ns": 172600,
+                "recovery_ns": 26600,
+                "update_ns": 0,
+                "assessment_ns": 331400
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 2443000,
+              "one_correction_numeric_ns": 2443000,
+              "direct_charged_ns": 2770900,
+              "one_correction_charged_ns": 2770900,
+              "direct_assessment_ns": 327900,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 271600,
+                "factor_ns": 1982400,
+                "rhs_assembly_ns": 800,
+                "solve_ns": 160200,
+                "recovery_ns": 28000,
+                "update_ns": 0,
+                "assessment_ns": 327900
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 2384700,
+              "one_correction_numeric_ns": 2384700,
+              "direct_charged_ns": 2711700,
+              "one_correction_charged_ns": 2711700,
+              "direct_assessment_ns": 327000,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 253000,
+                "factor_ns": 1944200,
+                "rhs_assembly_ns": 800,
+                "solve_ns": 160600,
+                "recovery_ns": 26100,
+                "update_ns": 0,
+                "assessment_ns": 327000
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 2389000,
+              "one_correction_numeric_ns": 2389000,
+              "direct_charged_ns": 2716400,
+              "one_correction_charged_ns": 2716400,
+              "direct_assessment_ns": 327400,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 246900,
+                "factor_ns": 1954100,
+                "rhs_assembly_ns": 700,
+                "solve_ns": 159900,
+                "recovery_ns": 27400,
+                "update_ns": 0,
+                "assessment_ns": 327400
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": true,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 2368300,
+              "one_correction_numeric_ns": 2368300,
+              "direct_charged_ns": 2696000,
+              "one_correction_charged_ns": 2696000,
+              "direct_assessment_ns": 327700,
+              "correction_assessment_ns": 0,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 247900,
+                "factor_ns": 1930500,
+                "rhs_assembly_ns": 1100,
+                "solve_ns": 159700,
+                "recovery_ns": 29100,
+                "update_ns": 0,
+                "assessment_ns": 327700
+              },
+              "correction_phases_ns": {},
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            }
+          ],
+          "failure": "",
+          "native_complete": true,
+          "validation_error": null,
+          "direct": {
+            "qualified": true,
+            "numeric_ns": {
+              "first": 2746000,
+              "stable": 2386850.0
+            },
+            "charged_ns": {
+              "first": 3077400,
+              "stable": 2714050.0
+            },
+            "ratio_matched_numeric": {
+              "first": 0.953141270392225,
+              "stable": 0.9831531253218
+            },
+            "ratio_with_candidate_assessment": {
+              "first": 1.0681707740367927,
+              "stable": 1.1179281227473998
+            }
+          },
+          "one_correction": {
+            "qualified": true,
+            "numeric_ns": {
+              "first": 2746000,
+              "stable": 2386850.0
+            },
+            "charged_ns": {
+              "first": 3077400,
+              "stable": 2714050.0
+            },
+            "ratio_matched_numeric": {
+              "first": 0.953141270392225,
+              "stable": 0.9831531253218
+            },
+            "ratio_with_candidate_assessment": {
+              "first": 1.0681707740367927,
+              "stable": 1.1179281227473998
+            }
+          }
+        }
+      },
+      "processes": {
+        "baseline": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_wall_ns": 41222200
+        },
+        "candidate": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_wall_ns": 34839100
+        }
+      }
+    },
+    {
+      "model": "fit1p.mps",
+      "model_index": 29,
+      "epoch": 16,
+      "eligible": true,
+      "structural_status": "ok",
+      "arms": {
+        "candidate": {
+          "qualified": false,
+          "structure": {
+            "dimension": 648,
+            "kept_primal": 21,
+            "eliminated_primal": 1656,
+            "eliminated_pairs": 52738,
+            "eliminated_regularizers": 627,
+            "upper_nnz": 56869,
+            "assembly_pattern_ns": 3654400,
+            "amd_ns": 417900,
+            "analysis_ns": 1765100,
+            "amd_lnz": 91182,
+            "amd_ldl_work": 16647154,
+            "predicted_factor_nnz": 83287
+          },
+          "measured": [
+            {
+              "direct_qualified": false,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 2755700,
+              "one_correction_numeric_ns": 2954500,
+              "direct_charged_ns": 3083600,
+              "one_correction_charged_ns": 3496600,
+              "direct_assessment_ns": 327900,
+              "correction_assessment_ns": 214200,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 263300,
+                "factor_ns": 2294900,
+                "rhs_assembly_ns": 1600,
+                "solve_ns": 169700,
+                "recovery_ns": 26200,
+                "update_ns": 0,
+                "assessment_ns": 327900
+              },
+              "correction_phases_ns": {
+                "rhs_assembly_ns": 76700,
+                "solve_ns": 103400,
+                "recovery_ns": 15900,
+                "update_ns": 2800,
+                "assessment_ns": 214200
+              },
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": false,
+                  "correction_attempted": true,
+                  "corrected_pass": true,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": false,
+                  "correction_attempted": true,
+                  "corrected_pass": true,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": false,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 2405600,
+              "one_correction_numeric_ns": 2601900,
+              "direct_charged_ns": 2729900,
+              "one_correction_charged_ns": 3143700,
+              "direct_assessment_ns": 324300,
+              "correction_assessment_ns": 217500,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 246700,
+                "factor_ns": 1972400,
+                "rhs_assembly_ns": 700,
+                "solve_ns": 158000,
+                "recovery_ns": 27800,
+                "update_ns": 0,
+                "assessment_ns": 324300
+              },
+              "correction_phases_ns": {
+                "rhs_assembly_ns": 75600,
+                "solve_ns": 102200,
+                "recovery_ns": 15800,
+                "update_ns": 2700,
+                "assessment_ns": 217500
+              },
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": false,
+                  "correction_attempted": true,
+                  "corrected_pass": true,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": false,
+                  "correction_attempted": true,
+                  "corrected_pass": true,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": false,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 2382200,
+              "one_correction_numeric_ns": 2580400,
+              "direct_charged_ns": 2706200,
+              "one_correction_charged_ns": 3119700,
+              "direct_assessment_ns": 324000,
+              "correction_assessment_ns": 215300,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 248600,
+                "factor_ns": 1949800,
+                "rhs_assembly_ns": 700,
+                "solve_ns": 157200,
+                "recovery_ns": 25900,
+                "update_ns": 0,
+                "assessment_ns": 324000
+              },
+              "correction_phases_ns": {
+                "rhs_assembly_ns": 75500,
+                "solve_ns": 104200,
+                "recovery_ns": 15700,
+                "update_ns": 2800,
+                "assessment_ns": 215300
+              },
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": false,
+                  "correction_attempted": true,
+                  "corrected_pass": true,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": false,
+                  "correction_attempted": true,
+                  "corrected_pass": true,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": false,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 2370500,
+              "one_correction_numeric_ns": 2567100,
+              "direct_charged_ns": 2694800,
+              "one_correction_charged_ns": 3106200,
+              "direct_assessment_ns": 324300,
+              "correction_assessment_ns": 214800,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 247900,
+                "factor_ns": 1937200,
+                "rhs_assembly_ns": 700,
+                "solve_ns": 157500,
+                "recovery_ns": 27200,
+                "update_ns": 0,
+                "assessment_ns": 324300
+              },
+              "correction_phases_ns": {
+                "rhs_assembly_ns": 75200,
+                "solve_ns": 102600,
+                "recovery_ns": 16000,
+                "update_ns": 2800,
+                "assessment_ns": 214800
+              },
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": false,
+                  "correction_attempted": true,
+                  "corrected_pass": true,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": false,
+                  "correction_attempted": true,
+                  "corrected_pass": true,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            },
+            {
+              "direct_qualified": false,
+              "one_correction_qualified": true,
+              "zero_regularized_pivots": true,
+              "factor_ok": true,
+              "regularized_pivots": 0,
+              "direct_numeric_ns": 2364700,
+              "one_correction_numeric_ns": 2562300,
+              "direct_charged_ns": 2692900,
+              "one_correction_charged_ns": 3105500,
+              "direct_assessment_ns": 328200,
+              "correction_assessment_ns": 215000,
+              "direct_phases_ns": {
+                "matrix_assembly_ns": 246400,
+                "factor_ns": 1933100,
+                "rhs_assembly_ns": 800,
+                "solve_ns": 156800,
+                "recovery_ns": 27600,
+                "update_ns": 0,
+                "assessment_ns": 328200
+              },
+              "correction_phases_ns": {
+                "rhs_assembly_ns": 75200,
+                "solve_ns": 103700,
+                "recovery_ns": 15800,
+                "update_ns": 2900,
+                "assessment_ns": 215000
+              },
+              "rhs": [
+                {
+                  "role": "constant",
+                  "direct_pass": true,
+                  "correction_attempted": false,
+                  "corrected_pass": false,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "affine",
+                  "direct_pass": false,
+                  "correction_attempted": true,
+                  "corrected_pass": true,
+                  "accepted_after_correction": true
+                },
+                {
+                  "role": "corrector",
+                  "direct_pass": false,
+                  "correction_attempted": true,
+                  "corrected_pass": true,
+                  "accepted_after_correction": true
+                }
+              ],
+              "failure": ""
+            }
+          ],
+          "failure": "",
+          "native_complete": true,
+          "validation_error": null,
+          "direct": {
+            "qualified": false,
+            "numeric_ns": {
+              "first": 2755700,
+              "stable": 2376350.0
+            },
+            "charged_ns": {
+              "first": 3083600,
+              "stable": 2700500.0
+            }
+          },
+          "one_correction": {
+            "qualified": true,
+            "numeric_ns": {
+              "first": 2954500,
+              "stable": 2573750.0
+            },
+            "charged_ns": {
+              "first": 3496600,
+              "stable": 3112950.0
+            },
+            "ratio_matched_numeric": {
+              "first": 1.0050003401591945,
+              "stable": 1.0475812524167125
+            },
+            "ratio_with_candidate_assessment": {
+              "first": 1.1894006394992858,
+              "stable": 1.2670492704072287
+            }
+          }
+        },
+        "baseline": {
+          "qualified": true,
+          "measured": [
+            {
+              "factor_ns": 2755900,
+              "factor_check_ns": 56100,
+              "triangular_ns": 127800,
+              "total_numeric_ns": 2939800
+            },
+            {
+              "factor_ns": 2313900,
+              "factor_check_ns": 52800,
+              "triangular_ns": 105500,
+              "total_numeric_ns": 2472200
+            },
+            {
+              "factor_ns": 2305800,
+              "factor_check_ns": 50700,
+              "triangular_ns": 104800,
+              "total_numeric_ns": 2461300
+            },
+            {
+              "factor_ns": 2290200,
+              "factor_check_ns": 50900,
+              "triangular_ns": 105700,
+              "total_numeric_ns": 2446800
+            },
+            {
+              "factor_ns": 2295900,
+              "factor_check_ns": 51000,
+              "triangular_ns": 105500,
+              "total_numeric_ns": 2452400
+            }
+          ],
+          "symbolic_ns": 148600,
+          "phase_ns": {
+            "first": 2939800,
+            "stable": 2456850.0
+          },
+          "validation_error": null
+        }
+      },
+      "processes": {
+        "candidate": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_wall_ns": 36509500
+        },
+        "baseline": {
+          "exit_code": 0,
+          "timed_out": false,
+          "process_wall_ns": 41648500
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "round": 200,
+  "variant": "normal_packed_recovery",
+  "structural_finding": "R177 和 R196 的实际块结构复算没有增加可切换消元侧的模型。长列连通分量和完整行分量仅在少数模型拆开，主要性能差距模型仍保留同一对偶分解结构。",
+  "hypothesis": "复用矩形装配正在读取的本代原系数，并把已知双坐标索引与原系数保存在同一个连续列区间，降低每次 RHS 的索引访问。",
+  "arithmetic": "保持已均衡 double 系数、列遍历及每列原行次序、宽累加、取商、回写与因子不变。恢复布局在同代数值装配期间刷新；原 API 的交换缓存保持真实原输入顺序。",
+  "validation": "固定 91 个模型×2 次×三臂，标准与候选全 182 条非计时轨迹须逐项一致。原单线程、种子和预算、共同原模型验收与失败罚分保持。",
+  "references": [
+    "https://people.clas.ufl.edu/hager/files/cholmod_alg.pdf",
+    "https://raw.githubusercontent.com/DrTimothyAldenDavis/SuiteSparse/v7.14.1/CHOLMOD/Cholesky/cholmod_solve.c",
+    "https://arxiv.org/abs/1307.6209",
+    "https://github.com/DrTimothyAldenDavis/SuiteSparse/blob/v7.14.1/KLU/Doc/KLU_UserGuide.tex"
+  ]
+}

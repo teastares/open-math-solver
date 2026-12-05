@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "finding": "choosePossible使用signedr+Td界，chooseFinalLargeAlpha偏好大alpha；完整上游还含BFRT与其它稳定性机制",
+      "url": "https://github.com/ERGO-Code/HiGHS/blob/v1.15.1/highs/simplex/HEkkDualRow.cpp"
+    },
+    {
+      "finding": "两阶段候选区间和稳定主元；上游还含shifting，本轮不复制这些额外策略",
+      "url": "https://raw.githubusercontent.com/scipopt/soplex/master/src/soplex/spxharrisrt.hpp"
+    },
+    {
+      "finding": "官方说明Harris两阶段及额外bounds shifting，不能把局部自主实现称完整SoPlex规则",
+      "url": "https://soplex.zib.de/doc-7.0.0/html/classsoplex_1_1SPxHarrisRT.php"
+    },
+    {
+      "finding": "Koberstein博士论文6.2.2.2在dual上下文给出第一遍容差界、第二遍区间内最大绝对主元，说明两遍成本",
+      "url": "https://digital.ub.uni-paderborn.de/hs/download/pdf/3885?originalFilename=true"
+    }
+  ],
+  "project_choice": "只增加Harris两遍选择，不在本轮混入更新恢复/PhaseI/成本移动/BFRT/固定tiny剪枝",
+  "mathematics": "alpha=-delta*s*tj>0；theta_max=min(max(0,s*rj+tau_j)/alpha)；finite theta=max(0,s*rj)/alpha<=theta_max中最大alpha，exact alpha tie最低global列",
+  "qualification": "tau使用同一当前pi的原dual_abs+dual_rel尺度；新pi下完整r_N按原容差重验，不假定相对门槛不变",
+  "extra_cost": "缓存n+m个LD表行；首遍唯一A表行乘，次遍缓存扫描，分配/初始化/扫描/回调计费"
+}

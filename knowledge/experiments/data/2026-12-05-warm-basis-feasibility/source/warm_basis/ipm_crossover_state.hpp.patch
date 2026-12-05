@@ -1,0 +1,14 @@
+--- include/solver/detail/ipm_crossover_state.hpp
++++ observer/ipm_crossover_state.hpp
+@@ -151,7 +151,10 @@
+       outer_budget();
+       ++cleanup.started;
+       auto trial = warm::run(warm::Input{model, basis.prepared, basis.variable_status,
+-          basis.row_status, basis.structural_seed}, absolute_deadline, warm::Limits{cleanup.max_steps, options.ipm.warm_dual_cleanup},
++          basis.row_status, basis.structural_seed}, absolute_deadline,
++          warm::Limits{.max_steps = cleanup.max_steps,
++                       .dual_cleanup = options.ipm.warm_dual_cleanup,
++                       .feasibility_first = options.ipm.warm_dual_cleanup},
+           options.tolerances, options.pdlp.optimality, [&] {
+             try { outer_budget(); }
+             catch (...) { throw warm::Failure(warm::Status::time_limit, "暖基共享预算回调已中断"); }

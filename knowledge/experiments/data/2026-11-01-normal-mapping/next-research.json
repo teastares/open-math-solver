@@ -1,0 +1,25 @@
+{
+  "status": "后续独立候选，尚未实现",
+  "lesson": "去中间数据搬运取得233公共和932私有等价，但仍慢22.98%；进一步只优化小向量组织不能假定能消除差距",
+  "topic": "跨HSD外层的已付数值因子复用，先尝试一次初P，拒绝即fresh",
+  "primary_source": "https://www.cs.umd.edu/users/oleary/reprints/j55.pdf",
+  "source_claim": "Wang/OLeary 2000在2.3讨论用先前障碍参数因子预条件后续系统及按费用选择重算；本项目只试一次初P并立即回退是工程推导",
+  "implementation_invariants": [
+    "旧factor、Ruiz均衡、全regularized_h含singleton、primal r、Normal input_values及inverse_diagonal维持同一成功epoch，不先半更新factor再试",
+    "新点d改变时须用旧K重新解当前[-c;b]/d的常量，不盲用旧v/D；energy配同一旧r/R",
+    "当前rhs、真实五块算子、当前s/z/tau/kappa与原tolerances/forcing不变",
+    "只试一次初P的当前真验；拒绝立即重分解，不让坏旧P跑96步FG；corrector失败最稳妥整套affine/sigma/corrector事务重做",
+    "实际常量/P/trueA/energy、失败尝试和新分解全部计时计数；先建立epoch/attempt新合同，不简单放宽旧公共计数上界",
+    "预算异常直接传播；不得用catchall吞分配/输入错误作普通数值拒绝"
+  ],
+  "validation": "先解析变化对角/单例/空块/常量d变化及真实回调前缀；与本轮数学/固定500同精度同资源对照，模式清晰且不按模型名字选择",
+  "not_repeated": [
+    "v108 scratchonly",
+    "v104 singleton改逆数",
+    "v103反向Schur",
+    "v90未证明的sigma反馈",
+    "旧MCC盲启用"
+  ],
+  "goal_achieved": false,
+  "new_lp_runs": 0
+}

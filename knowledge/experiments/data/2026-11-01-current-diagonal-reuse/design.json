@@ -1,0 +1,21 @@
+{
+  "round": 124,
+  "algorithm": "当前R外消元+旧Schur近似，cap1整组复用",
+  "default": "factor_reuse=false保持，旧off路径及版本保持",
+  "on_versions": "hybrid0.9.0 / pure-factor-reuse0.3.0",
+  "current_context": "rcur=上一成功factor名义r；delta_dual亦从成功factor保存getter获取并核对公共值；Rcur=当前已算diagonal+delta_dual，独立vector，不覆盖旧R/均衡/单例/epoch",
+  "constant": "当前d的常量与所有方向同用currentR wrapper；currentR/oldr正能量显式标positive_approximation，不能冒充旧factor或hybrid精确能量",
+  "budget": "沿用每方向FG最多1步，完整pair常量1、方向P最多4；fresh/default仍96/32/3；原LD五块strict/initial+candidate forcing及原模型终验保持",
+  "transaction": "预测/校正任一失败恢复原h，同点重新分解并重做整组；数值失败可回退，预算/分配/输入异常原样传播，全量已付费用保留",
+  "ledger": "schema3在原max_krylov_steps1基础上声明preconditioner=current_diagonal_schur与energy_model=current_positive_approximation；每事件附currentR构造和helper验证、apply/Gt/旧direct/G与项数、除法、预算实际前缀，主200/400和原物理日志不放宽",
+  "cost": "每个P新增一次Gt和一次G；含常量最多5次P/10次稀疏遍历。既有公共scaled_products仍表示完整HSD乘积，新增Gt/G在显式schema3独立费用账本和全量时间内，不称免费",
+  "tests": "保原146+63组件，新增手算、同R/G0、真实K/均衡/单例/等式、近似分母反例、全部实际预算前缀、完整pair恢复/实际额外费用",
+  "evaluation": "通过组件及协议正反自检后另冻原六段500，CPU1/seed0、5/35秒、原精度/gate/失败罚分/SGM10移位10，禁止模型身份路由、删除失败或择优重跑",
+  "not_added": [
+    "新的CLI参数",
+    "在线费用学习或已获scaling law声明",
+    "完整不定HSD的SPD假设",
+    "对不同RHS的自适应后端统一线性保证"
+  ],
+  "goal_achieved": false
+}

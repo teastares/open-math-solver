@@ -1,0 +1,33 @@
+{
+  "source": "knowledge/experiments/data/2026-11-01-warm-dual/public-attempt2/highs/runs.jsonl",
+  "candidate_numerical_sum": 9.5201546,
+  "highs_numerical_sum": 7.4672867,
+  "candidate_wall_sum": 11.0708814,
+  "highs_wall_sum": 9.0067003,
+  "crossover_scope_sum": 0.3364317,
+  "warm_total_sum": 0.0825856,
+  "warm_pricing_and_dual_pricing_sum": 0.0011902,
+  "native_crossover_sum": 0.1871867,
+  "child_sum": 9.04678,
+  "estimated_hsd_without_cross_or_child_verification": 8.27806,
+  "fixed_path_cost_deletion": {
+    "warm_deleted_wall_sgm": 0.1155614,
+    "all_public_verification_deleted_wall_sgm": 0.1114783,
+    "note": "只删除同一已观测路径成本的反事实核算，不是实际运行或对减少HSD工作的上界",
+    "cross_scope_deleted_wall_sgm": 0.1128948
+  },
+  "historical_profile": "knowledge/experiments/data/2026-10-12-halpern-ipm/v112-analysis.json",
+  "historical_exclusive_or_inclusive": {
+    "physical_spmv_exclusive_percent": 6.78,
+    "preconditioner_wrapper_exclusive_percent": 2.43,
+    "coupled_exclusive_percent": 7.42,
+    "verify_local_exclusive_percent": 4.43,
+    "cholmod_numeric_exclusive_percent": 25.49,
+    "factor_inclusive_percent": 36.11,
+    "direct_exclusive_percent": 4.08,
+    "normal_solve_exclusive_percent": 6.65,
+    "note": "旧pure106数学同源profile，非当前hybrid精确份额，不重复累计inclusive",
+    "dot_exclusive_percent": 4.76
+  },
+  "lesson": "只快比值扫描无法消除25%差距；本轮只检验稳定入场能否省HSD。下一主导方向应为分解与方向通道，避免重复v108仅scratch或v110LD4微测。"
+}

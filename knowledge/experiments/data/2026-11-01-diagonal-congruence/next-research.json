@@ -1,0 +1,30 @@
+{
+  "implemented": false,
+  "trigger": "双侧T候选4885次全部affine拒绝，0采用和0分解节省；与同期HiGHS均91/91，wall慢71.7190%。不因F最小1.01086接近门槛而放宽验收",
+  "observation": "自然标量分母负2712次、正2173次；与正能量D的已记录相对差绝对值中位约1。该观察支持独立消融，不证明分母是本轮失败的原因；dual仍4885次失败，不能只修gap便称完整系统已解",
+  "candidate": "受控比较同一wrapper常量的自然有符号scalar Schur恢复，保cap1、全部五块LD真验、整组回退和实际费用；先解析组件，再另冻原公开协议",
+  "own_math": [
+    "g=(c,b)/d。对固定常量w、一般核心结果u，若有限非零自然分母N=1-gTw，则t=(s+gTu)/N、y=u+w*t在精确算术满足t-gTy=s",
+    "若存在固定可逆核心J且w=Jf，上式是近似bordered矩阵[J^-1,-f;-gT,1]的scalar Schur恢复。只有J等于当前物理核心逆时，才能称目标核心的精确恢复",
+    "本轮正能量D仍作为单独观察和比较项，不能把N改名为正能量；实际消费分母及其符号、扫描费用需独立记录"
+  ],
+  "counterexample": "r=1、G行[1,1]/[1,-1]、Rold=(.01,1)、Rcur=(1,.01)、T=I，d=1,c=(197,-197),b=(0,2)时wrapper常量w=(1,-1,0,0)，N=-393而正能量D=3。将c/b同乘1/sqrt394可得数学N=0；SPD旧核心不能推出N正或非零",
+  "numeric_requirements": [
+    "消费完整LD扫描得到的有限非零数值，而非JSON摘要；记录sum(abs(g_i*w_i))及消去程度。可靠非零须给出与实际算术相容的误差或保守回退依据，不能把固定经验epsilon当证明",
+    "恢复分子、自然分母与真gap乘积累加顺序不同，数学标量闭合不代表浮点gap通过；最终仍以原五块真验和原模型质量为准",
+    "负分母若被允许，须显式更新旧恢复入口的positive语义，不能静默绕过错误检查；不可表示/近消去/非有限均同点fresh",
+    "完整HSD仍非对称，保持FGMRES，不从核心SPD推断完整系统适合CG或MINRES"
+  ],
+  "cost_boundary": "现有T准备92016793次存储项合并、两侧各34414758项与11644830预算回调均已收费；下一轮不能仅统计省掉的常量点积或忽略本轮额外费用。缓存0命中源于每次拒绝后fresh，不代表同pair内未共享T",
+  "primary_sources": [
+    {
+      "url": "https://raw.githubusercontent.com/oxfordcontrol/Clarabel.rs/v0.11.1/src/solver/implementations/default/kktsystem.rs",
+      "fact": "固定v0.11.1源码在LP的tau恢复中使用常量解点积型分母；符号/归一化及核心不同，且源码说明恢复后不再验证，不能照搬成功语义"
+    },
+    {
+      "url": "https://petsc.org/release/manualpages/KSP/KSPFGMRES/",
+      "fact": "官方文档支持非线性右预条件器和可变内层求解；本项目仍需独立真残差验收"
+    }
+  ],
+  "goal_achieved": false
+}

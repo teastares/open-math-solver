@@ -1,0 +1,132 @@
+{
+  "round": 135,
+  "previous_goal_turn": "progress",
+  "production_sources_checked": 126,
+  "production_source_changes": 0,
+  "production_sha256": "7c49de5db9dbc55450906c2b7cfa35aa50a08f0ea4d398fe188208993c6b0626",
+  "experimental_sha256": "88b9ea179eb958938a84b26a785d15537757a1ca1958320d5d175829e1458e6f",
+  "valid_quality_public_runs": 910.0,
+  "per_configuration": {
+    "off": {
+      "runs": 182,
+      "valid": 182,
+      "quality": 182,
+      "models_passed_both": 91,
+      "wall": 0.11480083899048336,
+      "numerical": 0.0994225826247489,
+      "equivalent": 182
+    },
+    "layout": {
+      "runs": 182,
+      "valid": 182,
+      "quality": 182,
+      "models_passed_both": 91,
+      "wall": 0.11423658378085436,
+      "numerical": 0.09906825187511997,
+      "equivalent": 182
+    },
+    "inplace": {
+      "runs": 182,
+      "valid": 182,
+      "quality": 182,
+      "models_passed_both": 91,
+      "wall": 0.11366502822391412,
+      "numerical": 0.09847309445798852,
+      "equivalent": 182
+    },
+    "both": {
+      "runs": 182,
+      "valid": 182,
+      "quality": 182,
+      "models_passed_both": 91,
+      "wall": 0.11488159009395973,
+      "numerical": 0.09969637579358995,
+      "equivalent": 182
+    },
+    "highs": {
+      "runs": 182,
+      "valid": 182,
+      "quality": 182,
+      "models_passed_both": 91,
+      "wall": 0.09111797125308581,
+      "numerical": 0.07597657866107006
+    }
+  },
+  "paired_gate": {
+    "layout": {
+      "confidence": [
+        0.99981671464872,
+        1.000043617594466
+      ],
+      "familywise_upper": 1.0000511914880914,
+      "wall_gain_pct": 0.4915079145682788,
+      "numerical_gain_pct": 0.3563885993248417,
+      "passed": false
+    },
+    "inplace": {
+      "confidence": [
+        0.9997179626117937,
+        1.000007637035199
+      ],
+      "familywise_upper": 1.0000137167796521,
+      "wall_gain_pct": 0.9893749702154953,
+      "numerical_gain_pct": 0.9550025172289422,
+      "passed": false
+    },
+    "both": {
+      "confidence": [
+        0.9996651051008469,
+        1.000404455960613
+      ],
+      "familywise_upper": 1.0004307285159848,
+      "wall_gain_pct": -0.07034016840510304,
+      "numerical_gain_pct": -0.2753832797468325,
+      "passed": false
+    }
+  },
+  "profile_pairs": 91,
+  "profile_equivalent_pairs": 91,
+  "new_bitwise_component_pairs": 84,
+  "native_kernel_cases_per_arm": 167,
+  "phase_seconds": {
+    "cholmod_solve": {
+      "off_ns": 313408000,
+      "inplace_ns": 309563600,
+      "started": 6390,
+      "median_inplace_over_off": 0.9684703727387065
+    },
+    "normal_solve": {
+      "off_ns": 932683600,
+      "inplace_ns": 932443500,
+      "started": 6390,
+      "median_inplace_over_off": 1.0009913245207362
+    },
+    "normal_setup": {
+      "off_ns": 182076200,
+      "inplace_ns": 179390200,
+      "started": 91,
+      "median_inplace_over_off": 1.0054581078559433
+    },
+    "factor": {
+      "off_ns": 572739800,
+      "inplace_ns": 560452800,
+      "started": 1930,
+      "median_inplace_over_off": 1.0002422703235563
+    }
+  },
+  "plan_sha256": "ec03de91c48ea78d0f34a0b6e20616babce1382854bb5b7c86212b4dfa2fbe8d",
+  "raw_sha256": "fcbbb4cf61a068efa094dd5d2c6a795ea2bc1a3e0db4f5a77d51dd97820d0eb2",
+  "raw_gzip_sha256": "151d7769ba307751e99392ec2a3e4715a07209edf57854cae2ebd94a51780734",
+  "profile_raw_sha256": "82765c4ce3f3924eec65db5f135e414220fc4ca99c0f0c6b564e9bc3c295d5d9",
+  "profile_raw_gzip_sha256": "41b787ec5b45c94336045e249464757ffd42cb7dc90a8ef5bba4c0d27cffb7e9",
+  "raw_gzip_verified": true,
+  "local_cholmod_7_14_1_source_sha256": {
+    "Cholesky/cholmod_solve.c": "b086043b929e9b1c407feb014b2734ac236c668c6db3f7249269b0d167abf417",
+    "Supernodal/cholmod_super_solve.c": "b6afc0f6c8c7ca635415b1b26255d5cd8930b435d318e5e827e8af78bfc6adfa",
+    "Supernodal/t_cholmod_super_numeric_worker.c": "4e30a4b5a42950ba24d3255125eb862c976a1ca3586c9fb0488fd0b2ff15104b"
+  },
+  "official_six_stage_score_updated": false,
+  "adopted": false,
+  "goal_achieved": false,
+  "next": "矩形数值 AAT 跳过无效前缀，保留原累加次序，验证有效后缀的端到端收益"
+}

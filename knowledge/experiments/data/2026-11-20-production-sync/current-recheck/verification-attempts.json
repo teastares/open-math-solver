@@ -1,0 +1,18 @@
+{
+  "attempts": [
+    {
+      "script": "verify-production-initial.py",
+      "exit_code": 1,
+      "failure": "CTest汇总文本预期多写了失败计数；实际为100% tests passed out of 25，25/25本身已通过",
+      "before_any_source_or_binary_mutation": true,
+      "stderr_original_capture": "工具调用输出内保留，初次未预先重定向独立日志"
+    },
+    {
+      "script": "verify-production.py",
+      "corrections": [
+        "匹配实际CTest汇总，并保留25条成功记录",
+        "根据实际15个转发入口支持全限定namespace别名"
+      ]
+    }
+  ]
+}

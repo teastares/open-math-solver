@@ -1,0 +1,26 @@
+{
+  "round": 123,
+  "phase": "公开验证前复核",
+  "primary_sources": [
+    {
+      "url": "https://www.cs.umd.edu/users/oleary/reprints/j55.pdf",
+      "finding": "论文以此前实际成本预测直接求解、更新和迭代的选择；旧预条件器结合迭代，而非保证一次初P或一步足够",
+      "project_inference": "固定一步仅作为本项目预先限定计算预算，公共评测须检验真实费用是否回本，未实现在线成本选择器"
+    },
+    {
+      "url": "https://petsc.org/release/src/ksp/ksp/impls/gmres/fgmres/fgmres.c.html",
+      "finding": "当前官方FGMRES实现先以非零初值计算真实残差，右预条件并记录方向；窗口、总步数与收敛回调分别约束",
+      "project_inference": "确认现有cap1复用已付初P与LD真残差，原五块strict/forcing不由Hessenberg估计代替"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ERGO-Code/HiGHS/v1.15.1/highs/ipm/ipx/kkt_solver_basis.cc",
+      "finding": "锁定IPX每次Factorize更新当前colscale，Prepare预条件正常矩阵；CR作用于其专用约化系统",
+      "project_inference": "整旧HSD预条件器与IPX不同，不能把SPD/CR假设直接套到本HSD；本轮先验证现有一维修正，下一结构候选需独立推导"
+    }
+  ],
+  "prior": "knowledge/experiments/data/2026-11-01-factor-reuse/cost-attribution.json",
+  "prior_fact": "4885次零步尝试全在affine被拒，旧因子年龄均1，0次分解节省；不能以放宽门槛解决",
+  "falsifiable_hypothesis": "在相同输入与原真验下，增加最多一个FG列能否获得足够完整组复用，使全量实际费用和端到端评分改善",
+  "no_claim": "秩一解析夹具成功不外推公开矩阵变化低秩，不按模型身份路由",
+  "goal_achieved": false
+}

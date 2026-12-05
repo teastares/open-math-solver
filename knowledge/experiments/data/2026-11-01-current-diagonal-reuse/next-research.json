@@ -1,0 +1,44 @@
+{
+  "implemented": false,
+  "trigger": "第124当前R候选4885次全affine拒绝，缺陷主导由primal迁移为dual/gap，0factor节省且新增29310次G/Gt；当前Schur近似需改进，不继续把额外计算称免费",
+  "not_proven": "本轮没有记录旧/新R比值、Schur对角/谱或条件数，不能把缺陷迁移直接证明为尺度或相关结构失配的因果，也不能排除其它方法",
+  "candidate": "在当前R外消元中，以对角合同变换T*H_old*T取代裸旧H作用；原cap1和物理门槛先保持作为单独比较",
+  "own_math": [
+    "do=diag(Sold), dc=diag(Scur), T_j=sqrt(do_j)/sqrt(dc_j), H_old=Sold^-1",
+    "Jx=T H_old T，近似Schur矩阵B=Jx^-1=T^-1 Sold T^-1，因此diag(B)=dc；不等于diag(Jx)=1/dc",
+    "Co=do^-1/2 Sold do^-1/2, Cc=dc^-1/2 Scur dc^-1/2；B=dc^1/2 Co dc^1/2，剩余相关失配为Co对Cc",
+    "常量和方向同一个T和currentR；positive_approximation分母仍不能冒充hybrid精确scalar Schur"
+  ],
+  "counterexample": "r=1,G行[1,1]/[1,-1]，Rold=(.01,1),Rcur=(1,.01)。Sold/Scur对角均102，T=I，非对角为±99，广义条件数4489；对角匹配不保证改善或1步成功",
+  "duplicate_boundary": "数学diagS=r+Σ_i (合并同坐标后的g_ij)^2/R_i；canonicalize已按列排序/LD合并/去零，但Model公开契约及独立helper允许重复。1与-1同坐标贡献必须为0，不能逐存储项平方漏交叉项；通用实现需touched-row合并或复用已验证唯一结构，原G/Gt累加顺序不变，额外合并计费",
+  "numeric_boundary": [
+    "仅正有限T对理想SPD旧H保持SPD，不修复实际旧P的数值误差/不定性，不对完整HSD改用CG",
+    "r>0时数学零列do=dc=r,T=1；r=0且零列的0/0不能任意补单位值",
+    "LD累加正项，平方根分别计算后相除以免先形成比值溢出；T和两次向量缩放必须可表示，否则数值拒绝"
+  ],
+  "cache_and_cost": "旧diag可与成功factor的r/R/G/epoch绑定按需缓存，当前diag每probe一次；包含所有原singleton行但不得重复加凝聚曲率；记录构造/合并/平方/缓存费用，以及每P两次n向量缩放，全部时间计入",
+  "next_observability": "记录do/dc及T范围、常量名义Schur缺陷、比例/缓存构造费用，保持raw公共/探测分区，不能只列成功probe",
+  "validation": [
+    "同R退化T=I",
+    "单列精确对角及全零G/r正",
+    "重复坐标抵消后平方",
+    "上述相关翻转反例证明非全局保证",
+    "真实Normal/均衡/单例、当前上下文所有预算前缀",
+    "同一公开协议另冻并保原门槛/失败罚分"
+  ],
+  "primary_sources": [
+    {
+      "url": "https://petsc.org/release/src/ksp/pc/impls/jacobi/jacobi.c.html",
+      "fact": "当前官方Jacobi实现支持两侧平方根缩放，借鉴实现方式，不直接给出本项目旧/新比公式"
+    },
+    {
+      "url": "https://arxiv.org/html/2312.15594v2",
+      "fact": "Gao/Qu/Udell/Ye作者v2研究可扩展近似最优对角预条件，SPD合同表示及求预条件器费用需计入；本候选不求其优化问题，不称最优"
+    },
+    {
+      "url": "https://pubsonline.informs.org/doi/10.1287/opre.2022.0592",
+      "fact": "对角预条件优化的一手论文作为背景，不能替代本项目实测"
+    }
+  ],
+  "goal_achieved": false
+}
