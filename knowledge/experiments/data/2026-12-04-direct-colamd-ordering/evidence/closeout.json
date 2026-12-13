@@ -1,0 +1,106 @@
+{
+  "round": 239,
+  "production_adopted": false,
+  "standalone_public_lp_scoring": false,
+  "formal_sha256": "0f855fea5515161f119d48dcbfbe32cb656a20b5548a2f6ecfac33643a51de06",
+  "formal_source_check_count": 159,
+  "formal_release_check_count": 5,
+  "symbolic_pair_count": 90,
+  "numeric_snapshots": 236,
+  "numeric_qualified": 235,
+  "original_failures": [
+    {
+      "model": "ganges.mps",
+      "epoch": 16,
+      "reason": "实际三路之一未通过原矩形残差门",
+      "native_exit": 0,
+      "geometry": {
+        "baseline_factor_slots": 10833,
+        "candidate_factor_slots": 9573
+      },
+      "baseline_reference_exact": true,
+      "residuals": {
+        "baseline": [
+          {
+            "constant": 6.165252150849296e-10,
+            "affine": 1.5081372486179042e-15,
+            "corrector": 4.896280401528441e-15
+          },
+          {
+            "constant": 6.165252150849296e-10,
+            "affine": 1.5081372486179042e-15,
+            "corrector": 4.896280401528441e-15
+          },
+          {
+            "constant": 6.165252150849296e-10,
+            "affine": 1.5081372486179042e-15,
+            "corrector": 4.896280401528441e-15
+          },
+          {
+            "constant": 6.165252150849296e-10,
+            "affine": 1.5081372486179042e-15,
+            "corrector": 4.896280401528441e-15
+          },
+          {
+            "constant": 6.165252150849296e-10,
+            "affine": 1.5081372486179042e-15,
+            "corrector": 4.896280401528441e-15
+          }
+        ],
+        "candidate": [
+          {
+            "constant": 2.9175012263492952e-09,
+            "affine": 2.666920874629623e-15,
+            "corrector": 4.7799229599716665e-15
+          },
+          {
+            "constant": 2.9175012263492952e-09,
+            "affine": 2.666920874629623e-15,
+            "corrector": 4.7799229599716665e-15
+          },
+          {
+            "constant": 2.9175012263492952e-09,
+            "affine": 2.666920874629623e-15,
+            "corrector": 4.7799229599716665e-15
+          },
+          {
+            "constant": 2.9175012263492952e-09,
+            "affine": 2.666920874629623e-15,
+            "corrector": 4.7799229599716665e-15
+          },
+          {
+            "constant": 2.9175012263492952e-09,
+            "affine": 2.666920874629623e-15,
+            "corrector": 4.7799229599716665e-15
+          }
+        ]
+      }
+    }
+  ],
+  "actual_numeric_work": {
+    "all": {
+      "rows": 235,
+      "totals_ns": {
+        "baseline": 164051850.0,
+        "candidate": 197232400.0
+      },
+      "candidate_delta_percent": 20.225648171599396,
+      "positive_total_models": 20,
+      "positive_median_models": 20,
+      "sum_delta_without_largest_saving_ns": -34305650.0
+    },
+    "early_structure_signal": {
+      "rows": 138,
+      "totals_ns": {
+        "baseline": 139263150.0,
+        "candidate": 168703850.0
+      },
+      "candidate_delta_percent": 21.14033755519675,
+      "positive_total_models": 7,
+      "positive_median_models": 7,
+      "sum_delta_without_largest_saving_ns": -30565800.0
+    }
+  },
+  "symbolic_proof_sha256": "47fcc1a97557b54430bbff6f290b56c0dd9a9fdc759af260ae766686e346c355",
+  "numeric_summary_sha256": "0ae3535a244d59c0dbf088dc001cb1b08ed6b21f228043ccad1d0516735540f2"
+}

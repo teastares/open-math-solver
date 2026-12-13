@@ -1,25 +1,25 @@
 # solver
 
-Solver 是一个 C++20 优化求解器，已在 Windows CPU 上验证。默认用 HiGHS 求解 LP 和 MILP，自有 C++ 求解路径目前覆盖连续 LP。[支持范围与运行命令](#现在可以用什么)
+Solver 是用 C++20 实现的优化求解器。当前可在 Windows CPU 运行。默认用 HiGHS 处理 LP 和 MILP，也可显式选择自主 C++ 内点法、PDHG 或有界单纯形求解连续 LP。[可用入口与命令](#现在可以用什么)
 
-| 你想了解的事 | 当前进展 |
+| 当前进展 | 最近核验结果 |
 | --- | --- |
-| 单线程公开 LP 离 HiGHS 还有多远 | 固定 91 题，各跑两次，双方均 **182/182** 达标。正式 C++ 内点法端到端用时 **98.042 毫秒**，HiGHS 1.15.1 为 **90.952 毫秒**，差 **7.80%**。[第 265 轮公开对照](#做到了什么) |
-| 最近有什么优化可以直接用 | 第 230 轮在 C++ 原模型验算中复用已完成的有限值检查。相对各批前版，整题快 **1.51%** 和 **1.47%**，两批均保持相同的非计时结果。[正式优化及其效果](#production-updates) |
-| 最近试了什么 | 第 265 轮单线程 DSYRK 候选。固定单线程公开 LP 三组均 182/182 达标。候选整题点估计快 0.30%，配对区间包含持平，结项未采用。[第 265 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r265) |
+| **固定公开 LP 与 HiGHS 的差距** | 第 278 轮末批双方均为 **91/91**。正式 C++ 端到端 89.827 毫秒，HiGHS 91.011 毫秒，整体快 **1.30%**，逐题快 **11/91**。[指标与适用范围](#做到了什么) |
+| **最新采用的生产优化** | 提前验算 FGMRES 方向、合并首验遍历、复用正规方程回代的窄化结果。两批比第 230 轮正式版快 **9.51%** 和 **8.61%**。[正式 C++ 更新](#production-updates) |
+| **最新结项的实验** | 第 278 轮单独测量回代改动，364 次运行均达标，端到端快 **1.54%**。两次重建各通过 27 项 CTest，正式程序与参测件逐字节一致。[增量报告](knowledge/experiments/data/2026-12-13-normal-narrow-check/evidence/increment/report.md) · [正式采用](knowledge/experiments/data/2026-12-13-normal-narrow-check/evidence/production-adoption/manifest.json) |
 
-[按日期查看完整实验记录](#逐轮进展) · [核对 Git 版本能看到哪些记录](knowledge/experiments/readme.md#版本可见范围) · [复现公开对照](knowledge/development.md#公开-lp-对照配置)
+**记录在哪里。** 本次同步的版本覆盖第 1–278 轮，均已结项，包含 11 月 1 日后的七份日期页及直接引用的结项报告、成绩数据和小型附件。标注「仅本机」的原始证据与执行目录保存在本地工作区。[按日期找每轮实验](#逐轮进展) · [核对你打开的版本](knowledge/experiments/readme.md#版本可见范围)
 
 ## 现在可以用什么
 
 | 求解入口 | 求解范围 | 当前能力 |
 | --- | --- | --- |
 | 默认 `highs` | LP、MILP | 使用 HiGHS 求解。 |
-| `--backend ipm` | 连续 LP | C++ 稀疏内点法。普通调用使用 Mehrotra 和 QDLDL。公开 LP 对照显式启用齐次内点法和 CHOLMOD AAT。[参测命令](knowledge/development.md#公开-lp-对照配置) |
+| `--backend ipm` | 连续 LP | C++ 稀疏内点法。普通调用使用 Mehrotra 和 QDLDL。可选 HiGHS 预处理和 IPX 交叉后的自主暖基清理，普通调用默认关闭。[公开 LP 参测配置](knowledge/development.md#公开-lp-对照配置) |
 | `--backend pdlp` | 连续 LP | 自主 PDHG，默认使用自适应模式，可选 Halpern 等模式。 |
-| `--backend simplex` | 连续 LP | 自主冷启动有界单纯形，使用 BASICLU 换基，公开 LP 达标覆盖仍有限。 |
+| `--backend simplex` | 连续 LP | 自主冷启动有界单纯形，使用 BASICLU 换基。第 167 轮在 64 步限制下达标 4/91。[当时的评测](knowledge/experiments/2026-11-15-自主LP迭代记录.md#r167) |
 
-命令行读取未压缩的 MPS、LP 文件，可用 `--output` 保存 JSON 报告。各后端复用 HiGHS 文件解析，自主求解路径当前使用单线程 CPU。自主 MILP 分支割、GPU 和集群加速仍处于规划阶段。[参数与正确性边界](knowledge/development.md#支持范围与正确性边界)
+各后端通过 HiGHS 读取未压缩的 MPS、LP 文件，可用 `--output` 保存含求解状态、目标值和验算结果的 JSON 报告。三个自主后端当前使用单线程 CPU。自主 MILP 分支割、GPU、集群和专用芯片属于研发路线。[参数与正确性边界](knowledge/development.md#支持范围与正确性边界) · [项目路线](knowledge/project.md)
 
 构建完成后，在仓库根目录可运行默认 LP、自主内点法 LP 和默认 MILP 示例。[Windows 安装与构建](knowledge/development.md#windows-安装与构建)
 
@@ -33,19 +33,38 @@ Solver 是一个 C++20 优化求解器，已在 Windows CPU 上验证。默认�
 
 ## 做到了什么
 
-第 265 轮在同一台 CPU 上单线程运行 91 个固定公开 LP，每组每题两次。正式 C++、HiGHS 和 DSYRK 候选合计 546 次，使用同一质量标准、5 秒求解预算和 35 秒进程时限。用移位几何均值（SGM10）汇总用时。[基准输入](benchmarks/readme.md) · 冻结计划（仅本机，`knowledge/experiments/data/2026-12-05-dsyrk-beta-zero/evidence/public/plan.json`） · [完整公开结果](knowledge/experiments/data/2026-12-05-dsyrk-beta-zero/evidence/public/report.md)
+### 第 278 轮正式版达到固定公开 LP 目标
 
-| 指标 | C++ 齐次内点法（正式构建） | DSYRK 清零候选 | HiGHS 1.15.1 |
-| --- | ---: | ---: | ---: |
-| 通过同一质量检查（91 题，各两次） | 182/182 | 182/182 | 182/182 |
-| 端到端耗时（SGM10） | 98.042 毫秒 | 97.750 毫秒 | 90.952 毫秒 |
-| 数值求解与验算耗时（SGM10） | 83.190 毫秒 | 82.734 毫秒 | 76.664 毫秒 |
+按项目原有的六阶段、500 次验证协议，最终一批在同一台 CPU 上单线程求解 91 个固定 Netlib LP，每题各一次。双方使用同一原模型质量标准和预算，均无计罚。表中时间单位为毫秒。SGM10 是将每次耗时加 10 秒后取几何均值再减 10 秒。
 
-原生暖态累计快 2.19% 和 2.05%。固定单线程公开 LP 三组均 182/182 达标。候选整题点估计快 0.30%，配对区间包含持平，结项未采用。[阶段与整题复盘](knowledge/experiments/data/2026-12-05-dsyrk-beta-zero/evidence/postmortem.md)
+| 最终对照 | 第 278 轮正式 C++ 齐次内点法 | HiGHS 1.15.1 |
+| --- | ---: | ---: |
+| 达标题数 | 91/91 | 91/91 |
+| 端到端 SGM10 | **89.827** | 91.011 |
+| 求解与验算 SGM10 | **74.106** | 75.861 |
+| 端到端中位数 | 28.708 | **17.873** |
+| 逐题端到端更快 | 11 | **80** |
 
-按本批成绩，正式版需缩短约 7.23% 的端到端耗时才可追平。同一个正式程序在第 264 轮较同批 HiGHS 慢 7.26%，第 261 轮慢 7.77%，第 258 轮慢 6.28%。各差距使用各批自身的 HiGHS 成绩。[第 264 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r264) · [第 261 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r261) · [第 258 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r258)
+**整体快 1.30%，收益集中在少数耗时长的题上。** 达到既定的达标率和端到端耗时目标。HiGHS 在多数题上仍更快，其他题库、多线程和 GPU 的效果待验证。前置阶段 6 次未达标已保留。[六阶段判定](knowledge/experiments/data/2026-12-13-normal-narrow-check/evidence/release/official/results/closeout.json) · [逐题复核](knowledge/experiments/data/2026-12-13-normal-narrow-check/evidence/release/official/verification.json) · [采用与局限](knowledge/experiments/data/2026-12-13-normal-narrow-check/evidence/postmortem.md)
 
-参测入口显式启用 C++ 齐次内点法和 CHOLMOD AAT，并使用 HiGHS 预处理、IPX 交叉和 BASICLU 暖基换基。表中端到端耗时计入整个子进程，数值耗时计入求解与验算。[可直接运行的参测配置](knowledge/development.md#公开-lp-对照配置)
+### 采用前的两批四组对照
+
+第 278 轮在同一台 CPU 上单线程运行 91 个固定公开 LP，各组每题两次，首批与反序各 728 次。四组使用相同原模型质量标准、5 秒求解预算和 35 秒进程时限。耗时以 10 秒移位计算几何均值（SGM10），表中单位为毫秒。[基准输入](benchmarks/readme.md) · [首批报告](knowledge/experiments/data/2026-12-13-normal-narrow-check/evidence/public/report.md) · [第 278 轮记录](knowledge/experiments/2026-12-13-自主LP迭代记录.md#r278)
+
+| 指标 | 第 230 轮正式版 | 匹配重训原版 | 第 278 轮组合候选（现正式版） | HiGHS 1.15.1 |
+| --- | ---: | ---: | ---: | ---: |
+| 首批达标 | 182/182 | 182/182 | 182/182 | 182/182 |
+| 首批端到端 | 98.748 | 97.357 | 89.358 | 91.040 |
+| 首批求解与验算 | 81.852 | 82.064 | 74.098 | 76.461 |
+| 反序达标 | 182/182 | 182/182 | 182/182 | 182/182 |
+| 反序端到端 | 97.834 | 97.650 | 89.411 | 91.181 |
+| 反序求解与验算 | 82.593 | 82.325 | 74.120 | 76.538 |
+
+**第 278 轮组合候选端到端比 HiGHS 快 1.85% 和 1.94%。** 两批与 HiGHS 的时间比 95% 区间分别为 [0.805123, 1.454588] 和 [0.804366, 1.449704]，仍包含持平。同期第 230 轮正式版慢 8.47% 和 7.30%。组合候选相对两种原版均通过两批复验，六阶段末批已达到固定目标。[反序报告](knowledge/experiments/data/2026-12-13-normal-narrow-check/evidence/public-confirmation/report.md) · [重训差异](knowledge/experiments/data/2026-12-13-normal-narrow-check/evidence/controls.md)
+
+在独立增量对照中，第 276 与 278 轮组合程序的 182 对非计时结果一致，端到端由 91.419 降至 90.015 毫秒，快 1.54%。[增量报告](knowledge/experiments/data/2026-12-13-normal-narrow-check/evidence/increment/report.md)
+
+第 230 和第 278 轮参测的生产配置都启用 PGO，显式选择齐次内点法和 CHOLMOD AAT，并复用 HiGHS 预处理、IPX 交叉和 BASICLU 暖基换基。普通 CMake 构建默认关闭 PGO。端到端耗时计入整个子进程，数值耗时计入求解与验算。[参测参数与冻结计划位置](knowledge/development.md#公开-lp-对照配置)
 
 ### 四核公开 LP 探索
 
@@ -55,10 +74,11 @@ Solver 是一个 C++20 优化求解器，已在 Windows CPU 上验证。默认�
 
 ## 已进入正式 C++ 的更新
 
-表中提速均为相应功能相对同批前版的实测。两项紧凑 Newton 改进用于齐次内点法。
+表中提速均为相应功能相对同批前版的实测。紧凑 Newton 改进用于齐次内点法。
 
 | 功能 | 实测效果与适用范围 |
 | --- | --- |
+| 复用 FGMRES 旋转预测真验时机，合并首验并复用回代窄化结果 | 第 278 轮在两批中相对第 230 轮正式版快 9.51% 和 8.61%。其中回代改动的独立增量为 1.54%。保留原五块验收与预算检查。[方向求解](include/solver/detail/ipm_coupled.hpp) · [正规方程](src/normal_cholesky.cpp) · [证据](knowledge/experiments/data/2026-12-13-normal-narrow-check/evidence/postmortem.md) |
 | 复用原模型已查有限值的宽精度 CSC 累加 | 两批整题分别快 1.51% 和 1.47%，验算累计分别下降 36.06% 和 35.74%。两批各 182/182 非计时轨迹一致，正式版采用同一参测程序。[第 230 轮](knowledge/experiments/2026-12-04-自主LP迭代记录.md#r230) · [正式采用](knowledge/experiments/data/2026-12-04-bounded-lp-verification/evidence/production-adoption/manifest.json) |
 | Clang IR PGO | 用 20 个独立合成 LP 的执行计数优化 13 个原生对象。正序和反序端到端较前版快 2.69% 和 1.83%，正式版与参测程序逐字一致。[第 228 轮](knowledge/experiments/2026-12-04-自主LP迭代记录.md#r228) · [发布核验](knowledge/experiments/data/2026-12-04-solver-ir-pgo/evidence/production-adoption/manifest.json) |
 | 外层接管已通过首验的紧凑 Newton 方向 | 首批和反序端到端分别快 0.81% 和 1.18%，均相对各批旧版，各 182 条非计时轨迹一致。第 215 轮复现并发布同一个参测程序。[第 215 轮](knowledge/experiments/2026-12-04-自主LP迭代记录.md#r215) |
@@ -69,55 +89,30 @@ Solver 是一个 C++20 优化求解器，已在 Windows CPU 上验证。默认�
 | 冷启动单纯形增加行式定价 | 反序对照中的定价耗时从 0.931 秒降至 0.243 秒，公开 LP 达标覆盖仍为 4/91。[第 167 轮](knowledge/experiments/2026-11-15-自主LP迭代记录.md#r167) |
 | 小型 Schur、双侧叶消元和 AAT 观察 | 小型 Schur 与叶消元有正式选项，默认关闭。小型 Schur 只在 AAT 分析触发结构预算回退后尝试。AAT 观察由独立构建目标提供。[生产入口与验证](knowledge/development.md#统一维护的内点法生产源码) |
 
-## 最新实验
+## 最近三轮的结果
 
-| 轮次 | 实测与结论 |
-| --- | --- |
-| 第 265 轮（整题对照未采用） | 固定单线程公开 LP 三组均 182/182 达标。候选整题点估计快 0.30%，配对区间包含持平，结项未采用。[第 265 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r265) |
-| 第 264 轮（整题对照未采用） | 补验版固定单线程公开 LP 三组各 182/182 达标。候选比同批正式版慢 0.91%，配对区间包含持平，本轮未采用。[第 264 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r264) |
-| 第 263 轮（四核探索结项） | 四核正反两批暖分解快 17.65% 和 15.74%，公开整题点估计快 4.12%。[第 263 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r263) |
-| 第 262 轮（阶段对照未采用） | 两批各 91/91 对一致，因子外回代分别慢 3.51% 和 1.26%。消元树结构复算另覆盖 90 份实际布局。[第 262 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r262) |
-| 第 261 轮（整题对照未采用） | 无观察原生预求解正反两批快 2.06% 和 2.02%。三组各 182/182，候选整题点估计快 0.24%，配对区间包含持平。[第 261 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r261) |
-| 第 260 轮（阶段对照未采用） | 同一有限非零端点在 8.29% 的活动界更新中可复用。两批均 91/91 对一致，原生预求解慢 5.33% 和 4.90%。[第 260 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r260) |
-| 第 259 轮（原生回放未采用） | 两批各 236 份矩形、13 份故障逐位一致。暖完整回放快 0.09% 和 0.45%，配对区间包含持平。[第 259 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r259) |
-| 第 258 轮（整题对照未采用） | 236 份矩形和 13 份故障逐位一致。冷、暖完整回放快 2.47% 和 0.55%，整题候选点估计慢 0.03%。[第 258 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r258) |
-| 第 257 轮（整题对照未采用） | 预求解哈希准备与混合累计快 39.87%。整题三组各 182/182，点估计快 0.05%，配对区间含持平。[第 257 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r257) |
-| 第 256 轮（阶段对照未采用） | 两批各 91/91 配对通过。构造与回代合计首批快 0.68%，反序慢 1.09%，区间均包含持平。[第 256 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r256) |
-| 第 255 轮（原生回放未采用） | 727 个实际正交化步骤逐位一致，完整回放慢 6.64%。[第 255 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r255) |
-| 第 254 轮（整题对照未采用） | 三组各 182/182。FGMRES 候选端到端点估计快 2.91%，仍比 HiGHS 慢 3.50%，配对区间包含持平。[第 254 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r254) |
-| 第 253 轮（观察未采用） | 91 题完整非计时一致，2,021 次评估中可严格省略 11 次对偶验算。最宽情景整题投影快 0.19%。[第 253 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r253) |
-| 第 252 轮（原生回放未采用） | 236/236 矩形和 13/13 故障恢复通过。冷分解、检查及三路回代慢 2.57%，暖点估计快 0.51%，区间跨过持平。[第 252 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r252) |
-| 第 251 轮（观察未采用） | 91 题、3,678 个方向的区间均覆盖原宽精度缺陷。整题投影至多快 0.38%，在正式评分之外。[第 251 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r251) |
-| 第 250 轮（原生回放未采用） | 三种宽精度候选逐位验收通过。最快四路 AVX2 方案用时为原严格 x87 的 6.87 倍。[第 250 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r250) |
-| 第 249 轮（原生回放未采用） | 236/236 矩形及 13/13 故障恢复通过，完整因子与原右端解逐位一致。冷分解慢 6.25%，热分解慢 7.37%。[第 249 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r249) |
-| 第 248 轮（未采用） | 三组各 182/182，候选 182 对完整非计时轨迹一致。端到端点估计快 0.25%，配对区间包含持平。[第 248 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r248) |
-| 第 247 轮（未采用） | 三组各 182/182 达标。二次试步使总分解由 3,944 降至 3,788，缩放精化增加 338 次，候选端到端慢 22.92%。[第 247 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r247) |
-| 第 246 轮（结构预筛结项） | 90/90 冻结结构复现。后代更新截去两端空列最多省 0.48% 内积项，最窄的 32 列压缩 tile 工作量代理仍为原超节点 1.83 倍。[第 246 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r246) |
-| 第 245 轮（原生回放未采用） | BaSpaCho 235/236，故障恢复 13/13。同显式 Gram 的暖阶段比 CHOLMOD 慢 42.40%，数值和费用均未通过推进门。[第 245 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r245) |
-| 第 244 轮（原生回放未采用） | 三路均通过 236/236 数值样本和 13/13 故障恢复。FactorHiGHS 的完整暖阶段比同矩阵的显式 CHOLMOD 慢 116.35%，因此止于原生回放。[第 244 轮](knowledge/experiments/2026-12-04-自主LP迭代记录.md#r244) |
-| 第 243 轮（原生回放未采用） | 236 份实际矩形的因子和三路解均逐位一致。显式路径完整暖窗口点估计慢 0.18%，对称分解节省大致抵消 Gram 更新。[第 243 轮](knowledge/experiments/2026-12-04-自主LP迭代记录.md#r243) |
-| 第 242 轮（原生回放未采用） | 236/236 矩形和 13/13 故障恢复通过。全量暖分解、检查及回代合计慢 11.63%，实际启用的 16 个模型均慢。[第 242 轮](knowledge/experiments/2026-12-04-自主LP迭代记录.md#r242) |
-| 第 241 轮（未采用） | 三组各 182/182。候选点估计快 0.99%，区间包含持平。73 题跳过启动分解，总分解由 3,944 增至 4,582。[第 241 轮](knowledge/experiments/2026-12-04-自主LP迭代记录.md#r241) |
-| 第 240 轮（未采用） | 三组各 182/182。候选端到端点估计快 1.11%（95.569 毫秒），配对区间跨过持平线。分解由 3,944 增至 4,620。[第 240 轮](knowledge/experiments/2026-12-04-自主LP迭代记录.md#r240) |
-| 第 239 轮（原生回放未采用） | 90/90 符号分析通过，面板工作量代理下降 7.26%。实际数值回放 235/236 达标，共同达标样本的热分解与三路回代合计慢 20.23%。[第 239 轮](knowledge/experiments/2026-12-04-自主LP迭代记录.md#r239) |
-
-[更多轮次的结果与取舍](knowledge/experiments/readme.md)
+| 轮次 | 改动与效果 | 状态 |
+| --- | --- | --- |
+| [第 278 轮](knowledge/experiments/2026-12-13-自主LP迭代记录.md#r278) | 复用回代窄化结果，随第 275–276 轮组合一同通过两批对照、六阶段和生产验证。 | 已采用 |
+| [第 277 轮](knowledge/experiments/2026-12-13-自主LP迭代记录.md#r277) | 六阶段计时，182 次与上轮组合候选非计时结果一致，确认两项主要回代成本。 | 仅诊断 |
+| [第 276 轮](knowledge/experiments/2026-12-13-自主LP迭代记录.md#r276) | 合并首验中的乘积检查与残差归约。组合候选快 6.46%，单独新增改动快 0.23%，两项均未排除持平。 | 未采用 |
 
 ## 逐轮进展
 
-[最新登记第 265 轮（已结项）](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r265) · [最新结项第 265 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r265)
+[最新登记第 278 轮（已结项）](knowledge/experiments/2026-12-13-自主LP迭代记录.md#r278) · [最新结项第 278 轮](knowledge/experiments/2026-12-13-自主LP迭代记录.md#r278)
 
 11 月 1 日后的记录按日期列出，每轮都可查结果、采用结论和证据。[生产 C++ 同步记录](knowledge/experiments/2026-11-01-实验改动同步生产.md) · [完整实验索引](knowledge/experiments/readme.md)
 
-- [12 月 5 日，第 245–265 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md) · [单线程公开对照](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r265) · [四核探索对照](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r263)
-- [12 月 4 日，第 203–244 轮](knowledge/experiments/2026-12-04-自主LP迭代记录.md) · [当前正式版六阶段资格](knowledge/experiments/data/2026-12-04-bounded-lp-verification/evidence/release/official/results/closeout.json)
+- [12 月 13 日，第 273–278 轮](knowledge/experiments/2026-12-13-自主LP迭代记录.md) · [KKT 对称二幂均衡](knowledge/experiments/data/2026-12-13-kkt-radix-equilibration/evidence/postmortem.md) · [首验残差与四批耗时复盘](knowledge/experiments/data/2026-12-13-hsd-deferred-initial-residual/evidence/postmortem.md) · [FGMRES 提前真验](knowledge/experiments/data/2026-12-13-fgmres-infinity-trigger/evidence/postmortem.md) · [首验合并与阶段复盘](knowledge/experiments/data/2026-12-13-hsd-fused-initial-check/evidence/strategy.md) · [回代六阶段](knowledge/experiments/data/2026-12-13-normal-recovery-cost/evidence/report.md) · [正式版与 HiGHS 最终对照](knowledge/experiments/data/2026-12-13-normal-narrow-check/evidence/postmortem.md)
+- [12 月 5 日，第 245–272 轮](knowledge/experiments/2026-12-05-自主LP迭代记录.md) · [单线程公开对照](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r269) · [阶段复盘](knowledge/experiments/data/2026-12-05-cold-simplex-basis-recovery/evidence/strategy.md) · [四核探索对照](knowledge/experiments/2026-12-05-自主LP迭代记录.md#r263)
+- [12 月 4 日，第 203–244 轮](knowledge/experiments/2026-12-04-自主LP迭代记录.md) · [第 230 轮六阶段资格](knowledge/experiments/data/2026-12-04-bounded-lp-verification/evidence/release/official/results/closeout.json)
 - [12 月 3 日，第 188–202 轮](knowledge/experiments/2026-12-03-自主LP迭代记录.md)
 - [11 月 20 日，第 176–187 轮](knowledge/experiments/2026-11-20-自主LP迭代记录.md)
 - [11 月 15 日，第 130–175 轮](knowledge/experiments/2026-11-15-自主LP迭代记录.md)
 - [11 月 14 日，第 128–129 轮](knowledge/experiments/2026-11-14-自主LP迭代记录.md)
 - [截至 11 月 1 日，第 1–127 轮](knowledge/experiments/2026-10-12-Halpern与稀疏内点法迭代.md)
 
-日期页和变更日志可用相同的轮次锚点互查。若只看到 11 月 1 日，或打不开日期页引用的附件，可按提交号核对可见范围。[版本可见范围](knowledge/experiments/readme.md#版本可见范围) · [单轮交付清单](knowledge/governance.md#单轮交付清单)
+每轮使用同一个轮次锚点，从日期页直达报告和变更日志。若目录停在 11 月 1 日，先打开实验索引中的已核对 GitHub 版本。[版本可见范围](knowledge/experiments/readme.md#版本可见范围) · [单轮交付清单](knowledge/governance.md#单轮交付清单)
 
 ## 文档索引
 

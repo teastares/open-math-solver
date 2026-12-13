@@ -1,0 +1,152 @@
+{
+  "round": 278,
+  "role": "stock_pgo_ir_branch_audit",
+  "passed": true,
+  "scored": false,
+  "new_solver_runs": 0,
+  "recollected_profiles": false,
+  "conclusion": "三对差异是重叠检查内部的地址先后次序选择。每个输入跨度在两组中都执行 744 次检查并全部通过，三处均无重叠拒绝。仅凭静态 IR 和现存计数无法确定地址分布变化的原因或其性能影响。",
+  "method": "沿用 generate-stock 实际 -O3、-fprofile-generate 和全部定义、头文件及顺序。仅将 -o、-MT、-MF 重定向到 ir-audit，把 -c 换成 -emit-llvm -S，附加仅输出目标函数的插桩降级前 IR 诊断。paired-generate-stock 使用同一已核对的插桩对象。未重新训练、链接、运行求解或计时。",
+  "command": "stock-command.json",
+  "cwd": "build/release",
+  "compile_exit_code": 0,
+  "reference_profile": "knowledge/experiments/data/2026-12-04-solver-ir-pgo/evidence/relocation/text-remap.profdata",
+  "paired_profile": ".tools/solver-r278-20261213/paired-training-stock/generated.profdata",
+  "function": "_ZNK6solver6detail14NormalCholesky4Impl12solve_workerILb1EEEbRKNS0_16NormalSolveInputENSt3__14spanIdLy18446744073709551615EEERKNS7_8functionIFvvEEEb",
+  "func_hash": 996187044235684826,
+  "num_counters": 267,
+  "indices_zero_based": true,
+  "source": [
+    "include/solver/detail/normal_cholesky.hpp:36-40",
+    "src/normal_cholesky.cpp:100-106",
+    "src/normal_cholesky.cpp:1114-1136"
+  ],
+  "ir_excerpt": "overlap-excerpt.ll",
+  "ir_location": "stock-diagnostic.txt 原样第 1–195 行，含函数签名和三处内联检查。仅为截取，非可独立编译的完整模块。",
+  "interpretation": "IR 参数 %1 是 NormalSolveInput，%2 为输出 span。三个输入成员起始偏移分别是 0、16、32 字节。icmp ugt 的假分支走偶数计数，按 right - left < input.size_bytes() 检查，真分支走奇数计数，按 left - right < output.size_bytes() 检查。后续 phi 才判定是否拒绝，未拒绝分别走计数 0、1、2。",
+  "verification": {
+    "only_differing_counters": [
+      38,
+      39,
+      40,
+      41,
+      44,
+      45
+    ],
+    "remaining_counters_equal": 261,
+    "value_profile_tail_equal": true,
+    "original_record_sha256": "8462b456e15240770efaa1365a8465c1e61a266f0ac0b4fd6c9fd7665ecd4557",
+    "paired_record_sha256": "266fc0fcfbaf5af91c6ce7533344b4c0687762a95b53f5be8ac27131a95bf3eb",
+    "record_encoding": "llvm-profdata show --text --all-functions，UTF-8，行尾 LF，移除记录首尾空白"
+  },
+  "pairs": [
+    {
+      "span": "input.values",
+      "offset_bytes": 0,
+      "element_bytes": 8,
+      "compare_ir_line": 91,
+      "compare": "%65 = icmp ugt ptr %62, %61",
+      "branch": "br i1 %65, label %70, label %66",
+      "input_le_output": {
+        "counter": 38,
+        "block": 66,
+        "ir_line": 95,
+        "original": 561,
+        "paired": 586
+      },
+      "input_gt_output": {
+        "counter": 39,
+        "block": 70,
+        "ir_line": 102,
+        "original": 183,
+        "paired": 158
+      },
+      "both_totals": 744,
+      "nonoverlap_success": {
+        "counter": 0,
+        "ir_line": 113,
+        "original": 744,
+        "paired": 744
+      }
+    },
+    {
+      "span": "input.extended_prefix",
+      "offset_bytes": 16,
+      "element_bytes": 16,
+      "compare_ir_line": 131,
+      "compare": "%89 = icmp ugt ptr %86, %85",
+      "branch": "br i1 %89, label %94, label %90",
+      "input_le_output": {
+        "counter": 40,
+        "block": 90,
+        "ir_line": 135,
+        "original": 622,
+        "paired": 585
+      },
+      "input_gt_output": {
+        "counter": 41,
+        "block": 94,
+        "ir_line": 142,
+        "original": 122,
+        "paired": 159
+      },
+      "both_totals": 744,
+      "nonoverlap_success": {
+        "counter": 1,
+        "ir_line": 153,
+        "original": 744,
+        "paired": 744
+      }
+    },
+    {
+      "span": "input.scaling",
+      "offset_bytes": 32,
+      "element_bytes": 8,
+      "compare_ir_line": 171,
+      "compare": "%113 = icmp ugt ptr %110, %109",
+      "branch": "br i1 %113, label %118, label %114",
+      "input_le_output": {
+        "counter": 44,
+        "block": 114,
+        "ir_line": 175,
+        "original": 653,
+        "paired": 618
+      },
+      "input_gt_output": {
+        "counter": 45,
+        "block": 118,
+        "ir_line": 182,
+        "original": 91,
+        "paired": 126
+      },
+      "both_totals": 744,
+      "nonoverlap_success": {
+        "counter": 2,
+        "ir_line": 193,
+        "original": 744,
+        "paired": 744
+      }
+    }
+  ],
+  "sha256": {
+    ".tools/solver-r278-20261213/generate-stock/compile-command.json": "6fbd4f100e56c1a56389281ed3a4daa96a06e09d59f9e139b81430a0e84a167a",
+    ".tools/solver-r278-20261213/generate-stock/proof.json": "445f7da5f5ea8bd431eff5d02b4e6ca72744b6e5461962f0a87286b02401cc8f",
+    ".tools/solver-r278-20261213/paired-generate-stock/proof.json": "507e7e6176bcf412e7fbb8f41923b2d866cfbedc5a73519aaa24bf9ee3d75190",
+    ".tools/solver-r278-20261213/generate-stock/normal_cholesky.cpp.obj": "55b4e505d66774425f159bcddf9f7b1618bac6a1224fa4c38a8a062d21a18368",
+    "src/normal_cholesky.cpp": "18e76998ff91798de00c2108deb7388880a3a06adda826eea9d338e3e00f5007",
+    "include/solver/detail/normal_cholesky.hpp": "12de6b769bb35f3c564b2c6ba7258a944cf1e066716abdf106dbbb2229bdc2a4",
+    ".tools/solver-r278-20261213/stock-training-delta.json": "2d41df4e28a700034927d4d71306c43ac0ddbe8439b57b0ac03da6c20d39d644",
+    "knowledge/experiments/data/2026-12-04-solver-ir-pgo/evidence/relocation/text-remap.profdata": "b4dcfc411f377c01b79bd34422c4a6d15321cc0de085f8f2d2da4b81c5487931",
+    ".tools/solver-r278-20261213/paired-training-stock/generated.profdata": "a1d4b766ff9a793848961cff80e48f7df28f14b4d46581ecb8840f97dcf44927",
+    ".tools/solver-r278-20261213/paired-training-stock/proof.json": "bef5f6785a36a0a43cbf136efe4b8d5b1b0aed70d4c8f3d286616ab35ce0e9c4",
+    ".tools/solver-r278-20261213/paired-training-stock/capture.json": "bb881d48cb4f3d47212e3f9a51e30611572ce74b982c1793bbacfd41f5aa1d10",
+    ".tools/llvm-mingw-20261006-ucrt-x86_64/bin/clang++.exe": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+    ".tools/llvm-mingw-20261006-ucrt-x86_64/bin/clang-23.exe": "6fb0b2960b4980f8b11bf8f11f530de6df5e4673605dae03fe1f07e2876edffa",
+    ".tools/llvm-mingw-20261006-ucrt-x86_64/bin/llvm-profdata.exe": "055c3f0e3bbb84b834e5f00ac6c5b86acc36791f97b65d5013226f2d7f55e691",
+    ".tools/solver-r278-20261213/ir-audit/stock-command.json": "a1f8642b494ed8c0ea02b00738d9f905bc0baf7895066b1051e4aa32af730e6e",
+    ".tools/solver-r278-20261213/ir-audit/stock.ll": "46bdb556681253a03a9eb73bac9cad2a42433802a8cf3f5ea27e89f640634bb3",
+    ".tools/solver-r278-20261213/ir-audit/stock.d": "d742ad763ecd3bf6dbded250b31fa379eea112a0e1821eff7cef1eb344cf2c60",
+    ".tools/solver-r278-20261213/ir-audit/stock-diagnostic.txt": "0ecb3b122e240aeb1d5342c61384a27c44da9564e1823f6c5d381911cbdee63b",
+    ".tools/solver-r278-20261213/ir-audit/overlap-excerpt.ll": "94e55905228648968199703a5d0c97c6da7b5d6db5094a07d0cd9b175e60b724"
+  }
+}

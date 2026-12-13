@@ -87,7 +87,9 @@ Normal 另保留显式内部接口 `factor_exchange(vector&)`，与原 `factor(s
 
 ### 公开 LP 对照配置
 
-在 PowerShell 中，下面的命令将第 261 轮正式 C++ 路径的完整参数用于仓库自带的单题夹具。正式路径使用第 230 轮发布构建。整批对照的模型、重复次数、运行顺序、环境变量和进程时限按冻结计划执行。[正式构建证明](experiments/data/2026-12-04-bounded-lp-verification/evidence/production-adoption/manifest.json) · 第 261 轮冻结计划（仅本机，`knowledge/experiments/data/2026-12-05-initial-presolve-activities/evidence/public/plan.json`） · [公开对照复盘](experiments/data/2026-12-05-initial-presolve-activities/evidence/postmortem.md)
+在仓库根目录运行下面的 PowerShell 命令，可用第 278 轮六阶段末批的完整 IPM 参数求解单题夹具。末批使用锁定的 Windows Clang/MinGW Release 及 PGO 配置。新建 CMake 构建默认关闭 PGO，同样的命令仍可运行对应的求解路径。公开耗时来自已核验的正式构建。[正式构建证明](experiments/data/2026-12-13-normal-narrow-check/evidence/production-adoption/manifest.json) · [PGO 配置](#使用编译器执行计数)
+
+四组首批和反序均为 91 道题、每组每题两次。发布验证的末批为同一组题，IPM 与 HiGHS 各一次。原模型使用绝对容差 1e−7、相对容差 1e−9。均为单线程、5 秒求解含验算、35 秒进程时限。运行顺序与环境由计划确定。[第 278 轮报告](experiments/data/2026-12-13-normal-narrow-check/evidence/postmortem.md) · [末批复核](experiments/data/2026-12-13-normal-narrow-check/evidence/release/official/verification.json)。计划仅本机保存在 `knowledge/experiments/data/2026-12-13-normal-narrow-check/evidence/` 的 `public/plan.json`、`public-confirmation/plan.json`、`increment/plan.json` 和 `release/official/plan.json`。
 
 ```powershell
 $ipmOptions = @(
@@ -150,7 +152,13 @@ OpenBLAS 必须先于主项目配置完成安装，因为 SuiteSparse 在配置�
 
 第 228 轮正式二进制在锁定 Windows Clang MinGW Release 中显式使用 `SOLVER_PGO_MODE=USE`，`SOLVER_PGO_PROFILE` 为归档计数文件的绝对路径。全新配置的默认值是 `OFF`。需要重新训练时可在独立 Release 构建选 `GENERATE`，对与公开评测分离的训练 LP 运行 CLI，用 `llvm-profdata merge` 合成计数，再在独立无插桩构建选 `USE`。私有函数计数键可能包含源码路径。移动源码后应重新训练，或在独立构建中核对计数迁移和机器码等价。[构建和计数原件](experiments/2026-12-04-自主LP迭代记录.md#r228) · [正式采用清单](../knowledge/experiments/data/2026-12-04-solver-ir-pgo/evidence/production-adoption/manifest.json)
 
-第 230 轮正式构建的普通 PGO 编译单元继续读取第 228 轮的归档计数。正式缓存的 `CMAKE_PROJECT_solver_INCLUDE` 指向第 230 轮的组合钩子，由同目录的刷新计数覆盖两份验算源的 PGO 权重。原始精度和范围条件由验算器自动判断，命令行供原模型和共同质量检查的参数沿用原值。[固定 CMake 钩子](experiments/data/2026-12-04-bounded-lp-verification/evidence/release-prep/scoped-release.cmake) · [正式路径复核](experiments/data/2026-12-04-bounded-lp-verification/evidence/production-adoption/manifest.json)
+第 278 轮生产构建沿用第 228 轮的基础计数。正式缓存的 `CMAKE_PROJECT_solver_INCLUDE` 显式指向[第 278 轮钩子](experiments/data/2026-12-13-normal-narrow-check/evidence/release-prep/scoped-release.cmake)，其中包含第 230 轮的两处验算计数覆盖。13 个 PGO 编译单元中，9 个使用基础计数，2 个使用验算计数，`solver_ipm_shared` 的 `src/ipm.cpp` 和 `solver_normal_cholesky` 的 `src/normal_cholesky.cpp` 分别使用该钩子同目录的 `ipm.profdata` 和 `normal.profdata`。观察和测试目标不套用这两个专用剖面。正式构建的程序与通过 500 次验证的程序逐字节相同。[构建图检查](experiments/data/2026-12-13-normal-narrow-check/evidence/production-adoption/release-graph-proof.json) · [重建程序比对](experiments/data/2026-12-13-normal-narrow-check/evidence/production-adoption/release-pe-comparison.json)
+
+### 核对模板与弱链接函数的 PGO 计数
+
+第 275 轮在本机 Clang/MinGW 上发现，单独启用 `-Werror=profile-instr-out-of-date` 时，联立求解模板的控制流散列变化可能不发出警告。使用本机工具链复核改过模板的候选时，在独立输出目录沿用原编译参数，加上 `-mllvm -no-pgo-warn-mismatch-comdat-weak=false`。保留诊断原件，核对规范化目标文件与参测对象的一致性。其他工具链先检查是否支持该选项。也可用插桩构建逐函数比对实际控制流散列、计数长度与原剖面。单看编译返回值不足以断定计数生效。
+
+发现失配时，使用同一组与公开题分离的合成训练 LP 重建两臂的对应计数。核对未涉及的记录逐条不变、原版的正式执行计数和规范化程序映像可复现，再用匹配构建计时。第 275 轮验证了刷新前后一个模板实例的差异，并查出上一轮候选的三处历史失配。[诊断实例](experiments/data/2026-12-13-fgmres-infinity-trigger/evidence/audit/verification.json) · [匹配构建](experiments/data/2026-12-13-fgmres-infinity-trigger/evidence/build/matched-build-proof.json) · [原始资料与复盘](experiments/data/2026-12-13-fgmres-infinity-trigger/evidence/postmortem.md)
 
 ## 单个模型求解
 
@@ -225,9 +233,9 @@ normal各显式Gram路径共用的装配在long double指数范围足够时，�
 
 normal 的 Gram 形成工作与 S/L 结构容量由[适配器](../src/normal_cholesky.cpp)中的显式预算限制，超限报告失败，不自动更换后端；上述带结构回退的模式另按各自约定处理。factorhighs 的[适配器](../src/multifrontal_ldl.cpp)另限制输入/预测填充及超节点工作区估计。这些是实验容量边界，不是进程内存硬上限。第三方库调用前后检查预算，不保证库内部硬中断。
 
-`--ipm-method mehrotra|homogeneous` 选择自主内点方法，默认 mehrotra，继续原预测校正循环。homogeneous 是独立的连续 LP 齐次嵌入实验：增加正 τ、κ，把工作模型目标间隙并入联立 Newton 方程；每次分解求一次常数右端，预测和校正分别求方向右端并共享该常数解。接口与标量消元见[齐次接口](../include/solver/detail/ipm_homogeneous.hpp)，具体方程、来源和实测得失见[第四十一轮](experiments/2026-10-12-Halpern与稀疏内点法迭代.md)。
+`--ipm-method mehrotra|homogeneous` 选择自主内点方法，默认 mehrotra，继续原预测校正循环。homogeneous 是连续 LP 的可选齐次嵌入方法：增加正 τ、κ，把工作模型目标间隙并入联立 Newton 方程；每次分解求一次常数右端，预测和校正分别求方向右端并共享该常数解。接口与标量消元见[齐次接口](../include/solver/detail/ipm_homogeneous.hpp)，具体方程、来源和实测得失见[第四十一轮](experiments/2026-10-12-Halpern与稀疏内点法迭代.md)。
 
-homogeneous 支持 strict 或下述 homogeneous_scaled、homogeneous_repair，要求零方向重试/历史/中央校正和关闭非精确预筛选；原分解器前置条件、固定变量处理和缩放选项仍适用。共同步长包含不等式 s/z 及 τ/κ，等式对偶保持自由；先把规范坐标除 τ，再恢复原固定常量及行对偶，最终验算不放宽。更新在完整有限性、正性及预算检查后一次提交，不用标量下限掩盖退化，不由 τ/κ 比例宣称不可行或无界。尚未实现完整证书、构基或 crossover。
+homogeneous 支持 strict 或下述 homogeneous_scaled、homogeneous_repair，要求零方向重试/历史/中央校正和关闭非精确预筛选；原分解器前置条件、固定变量处理和缩放选项仍适用。共同步长包含不等式 s/z 及 τ/κ，等式对偶保持自由；先把规范坐标除 τ，再恢复原固定常量及行对偶，最终验算不放宽。更新在完整有限性、正性及预算检查后一次提交，不用标量下限掩盖退化，不可行或无界的判定不能只依据 τ/κ 比例。交叉默认关闭。显式启用 `--ipm-crossover on` 时，由 IPX 执行构基与交叉。启用暖基清理时，通过 BASICLU 复用该基并继续原模型验算。一般不可行或无界证书仍未实现。[交叉与暖基配置](#暖基清理与因子复用)
 
 `ipm_homogeneous_constant_solves` 和 `ipm_homogeneous_direction_solves` 在实际启动相应 KKT 求解前计数，失败的已启动工作保留；初始化辅助求解不计入这两项，但分解/精化仍进入原有统计。strict 完整外层迭代各为1和2次，其内部精化可能额外回代；homogeneous_scaled 则按每次直接回代计数，方向计数包含完整IR校正。因此它们不能跨精度模式当作相同的总浮点工作。`ipm_homogeneous_tau/kappa` 记录最近完整提交的内部点，可能与报告中保留的较早可行解不同。齐次初始化前两标量为 null，普通 IPM 方法计数为整数零且标量 null，非 IPM 四项均 null。比较工具的 `--reference-ipm-method` 独立设置参考方法；显式方法必须与实际报告一致。
 
@@ -373,7 +381,7 @@ $pythonExecutable = Join-Path (Join-Path '.tools' $pythonDirectory) 'python.exe'
 
 自主路径在原始坐标额外检查行对偶符号、约化成本残差和去目标常数后的间隙。只有全部通过才报告 `optimal` 与 `primal_dual_residuals_checked`。`row_dual` 使用规范化最小化问题的符号：正值对应行下界；即使原模型是最大化也遵循这一约定。HiGHS 与 PDHG 在验算前将有限行乘子投影到合法行对偶域，再独立重算残差和间隙；非有限乘子不会被投影隐藏。IPM 从非负锥及自由等式乘子恢复原行对偶，再直接严格验算。报告中的向量是投影后的实际验算向量，严格检查器本身仍拒绝错误符号。`dual_objective_estimate` 可能不构成有效界，因此不代替 `best_bound`；例如非零残差指向无限变量界时，后者为空，数值残差仍可能在容差内。修正界也只按浮点算术计算，**没有精确算术或有向舍入认证，不能据此宣称获得严格剪枝证书**。
 
-自主路径拒绝整数模型且不会回退 HiGHS。IPM 有显式固定变量代入实验；尚未实现一般不可行/无界证书、其他通用预求解、外部热启动或构基；不收敛时返回未完成或数值错误。
+自主后端仅支持连续 LP。IPM 支持显式固定变量代入，也可选用 HiGHS 预处理、IPX 交叉和 BASICLU 暖基清理。当前接口缺少外部热启动及一般不可行或无界证书。未收敛时返回未完成或数值错误。[交叉与暖基配置](#暖基清理与因子复用)
 
 HiGHS 使用进程级线程调度器，其后端求解在同一进程内串行进入，避免不同线程配置冲突；单次求解可配置后端线程数。自主文件路径复用受保护的解析阶段，随后释放后端锁；纯数值路线自主迭代，显式预处理及交叉路线还使用上述外部组件。当前没有并行或集群扩展性结论。
 

@@ -1,0 +1,394 @@
+--- a/include/solver/detail/warm_cleanup.hpp
++++ b/include/solver/detail/warm_cleanup.hpp
+@@ -5,8 +5,9 @@
+ // 锁定来源为HiGHS 1.15.1的highs/ipm/basiclu；保留原依赖的许可证和归属。
+ #include "solver/detail/ipx_crossover.hpp"
+ #include "ipm/basiclu/basiclu.h"
+ #include "solver/detail/dual_row_price.hpp"
++#include <array>
+ #include <bit>
+ #include <type_traits>
+
+ namespace solver::detail::warm_cleanup {
+@@ -46,16 +47,19 @@
+   const cross::Prepared& prepared;
+   std::span<const Index> variable_status, row_status;
+   std::span<const double> structural_seed;
+ };
++enum class RebuildRecoveryMode { disabled, original, refine, refactor };
++enum class RebuildRecoveryPhase { initial, zero_cost, restoring, restored_objective, original_objective };
+ struct Limits {
+   std::uint64_t max_steps = 64;
+   bool dual_cleanup = false;
+   bool feasibility_first = false;
+   bool incremental_feasibility_update = false;
+   bool incremental_objective_dual_update = false;
+   bool sparse_dual_pricing = false;
+   bool track_dual_pricing = false;
++  RebuildRecoveryMode rebuild_recovery = RebuildRecoveryMode::disabled;
+ };
+ struct CallStats {
+   std::uint64_t started = 0, completed = 0;
+   std::optional<Index> rc;
+@@ -94,8 +98,22 @@
+   std::uint64_t legacy_entries = 0, row_entries = 0, dense_entries = 0;
+   std::uint64_t ratio_columns = 0, index_entries = 0, trace = 0;
+   // 定价计时的子项，汇总总成本时不得重复相加。
+   double setup_seconds = 0;
++};
++struct RebuildRecoveryPhaseStats {
++  std::uint64_t eligible = 0, primal_only = 0, dual_only = 0, both = 0;
++  std::uint64_t attempted = 0, accepted = 0, rejected = 0;
++};
++struct RebuildRecoveryStats {
++  RebuildRecoveryMode mode = RebuildRecoveryMode::disabled;
++  std::array<RebuildRecoveryPhaseStats, 5> phase{};
++  std::uint64_t primal_correction_solves = 0, dual_correction_solves = 0;
++  std::uint64_t same_basis_refactorizations = 0, trial_failures = 0;
++  double seconds = 0;
++  bool resumed_then_failed = false;
++  std::optional<Checks> last_original, last_trial;
++  std::optional<RebuildRecoveryPhase> last_phase;
+ };
+ struct Stats {
+   CallStats init, factor, solve_n, solve_t, ftran, btran, update;
+   std::uint64_t steps_started = 0, steps_completed = 0, pivots = 0, bound_flips = 0, zero_steps = 0;
+@@ -123,8 +141,9 @@
+   std::uint64_t feasibility_steps = 0;
+   FeasibilityUpdateLive feasibility_update_live;
+   ObjectiveUpdateLive objective_update_live;
+   RowPricingStats row_pricing;
++  RebuildRecoveryStats rebuild_recovery;
+ };
+ struct Result {
+   Status status = Status::exception;
+   std::string message;
+@@ -227,8 +246,9 @@
+   Result result;
+   result.stats.dual_enabled = limits.dual_cleanup || limits.feasibility_first;
+   result.stats.feasibility_update_live.enabled = limits.incremental_feasibility_update;
+   result.stats.objective_update_live.enabled = limits.incremental_objective_dual_update;
++  result.stats.rebuild_recovery.mode = limits.rebuild_recovery;
+   detail::Work<Budget> work{absolute_deadline, budget, result.stats};
+   try {
+     {
+       auto& stats = result.stats;
+@@ -359,9 +379,10 @@
+       require_ok(native(stats.init, "initialize", [&] { return basiclu_obj_initialize(&lu, static_cast<Index>(m)); }));
+       std::vector<Index> bp, bi;
+       std::vector<double> bx;
+       std::uint64_t updates_since_factor = 0;
+-      const auto factorize = [&](bool refactor) {
++      const auto factorize = [&](bool refactor, basiclu_object* replacement = nullptr) {
++        auto& target = replacement ? *replacement : lu;
+         stats.stage = "factor"; work.check();
+         bp.clear(); bi.clear(); bx.clear(); bp.push_back(0);
+         for (const Index basic : basis) {
+           work.tick();
+@@ -374,47 +395,219 @@
+         const Index dummy_index = 0;
+         const double dummy_value = 0;
+         const Index rc = native(stats.factor, "factor", [&] {
+           if (refactor) ++stats.refactors;
+-          return basiclu_obj_factorize(&lu, bp.data(), bp.data() + 1,
++          if (replacement) ++stats.rebuild_recovery.same_basis_refactorizations;
++          return basiclu_obj_factorize(&target, bp.data(), bp.data() + 1,
+               bi.empty() ? &dummy_index : bi.data(), bx.empty() ? &dummy_value : bx.data());
+         });
+         if (rc == BASICLU_WARNING_singular_matrix)
+           throw Failure(Status::singular_basis, "给定基数值奇异，不接受BASICLU自动补入单位列");
+         require_ok(rc);
+-        if (lu.xstore[BASICLU_RANK] != static_cast<double>(m))
++        if (target.xstore[BASICLU_RANK] != static_cast<double>(m))
+           throw Failure(Status::singular_basis, "给定基的数值秩不足");
+-        updates_since_factor = 0;
++        if (!replacement) updates_since_factor = 0;
+       };
+       factorize(false);
+       std::vector<double> rhs(m), basic_values(m), dual_rhs(m);
+       std::vector<LD> rhs_wide(m), activity(m), products(total), reduced(total);
+       bool dual_active = false, feasibility_active = false, live_predicate = false;
+-      const auto check_nonbasic_dual = [&](bool may_start_feasibility = false) {
+-        stats.stage = "dual_check";
+-        detail::Timed timer(stats.dual_check_seconds);
+-        work.check(); ++stats.dual_checks_started;
++      const auto measure_nonbasic_dual = [&](Checks& checks, const auto& tested_values,
++          const auto& tested_products, const auto& tested_reduced) {
+         LD violation = 0, maximum_ratio = 0;
+         for (std::size_t col = 0; col < total; ++col) {
+           work.tick();
+           if (position[col] >= 0 || lower[col] == upper[col]) continue;
+           // 依据真实非基位置，不将IPX的-3状态误当作固定的移动方向。
+-          const LD error = values[col] == lower[col] ? std::max<LD>(0, -reduced[col]) :
+-              values[col] == upper[col] ? std::max<LD>(0, reduced[col]) : std::abs(reduced[col]);
++          const LD error = tested_values[col] == lower[col] ? std::max<LD>(0, -tested_reduced[col]) :
++              tested_values[col] == upper[col] ? std::max<LD>(0, tested_reduced[col]) : std::abs(tested_reduced[col]);
+           const LD allowed = static_cast<LD>(optimality_options.dual_absolute) +
+-              static_cast<LD>(optimality_options.dual_relative) * std::max(std::abs(static_cast<LD>(costs[col])), std::abs(products[col]));
++              static_cast<LD>(optimality_options.dual_relative) * std::max(std::abs(static_cast<LD>(costs[col])), std::abs(tested_products[col]));
+           violation = std::max(violation, error);
+           maximum_ratio = std::max(maximum_ratio, detail::ratio(error, allowed));
+         }
+-        auto& checks = *stats.last_checks;
+         checks.nonbasic_dual_checked = true;
+         checks.nonbasic_dual_feasible = maximum_ratio <= 1;
+         checks.nonbasic_dual_violation = violation; checks.nonbasic_dual_ratio = maximum_ratio;
++      };
++      const auto check_nonbasic_dual = [&](bool may_start_feasibility = false) {
++        stats.stage = "dual_check";
++        detail::Timed timer(stats.dual_check_seconds);
++        work.check(); ++stats.dual_checks_started;
++        auto& checks = *stats.last_checks;
++        if (!checks.nonbasic_dual_checked) measure_nonbasic_dual(checks, values, products, reduced);
+         if (stats.rebuild_completed == 1) stats.initial_checks = checks;
+         ++stats.dual_checks_completed; work.check();
+         if (!checks.nonbasic_dual_feasible && !may_start_feasibility)
+           throw Failure(Status::dual_infeasible, "暖基完整非基约化成本不满足当前位置的对偶资格，未执行对偶Phase I");
+         return checks.nonbasic_dual_feasible;
++      };
++      const auto assess_rebuild = [&](const auto& tested_basic, const auto& tested_pi,
++          auto& tested_values, auto& tested_activity, auto& tested_products, auto& tested_reduced,
++          bool& tested_live) {
++        // 零成本时随原重建检查可复用的对偶状态。
++        tested_live = limits.incremental_feasibility_update && feasibility_active;
++        for (std::size_t row = 0; row < m; ++row) {
++          work.tick();
++          if (!std::isfinite(tested_basic[row]) || !std::isfinite(tested_pi[row]))
++            throw Failure(Status::numerical_error, "暖基重建点或转置解非有限");
++          if (tested_live && tested_pi[row] != 0) tested_live = false;
++          tested_values[static_cast<std::size_t>(basis[row])] = tested_basic[row]; tested_activity[row] = 0;
++        }
++        Checks checks;
++        for (std::size_t col = 0; col < total; ++col) {
++          work.tick(); tested_products[col] = 0;
++          column(col, [&](std::size_t row, double a) {
++            detail::add(tested_activity[row], static_cast<LD>(a) * tested_values[col]);
++            detail::add(tested_products[col], static_cast<LD>(a) * tested_pi[row]);
++          });
++          tested_reduced[col] = static_cast<LD>(costs[col]) - tested_products[col];
++          if (!std::isfinite(tested_reduced[col])) throw Failure(Status::numerical_error, "暖基约化成本非有限");
++          if (tested_live && (costs[col] != 0 || tested_products[col] != 0 || tested_reduced[col] != 0)) tested_live = false;
++          for (int side = 0; side < 2; ++side) {
++            const double bound = side == 0 ? lower[col] : upper[col];
++            if (!std::isfinite(bound)) continue;
++            const LD violation = std::max<LD>(0, side == 0 ? static_cast<LD>(bound) - tested_values[col] : static_cast<LD>(tested_values[col]) - bound);
++            const LD allowed = static_cast<LD>(tolerances.feasibility_absolute) +
++                static_cast<LD>(tolerances.feasibility_relative) * std::max(std::abs(static_cast<LD>(tested_values[col])), std::abs(static_cast<LD>(bound)));
++            checks.bound_violation = std::max(checks.bound_violation, violation);
++            checks.bound_ratio = std::max(checks.bound_ratio, detail::ratio(violation, allowed));
++          }
++          if (position[col] >= 0) {
++            const LD error = std::abs(tested_reduced[col]);
++            const LD allowed = static_cast<LD>(optimality_options.dual_absolute) +
++                static_cast<LD>(optimality_options.dual_relative) * std::max(std::abs(static_cast<LD>(costs[col])), std::abs(tested_products[col]));
++            checks.basic_dual_residual = std::max(checks.basic_dual_residual, error);
++            checks.basic_dual_ratio = std::max(checks.basic_dual_ratio, detail::ratio(error, allowed));
++          }
++        }
++        for (std::size_t row = 0; row < m; ++row) {
++          work.tick();
++          const LD error = std::abs(tested_activity[row] - p.rhs[row]);
++          const LD allowed = static_cast<LD>(tolerances.feasibility_absolute) +
++              static_cast<LD>(tolerances.feasibility_relative) * std::max(std::abs(tested_activity[row]), std::abs(static_cast<LD>(p.rhs[row])));
++          checks.equation_residual = std::max(checks.equation_residual, error);
++          checks.equation_ratio = std::max(checks.equation_ratio, detail::ratio(error, allowed));
++        }
++        checks.valid = true;
++        checks.primal_feasible = checks.equation_ratio <= 1 && checks.bound_ratio <= 1;
++        checks.basis_dual_feasible = checks.basic_dual_ratio <= 1;
++        return checks;
++      };
++      const auto recovery_phase = [&](bool restoring) {
++        if (stats.rebuild_started == 1) return RebuildRecoveryPhase::initial;
++        if (feasibility_active) return RebuildRecoveryPhase::zero_cost;
++        if (restoring) return RebuildRecoveryPhase::restoring;
++        if (stats.objective_restored) return RebuildRecoveryPhase::restored_objective;
++        return RebuildRecoveryPhase::original_objective;
++      };
++      const auto try_rebuild_recovery = [&](Checks& original, bool may_start_feasibility, bool restoring) {
++        auto& recovery = stats.rebuild_recovery;
++        if (recovery.mode == RebuildRecoveryMode::disabled) return false;
++        const bool primal_defect = !(original.equation_ratio <= 1);
++        const bool dual_defect = !original.basis_dual_feasible;
++        const bool planned_feasibility = may_start_feasibility && !original.primal_feasible &&
++            !primal_defect && dual_defect;
++        if ((!primal_defect && !dual_defect) || planned_feasibility) return false;
++
++        const auto phase = recovery_phase(restoring);
++        auto& counts = recovery.phase[static_cast<std::size_t>(phase)];
++        ++counts.eligible;
++        if (primal_defect && dual_defect) ++counts.both;
++        else if (primal_defect) ++counts.primal_only;
++        else ++counts.dual_only;
++        recovery.last_original = original;
++        recovery.last_trial.reset();
++        recovery.last_phase = phase;
++        if (recovery.mode == RebuildRecoveryMode::original) return false;
++
++        detail::Timed timer(recovery.seconds);
++        stats.stage = "rebuild_recovery";
++        work.check();
++        ++counts.attempted;
++        bool recovered = false;
++        try {
++          std::vector<double> trial_basic(m), trial_pi(m), trial_values(total);
++          std::vector<LD> trial_activity(m), trial_products(total), trial_reduced(total);
++          bool trial_live = false;
++          detail::FactorOwner trial_owner;
++          if (recovery.mode == RebuildRecoveryMode::refine) {
++            const auto correct = [&](std::vector<double>& trial, const std::vector<double>& previous,
++                bool required, char trans, auto&& residual, CallStats& calls, std::uint64_t& solves) {
++              if (!required) {
++                for (std::size_t row = 0; row < m; ++row) { work.tick(); trial[row] = previous[row]; }
++                return;
++              }
++              std::vector<double> correction_rhs(m);
++              for (std::size_t row = 0; row < m; ++row) {
++                work.tick(); correction_rhs[row] = detail::narrow(residual(row));
++              }
++              require_ok(native(calls, trans == 'N' ? "rebuild_recovery_solve_n" : "rebuild_recovery_solve_t", [&] {
++                ++solves;
++                return basiclu_obj_solve_dense(&lu, correction_rhs.data(), trial.data(), trans);
++              }));
++              for (std::size_t row = 0; row < m; ++row) {
++                work.tick(); trial[row] = detail::narrow(static_cast<LD>(previous[row]) + trial[row]);
++              }
++            };
++            correct(trial_basic, basic_values, primal_defect, 'N', [&](std::size_t row) {
++              return static_cast<LD>(p.rhs[row]) - activity[row];
++            }, stats.solve_n, recovery.primal_correction_solves);
++            correct(trial_pi, pi, dual_defect, 'T', [&](std::size_t row) {
++              const auto col = static_cast<std::size_t>(basis[row]);
++              return static_cast<LD>(costs[col]) - products[col];
++            }, stats.solve_t, recovery.dual_correction_solves);
++          } else {
++            auto& trial_factor = trial_owner.object;
++            require_ok(native(stats.init, "rebuild_recovery_initialize", [&] {
++              return basiclu_obj_initialize(&trial_factor, static_cast<Index>(m));
++            }));
++            factorize(true, &trial_factor);
++            require_ok(native(stats.solve_n, "rebuild_recovery_solve_n", [&] {
++              return basiclu_obj_solve_dense(&trial_factor, rhs.data(), trial_basic.data(), 'N');
++            }));
++            require_ok(native(stats.solve_t, "rebuild_recovery_solve_t", [&] {
++              return basiclu_obj_solve_dense(&trial_factor, dual_rhs.data(), trial_pi.data(), 'T');
++            }));
++          }
++          stats.stage = "rebuild_recovery_assess";
++          for (std::size_t col = 0; col < total; ++col) { work.tick(); trial_values[col] = nonbasic[col]; }
++          auto tested = assess_rebuild(trial_basic, trial_pi, trial_values, trial_activity,
++              trial_products, trial_reduced, trial_live);
++          bool can_continue = tested.equation_ratio <= 1 && tested.basis_dual_feasible &&
++              (tested.primal_feasible || (!restoring && stats.dual_enabled));
++          if (can_continue && (!tested.primal_feasible || dual_active)) {
++            measure_nonbasic_dual(tested, trial_values, trial_products, trial_reduced);
++            can_continue = tested.nonbasic_dual_feasible || (!tested.primal_feasible && may_start_feasibility);
++          }
++          recovery.last_trial = tested;
++          work.check();
++          if (can_continue) {
++            if (recovery.mode == RebuildRecoveryMode::refactor) {
++              std::swap(lu, trial_owner.object);
++              updates_since_factor = 0;
++            }
++            basic_values.swap(trial_basic);
++            pi.swap(trial_pi);
++            values.swap(trial_values);
++            activity.swap(trial_activity);
++            products.swap(trial_products);
++            reduced.swap(trial_reduced);
++            live_predicate = trial_live;
++            original = tested;
++            recovered = true;
++            ++counts.accepted;
++          } else {
++            ++counts.rejected;
++          }
++        } catch (const Failure& failure) {
++          if (failure.status != Status::numerical_error && failure.status != Status::singular_basis) throw;
++          ++recovery.trial_failures;
++          ++counts.rejected;
++        }
++        stats.stage = "rebuild";
++        work.check();
++        return recovered;
+       };
+       const auto rebuild = [&](bool may_start_feasibility = false, bool restoring = false) {
+         stats.stage = "rebuild";
+         detail::Timed timer(stats.rebuild_seconds);
+@@ -430,58 +623,16 @@
+         }
+         require_ok(native(stats.solve_n, "solve_n", [&] { return basiclu_obj_solve_dense(&lu, rhs.data(), basic_values.data(), 'N'); }));
+         require_ok(native(stats.solve_t, "solve_t", [&] { return basiclu_obj_solve_dense(&lu, dual_rhs.data(), pi.data(), 'T'); }));
+         stats.stage = "rebuild";
+-        // 零成本时随原重建检查可复用的对偶状态。
+-        live_predicate = limits.incremental_feasibility_update && feasibility_active;
+-        for (std::size_t row = 0; row < m; ++row) {
+-          work.tick();
+-          if (!std::isfinite(basic_values[row]) || !std::isfinite(pi[row]))
+-            throw Failure(Status::numerical_error, "暖基重建点或转置解非有限");
+-          if (live_predicate && pi[row] != 0) live_predicate = false;
+-          values[static_cast<std::size_t>(basis[row])] = basic_values[row]; activity[row] = 0;
+-        }
+-        Checks checks;
+-        for (std::size_t col = 0; col < total; ++col) {
+-          work.tick(); products[col] = 0;
+-          column(col, [&](std::size_t row, double a) {
+-            detail::add(activity[row], static_cast<LD>(a) * values[col]);
+-            detail::add(products[col], static_cast<LD>(a) * pi[row]);
+-          });
+-          reduced[col] = static_cast<LD>(costs[col]) - products[col];
+-          if (!std::isfinite(reduced[col])) throw Failure(Status::numerical_error, "暖基约化成本非有限");
+-          if (live_predicate && (costs[col] != 0 || products[col] != 0 || reduced[col] != 0)) live_predicate = false;
+-          for (int side = 0; side < 2; ++side) {
+-            const double bound = side == 0 ? lower[col] : upper[col];
+-            if (!std::isfinite(bound)) continue;
+-            const LD violation = std::max<LD>(0, side == 0 ? static_cast<LD>(bound) - values[col] : static_cast<LD>(values[col]) - bound);
+-            const LD allowed = static_cast<LD>(tolerances.feasibility_absolute) +
+-                static_cast<LD>(tolerances.feasibility_relative) * std::max(std::abs(static_cast<LD>(values[col])), std::abs(static_cast<LD>(bound)));
+-            checks.bound_violation = std::max(checks.bound_violation, violation);
+-            checks.bound_ratio = std::max(checks.bound_ratio, detail::ratio(violation, allowed));
+-          }
+-          if (position[col] >= 0) {
+-            const LD error = std::abs(reduced[col]);
+-            const LD allowed = static_cast<LD>(optimality_options.dual_absolute) +
+-                static_cast<LD>(optimality_options.dual_relative) * std::max(std::abs(static_cast<LD>(costs[col])), std::abs(products[col]));
+-            checks.basic_dual_residual = std::max(checks.basic_dual_residual, error);
+-            checks.basic_dual_ratio = std::max(checks.basic_dual_ratio, detail::ratio(error, allowed));
+-          }
+-        }
+-        for (std::size_t row = 0; row < m; ++row) {
+-          work.tick();
+-          const LD error = std::abs(activity[row] - p.rhs[row]);
+-          const LD allowed = static_cast<LD>(tolerances.feasibility_absolute) +
+-              static_cast<LD>(tolerances.feasibility_relative) * std::max(std::abs(activity[row]), std::abs(static_cast<LD>(p.rhs[row])));
+-          checks.equation_residual = std::max(checks.equation_residual, error);
+-          checks.equation_ratio = std::max(checks.equation_ratio, detail::ratio(error, allowed));
+-        }
+-        checks.valid = true;
+-        checks.primal_feasible = checks.equation_ratio <= 1 && checks.bound_ratio <= 1;
+-        checks.basis_dual_feasible = checks.basic_dual_ratio <= 1;
++        auto checks = assess_rebuild(basic_values, pi, values, activity, products, reduced, live_predicate);
+         stats.last_checks = checks;
+         if (!stats.initial_checks) stats.initial_checks = checks;
+         ++stats.rebuild_completed; work.check();
++        if (try_rebuild_recovery(checks, may_start_feasibility, restoring)) {
++          stats.last_checks = checks;
++          if (stats.rebuild_completed == 1) stats.initial_checks = checks;
++        }
+         if (!checks.primal_feasible) {
+           if (may_start_feasibility && checks.equation_ratio <= 1 && !checks.basis_dual_feasible) return;
+           if (restoring || !stats.dual_enabled || checks.equation_ratio > 1 || !checks.basis_dual_feasible)
+             throw Failure(Status::primal_infeasible, "给定或更新基重建后原始不可行，未执行Phase I");
+@@ -1193,8 +1344,11 @@
+   if (finish >= absolute_deadline) {
+     result.status = Status::time_limit; result.message = "暖基原型含清理总成本达到绝对截止时点";
+   }
+   if (result.status != Status::accepted) {
++    auto& recovery = result.stats.rebuild_recovery;
++    recovery.resumed_then_failed = std::any_of(recovery.phase.begin(), recovery.phase.end(),
++        [](const auto& phase) { return phase.accepted != 0; });
+     std::vector<double>().swap(result.x); std::vector<double>().swap(result.y); finish = Clock::now();
+   }
+   result.stats.total_seconds = std::chrono::duration<double>(finish - start).count();
+   return result;

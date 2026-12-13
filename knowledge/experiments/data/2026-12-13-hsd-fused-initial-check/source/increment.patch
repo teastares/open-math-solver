@@ -1,0 +1,85 @@
+--- a/include/solver/detail/ipm_coupled.hpp
++++ b/include/solver/detail/ipm_coupled.hpp
+@@ -259,8 +259,60 @@
+   const auto assess = [&](const auto& multiply, auto direction, std::array<long double, 5>* defects) {
+     implementation::budget(check);
+     ++work.true_checks_started;
+     implementation::Assessment result;
++    // 紧凑首验把乘积有限性检查与真实差值归约合成一次遍历。
++    // 先保留原乘积，若需要搜索，再在基点提升时写回残差。
++    if constexpr (defer_initial && std::is_same_v<decltype(direction), std::span<const double>>) {
++      if (reduce_block_maxima) {
++        implementation::budget(check);
++        ++work.products_started;
++        multiply(direction, result.residual);
++        ++work.products_completed;
++        implementation::budget(check);
++        if (result.residual.size() != dimension)
++          throw std::invalid_argument("联立Newton五块乘积维数不一致");
++
++        const auto gap = layout.columns + layout.rows;
++        const std::array<std::size_t, 5> ends{layout.columns, gap, gap + 1, dimension - 1, dimension};
++        constexpr long double maximum = std::numeric_limits<long double>::max();
++        std::size_t i = 0, overflow = dimension;
++        for (std::size_t block = 0; block < ends.size(); ++block) {
++          const long double tolerance = tolerances[block];
++          const long double safe = tolerance < 1 ? (maximum / 2) * tolerance : maximum;
++          long double peak = 0;
++          for (; i < ends[block]; ++i) {
++            implementation::coordinate_budget(i, check);
++            const long double image = result.residual[i];
++            const long double magnitude = std::abs(static_cast<long double>(rhs[i]) - image);
++            // 右端有限，若差值通过安全界，乘积也必为有限数。
++            if (!(magnitude <= safe)) {
++              if (!std::isfinite(image))
++                implementation::arithmetic(work, "联立Newton真实乘积非有限");
++              if (overflow == dimension && !std::isfinite(magnitude / tolerance))
++                overflow = i;
++            }
++            peak = std::max(peak, magnitude);
++          }
++          if (defects) (*defects)[block] = peak;
++          if (overflow == dimension) {
++            const long double ratio = peak / tolerance;
++            result.blocks[block] = ratio;
++            result.measure = std::max(result.measure, ratio);
++          }
++        }
++        implementation::budget(check);
++        // 乘积异常优先于残差溢出。保留原归约各批次的中断点及报错次序。
++        for (std::size_t start = 0; start < dimension; start += budget_batch) {
++          implementation::budget(check);
++          if (overflow != dimension && overflow - start < budget_batch)
++            implementation::arithmetic(work, "联立Newton真实残差非有限");
++        }
++        implementation::budget(check);
++        ++work.true_checks_completed;
++        return result;
++      }
++    }
+     product(multiply, direction, result.residual);
+     if (!reduce_block_maxima) {
+       for (std::size_t i = 0; i < dimension; ++i) {
+         implementation::coordinate_budget(i, check);
+@@ -367,10 +419,19 @@
+     work.status = "initial_rejected";
+     throw InitialRejected{};
+   }
+   if constexpr (defer_initial) {
+-    // 宽精度基点只在搜索前构造。真验的初始残差继续供原搜索使用。
+-    best = promote(first);
++    if (reduce_block_maxima) {
++      best.resize(dimension);
++      for (std::size_t i = 0; i < dimension; ++i) {
++        implementation::coordinate_budget(i, check);
++        best[i] = first[i];
++        best_assessment.residual[i] = static_cast<long double>(rhs[i]) - best_assessment.residual[i];
++      }
++      implementation::budget(check);
++    } else {
++      best = promote(first);
++    }
+     std::vector<double>().swap(first);
+   }
+   std::array<long double, 5> search_scales{};
+   for (std::size_t block = 0; block < 5; ++block) {

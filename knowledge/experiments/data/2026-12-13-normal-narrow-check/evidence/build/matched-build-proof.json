@@ -1,0 +1,78 @@
+{
+  "round": 278,
+  "role": "matched_isolated_pgo_builds",
+  "passed": true,
+  "training_plan_sha256": "bfadc4c9d3cf476cfdb7bc9cd33d60f7a822055b7de2529a27088d96448dcb21",
+  "original_profile_sha256": "b4dcfc411f377c01b79bd34422c4a6d15321cc0de085f8f2d2da4b81c5487931",
+  "disjoint_public_plan_sha256": "3b9a912af671df7ba4e304b5c5ebe845463b0833dc3f19f02489af1a5fa7aa1c",
+  "refresh_script_sha256": "777102040cdd1a831433c93600cac115b9a3d40453cea200851a8b8c5171a729",
+  "build_script_sha256": "ba76c0d7da186232334b3b30a04a69640aa978814b1ce997eb244d5710c21ff6",
+  "strict_mismatches": {
+    "_ZNK6solver6detail14NormalCholesky4Impl12solve_workerILb1EEEbRKNS0_16NormalSolveInputENSt3__14spanIdLy18446744073709551615EEERKNS7_8functionIFvvEEEb": 970268391028702277
+  },
+  "strict_missing_profile": false,
+  "strict_candidate_passed": false,
+  "fixed_inputs_sha256": {
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r278-20261213\\paired-generation.json": "9b659cb3b79793ae721d61cf2cddfb512ebee14191ee32362126c58f7d2b1bb7",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r278-20261213\\paired_generate.py": "e26e5f7d1b22571152a11213f51db8fc252b5e0e5b563fd7ec18971baa63a13e",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r278-20261213\\paired_capture.py": "e7bd8b00802f6ad3144a427f23e63d25c52827c1d31444e384d4b7cc8a91f416",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r278-20261213\\refresh_profiles.py": "4c73d4d2e23ebc45b4f2e604cf43cc417e1acc1dbfd287d713395370ac85cbb8",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r278-20261213\\paired-generate-stock\\proof.json": "507e7e6176bcf412e7fbb8f41923b2d866cfbedc5a73519aaa24bf9ee3d75190",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r278-20261213\\paired-training-stock\\capture.json": "bb881d48cb4f3d47212e3f9a51e30611572ce74b982c1793bbacfd41f5aa1d10",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r278-20261213\\paired-generate-candidate\\proof.json": "2fe0aea7a2e9fa581511d1d0e8d05ee3dfccbf57f3588bb13a75754c402445e1",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r278-20261213\\paired-training-candidate\\capture.json": "4bc15ea562ba8aeda6a4b2ff93f682c8703534f956c2e516bd9609f849b80740",
+    "E:\\Documents\\codes\\solver\\src\\normal_cholesky.cpp": "18e76998ff91798de00c2108deb7388880a3a06adda826eea9d338e3e00f5007",
+    "E:\\Documents\\codes\\solver\\include\\solver\\detail\\normal_cholesky.hpp": "12de6b769bb35f3c564b2c6ba7258a944cf1e066716abdf106dbbb2229bdc2a4",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r278-20261213\\source\\normal_cholesky.cpp": "f1b3b09a3146e52724b4f6500b260b857e7c3d7aba3ca9686de243139859b4bb",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r278-20261213\\source\\overlay.json": "8ec63734e852e73a6374095dd55ceef35f1be526bf28ecad16a58a3cb0b3dc00",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r278-20261213\\build_isolated.py": "ba76c0d7da186232334b3b30a04a69640aa978814b1ce997eb244d5710c21ff6",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r278-20261213\\strict-stock\\proof.json": "cda7808e3a876ad6ee2cae0e74fe5777c3ee9ea51d929af42e9066b50c20360d",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r278-20261213\\strict-candidate\\proof.json": "ad29899be776331c76c3e1d6c840c40c6ed8ce435eb6b3531e2efa213a744fec",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r278-20261213\\generate-stock\\proof.json": "445f7da5f5ea8bd431eff5d02b4e6ca72744b6e5461962f0a87286b02401cc8f",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r278-20261213\\generate-candidate\\proof.json": "fe6b66a648ac1866665417500e47e3f18de3e3297892ac09ac62c69dc208e4b3"
+  },
+  "generated_cfg_changes": [
+    {
+      "function": "_ZNK6solver6detail14NormalCholesky4Impl12solve_workerILb1EEEbRKNS0_16NormalSolveInputENSt3__14spanIdLy18446744073709551615EEERKNS7_8functionIFvvEEEb",
+      "formal_hash": 996187044235684826,
+      "trained_hash": 970268391028702277
+    }
+  ],
+  "added_functions": [],
+  "changed_function_count": 1,
+  "retained_inactive_closures": [],
+  "fresh_weak_warning": "-no-pgo-warn-mismatch-comdat-weak=false",
+  "stock_profile_byte_identical": false,
+  "verified_stock_template_records": 1,
+  "strict_diagnostic": {
+    "path": "E:\\Documents\\codes\\solver\\.tools\\solver-r278-20261213\\strict-candidate\\proof.json",
+    "sha256": "ad29899be776331c76c3e1d6c840c40c6ed8ce435eb6b3531e2efa213a744fec"
+  },
+  "training_proofs": {
+    "stock": {
+      "path": "E:\\Documents\\codes\\solver\\.tools\\solver-r278-20261213\\paired-training-stock\\proof.json",
+      "sha256": "bef5f6785a36a0a43cbf136efe4b8d5b1b0aed70d4c8f3d286616ab35ce0e9c4"
+    },
+    "candidate": {
+      "path": "E:\\Documents\\codes\\solver\\.tools\\solver-r278-20261213\\paired-training-candidate\\proof.json",
+      "sha256": "090db10ea363e43553319a76d90300739f7bb5cb6a8bd68ada6d7f2c9c47cb0a"
+    }
+  },
+  "builds": {
+    "stock": {
+      "path": "E:\\Documents\\codes\\solver\\.tools\\solver-r278-20261213\\fresh-stock\\proof.json",
+      "sha256": "ad95e44ea1189f79065c0691751f5892e0d21cfc7c1933945db6e57be6b9c5f9",
+      "exe": "E:\\Documents\\codes\\solver\\.tools\\solver-r278-20261213\\fresh-stock\\solver-r278.exe",
+      "exe_sha256": "7417b7ea884cd0535c6db7a203272da83676282597455b2e12e41113c8e61b7a"
+    },
+    "candidate": {
+      "path": "E:\\Documents\\codes\\solver\\.tools\\solver-r278-20261213\\fresh-candidate\\proof.json",
+      "sha256": "bd227e6dbda2605071f4d1ba433ce1081c07e5591eafa6985278e5543ddffe73",
+      "exe": "E:\\Documents\\codes\\solver\\.tools\\solver-r278-20261213\\fresh-candidate\\solver-r278.exe",
+      "exe_sha256": "87541c1658d2d302a7bf8e0253605119eb76630acd1a96e2a16b37569de10d9f"
+    }
+  },
+  "refreshed_stock_matches_formal_pe_normalized": false,
+  "official_base": "E:\\Documents\\codes\\solver\\build\\release\\solver.exe",
+  "official_sha256": "0f855fea5515161f119d48dcbfbe32cb656a20b5548a2f6ecfac33643a51de06"
+}

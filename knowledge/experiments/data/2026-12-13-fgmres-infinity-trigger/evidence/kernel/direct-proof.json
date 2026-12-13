@@ -1,0 +1,67 @@
+{
+  "round": 275,
+  "role": "isolated_fgmres_trigger",
+  "scored": false,
+  "passed": true,
+  "candidate_source_sha256": "c8c49dbdb955a0d9426e6f13ec3bd7520aeeeffbfe945772c85ca7107efcd7c3",
+  "production_source_sha256": "a68157e158469293a80a8e49864af625cebb00be7bf886efa8ad6bed6c2c7940",
+  "locked_inputs": {
+    "E:\\Documents\\codes\\solver\\include\\solver\\detail\\ipm_coupled.hpp": "a68157e158469293a80a8e49864af625cebb00be7bf886efa8ad6bed6c2c7940",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r275-20261213\\source\\ipm_coupled.hpp": "c8c49dbdb955a0d9426e6f13ec3bd7520aeeeffbfe945772c85ca7107efcd7c3",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r275-20261213\\source\\overlay.json": "f6dd7ac0ee84429660bfeff2efa8d6a8ed65cf5cb3b6cc9d7baed6402a959353",
+    "E:\\Documents\\codes\\solver\\knowledge\\experiments\\data\\2026-12-05-hsd-first-corrector-damping\\evidence\\kernel\\proof.json": "534265bde9723c773be345b8bd8a30a511f8029c1a2b7b8ab94a06fc50319058",
+    "E:\\Documents\\codes\\solver\\knowledge\\experiments\\data\\2026-12-05-hsd-first-corrector-damping\\evidence\\kernel\\results.json": "8478de62aead28845e402fd86aec917b6c8f2583de30c629f4218591990d82da",
+    "E:\\Documents\\codes\\solver\\tests\\test_ipm_kernel.cpp": "019ffb960db4a16986886237754fdc3cf35f39da94a69055961216ecb4dab1fd",
+    "E:\\Documents\\codes\\solver\\src\\ipm.cpp": "ae6c0528b67aaa349387fa1ff2120d592fb724a2b6f6bf18fe6323bc25102aea",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r275-20261213\\kernel\\direct\\original.hpp": "a68157e158469293a80a8e49864af625cebb00be7bf886efa8ad6bed6c2c7940",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r275-20261213\\kernel\\compare.cpp": "c265ee48e17c1760b71f00f13c4c0545e635ffa41376e6d438557bc29e9f0862",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r275-20261213\\kernel\\compare.py": "67c3a376b62c9a4d9d5544168737ffac9491b4f677bb0942d9c49e5fa35023fa",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r275-20261213\\kernel\\run.py": "d48bf79cd7f817e62f831e051d60a5f47c81b632dceb933f32867c368657d22e",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r275-20261213\\kernel\\run\\proof.json": "ee27ec3a8e24d4c59ad4d1b7cd2ef5940abf4874171dc954af3c4caa3fa9ba0b",
+    "E:\\Documents\\codes\\solver\\.tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+    "E:\\Documents\\codes\\solver\\include\\solver\\detail\\ipm_profile.hpp": "e70c4085ebda8d1b62cbc32ab0413a3643c0d8fa3a269cce737f8279ffb48add",
+    "E:\\Documents\\codes\\solver\\include\\solver\\detail\\fma_axpy.hpp": "4743c4e166d3593c9ed47c015a2a10b6be20832e07c26e707894453041196855"
+  },
+  "compile": {
+    "argv": [
+      "E:\\Documents\\codes\\solver\\.tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+      "-ivfsoverlay",
+      "E:/Documents/codes/solver/.tools/solver-r275-20261213/source/overlay.json",
+      "-IE:/Documents/codes/solver/.tools/solver-r275-20261213/kernel/direct",
+      "-IE:/Documents/codes/solver/include",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "-DSOLVER_HSD_PACKED_DIRECTION",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-static",
+      "-MD",
+      "-MF",
+      "E:/Documents/codes/solver/.tools/solver-r275-20261213/kernel/direct/compare.d",
+      "E:/Documents/codes/solver/.tools/solver-r275-20261213/kernel/compare.cpp",
+      "-o",
+      "E:/Documents/codes/solver/.tools/solver-r275-20261213/kernel/direct/compare.exe"
+    ],
+    "returncode": 0,
+    "elapsed": 1.3925324999727309,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "deps_sha256": "9e959ff8a720cd2abe40dd7f814492e1b549b07354c90e32d9e8fb117d02b581",
+  "executable_sha256": "e571616dc3bb5ff439f64c027cf74fa9b088023e90e9218bcbda135d2990cde0",
+  "test": {
+    "argv": [
+      "E:\\Documents\\codes\\solver\\.tools\\solver-r275-20261213\\kernel\\direct\\compare.exe"
+    ],
+    "returncode": 0,
+    "elapsed": 0.03710990003310144,
+    "stdout_sha256": "bf20c21930176fcc4790eb93f375f1ca86ec28c480979b70a8490d76da99fd49",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "cases": 16,
+  "rotation_checks": 12,
+  "helper_budget_prefixes": 4,
+  "budget_prefixes": 934
+}

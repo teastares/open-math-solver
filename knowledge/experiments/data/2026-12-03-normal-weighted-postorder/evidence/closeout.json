@@ -1,0 +1,90 @@
+{
+  "round": 190,
+  "public_runs": 546,
+  "quality": {
+    "baseline": 182,
+    "candidate": 182,
+    "highs": 182
+  },
+  "wall_sgm10": {
+    "baseline": 0.1101223465998526,
+    "candidate": 0.1095785626193593,
+    "highs": 0.09514771262544221
+  },
+  "numerical_sgm10": {
+    "baseline": 0.0914372333787371,
+    "candidate": 0.09058884481591584,
+    "highs": 0.07710972101236685
+  },
+  "baseline_wall_gap_percent": 15.738301595708792,
+  "candidate_wall_gap_percent": 15.166786037963398,
+  "required_production_reduction_percent": 13.59817914961724,
+  "candidate_wall_delta_percent": -0.49379984833525237,
+  "candidate_numeric_delta_percent": -0.9278370872259467,
+  "paired_wall_ci95": [
+    0.9997915960389651,
+    1.000078078903455
+  ],
+  "exact_candidate_pairs": 30,
+  "historical_baseline_matches": {
+    "r167": 182,
+    "r179": 182,
+    "r180": 182,
+    "r182": 182,
+    "r186": 182,
+    "r188": 182,
+    "r162": 182
+  },
+  "public_structure": {
+    "ipm_factor_nonzeros": {
+      "pair_count": 182,
+      "less": 38,
+      "more": 88,
+      "equal": 56,
+      "sums": [
+        12541578,
+        12583148
+      ]
+    },
+    "ipm_kkt_dimension": {
+      "pair_count": 182,
+      "less": 0,
+      "more": 0,
+      "equal": 182,
+      "sums": [
+        112680,
+        112680
+      ]
+    },
+    "ipm_iterations": {
+      "pair_count": 182,
+      "less": 4,
+      "more": 2,
+      "equal": 176,
+      "sums": [
+        3678,
+        3674
+      ]
+    },
+    "ipm_factorizations": {
+      "pair_count": 182,
+      "less": 8,
+      "more": 8,
+      "equal": 166,
+      "sums": [
+        3944,
+        3946
+      ]
+    }
+  },
+  "adoption_gate_pass": false,
+  "reverse_started": false,
+  "official_release_started": false,
+  "goal_achieved": false,
+  "standard_sha256": "c80ed62fd53482656c4a31f4c17c43b98c2a357082b5dcf4295ed02b840466c3",
+  "frozen_plan_sha256": "5c1554f76680c55d133b40e9325590b2909a966033f5fa6bf1e8f10ae964d675",
+  "public_raw_uncompressed_sha256": "c9ca19c02a77b306f58611bfed0bb11a92cc138aa69058038bcee975021a58ff",
+  "public_summary_uncompressed_sha256": "702e109d24117bcf9a497e04367739be55e27cf93ca0da22298b3e3206407ec6",
+  "independent_audit_passed": true,
+  "next": "优先用一次稀疏遍历复用原 LP 终验已需的 Ax 与 A^T y，并核对同坐标加总、异常顺序和原精度。两个因子后端均可受益。"
+}

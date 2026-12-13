@@ -1,0 +1,58 @@
+--- a/include/solver/detail/ipm_coupled.hpp
++++ b/include/solver/detail/ipm_coupled.hpp
+@@ -161,8 +161,27 @@
+   std::vector<long double> residual;
+   std::array<long double, 5> blocks{};
+   long double measure = 0;
+ };
++
++// 仅决定是否额外构造候选。沿当前周期的旋转逐坐标恢复加权残差的方向，
++// 一旦某项超过门槛就停止。真正交付仍须通过宽精度物理真验。
++inline bool infinity_trigger(double gamma, std::size_t column,
++    const std::vector<std::vector<double>>& basis, const std::vector<double>& cosine,
++    const std::vector<double>& sine, const Budget& check) {
++  const auto dimension = basis.front().size();
++  const double scale = std::abs(gamma);
++  if (!(scale > 1 && scale <= std::sqrt(static_cast<double>(dimension)))) return false;
++  for (std::size_t i = 0; i < dimension; ++i) {
++    coordinate_budget(i, check);
++    double q = basis.front()[i];
++    for (std::size_t j = 0; j <= column; ++j)
++      q = -sine[j] * q + cosine[j] * basis[j + 1][i];
++    if (!(scale * std::abs(q) <= 1)) return false;
++  }
++  budget(check);
++  return true;
++}
+
+ }  // 命名空间 implementation
+
+ // 初P及显式启用的FG候选先验严格门槛；forcing只对三个线性块使用同一受控界。
+@@ -446,10 +465,12 @@
+       transformed[column] = implementation::narrow(static_cast<long double>(transformed[column]) * cosine[column], work);
+       implementation::budget(check);
+       ++work.krylov_completed;
+       // 部分窗口因总步数到期也必须形成候选并做原真验，不能只读Hessenberg估计。
+-      if (std::abs(transformed[column + 1]) <= 1 || column + 1 == work.window || remaining == 0 ||
+-          static_cast<std::size_t>(work.krylov_completed) == krylov_budget) {
++      const bool scheduled = std::abs(transformed[column + 1]) <= 1 || column + 1 == work.window ||
++          remaining == 0 || static_cast<std::size_t>(work.krylov_completed) == krylov_budget;
++      if (scheduled || (forcing_weights && implementation::infinity_trigger(
++          transformed[column + 1], column, basis, cosine, sine, check))) {
+         std::vector<double> coefficients(transformed.begin(), transformed.begin() + static_cast<std::ptrdiff_t>(column + 1));
+         for (std::size_t row = column + 1; row-- > 0;) {
+           implementation::budget(check);
+           long double value = coefficients[row];
+@@ -469,9 +490,11 @@
+         std::array<long double, 5> candidate_defects{};
+         auto checked = assess(true_multiply, std::span<const long double>(candidate),
+             allow_candidates ? &candidate_defects : nullptr);
+         const long double best_measure_before = best_assessment.measure;
+-        const bool candidate_improved = checked.measure < best_assessment.measure;
++        // 额外真验被拒时不能改变旧搜索的重启基点。受控验收仍使用本次真实方向。
++        const bool candidate_improved = (scheduled || checked.measure <= 1) &&
++            checked.measure < best_assessment.measure;
+         if (candidate_improved) {
+           best.swap(candidate);
+           best_assessment = std::move(checked);
+           work.final_measure = best_assessment.measure;

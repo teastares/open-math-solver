@@ -1135,6 +1135,12 @@ bool NormalCholesky::Impl::solve_worker(const NormalSolveInput& input, std::span
         (!input.scaling.empty() && input.scaling.size() != state.dimension) ||
         overlaps(input.values, output) || overlaps(input.extended_prefix, output) || overlaps(input.scaling, output)) return false;
   } else if (input.values.size() != state.dimension) return false;
+  // IEC 60559 的 NaN 和无穷窄化后仍非有限。直接复用已经舍入的值，
+  // 保留各调用点原有的下溢策略以及不满足平台条件时的双重检查。
+  const auto finite_conversion = [](long double wide, double rounded) {
+    if constexpr (Mapped && bounded_gram_arithmetic) return std::isfinite(rounded);
+    return std::isfinite(wide) && std::isfinite(rounded);
+  };
   const auto read = [&](Index normal, Index external, double& value) {
     const auto coordinate = static_cast<std::size_t>(Mapped ? external : normal);
     long double wide;
@@ -1143,13 +1149,13 @@ bool NormalCholesky::Impl::solve_worker(const NormalSolveInput& input, std::span
     } else wide = input.values[coordinate];
     value = static_cast<double>(wide);
     // 外层 LD 约化值先按原 finite 舍入；此处非零舍入为零仍允许。
-    if (!std::isfinite(wide) || !std::isfinite(value)) return false;
+    if (!finite_conversion(wide, value)) return false;
     if constexpr (Mapped) {
       if (!input.scaling.empty()) {
         const double original = value;
         wide = static_cast<long double>(value) * input.scaling[static_cast<std::size_t>(normal)];
         value = static_cast<double>(wide);
-        if (!std::isfinite(wide) || !std::isfinite(value) || (original != 0 && value == 0)) return false;
+        if (!finite_conversion(wide, value) || (original != 0 && value == 0)) return false;
       }
     }
     return true;
@@ -1157,13 +1163,16 @@ bool NormalCholesky::Impl::solve_worker(const NormalSolveInput& input, std::span
   const auto write = [&](Index normal, Index external, long double value) {
     double converted;
     // 先保留 Normal 原来的可表示检查，再执行外层 double 缩放及其下溢拒绝。
-    if (!representable(value, converted)) return false;
+    if constexpr (Mapped && bounded_gram_arithmetic) {
+      converted = static_cast<double>(value);
+      if (!std::isfinite(converted) || (converted == 0 && value != 0)) return false;
+    } else if (!representable(value, converted)) return false;
     if constexpr (Mapped) {
       if (!input.scaling.empty()) {
         const double original = converted;
         const long double scaled = static_cast<long double>(converted) * input.scaling[static_cast<std::size_t>(normal)];
         converted = static_cast<double>(scaled);
-        if (!std::isfinite(scaled) || !std::isfinite(converted) || (original != 0 && converted == 0)) return false;
+        if (!finite_conversion(scaled, converted) || (original != 0 && converted == 0)) return false;
       }
     }
     output[static_cast<std::size_t>(Mapped ? external : normal)] = converted;

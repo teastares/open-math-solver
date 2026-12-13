@@ -1,0 +1,89 @@
+--- a/src/ipm.cpp
++++ b/src/ipm.cpp
+@@ -26,8 +26,9 @@
+ #include <amd.h>
+ #include <qdldl.h>
+
+ #include <algorithm>
++#include <bit>
+ #include <chrono>
+ #include <cmath>
+ #include <cstdint>
+ #include <limits>
+@@ -89,8 +90,49 @@
+     result = finite(std::scalbn(mantissa, value_exponent + row_exponent + column_exponent));
+   }
+   if (value != 0 && result == 0) throw NumericalFailure("KKT 对称均衡导致非零数据下溢");
+   return result;
++}
++
++// 对每代正则化 KKT 使用对称二幂尺度。只有这里生成的尺度才能传给下方的快速换算。
++template <class Real>
++constexpr bool binary64_kkt = sizeof(Real) == sizeof(std::uint64_t) &&
++    std::numeric_limits<Real>::is_iec559 && std::numeric_limits<Real>::radix == 2 &&
++    std::numeric_limits<Real>::digits == 53 && std::numeric_limits<Real>::max_exponent == 1024;
++
++template <class Real = double>
++double kkt_radix_scale(double norm) {
++  if (norm == 0) return 1;
++  if (!(norm > 0) || !std::isfinite(norm)) throw NumericalFailure("KKT 均衡行范数必须有限非负");
++  if constexpr (binary64_kkt<Real>) {
++    const auto bits = std::bit_cast<std::uint64_t>(static_cast<Real>(norm));
++    const int exponent = static_cast<int>(bits >> 52);
++    const int e = exponent ? exponent - 1023 : std::ilogb(norm);
++    // C++20 有符号右移向下取整。e 在 [-1074, 1023]，结果恒为正规数。
++    const int k = (-e) >> 1;
++    return std::bit_cast<Real>(static_cast<std::uint64_t>(k + 1023) << 52);
++  } else {
++    return finite(1 / std::sqrt(static_cast<long double>(norm)));
++  }
++}
++
++template <class Real = double>
++double kkt_radix_scaled(double value, double row_factor, double column_factor) {
++  if constexpr (binary64_kkt<Real>) {
++    constexpr std::uint64_t mask = 0x7ff;
++    const auto bits = std::bit_cast<std::uint64_t>(static_cast<Real>(value));
++    const int src = static_cast<int>((bits >> 52) & mask);
++    // 缩放只改变指数。先按有符号整数判断目标范围，再写指数，保留符号与尾数。
++    const auto scale_exponent = [](Real s) {
++      return static_cast<int>(std::bit_cast<std::uint64_t>(s) >> 52) - 1023;
++    };
++    const int dst = src + scale_exponent(row_factor) + scale_exponent(column_factor);
++    if (src > 0 && src < 2047 && dst > 0 && dst < 2047) {
++      return std::bit_cast<Real>((bits & ~(mask << 52)) | (static_cast<std::uint64_t>(dst) << 52));
++    }
++  }
++  // 非正规输入、零、可能溢出或进入次正规区的结果，沿用原运算和异常检查。
++  return symmetric_scaled(value, row_factor, column_factor);
+ }
+
+ double norm_inf(const std::vector<double>& values) {
+   double norm = 0;
+@@ -823,22 +865,22 @@
+       if (unshifted && !detail::ipm_has_positive_curvature(primal_diagonal)) continue;
+       for (std::size_t col = 0; col < model_.costs.size(); ++col) ax_[diagonal_[col]] = finite(primal_diagonal[col]);
+       const double* factor_values = ax_.data();
+       if (options.ipm.equilibrate_kkt) {
+-        // 对本轮实际 Kδ 做一次 Ruiz 对称均衡；原 ax_ 保留，重试不累乘旧尺度。
+-        // s_i = 1 / sqrt(max_j |Kδ_ij|)，依据 Ruiz 2001，算法 2.1。
++        // 对当前 Kδ 做 Ruiz 对称均衡，按二幂近似行最大绝对值的平方根倒数。
++        // 原 ax_ 保留，每次正则重试重新读取本轮对角。
+         // https://epubs.stfc.ac.uk/manifestation/271/raltr-2001034.pdf
+         for (std::size_t i = 0; i < factor_dimension_; ++i) {
+           const auto permuted = inverse_[i];
+           const double norm = std::max(off_diagonal_max_[permuted], std::abs(ax_[diagonal_[i]]));
+-          equilibration_[permuted] = norm > 0 ? finite(1 / std::sqrt(static_cast<long double>(norm))) : 1;
++          equilibration_[permuted] = kkt_radix_scale(norm);
+           if (!(equilibration_[permuted] > 0)) throw NumericalFailure("KKT 均衡因子必须为有限正数");
+         }
+         for (std::size_t col = 0; col < factor_dimension_; ++col) {
+           check_budget(options, start);
+           for (QDLDL_int k = ap_[col]; k < ap_[col + 1]; ++k) {
+             const auto position = static_cast<std::size_t>(k);
+-            factor_values_[position] = symmetric_scaled(ax_[position],
++            factor_values_[position] = kkt_radix_scaled(ax_[position],
+                 equilibration_[static_cast<std::size_t>(ai_[position])], equilibration_[col]);
+           }
+         }
+         factor_values = factor_values_.data();

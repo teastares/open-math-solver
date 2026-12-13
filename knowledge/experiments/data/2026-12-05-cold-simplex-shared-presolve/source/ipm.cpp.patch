@@ -1,0 +1,185 @@
+--- a/src/ipm.cpp
++++ b/src/ipm.cpp
+@@ -1,4 +1,5 @@
++#include "solver/detail/cold_simplex.hpp"
+ #include "solver/detail/ipm_presolve_state.hpp"
+ #include "solver/detail/ipm_crossover_state.hpp"
+ #include "solver/detail/ipm_profile.hpp"
+ #include "solver/detail/factor_reuse_state.hpp"
+@@ -4660,8 +4661,132 @@
+   result.solve_seconds = std::max(0.0, result.total_seconds - result.verification_seconds);
+   return result;
+ }
+
++
++namespace {
++namespace presolve = detail::ipm_presolve;
++namespace crossover = detail::ipm_crossover;
++namespace cold = detail::cold_simplex;
++namespace warm = detail::warm_cleanup;
++namespace cross = detail::ipx_crossover;
++
++constexpr auto cold_step_limit = std::numeric_limits<Index>::max();
++
++struct ColdDiagnostic {
++  std::optional<Index> rows, cols, nonzeros;
++  const char* warm_status = nullptr;
++  std::optional<warm::Stats> stats;
++  bool local_accepted = false;
++};
++
++const char* cold_status(warm::Status status) noexcept {
++  switch (status) {
++    case warm::Status::accepted: return "optimal";
++    case warm::Status::step_limit: return "iteration_limit";
++    case warm::Status::time_limit: return "time_limit";
++    case warm::Status::rejected: return "verification_failed";
++    case warm::Status::singular_basis:
++    case warm::Status::numerical_error: return "numerical_error";
++    case warm::Status::unsupported_empty:
++    case warm::Status::primal_infeasible:
++    case warm::Status::dual_infeasible:
++    case warm::Status::no_finite_step: return "unresolved";
++    case warm::Status::invalid_input:
++    case warm::Status::exception: return "error";
++  }
++  return "error";
++}
++
++SolveResult run_cold_diagnostic(const Model& model, const SolveOptions& options,
++                                Clock::time_point start, ColdDiagnostic& diagnostic) {
++  auto result = presolve::make_shell(model);
++  result.simplex_iterations = 0;
++  diagnostic.rows = static_cast<Index>(model.row_lower.size());
++  diagnostic.cols = static_cast<Index>(model.costs.size());
++  diagnostic.nonzeros = static_cast<Index>(model.values.size());
++  std::optional<crossover::Deadline> deadline;
++  try {
++    validate_options(options);
++    const auto errors = validate_model(model);
++    if (!errors.empty()) throw std::invalid_argument("模型无效：" + errors.front());
++    if (is_mip(model)) throw std::invalid_argument("自主单纯形仅支持连续 LP");
++    deadline = crossover::make_deadline(start, options.time_limit);
++    if (!deadline) throw std::invalid_argument("诊断时间预算无法表示");
++    auto settings = options;
++    settings.simplex.max_iterations = cold_step_limit;
++    settings.simplex.optimality = options.pdlp.optimality;
++    const auto candidate_deadline = deadline->value;
++    auto candidate = cold::run(model, settings, candidate_deadline);
++    diagnostic.warm_status = warm::status_name(candidate.status);
++    diagnostic.stats = std::move(candidate.stats);
++    result.simplex_iterations = static_cast<Index>(diagnostic.stats->steps_completed);
++    result.verification_seconds = diagnostic.stats->verification_seconds;
++    result.status = cold_status(candidate.status);
++    result.message = std::move(candidate.message);
++    if (candidate.status == warm::Status::accepted && Clock::now() < candidate_deadline) {
++      if (candidate.verification && presolve::complete_quality(*candidate.verification)) {
++        diagnostic.local_accepted = true;
++        // 约化模型的候选先经原模型恢复与独立验算，控制器只交付原坐标。
++        presolve::consult_current(true, model, candidate.x, candidate.y, std::nullopt);
++        presolve::commit_original_quality(result, std::move(candidate.x), std::move(candidate.y),
++                                         std::move(*candidate.verification), options);
++      } else {
++        result.status = "verification_failed";
++        result.message = "冷单纯形候选未通过当前坐标的完整验算";
++      }
++    }
++  } catch (const cross::Failure& failure) {
++    result.status = failure.status == cross::Status::time_limit ? "time_limit" :
++        failure.status == cross::Status::numerical_error ? "numerical_error" : "error";
++    diagnostic.warm_status = result.status == "time_limit" ? "time_limit" :
++        result.status == "numerical_error" ? "numerical_error" : "exception";
++    result.message = failure.what();
++  } catch (const std::exception& failure) {
++    result.status = "error";
++    result.message = failure.what();
++  }
++  if (deadline && Clock::now() >= deadline->value) {
++    presolve::clear_coordinate_quality(result);
++    result.status = "time_limit";
++    result.message = "冷单纯形已达到共享时间预算";
++  }
++  result.backend_status = result.status;
++  result.total_seconds = elapsed(start);
++  result.solve_seconds = std::max(0.0, result.total_seconds - result.verification_seconds);
++  return result;
++}
++
++void report_cold_diagnostic(const ColdDiagnostic& part, const presolve::Stats& stats) {
++  const std::string_view route = stats.route;
++  const auto* name = route != "none" ? stats.route : part.rows ? "original" : "none";
++  std::fputs(R"(R270_COLD {"schema":1,"route":)", stderr);
++  presolve::quote(stderr, name);
++  std::fputs(R"(,"warm_status":)", stderr);
++  if (part.warm_status) presolve::quote(stderr, part.warm_status);
++  else std::fputs("null", stderr);
++  std::fprintf(stderr, R"(,"local_accepted":%s,"rows":)", part.local_accepted ? "true" : "false");
++  presolve::json(stderr, part.rows);
++  std::fputs(R"(,"cols":)", stderr);
++  presolve::json(stderr, part.cols);
++  std::fputs(R"(,"nonzeros":)", stderr);
++  presolve::json(stderr, part.nonzeros);
++  std::fprintf(stderr, R"(,"step_limit":%lld,"stats":)", static_cast<long long>(cold_step_limit));
++  if (part.stats) crossover::write_warm_stats(stderr, *part.stats);
++  else std::fputs("null", stderr);
++  std::fputs(R"(,"phase":)", stderr);
++  if (part.stats) {
++    std::fprintf(stderr, R"({"feasibility_started":%s,"feasibility_steps":%llu,"objective_restored":%s})",
++        part.stats->feasibility_started ? "true" : "false",
++        static_cast<unsigned long long>(part.stats->feasibility_steps),
++        part.stats->objective_restored ? "true" : "false");
++  } else {
++    std::fputs("null", stderr);
++  }
++  std::fputs("}\n", stderr);
++}
++}  // 匿名命名空间
++
+ SolveResult solve_ipm(const Model& model, const SolveOptions& options) {
+   const auto start = Clock::now();
+   // 这些作用域先于Report构造，保证输出结束后才恢复外层选项与诊断状态。
+   solver::detail::ipm_presolve::OptionsScope presolve_options(options.ipm.presolve);
+@@ -4672,8 +4797,17 @@
+   solver::detail::ipm_crossover::Report crossover_report(crossover);
+   solver::detail::ipm_crossover::Scope crossover_scope(&crossover);
+   solver::detail::ipm_presolve::Stats stats;
+   stats.enabled = solver::detail::ipm_presolve::enabled();
++  ColdDiagnostic diagnostic;
++  const auto core = [&](const Model& child, const SolveOptions& settings, Clock::time_point origin) {
++    return run_cold_diagnostic(child, settings, origin, diagnostic);
++  };
++  const auto finish = [&](SolveResult result) {
++    result.backend_version = "cold-simplex-r270-diagnostic";
++    report_cold_diagnostic(diagnostic, stats);
++    return result;
++  };
+   solver::detail::ipm_coupled_state::Log coupled;
+   solver::detail::ipm_coupled_state::Report coupled_report(coupled);
+   solver::detail::ipm_energy_state::Log energy;
+   solver::detail::ipm_energy_state::Report energy_report(energy);
+@@ -4692,22 +4826,22 @@
+   solver::detail::ipm_profile::Report v112_report(options.ipm.profile, options.ipm.profile);
+   solver::detail::ipm_profile::Scope v112_total_scope(solver::detail::ipm_profile::Stage::total);
+   if (!stats.enabled) {
+     stats.status = "disabled";
+-    return solve_ipm_core(model, options, start);
++    return finish(core(model, options, start));
+   }
+   bool bypass = options.time_limit == 0 || options.ipm.max_iterations == 0;
+   try { validate_options(options); bypass = bypass || !validate_model(model).empty() || is_mip(model); }
+   catch (...) { bypass = true; }
+   if (bypass) {
+     stats.status = "bypassed"; stats.phase = "bypass";
+-    return solve_ipm_core(model, options, start);
++    return finish(core(model, options, start));
+   }
+   coupled.enabled = true;
+   solver::detail::ipm_coupled_state::Scope coupled_scope(&coupled);
+   energy.enabled = true;
+   solver::detail::ipm_energy_state::Scope energy_scope(&energy);
+-  try { return solver::detail::ipm_presolve::control(model, options, start, stats, solve_ipm_core); }
++  try { return finish(solver::detail::ipm_presolve::control(model, options, start, stats, core)); }
+   catch (...) { stats.oracle.selected_event.reset(); stats.accepted = false; stats.status = "exception"; throw; }
+ }
+
+ }  // 命名空间 solver

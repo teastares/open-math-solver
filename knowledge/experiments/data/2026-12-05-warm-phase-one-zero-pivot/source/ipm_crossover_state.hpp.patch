@@ -1,0 +1,31 @@
+--- a/include/solver/detail/ipm_crossover_state.hpp
++++ b/include/solver/detail/ipm_crossover_state.hpp
+@@ -150,8 +150,10 @@
+       result.basis_export.reset();
+       outer_budget();
+       ++cleanup.started;
++      warm::Limits limits{cleanup.max_steps, options.ipm.warm_dual_cleanup};
++      limits.dual_phase_one = true;
+       auto trial = warm::run(warm::Input{model, basis.prepared, basis.variable_status,
+-          basis.row_status, basis.structural_seed}, absolute_deadline, warm::Limits{cleanup.max_steps, options.ipm.warm_dual_cleanup},
++          basis.row_status, basis.structural_seed}, absolute_deadline, limits,
+           options.tolerances, options.pdlp.optimality, [&] {
+             try { outer_budget(); }
+             catch (...) { throw warm::Failure(warm::Status::time_limit, "暖基共享预算回调已中断"); }
+@@ -445,6 +447,16 @@
+   std::fputs(",\"dual_row_solve\":", stream); write_warm_call(stream, s.dual_row_solve);
+ #define V120_COUNT(field) std::fprintf(stream, ",\"" #field "\":%llu", static_cast<unsigned long long>(s.field))
+   V120_COUNT(steps_started); V120_COUNT(steps_completed); V120_COUNT(pivots); V120_COUNT(bound_flips);
++  if (s.dual_phase_one_attempts) {
++    V120_COUNT(dual_phase_one_attempts); V120_COUNT(dual_phase_one_restores); V120_COUNT(dual_phase_one_steps);
++    V120_COUNT(dual_phase_one_zero_ties); V120_COUNT(dual_phase_one_pivot_reselected);
++    if (s.dual_phase_one_last_legacy_abs_pivot) {
++      std::fputs(",\"dual_phase_one_last_legacy_abs_pivot\":", stream);
++      optional(stream, s.dual_phase_one_last_legacy_abs_pivot);
++      std::fputs(",\"dual_phase_one_last_best_abs_pivot\":", stream);
++      optional(stream, s.dual_phase_one_last_best_abs_pivot);
++    }
++  }
+   V120_COUNT(zero_steps); V120_COUNT(refactors); V120_COUNT(rebuild_started); V120_COUNT(rebuild_completed);
+   V120_COUNT(pricing_passes); V120_COUNT(work_items); V120_COUNT(verification_started); V120_COUNT(verification_completed);
+   V120_COUNT(dual_checks_started); V120_COUNT(dual_checks_completed);

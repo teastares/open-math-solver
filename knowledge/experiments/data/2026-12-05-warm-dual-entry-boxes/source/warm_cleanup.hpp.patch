@@ -1,0 +1,134 @@
+--- a/include/solver/detail/warm_cleanup.hpp
++++ b/include/solver/detail/warm_cleanup.hpp
+@@ -55,6 +55,7 @@
+   bool incremental_objective_dual_update = false;
+   bool sparse_dual_pricing = false;
+   bool track_dual_pricing = false;
++  bool repair_initial_dual = false;
+ };
+ struct CallStats {
+   std::uint64_t started = 0, completed = 0;
+@@ -124,6 +125,7 @@
+   FeasibilityUpdateLive feasibility_update_live;
+   ObjectiveUpdateLive objective_update_live;
+   RowPricingStats row_pricing;
++  std::uint64_t initial_dual_reassignments = 0;
+ };
+ struct Result {
+   Status status = Status::exception;
+@@ -389,7 +391,9 @@
+       std::vector<double> rhs(m), basic_values(m), dual_rhs(m);
+       std::vector<LD> rhs_wide(m), activity(m), products(total), reduced(total);
+       bool dual_active = false, feasibility_active = false, live_predicate = false;
+-      const auto check_nonbasic_dual = [&](bool may_start_feasibility = false) {
++      using InitialReassignments = std::optional<std::vector<std::size_t>>;
++      const auto check_nonbasic_dual = [&](bool may_start_feasibility = false,
++                                            InitialReassignments* initial = nullptr) {
+         stats.stage = "dual_check";
+         detail::Timed timer(stats.dual_check_seconds);
+         work.check(); ++stats.dual_checks_started;
+@@ -403,7 +407,16 @@
+           const LD allowed = static_cast<LD>(optimality_options.dual_absolute) +
+               static_cast<LD>(optimality_options.dual_relative) * std::max(std::abs(static_cast<LD>(costs[col])), std::abs(products[col]));
+           violation = std::max(violation, error);
+-          maximum_ratio = std::max(maximum_ratio, detail::ratio(error, allowed));
++          const LD ratio = detail::ratio(error, allowed);
++          maximum_ratio = std::max(maximum_ratio, ratio);
++          if (initial && initial->has_value() && ratio > 1) {
++            if (std::isfinite(lower[col]) && std::isfinite(upper[col]) &&
++                (values[col] == lower[col] || values[col] == upper[col])) {
++              initial->value().push_back(col);
++            } else {
++              initial->reset();
++            }
++          }
+         }
+         auto& checks = *stats.last_checks;
+         checks.nonbasic_dual_checked = true;
+@@ -411,13 +424,13 @@
+         checks.nonbasic_dual_violation = violation; checks.nonbasic_dual_ratio = maximum_ratio;
+         if (stats.rebuild_completed == 1) stats.initial_checks = checks;
+         ++stats.dual_checks_completed; work.check();
+-        if (!checks.nonbasic_dual_feasible && !may_start_feasibility)
++        if (!checks.nonbasic_dual_feasible && !may_start_feasibility &&
++            !(initial && initial->has_value() && !initial->value().empty()))
+           throw Failure(Status::dual_infeasible, "暖基完整非基约化成本不满足当前位置的对偶资格，未执行对偶Phase I");
+         return checks.nonbasic_dual_feasible;
+       };
+-      const auto rebuild = [&](bool may_start_feasibility = false, bool restoring = false) {
++      const auto rebuild_point = [&]<bool ReuseDual>() {
+         stats.stage = "rebuild";
+-        detail::Timed timer(stats.rebuild_seconds);
+         work.check(); ++stats.rebuild_started;
+         for (std::size_t row = 0; row < m; ++row) { work.tick(); rhs_wide[row] = p.rhs[row]; }
+         for (std::size_t col = 0; col < total; ++col) {
+@@ -426,10 +439,12 @@
+             column(col, [&](std::size_t row, double a) { detail::add(rhs_wide[row], -static_cast<LD>(a) * nonbasic[col]); });
+         }
+         for (std::size_t row = 0; row < m; ++row) {
+-          work.tick(); rhs[row] = detail::narrow(rhs_wide[row]); dual_rhs[row] = costs[static_cast<std::size_t>(basis[row])];
++          work.tick(); rhs[row] = detail::narrow(rhs_wide[row]);
++          if constexpr (!ReuseDual) dual_rhs[row] = costs[static_cast<std::size_t>(basis[row])];
+         }
+         require_ok(native(stats.solve_n, "solve_n", [&] { return basiclu_obj_solve_dense(&lu, rhs.data(), basic_values.data(), 'N'); }));
+-        require_ok(native(stats.solve_t, "solve_t", [&] { return basiclu_obj_solve_dense(&lu, dual_rhs.data(), pi.data(), 'T'); }));
++        if constexpr (!ReuseDual)
++          require_ok(native(stats.solve_t, "solve_t", [&] { return basiclu_obj_solve_dense(&lu, dual_rhs.data(), pi.data(), 'T'); }));
+         stats.stage = "rebuild";
+         // 零成本时随原重建检查可复用的对偶状态。
+         live_predicate = limits.incremental_feasibility_update && feasibility_active;
+@@ -442,13 +457,16 @@
+         }
+         Checks checks;
+         for (std::size_t col = 0; col < total; ++col) {
+-          work.tick(); products[col] = 0;
++          work.tick();
++          if constexpr (!ReuseDual) products[col] = 0;
+           column(col, [&](std::size_t row, double a) {
+             detail::add(activity[row], static_cast<LD>(a) * values[col]);
+-            detail::add(products[col], static_cast<LD>(a) * pi[row]);
++            if constexpr (!ReuseDual) detail::add(products[col], static_cast<LD>(a) * pi[row]);
+           });
+-          reduced[col] = static_cast<LD>(costs[col]) - products[col];
+-          if (!std::isfinite(reduced[col])) throw Failure(Status::numerical_error, "暖基约化成本非有限");
++          if constexpr (!ReuseDual) {
++            reduced[col] = static_cast<LD>(costs[col]) - products[col];
++            if (!std::isfinite(reduced[col])) throw Failure(Status::numerical_error, "暖基约化成本非有限");
++          }
+           if (live_predicate && (costs[col] != 0 || products[col] != 0 || reduced[col] != 0)) live_predicate = false;
+           for (int side = 0; side < 2; ++side) {
+             const double bound = side == 0 ? lower[col] : upper[col];
+@@ -481,11 +499,32 @@
+         stats.last_checks = checks;
+         if (!stats.initial_checks) stats.initial_checks = checks;
+         ++stats.rebuild_completed; work.check();
++        return checks;
++      };
++      const auto rebuild = [&](bool may_start_feasibility = false, bool restoring = false) {
++        detail::Timed timer(stats.rebuild_seconds);
++        auto checks = rebuild_point.template operator()<false>();
+         if (!checks.primal_feasible) {
+           if (may_start_feasibility && checks.equation_ratio <= 1 && !checks.basis_dual_feasible) return;
+           if (restoring || !stats.dual_enabled || checks.equation_ratio > 1 || !checks.basis_dual_feasible)
+             throw Failure(Status::primal_infeasible, "给定或更新基重建后原始不可行，未执行Phase I");
+-          if (!check_nonbasic_dual(may_start_feasibility)) return;
++          InitialReassignments initial;
++          if (limits.repair_initial_dual && stats.rebuild_completed == 1 && !may_start_feasibility)
++            initial.emplace();
++          if (!check_nonbasic_dual(may_start_feasibility, initial ? &initial : nullptr)) {
++            if (!initial) return;
++            // B 与原成本未改变。只重建原始右端，转置解和全部约化成本沿用首验。
++            for (const auto col : *initial) {
++              work.tick();
++              nonbasic[col] = values[col] == lower[col] ? upper[col] : lower[col];
++            }
++            stats.initial_dual_reassignments = initial->size();
++            checks = rebuild_point.template operator()<true>();
++            if (checks.equation_ratio > 1 || !checks.basis_dual_feasible)
++              throw Failure(Status::numerical_error, "初始双界重定位后的原基方程或基本对偶未通过");
++            check_nonbasic_dual();
++            if (checks.primal_feasible) return;
++          }
+           if (!stats.dual_entry_checks) stats.dual_entry_checks = stats.last_checks;
+           stats.dual_entered = true;
+           dual_active = true;

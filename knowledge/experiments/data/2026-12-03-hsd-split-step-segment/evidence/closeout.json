@@ -1,0 +1,86 @@
+{
+  "round": 193,
+  "first_public_processes": 546,
+  "reverse_confirmations_run": 0,
+  "official_six_stage_batches_run": 0,
+  "original_quality_passes": {
+    "baseline": 182,
+    "candidate": 180,
+    "highs": 182
+  },
+  "historical_baseline_exact_pairs": {
+    "r167": 182,
+    "r179": 182,
+    "r180": 182,
+    "r182": 182,
+    "r186": 182,
+    "r188": 182,
+    "r190": 182,
+    "r191": 182,
+    "r192": 182,
+    "r162": 182
+  },
+  "candidate_exact_pairs": 10,
+  "candidate_changed_pairs_retained": 172,
+  "aggregate_iterations": {
+    "baseline": 3678,
+    "candidate": 3550
+  },
+  "aggregate_factorizations": {
+    "baseline": 3944,
+    "candidate": 3828
+  },
+  "aggregate_factor_nnz": {
+    "baseline": 12541578,
+    "candidate": 12541578
+  },
+  "shift_wall_ci95": [
+    0.9998139054323987,
+    1.042302616679706
+  ],
+  "quality_issues": [
+    {
+      "key": [
+        "candidate",
+        23,
+        0
+      ],
+      "process_valid": true,
+      "classification": "incomplete",
+      "source_intact": true,
+      "quality_failure": "incomplete"
+    },
+    {
+      "key": [
+        "candidate",
+        23,
+        1
+      ],
+      "process_valid": true,
+      "classification": "incomplete",
+      "source_intact": true,
+      "quality_failure": "incomplete"
+    }
+  ],
+  "adoption_gate_pass": false,
+  "trace_policy": {
+    "classification": "homogeneous_split_step_segment_arithmetic",
+    "baseline": [
+      "r162",
+      "r167",
+      "r179",
+      "r180",
+      "r182",
+      "r186",
+      "r188",
+      "r190",
+      "r191",
+      "r192"
+    ],
+    "candidate": "允许候选改动非计时数值轨迹，完整保留同批公共、私有、过程和叶账本差异。",
+    "legacy_clock_and_dynamic_budget_only": true
+  },
+  "rollback_passed": true,
+  "same_batch_standard_wall_gap_percent": 16.008820585930295,
+  "last_official_wall_gap_percent": 15.19
+}

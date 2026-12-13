@@ -1,0 +1,88 @@
+--- a/src/ipm.cpp
++++ b/src/ipm.cpp
+@@ -2342,9 +2342,17 @@
+   return consume(V94DirectionView<long double, false>{wide.x, wide.z, wide.s, wide.tau, wide.kappa});
+ }
+ 
+-long double v94_corrector_rhs(const ConeModel& model, const Point& point, double tau, double kappa,
++template <bool Damped>
++long double affine_correction_product(long double left, long double right, double multiplier) {
++  const long double product = left * right;
++  if constexpr (Damped) return product * multiplier;
++  return product;
++}
++
++template <bool Damped>
++long double form_v94_corrector_rhs(const ConeModel& model, const Point& point, double tau, double kappa,
+     const HomogeneousDirection& affine, double sigma, double mu, std::vector<double>& h,
+-    const std::function<void()>& budget) {
++    const std::function<void()>& budget, double multiplier) {
+   solver::detail::ipm_profile::Scope v112_corrector_rhs_scope(solver::detail::ipm_profile::Stage::corrector_rhs);
+   if (budget) budget();
+   if (!affine.has_v94_direction() || h.size() != point.s.size())
+@@ -2357,15 +2365,25 @@
+         const long double ds = view.slack(row, cone_index, true);
+         const long double dz = view.z[row];
+         h[row] = finite(-static_cast<long double>(point.s[row]) * point.z[row] +
+-            static_cast<long double>(sigma) * mu - ds * dz);
++            static_cast<long double>(sigma) * mu -
++            affine_correction_product<Damped>(ds, dz, multiplier));
+       }
+     }
+     view.finish(cone_index);
+     const long double h_tau = -static_cast<long double>(tau) * kappa +
+-        static_cast<long double>(sigma) * mu - view.tau * view.kappa;
++        static_cast<long double>(sigma) * mu -
++        affine_correction_product<Damped>(view.tau, view.kappa, multiplier);
+     if (budget) budget();
+     return h_tau;
+   });
++}
++
++long double v94_corrector_rhs(const ConeModel& model, const Point& point, double tau, double kappa,
++    const HomogeneousDirection& affine, double sigma, double mu, std::vector<double>& h,
++    const std::function<void()>& budget, double multiplier = 1) {
++  if (multiplier == 1)
++    return form_v94_corrector_rhs<false>(model, point, tau, kappa, affine, sigma, mu, h, budget, multiplier);
++  return form_v94_corrector_rhs<true>(model, point, tau, kappa, affine, sigma, mu, h, budget, multiplier);
+ }
+ 
+ struct V94UpdatedPoint { Point point; double tau, kappa; };
+@@ -3183,22 +3201,26 @@
+       const double affine_step = homogeneous_step(model, point, tau, kappa, affine, options, start);
+       const double remaining = 1 - affine_step;
+       const double sigma = remaining * remaining * remaining;
++      // 首个外层用已得到的仿射步长减小二阶修正；系数为一时沿用原运算。
++      const double multiplier = iteration == 1 ? affine_step : 1;
+       long double h_tau;
+       if (affine.has_v94_direction()) {
+         h_tau = v94_corrector_rhs(model, point, tau, kappa, affine, sigma, mu, h,
+-            [&] { check_budget(options, start); });
++            [&] { check_budget(options, start); }, multiplier);
+       } else {
+-        // 初版各轮的二阶项系数均为1；本轮仍保同一形成次序和公式。
+-        for (std::size_t row = 0; row < m; ++row) {
+-          if ((row & 4095) == 0) check_budget(options, start);
+-          if (model.inequality[row]) {
+-            h[row] = finite(-static_cast<long double>(point.s[row]) * point.z[row] +
+-                static_cast<long double>(sigma) * mu -
+-                static_cast<long double>(affine.point.s[row]) * affine.point.z[row]);
++        const auto form_rhs = [&]<bool Damped>() {
++          for (std::size_t row = 0; row < m; ++row) {
++            if ((row & 4095) == 0) check_budget(options, start);
++            if (model.inequality[row]) {
++              h[row] = finite(-static_cast<long double>(point.s[row]) * point.z[row] +
++                  static_cast<long double>(sigma) * mu -
++                  affine_correction_product<Damped>(affine.point.s[row], affine.point.z[row], multiplier));
++            }
+           }
+-        }
+-        h_tau = affine_h_tau + static_cast<long double>(sigma) * mu -
+-            static_cast<long double>(affine.scalars.tau) * affine.scalars.kappa;
++          return affine_h_tau + static_cast<long double>(sigma) * mu -
++              affine_correction_product<Damped>(affine.scalars.tau, affine.scalars.kappa, multiplier);
++        };
++        h_tau = multiplier == 1 ? form_rhs.template operator()<false>() : form_rhs.template operator()<true>();
+       }
+ #ifdef SOLVER_IPM_TEST_HOOKS
+       ::solver_ipm_test_hooks::corrector_scratch(h);

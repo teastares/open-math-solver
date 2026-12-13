@@ -1,0 +1,78 @@
+{
+  "round": 188,
+  "date": "2026-12-03",
+  "public_lp_runs": 546,
+  "arms": {
+    "baseline": {
+      "quality": 182,
+      "valid": 182,
+      "wall_sgm10": 0.10963397001457097,
+      "numerical_sgm10": 0.09107438788759435,
+      "models_all_repeats_quality": 91
+    },
+    "candidate": {
+      "quality": 182,
+      "valid": 182,
+      "wall_sgm10": 0.10941535423840439,
+      "numerical_sgm10": 0.09044446935541182,
+      "models_all_repeats_quality": 91
+    },
+    "highs": {
+      "quality": 182,
+      "valid": 182,
+      "wall_sgm10": 0.09489400493719767,
+      "numerical_sgm10": 0.07685368819558869,
+      "models_all_repeats_quality": 91
+    }
+  },
+  "exact_baseline_history_pairs": {
+    "r167": 182,
+    "r179": 182,
+    "r180": 182,
+    "r182": 182,
+    "r186": 182,
+    "r162": 182
+  },
+  "candidate_exact_pairs": 182,
+  "candidate_difference_counts": {
+    "public_differences": {},
+    "private_differences": {},
+    "process_differences": {},
+    "leaf_differences": {},
+    "dynamic_budget_differences": {
+      "presolve_marker/native/time_limit": 181,
+      "crossover_marker/last/stats/native_time_limit": 118
+    }
+  },
+  "candidate_minus_baseline_wall_percent": -0.1994051443521827,
+  "candidate_minus_baseline_numeric_percent": -0.6916527761460012,
+  "baseline_minus_highs_wall_percent": 15.533083556889004,
+  "candidate_minus_highs_wall_percent": 15.302704644847864,
+  "baseline_required_reduction_percent": 13.444706121117633,
+  "shift_wall_ci95": [
+    0.9998967348039327,
+    1.0000396357404793
+  ],
+  "issues": [],
+  "adoption_gate_pass": false,
+  "reverse_confirmation_started": false,
+  "official_release_started": false,
+  "default_adopted": false,
+  "formal_target_removed": true,
+  "current_standard_sha256": "c80ed62fd53482656c4a31f4c17c43b98c2a357082b5dcf4295ed02b840466c3",
+  "goal_achieved": false,
+  "native_regression": {
+    "passed": true,
+    "groups": 8,
+    "checks": 1343,
+    "actual_factors": 24,
+    "observed_updates": 25,
+    "max_relative_residual": 3.45459e-16
+  },
+  "plan_sha256": "2de87ae1931e85517e9ce9dff2ef97796d19f5d4c91cd11de33fae89ec271652",
+  "raw_uncompressed_sha256": "a2af1e7c3653d4104d12a97874bdcaeefb49d38b3d1d2ad7bf30f2d19a656780",
+  "batch_summary_uncompressed_sha256": "3ae24f868d0f13dd7de426c58238245ba0dc3a38a3c85ab80d6f90faa4fc88c5",
+  "score_recomputed_from_raw": true,
+  "coverage_limit": "测试专用探针证明合成试件路径，但没有采集公开实例的分支触发频率及局部耗时。",
+  "next_research": "先核实实际后代映射的连续覆盖和整次更新费用，区分资格核对与 BLAS 原位写回的成本。当前同批端到端结果无法把二者分开。若能从已锁定的行序与合法包含关系证明连续性，可评估压缩检查是否减少真实费用。"
+}

@@ -1,0 +1,76 @@
+{
+  "round": 271,
+  "summary_sha256": "58a8d830920bc7cf1cdf284fd6f1ad099138518c52544693fe725a8b805f0049",
+  "raw_sha256": "04db0b10233e3d35e00f28d429edb809d1ca4740b5573fe16838ff861221a32e",
+  "description": "同对候选终点可以由较早换基改变；本统计仅对照观测终点与改选组结果。",
+  "failed_rebuild_equation_and_basis_dual": {
+    "presolve_on_observe": {
+      "outside/feasible": 34,
+      "within/unqualified": 14
+    },
+    "presolve_on_apply": {
+      "outside/feasible": 34,
+      "within/unqualified": 20
+    },
+    "presolve_off_apply": {
+      "outside/feasible": 38,
+      "within/unqualified": 16,
+      "outside/unqualified": 2
+    },
+    "presolve_off_observe": {
+      "outside/feasible": 38,
+      "within/unqualified": 12,
+      "outside/unqualified": 2
+    }
+  },
+  "arms": {
+    "presolve_on": {
+      "pair_outcomes": {
+        "fail/fail": 92,
+        "pass/pass": 90
+      },
+      "apply_selected_pair_outcomes": {
+        "fail/fail": 12
+      },
+      "observe_singular_pair_outcomes": {
+        "observe_terminal_singular": 32,
+        "observe_terminal_singular_with_alternative": 10,
+        "alternate_pair_apply_pass": 0,
+        "alternate_pair_apply_singular": 2
+      },
+      "pass_at_most_64_actual_steps": {
+        "observe": 18,
+        "apply": 18
+      },
+      "common_pass_wall_sgm10_seconds": {
+        "observe": 0.10060753778577063,
+        "apply": 0.10043500143698994
+      },
+      "common_pass_pairs": 90
+    },
+    "presolve_off": {
+      "pair_outcomes": {
+        "fail/fail": 108,
+        "pass/pass": 74
+      },
+      "apply_selected_pair_outcomes": {
+        "fail/fail": 16
+      },
+      "observe_singular_pair_outcomes": {
+        "observe_terminal_singular": 40,
+        "observe_terminal_singular_with_alternative": 16,
+        "alternate_pair_apply_pass": 0,
+        "alternate_pair_apply_singular": 12
+      },
+      "pass_at_most_64_actual_steps": {
+        "observe": 8,
+        "apply": 8
+      },
+      "common_pass_wall_sgm10_seconds": {
+        "observe": 0.13525129333456853,
+        "apply": 0.13532522127886332
+      },
+      "common_pass_pairs": 74
+    }
+  }
+}

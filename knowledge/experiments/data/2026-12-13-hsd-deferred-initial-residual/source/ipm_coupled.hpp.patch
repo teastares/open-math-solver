@@ -1,0 +1,58 @@
+--- a/include/solver/detail/ipm_coupled.hpp
++++ b/include/solver/detail/ipm_coupled.hpp
+@@ -241,16 +241,19 @@
+     implementation::budget(check);
+     ++work.true_checks_started;
+     implementation::Assessment result;
+     product(multiply, direction, result.residual);
++    // 紧凑首方向只需五块真验。先保留原乘积，确定进入搜索后再写回完整残差。
++    constexpr bool postpone = defer_initial && std::is_same_v<decltype(direction), std::span<const double>>;
+     if (!reduce_block_maxima) {
+       for (std::size_t i = 0; i < dimension; ++i) {
+         implementation::coordinate_budget(i, check);
+-        result.residual[i] = static_cast<long double>(rhs[i]) - result.residual[i];
++        const long double residual = static_cast<long double>(rhs[i]) - result.residual[i];
++        if constexpr (!postpone) result.residual[i] = residual;
+         const auto block = layout.block(i);
+-        const long double ratio = std::abs(result.residual[i]) / tolerances[block];
++        const long double ratio = std::abs(residual) / tolerances[block];
+         if (!std::isfinite(ratio)) implementation::arithmetic(work, "联立Newton真实残差非有限");
+-        if (defects) (*defects)[block] = std::max((*defects)[block], std::abs(result.residual[i]));
++        if (defects) (*defects)[block] = std::max((*defects)[block], std::abs(residual));
+         result.blocks[block] = std::max(result.blocks[block], ratio);
+         result.measure = std::max(result.measure, ratio);
+       }
+     } else {
+@@ -264,10 +267,11 @@
+         const long double safe = tolerance < 1 ? (maximum / 2) * tolerance : maximum;
+         long double magnitude_max = 0;
+         for (; i < ends[block]; ++i) {
+           implementation::coordinate_budget(i, check);
+-          result.residual[i] = static_cast<long double>(rhs[i]) - result.residual[i];
+-          const long double magnitude = std::abs(result.residual[i]);
++          const long double residual = static_cast<long double>(rhs[i]) - result.residual[i];
++          if constexpr (!postpone) result.residual[i] = residual;
++          const long double magnitude = std::abs(residual);
+           // 极大值、无穷和NaN均走原尺度检查，保留与下一回调的先后关系。
+           if (!(magnitude <= safe) && !std::isfinite(magnitude / tolerance))
+             implementation::arithmetic(work, "联立Newton真实残差非有限");
+           magnitude_max = std::max(magnitude_max, magnitude);
+@@ -348,10 +352,16 @@
+     work.status = "initial_rejected";
+     throw InitialRejected{};
+   }
+   if constexpr (defer_initial) {
+-    // 宽精度基点只在搜索前构造。真验的初始残差继续供原搜索使用。
+-    best = promote(first);
++    // 沿用基点提升的遍历和预算检查，用首验保留的乘积还原搜索所需的残差。
++    best.resize(dimension);
++    for (std::size_t i = 0; i < dimension; ++i) {
++      implementation::coordinate_budget(i, check);
++      best[i] = first[i];
++      best_assessment.residual[i] = static_cast<long double>(rhs[i]) - best_assessment.residual[i];
++    }
++    implementation::budget(check);
+     std::vector<double>().swap(first);
+   }
+   std::array<long double, 5> search_scales{};
+   for (std::size_t block = 0; block < 5; ++block) {

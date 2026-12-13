@@ -1,0 +1,116 @@
+--- a/include/solver/detail/warm_cleanup.hpp
++++ b/include/solver/detail/warm_cleanup.hpp
+@@ -46,16 +46,24 @@
+   const cross::Prepared& prepared;
+   std::span<const Index> variable_status, row_status;
+   std::span<const double> structural_seed;
+ };
++enum class PrimalZeroTiePolicy { disabled, observe, apply };
++struct PrimalZeroTieStats {
++  std::uint64_t at_risk = 0, qualified = 0, applied = 0;
++  std::uint64_t singular_at_risk = 0, singular_with_alternative = 0;
++  std::uint64_t qualified_old_not_at_bound = 0, qualified_new_not_at_bound = 0;
++};
++
+ struct Limits {
+   std::uint64_t max_steps = 64;
+   bool dual_cleanup = false;
+   bool feasibility_first = false;
+   bool incremental_feasibility_update = false;
+   bool incremental_objective_dual_update = false;
+   bool sparse_dual_pricing = false;
+   bool track_dual_pricing = false;
++  PrimalZeroTiePolicy primal_zero_tie = PrimalZeroTiePolicy::disabled;
+ };
+ struct CallStats {
+   std::uint64_t started = 0, completed = 0;
+   std::optional<Index> rc;
+@@ -123,8 +131,9 @@
+   std::uint64_t feasibility_steps = 0;
+   FeasibilityUpdateLive feasibility_update_live;
+   ObjectiveUpdateLive objective_update_live;
+   RowPricingStats row_pricing;
++  PrimalZeroTieStats primal_zero_tie;
+ };
+ struct Result {
+   Status status = Status::exception;
+   std::string message;
+@@ -1115,16 +1124,29 @@
+         }
+         LD theta = std::numeric_limits<LD>::infinity();
+         std::optional<Index> leaving_position;
+         double leaving_bound = 0;
++        std::optional<Index> strongest_zero_row;
++        double strongest_zero_bound = 0;
++        LD strongest_zero_pivot = 0;
+         for (std::size_t row = 0; row < m; ++row) {
+           work.tick();
+           const auto basic = static_cast<std::size_t>(basis[row]);
+           const LD alpha = static_cast<LD>(sigma) * direction[row];
+           const double bound = alpha > 0 ? lower[basic] : upper[basic];
+           if (alpha == 0 || !std::isfinite(bound)) continue;
+           const LD slack = alpha > 0 ? static_cast<LD>(values[basic]) - bound : static_cast<LD>(bound) - values[basic];
+           const LD possible = std::max<LD>(0, slack) / std::abs(alpha);
++          if (limits.primal_zero_tie != PrimalZeroTiePolicy::disabled && possible == 0) {
++            const LD magnitude = std::abs(alpha);
++            if (magnitude > strongest_zero_pivot ||
++                (magnitude == strongest_zero_pivot &&
++                 basis[row] < basis[static_cast<std::size_t>(*strongest_zero_row)])) {
++              strongest_zero_row = static_cast<Index>(row);
++              strongest_zero_bound = bound;
++              strongest_zero_pivot = magnitude;
++            }
++          }
+           if (possible < theta || (possible == theta && (!leaving_position || basis[row] < basis[static_cast<std::size_t>(*leaving_position)]))) {
+             theta = possible; leaving_position = static_cast<Index>(row); leaving_bound = bound;
+           }
+         }
+@@ -1133,8 +1155,32 @@
+         const bool flip = own_theta < theta;
+         if (flip) theta = own_theta;
+         if (!std::isfinite(theta) || (!flip && !leaving_position))
+           throw Failure(Status::no_finite_step, "暖基方向没有有限阻挡，未发布无界证书");
++        bool risky_zero_pivot = false;
++        bool qualified_zero_tie = false;
++        auto& zero_ties = stats.primal_zero_tie;
++        if (!flip && theta == 0 && limits.primal_zero_tie != PrimalZeroTiePolicy::disabled) {
++          const auto old_row = static_cast<std::size_t>(*leaving_position);
++          const double threshold = lu.xstore[BASICLU_ABS_PIVOT_TOLERANCE];
++          risky_zero_pivot = std::abs(direction[old_row]) < threshold;
++          if (risky_zero_pivot) {
++            ++zero_ties.at_risk;
++            qualified_zero_tie = strongest_zero_row && strongest_zero_pivot >= threshold;
++            if (qualified_zero_tie) {
++              ++zero_ties.qualified;
++              const auto new_row = static_cast<std::size_t>(*strongest_zero_row);
++              zero_ties.qualified_old_not_at_bound += values[static_cast<std::size_t>(basis[old_row])] != leaving_bound;
++              zero_ties.qualified_new_not_at_bound += values[static_cast<std::size_t>(basis[new_row])] != strongest_zero_bound;
++              // 复用原比值与方向，只改选同一个计算步长的离基行。
++              if (limits.primal_zero_tie == PrimalZeroTiePolicy::apply) {
++                leaving_position = *strongest_zero_row;
++                leaving_bound = strongest_zero_bound;
++                ++zero_ties.applied;
++              }
++            }
++          }
++        }
+         stats.last_theta = theta;
+         work.check();
+         if (flip) {
+           nonbasic[in] = own_bound; ++stats.bound_flips;
+@@ -1143,9 +1189,14 @@
+           const auto out = static_cast<std::size_t>(basis[static_cast<std::size_t>(out_position)]);
+           const double pivot = direction[static_cast<std::size_t>(out_position)];
+           stats.last_leaving = static_cast<Index>(out); stats.last_pivot = pivot;
+           require_ok(native(stats.btran, "btran", [&] { return basiclu_obj_solve_for_update(&lu, 1, &out_position, nullptr, 'T', 0); }));
+-          require_ok(native(stats.update, "update", [&] { return basiclu_obj_update(&lu, pivot); }));
++          const Index rc = native(stats.update, "update", [&] { return basiclu_obj_update(&lu, pivot); });
++          if (risky_zero_pivot && rc == BASICLU_ERROR_singular_update) {
++            ++zero_ties.singular_at_risk;
++            zero_ties.singular_with_alternative += qualified_zero_tie;
++          }
++          require_ok(rc);
+           // 更新已成功，先记录新基；后续若失败只弃整次，不能声称回滚到旧因子。
+           basis[static_cast<std::size_t>(out_position)] = static_cast<Index>(in);
+           position[in] = out_position; position[out] = -1; nonbasic[out] = leaving_bound;
+           if (count_pricing) {

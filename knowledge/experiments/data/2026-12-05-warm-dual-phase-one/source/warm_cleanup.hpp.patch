@@ -1,0 +1,201 @@
+--- a/include/solver/detail/warm_cleanup.hpp
++++ b/include/solver/detail/warm_cleanup.hpp
+@@ -55,6 +55,7 @@
+   bool incremental_objective_dual_update = false;
+   bool sparse_dual_pricing = false;
+   bool track_dual_pricing = false;
++  bool dual_phase_one = false;
+ };
+ struct CallStats {
+   std::uint64_t started = 0, completed = 0;
+@@ -124,6 +125,7 @@
+   FeasibilityUpdateLive feasibility_update_live;
+   ObjectiveUpdateLive objective_update_live;
+   RowPricingStats row_pricing;
++  std::uint64_t dual_phase_one_attempts = 0, dual_phase_one_restores = 0, dual_phase_one_steps = 0;
+ };
+ struct Result {
+   Status status = Status::exception;
+@@ -389,6 +391,9 @@
+       std::vector<double> rhs(m), basic_values(m), dual_rhs(m);
+       std::vector<LD> rhs_wide(m), activity(m), products(total), reduced(total);
+       bool dual_active = false, feasibility_active = false, live_predicate = false;
++      const bool allow_dual_phase_one = limits.dual_cleanup && limits.dual_phase_one && !limits.feasibility_first;
++      bool dual_phase_one_active = false;
++      std::vector<double> original_lower, original_upper;
+       const auto check_nonbasic_dual = [&](bool may_start_feasibility = false) {
+         stats.stage = "dual_check";
+         detail::Timed timer(stats.dual_check_seconds);
+@@ -415,21 +420,26 @@
+           throw Failure(Status::dual_infeasible, "暖基完整非基约化成本不满足当前位置的对偶资格，未执行对偶Phase I");
+         return checks.nonbasic_dual_feasible;
+       };
+-      const auto rebuild = [&](bool may_start_feasibility = false, bool restoring = false) {
++      const auto rebuild = [&](bool may_start_feasibility = false, bool restoring = false,
++                                   bool reuse_basis_dual = false) {
+         stats.stage = "rebuild";
+         detail::Timed timer(stats.rebuild_seconds);
+         work.check(); ++stats.rebuild_started;
+-        for (std::size_t row = 0; row < m; ++row) { work.tick(); rhs_wide[row] = p.rhs[row]; }
++        for (std::size_t row = 0; row < m; ++row) {
++          work.tick(); rhs_wide[row] = dual_phase_one_active ? 0 : p.rhs[row];
++        }
+         for (std::size_t col = 0; col < total; ++col) {
+           work.tick(); values[col] = nonbasic[col];
+           if (position[col] < 0)
+             column(col, [&](std::size_t row, double a) { detail::add(rhs_wide[row], -static_cast<LD>(a) * nonbasic[col]); });
+         }
+         for (std::size_t row = 0; row < m; ++row) {
+-          work.tick(); rhs[row] = detail::narrow(rhs_wide[row]); dual_rhs[row] = costs[static_cast<std::size_t>(basis[row])];
++          work.tick(); rhs[row] = detail::narrow(rhs_wide[row]);
++          if (!reuse_basis_dual) dual_rhs[row] = costs[static_cast<std::size_t>(basis[row])];
+         }
+         require_ok(native(stats.solve_n, "solve_n", [&] { return basiclu_obj_solve_dense(&lu, rhs.data(), basic_values.data(), 'N'); }));
+-        require_ok(native(stats.solve_t, "solve_t", [&] { return basiclu_obj_solve_dense(&lu, dual_rhs.data(), pi.data(), 'T'); }));
++        if (!reuse_basis_dual)
++          require_ok(native(stats.solve_t, "solve_t", [&] { return basiclu_obj_solve_dense(&lu, dual_rhs.data(), pi.data(), 'T'); }));
+         stats.stage = "rebuild";
+         // 零成本时随原重建检查可复用的对偶状态。
+         live_predicate = limits.incremental_feasibility_update && feasibility_active;
+@@ -442,13 +452,16 @@
+         }
+         Checks checks;
+         for (std::size_t col = 0; col < total; ++col) {
+-          work.tick(); products[col] = 0;
++          work.tick();
++          if (!reuse_basis_dual) products[col] = 0;
+           column(col, [&](std::size_t row, double a) {
+             detail::add(activity[row], static_cast<LD>(a) * values[col]);
+-            detail::add(products[col], static_cast<LD>(a) * pi[row]);
++            if (!reuse_basis_dual) detail::add(products[col], static_cast<LD>(a) * pi[row]);
+           });
+-          reduced[col] = static_cast<LD>(costs[col]) - products[col];
+-          if (!std::isfinite(reduced[col])) throw Failure(Status::numerical_error, "暖基约化成本非有限");
++          if (!reuse_basis_dual) {
++            reduced[col] = static_cast<LD>(costs[col]) - products[col];
++            if (!std::isfinite(reduced[col])) throw Failure(Status::numerical_error, "暖基约化成本非有限");
++          }
+           if (live_predicate && (costs[col] != 0 || products[col] != 0 || reduced[col] != 0)) live_predicate = false;
+           for (int side = 0; side < 2; ++side) {
+             const double bound = side == 0 ? lower[col] : upper[col];
+@@ -469,9 +482,10 @@
+         }
+         for (std::size_t row = 0; row < m; ++row) {
+           work.tick();
+-          const LD error = std::abs(activity[row] - p.rhs[row]);
++          const LD target = dual_phase_one_active ? 0 : p.rhs[row];
++          const LD error = std::abs(activity[row] - target);
+           const LD allowed = static_cast<LD>(tolerances.feasibility_absolute) +
+-              static_cast<LD>(tolerances.feasibility_relative) * std::max(std::abs(activity[row]), std::abs(static_cast<LD>(p.rhs[row])));
++              static_cast<LD>(tolerances.feasibility_relative) * std::max(std::abs(activity[row]), std::abs(target));
+           checks.equation_residual = std::max(checks.equation_residual, error);
+           checks.equation_ratio = std::max(checks.equation_ratio, detail::ratio(error, allowed));
+         }
+@@ -482,14 +496,17 @@
+         if (!stats.initial_checks) stats.initial_checks = checks;
+         ++stats.rebuild_completed; work.check();
+         if (!checks.primal_feasible) {
++          if (dual_phase_one_active)
++            throw Failure(Status::numerical_error, "对偶 Phase I 辅助点未通过齐次原始验收");
+           if (may_start_feasibility && checks.equation_ratio <= 1 && !checks.basis_dual_feasible) return;
+           if (restoring || !stats.dual_enabled || checks.equation_ratio > 1 || !checks.basis_dual_feasible)
+             throw Failure(Status::primal_infeasible, "给定或更新基重建后原始不可行，未执行Phase I");
+-          if (!check_nonbasic_dual(may_start_feasibility)) return;
++          if (!check_nonbasic_dual(may_start_feasibility ||
++                (allow_dual_phase_one && stats.rebuild_completed == 1))) return;
+           if (!stats.dual_entry_checks) stats.dual_entry_checks = stats.last_checks;
+           stats.dual_entered = true;
+           dual_active = true;
+-        } else if (dual_active) {
++        } else if (dual_active || reuse_basis_dual) {
+           // 每个对偶换基后均重新检查全部非基，不能用基本r_B合格替代r_N资格。
+           if (!checks.basis_dual_feasible)
+             throw Failure(Status::numerical_error, "暖基转置解未通过基本约化成本检查");
+@@ -498,6 +515,28 @@
+         if (!checks.basis_dual_feasible) throw Failure(Status::numerical_error, "暖基转置解未通过基本约化成本检查");
+       };
+       rebuild(limits.feasibility_first);
++      if (allow_dual_phase_one && !stats.last_checks->primal_feasible && !dual_active) {
++        stats.stage = "dual_phase_one"; work.check();
++        ++stats.dual_phase_one_attempts;
++        dual_phase_one_active = true;
++        original_lower = lower;
++        original_upper = upper;
++        legacy_price_entries = 0;
++        for (std::size_t col = 0; col < total; ++col) {
++          work.tick();
++          lower[col] = std::isfinite(original_lower[col]) ? 0 : -1;
++          upper[col] = std::isfinite(original_upper[col]) ? 0 : 1;
++          nonbasic[col] = values[col] = 0;
++          if (count_pricing && position[col] < 0) legacy_price_entries += price_entries(col);
++        }
++        // 齐次右端下零点严格满足每行及辅助界；已验基本约化成本由同一基与原成本保留。
++        Checks zero;
++        zero.valid = zero.primal_feasible = zero.basis_dual_feasible = true;
++        zero.basic_dual_ratio = stats.last_checks->basic_dual_ratio;
++        zero.basic_dual_residual = stats.last_checks->basic_dual_residual;
++        stats.last_checks = zero;
++        work.check();
++      }
+       if (limits.feasibility_first && !stats.last_checks->primal_feasible && !dual_active) {
+         // 同一基的零目标约化成本为零，可沿用已通过方程重建的基做对偶可行性阶段。
+         stats.stage = "feasibility_objective"; work.check();
+@@ -1067,6 +1106,7 @@
+         std::optional<Index> entering;
+         int sigma = 0;
+         LD best = 0;
++        bool original_dual_ready = dual_phase_one_active;
+         {
+           detail::Timed timer(stats.pricing_seconds);
+           for (std::size_t col = 0; col < total; ++col) {
+@@ -1074,6 +1114,10 @@
+             if (position[col] >= 0 || lower[col] == upper[col]) continue;
+             const LD allowed = static_cast<LD>(optimality_options.dual_absolute) +
+                 static_cast<LD>(optimality_options.dual_relative) * std::max(std::abs(static_cast<LD>(costs[col])), std::abs(products[col]));
++            if (original_dual_ready) {
++              original_dual_ready = (std::isfinite(original_upper[col]) || reduced[col] >= -allowed) &&
++                  (std::isfinite(original_lower[col]) || reduced[col] <= allowed);
++            }
+             const int move = reduced[col] < -allowed && values[col] < upper[col] ? 1 :
+                 reduced[col] > allowed && values[col] > lower[col] ? -1 : 0;
+             if (move != 0 && std::abs(reduced[col]) > best) {
+@@ -1082,7 +1126,30 @@
+           }
+           ++stats.pricing_passes; work.check();
+         }
+-        if (!entering) break;
++        if (original_dual_ready) {
++          stats.stage = "dual_phase_one_restore"; work.check();
++          dual_phase_one_active = false;
++          lower.swap(original_lower);
++          upper.swap(original_upper);
++          legacy_price_entries = 0;
++          for (std::size_t col = 0; col < total; ++col) {
++            work.tick();
++            if (position[col] >= 0) continue;
++            const bool has_lower = std::isfinite(lower[col]), has_upper = std::isfinite(upper[col]);
++            nonbasic[col] = has_lower && (!has_upper || reduced[col] >= 0) ? lower[col] :
++                has_upper ? upper[col] : 0;
++            if (count_pricing) legacy_price_entries += price_entries(col);
++          }
++          // 当前基及原成本未变。保留转置解，只重建原始端并重新核验真实方程和原非基符号。
++          rebuild(false, false, true);
++          ++stats.dual_phase_one_restores;
++          continue;
++        }
++        if (!entering) {
++          if (dual_phase_one_active)
++            throw Failure(Status::dual_infeasible, "对偶 Phase I 结束时原非基符号仍不符合");
++          break;
++        }
+         if (stats.steps_completed >= limits.max_steps)
+           throw Failure(Status::step_limit, "暖基原型已用完pivot和翻界步数预算");
+         if (updates_since_factor >= m) { factorize(true); rebuild(); continue; }
+@@ -1156,6 +1223,7 @@
+         }
+         if (theta == 0) ++stats.zero_steps;
+         rebuild();
++        if (dual_phase_one_active) ++stats.dual_phase_one_steps;
+         ++stats.steps_completed; work.check();
+       }
+       stats.stage = "verification"; work.check();

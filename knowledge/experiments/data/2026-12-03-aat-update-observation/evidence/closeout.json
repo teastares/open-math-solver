@@ -1,0 +1,251 @@
+{
+  "round": 189,
+  "diagnostic_only": true,
+  "coverage_pass": true,
+  "processes": 182,
+  "paired_models": 91,
+  "arms": {
+    "legacy": {
+      "all": {
+        "updates": 466334,
+        "syrk_attempts": 466334,
+        "gemm_attempts": 261698,
+        "total_entries": 834326599,
+        "applied": 0,
+        "strictly_increasing": 466334,
+        "endpoint_false_positives": 0,
+        "endpoint_false_negatives": 0,
+        "blas_ok_before_false": 0,
+        "blas_ok_after_false": 0,
+        "routing_disagreements": 0,
+        "seconds": {
+          "total": 0.8561221,
+          "update": 0.8273355,
+          "qualification": 0.0,
+          "syrk": 0.46229549999999997,
+          "gemm": 0.0433371,
+          "blas": 0.5056326,
+          "mapping": 0.0156999,
+          "scatter": 0.25616490000000003,
+          "classification": 0.0182243
+        }
+      },
+      "eligible": {
+        "updates": 55605,
+        "syrk_attempts": 55605,
+        "gemm_attempts": 3264,
+        "total_entries": 1646234,
+        "applied": 0,
+        "strictly_increasing": 55605,
+        "endpoint_false_positives": 0,
+        "endpoint_false_negatives": 0,
+        "blas_ok_before_false": 0,
+        "blas_ok_after_false": 0,
+        "routing_disagreements": 0,
+        "seconds": {
+          "total": 0.0174497,
+          "update": 0.0148342,
+          "qualification": 0.0,
+          "syrk": 0.0064718,
+          "gemm": 0.0001952,
+          "blas": 0.006667,
+          "mapping": 0.001383,
+          "scatter": 0.0015974,
+          "classification": 0.0013799
+        }
+      },
+      "ineligible": {
+        "updates": 410729,
+        "syrk_attempts": 410729,
+        "gemm_attempts": 258434,
+        "total_entries": 832680365,
+        "applied": 0,
+        "strictly_increasing": 410729,
+        "endpoint_false_positives": 0,
+        "endpoint_false_negatives": 0,
+        "blas_ok_before_false": 0,
+        "blas_ok_after_false": 0,
+        "routing_disagreements": 0,
+        "seconds": {
+          "total": 0.8386724,
+          "update": 0.8125013,
+          "qualification": 0.0,
+          "syrk": 0.4558237,
+          "gemm": 0.043141900000000004,
+          "blas": 0.4989656,
+          "mapping": 0.0143169,
+          "scatter": 0.2545675,
+          "classification": 0.0168444
+        }
+      }
+    },
+    "direct": {
+      "all": {
+        "updates": 466334,
+        "syrk_attempts": 466334,
+        "gemm_attempts": 261698,
+        "total_entries": 834326599,
+        "applied": 55605,
+        "strictly_increasing": 466334,
+        "endpoint_false_positives": 0,
+        "endpoint_false_negatives": 0,
+        "blas_ok_before_false": 0,
+        "blas_ok_after_false": 0,
+        "routing_disagreements": 0,
+        "seconds": {
+          "total": 0.8492767000000001,
+          "update": 0.8193086,
+          "qualification": 0.0182502,
+          "syrk": 0.45924,
+          "gemm": 0.0434939,
+          "blas": 0.5027339,
+          "mapping": 0.0,
+          "scatter": 0.2484184,
+          "classification": 0.0189857
+        }
+      },
+      "eligible": {
+        "updates": 55605,
+        "syrk_attempts": 55605,
+        "gemm_attempts": 3264,
+        "total_entries": 1646234,
+        "applied": 55605,
+        "strictly_increasing": 55605,
+        "endpoint_false_positives": 0,
+        "endpoint_false_negatives": 0,
+        "blas_ok_before_false": 0,
+        "blas_ok_after_false": 0,
+        "routing_disagreements": 0,
+        "seconds": {
+          "total": 0.0146424,
+          "update": 0.0118365,
+          "qualification": 0.0016633,
+          "syrk": 0.0056399,
+          "gemm": 0.0004278,
+          "blas": 0.0060677,
+          "mapping": 0.0,
+          "scatter": 0.0,
+          "classification": 0.0015029
+        }
+      },
+      "ineligible": {
+        "updates": 410729,
+        "syrk_attempts": 410729,
+        "gemm_attempts": 258434,
+        "total_entries": 832680365,
+        "applied": 0,
+        "strictly_increasing": 410729,
+        "endpoint_false_positives": 0,
+        "endpoint_false_negatives": 0,
+        "blas_ok_before_false": 0,
+        "blas_ok_after_false": 0,
+        "routing_disagreements": 0,
+        "seconds": {
+          "total": 0.8346343,
+          "update": 0.8074721,
+          "qualification": 0.0165869,
+          "syrk": 0.4536001,
+          "gemm": 0.0430661,
+          "blas": 0.4966662,
+          "mapping": 0.0,
+          "scatter": 0.2484184,
+          "classification": 0.0174828
+        }
+      }
+    }
+  },
+  "continuous_update_fraction": 0.11923857149596641,
+  "continuous_rectangle_slot_fraction": 0.001973128990461444,
+  "noncontinuous_scatter_concentration_by_top_models": {
+    "1": 0.5631170514696494,
+    "3": 0.8747169218380194,
+    "5": 0.9116191187013267,
+    "10": 0.9572785214137703
+  },
+  "wall_projection_same_batch_only": {
+    "all_update": {
+      "seconds": 0.8273355,
+      "projection": {
+        "quality_penalized_wall_seconds": {
+          "observed_sgm10": 0.11521737977454372,
+          "window_free_sgm10": 0.10717607491177361,
+          "relative_reduction_percent": 6.979246428364583
+        },
+        "quality_penalized_numerical_seconds": {
+          "observed_sgm10": 0.09193512165726148,
+          "window_free_sgm10": 0.08388128766573288,
+          "relative_reduction_percent": 8.760345172059125
+        }
+      }
+    },
+    "all_blas_macros": {
+      "seconds": 0.5056326,
+      "projection": {
+        "quality_penalized_wall_seconds": {
+          "observed_sgm10": 0.11521737977454372,
+          "window_free_sgm10": 0.11030267638279945,
+          "relative_reduction_percent": 4.265592049881118
+        },
+        "quality_penalized_numerical_seconds": {
+          "observed_sgm10": 0.09193512165726148,
+          "window_free_sgm10": 0.08701266253131656,
+          "relative_reduction_percent": 5.35427488125384
+        }
+      }
+    },
+    "legacy_mapping": {
+      "seconds": 0.0156999,
+      "projection": {
+        "quality_penalized_wall_seconds": {
+          "observed_sgm10": 0.11521737977454372,
+          "window_free_sgm10": 0.1150537438790451,
+          "relative_reduction_percent": 0.1420236216261972
+        },
+        "quality_penalized_numerical_seconds": {
+          "observed_sgm10": 0.09193512165726148,
+          "window_free_sgm10": 0.09177133014794059,
+          "relative_reduction_percent": 0.178159887503615
+        }
+      }
+    },
+    "continuous_scatter": {
+      "seconds": 0.0015974,
+      "projection": {
+        "quality_penalized_wall_seconds": {
+          "observed_sgm10": 0.11521737977454372,
+          "window_free_sgm10": 0.11519997832468398,
+          "relative_reduction_percent": 0.015103146672645895
+        },
+        "quality_penalized_numerical_seconds": {
+          "observed_sgm10": 0.09193512165726148,
+          "window_free_sgm10": 0.09191770920933706,
+          "relative_reduction_percent": 0.018939930257910742
+        }
+      }
+    },
+    "noncontinuous_scatter": {
+      "seconds": 0.2545675,
+      "projection": {
+        "quality_penalized_wall_seconds": {
+          "observed_sgm10": 0.11521737977454372,
+          "window_free_sgm10": 0.11282953190658418,
+          "relative_reduction_percent": 2.072471941847709
+        },
+        "quality_penalized_numerical_seconds": {
+          "observed_sgm10": 0.09193512165726148,
+          "window_free_sgm10": 0.08954329333931632,
+          "relative_reduction_percent": 2.6016480696702704
+        }
+      }
+    }
+  },
+  "projections_are_not_net_speed_or_strict_upper_bounds": true,
+  "independent_check": "两侧182条原件、侧文件、结构、分项时间及非连续散写投影独立复算，未执行新求解。",
+  "plan_sha256": "ee3dab7d4a1143d66ce53619a088182a61423241c84b149457e6225c2396831d",
+  "public_raw_uncompressed_sha256": "4482686d414683da3a29391a063f2940de82d0450371bb3e00b56e2a07ee2be1",
+  "public_summary_uncompressed_sha256": "4c59b26865909a38d40f260bca6b956369e9108159c44e9cd82399c51f4f813e",
+  "latest_performance_round": 188,
+  "standard_sha256": "c80ed62fd53482656c4a31f4c17c43b98c2a357082b5dcf4295ed02b840466c3",
+  "default_adopted": false,
+  "goal_achieved": false
+}

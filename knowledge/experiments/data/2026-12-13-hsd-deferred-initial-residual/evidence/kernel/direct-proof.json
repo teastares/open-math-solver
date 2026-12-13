@@ -1,0 +1,65 @@
+{
+  "round": 274,
+  "role": "isolated_solve_true_differential",
+  "scored": false,
+  "passed": true,
+  "candidate_source_sha256": "5b24924f3754854f0826cab70e469b32405039d34c836ebb6b05ae3fbf44e56b",
+  "production_source_sha256": "a68157e158469293a80a8e49864af625cebb00be7bf886efa8ad6bed6c2c7940",
+  "locked_inputs": {
+    "E:\\Documents\\codes\\solver\\include\\solver\\detail\\ipm_coupled.hpp": "a68157e158469293a80a8e49864af625cebb00be7bf886efa8ad6bed6c2c7940",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r274-20261213\\source\\ipm_coupled.hpp": "5b24924f3754854f0826cab70e469b32405039d34c836ebb6b05ae3fbf44e56b",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r274-20261213\\source\\overlay.json": "126470aed7f8aa8184919590712fd1c1103b397b8a14e990b85113fd9fa6256f",
+    "E:\\Documents\\codes\\solver\\knowledge\\experiments\\data\\2026-12-05-hsd-first-corrector-damping\\evidence\\kernel\\proof.json": "534265bde9723c773be345b8bd8a30a511f8029c1a2b7b8ab94a06fc50319058",
+    "E:\\Documents\\codes\\solver\\knowledge\\experiments\\data\\2026-12-05-hsd-first-corrector-damping\\evidence\\kernel\\results.json": "8478de62aead28845e402fd86aec917b6c8f2583de30c629f4218591990d82da",
+    "E:\\Documents\\codes\\solver\\tests\\test_ipm_kernel.cpp": "019ffb960db4a16986886237754fdc3cf35f39da94a69055961216ecb4dab1fd",
+    "E:\\Documents\\codes\\solver\\src\\ipm.cpp": "ae6c0528b67aaa349387fa1ff2120d592fb724a2b6f6bf18fe6323bc25102aea",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r274-20261213\\kernel\\direct\\original.hpp": "a68157e158469293a80a8e49864af625cebb00be7bf886efa8ad6bed6c2c7940",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r274-20261213\\kernel\\compare.cpp": "0bc59587ff48b43b6655bb25bf6338e1ea4258f9c563331784c7c8875cf9ce3a",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r274-20261213\\kernel\\compare.py": "cad3858485f4343f137787cff0d9eb39200c58cdcdb48f27d30866462b2168be",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r274-20261213\\kernel\\run.py": "896ed5c833d43c925c80b1df5695041837119761a874f53426429dd88644c0ad",
+    "E:\\Documents\\codes\\solver\\.tools\\solver-r274-20261213\\kernel\\run\\proof.json": "2bd68426d43f10cd743593db70fc4cd8772cdac34f7acda426479b273038fac5",
+    "E:\\Documents\\codes\\solver\\.tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe": "ee85bef2c733e24a26c22be3df94bd631cf9528a048fce91241c182a936737fe",
+    "E:\\Documents\\codes\\solver\\include\\solver\\detail\\ipm_profile.hpp": "e70c4085ebda8d1b62cbc32ab0413a3643c0d8fa3a269cce737f8279ffb48add",
+    "E:\\Documents\\codes\\solver\\include\\solver\\detail\\fma_axpy.hpp": "4743c4e166d3593c9ed47c015a2a10b6be20832e07c26e707894453041196855"
+  },
+  "compile": {
+    "argv": [
+      "E:\\Documents\\codes\\solver\\.tools\\llvm-mingw-20261006-ucrt-x86_64\\bin\\clang++.exe",
+      "-ivfsoverlay",
+      "E:/Documents/codes/solver/.tools/solver-r274-20261213/source/overlay.json",
+      "-IE:/Documents/codes/solver/.tools/solver-r274-20261213/kernel/direct",
+      "-IE:/Documents/codes/solver/include",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "-DSOLVER_HSD_PACKED_DIRECTION",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-static",
+      "-MD",
+      "-MF",
+      "E:/Documents/codes/solver/.tools/solver-r274-20261213/kernel/direct/compare.d",
+      "E:/Documents/codes/solver/.tools/solver-r274-20261213/kernel/compare.cpp",
+      "-o",
+      "E:/Documents/codes/solver/.tools/solver-r274-20261213/kernel/direct/compare.exe"
+    ],
+    "returncode": 0,
+    "elapsed": 1.314383800025098,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "deps_sha256": "fa664313ffa2bede0f15e2d4c1cab1acda42d7169bbe725418d2e7f5231a1023",
+  "executable_sha256": "d95db36b8c5201559427863932b953c5a25211139682f3a6905bf7ebe29805c9",
+  "test": {
+    "argv": [
+      "E:\\Documents\\codes\\solver\\.tools\\solver-r274-20261213\\kernel\\direct\\compare.exe"
+    ],
+    "returncode": 0,
+    "elapsed": 0.17054419999476522,
+    "stdout_sha256": "f7642e266b6ad2c6774329e258069b31afcfdbc7321cedc45f9b9a8a794f2c3e",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "cases": 46,
+  "budget_prefixes": 1366
+}

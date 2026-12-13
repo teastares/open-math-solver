@@ -1,0 +1,73 @@
+{
+  "round": 191,
+  "runs": 546,
+  "arms": {
+    "baseline": {
+      "quality": 182,
+      "valid": 182,
+      "wall_sgm10": 0.10989834547647001,
+      "numerical_sgm10": 0.09075721373065353
+    },
+    "candidate": {
+      "quality": 182,
+      "valid": 182,
+      "wall_sgm10": 0.10975321601363165,
+      "numerical_sgm10": 0.09065797532865681
+    },
+    "highs": {
+      "quality": 182,
+      "valid": 182,
+      "wall_sgm10": 0.09507036233726852,
+      "numerical_sgm10": 0.07704853247788554
+    }
+  },
+  "adoption_gate_pass": false,
+  "reverse_started": false,
+  "official_release_started": false,
+  "goal_achieved": false,
+  "baseline_wall_gap_percent": 15.596851400016988,
+  "required_production_wall_reduction_percent": 13.492453480454136,
+  "candidate_vs_baseline_wall_percent": -0.13205791425625613,
+  "candidate_vs_baseline_numeric_percent": -0.10934491917219402,
+  "candidate_vs_highs_wall_percent": 15.444196609112225,
+  "paired_wall_ci95": [
+    0.9998830438615086,
+    1.000061153831922
+  ],
+  "same_batch_exact_pairs": 182,
+  "r190_candidate_exact_pairs": 182,
+  "baseline_historical_exact_pairs": {
+    "r167": 182,
+    "r179": 182,
+    "r180": 182,
+    "r182": 182,
+    "r186": 182,
+    "r188": 182,
+    "r190": 182,
+    "r162": 182
+  },
+  "metadata_note": {
+    "frozen_classification": "strict_implementation_equivalence",
+    "frozen_allow_candidate_trace_differences": false,
+    "summary_old_label": "floating_point_schedule",
+    "reason": "汇总复用前轮辅助分析时保留旧标签；严格比较由冻结计划与本轮驱动执行。",
+    "actual_full_trace_pairs": 182,
+    "raw_summary_preserved": true
+  },
+  "native_comparison": {
+    "passed": true,
+    "complete_stdout_bytes_equal": true,
+    "stderr_equal": true,
+    "case_count": 9,
+    "checks": 10,
+    "baseline_fingerprint_sha256": "ff5b6b973bb9b263d269d1f5713b78bc176bfc82e76e75bd516fc8fdd2862c01",
+    "candidate_fingerprint_sha256": "ff5b6b973bb9b263d269d1f5713b78bc176bfc82e76e75bd516fc8fdd2862c01"
+  },
+  "plan_sha256": "16a4b15cdc69da5fc449d48ee9df9ae1eb9e7d75448c8d4a97e9ab6e947a51e0",
+  "raw_uncompressed_sha256": "094cb93bd356e7ddaf412fe1fcc4f5988674dfd74008cce17950469bf55b2cef",
+  "summary_uncompressed_sha256": "d9f8728506186e4c6674c4511c82c7c8e71f10d9995df8173edc013eacd3c58f",
+  "candidate_sha256": "f84cb4c9e367bbc7b2842d33aa8e99c74c3a996a151efef747b427cb35309a4f",
+  "default_standard_sha256": "c80ed62fd53482656c4a31f4c17c43b98c2a357082b5dcf4295ed02b840466c3",
+  "independent_audit_passed": true,
+  "next": "研究以同一校正方向尝试归一化的分侧步长，优先减少原本每步一次的成功分解。"
+}

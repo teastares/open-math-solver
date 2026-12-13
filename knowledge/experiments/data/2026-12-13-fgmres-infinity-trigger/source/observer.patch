@@ -1,0 +1,44 @@
+--- a/include/solver/detail/ipm_coupled.hpp
++++ b/include/solver/detail/ipm_coupled.hpp
+@@ -5,8 +5,9 @@
+
+ #include <algorithm>
+ #include <array>
+ #include <cmath>
++#include <cstdio>
+ #include <cstddef>
+ #include <cstdint>
+ #include <functional>
+ #include <limits>
+@@ -467,10 +468,13 @@
+       ++work.krylov_completed;
+       // 部分窗口因总步数到期也必须形成候选并做原真验，不能只读Hessenberg估计。
+       const bool scheduled = std::abs(transformed[column + 1]) <= 1 || column + 1 == work.window ||
+           remaining == 0 || static_cast<std::size_t>(work.krylov_completed) == krylov_budget;
+-      if (scheduled || (forcing_weights && implementation::infinity_trigger(
+-          transformed[column + 1], column, basis, cosine, sine, check))) {
++      const bool extra = !scheduled && forcing_weights && implementation::infinity_trigger(
++          transformed[column + 1], column, basis, cosine, sine, check);
++      std::fprintf(stderr, "R275_STEP %zu %zu %.17g %d %d %d\n", column, dimension,
++          transformed[column + 1], int(forcing_weights), int(scheduled), int(extra));
++      if (scheduled || extra) {
+         std::vector<double> coefficients(transformed.begin(), transformed.begin() + static_cast<std::ptrdiff_t>(column + 1));
+         for (std::size_t row = column + 1; row-- > 0;) {
+           implementation::budget(check);
+           long double value = coefficients[row];
+@@ -489,8 +493,15 @@
+         }
+         std::array<long double, 5> candidate_defects{};
+         auto checked = assess(true_multiply, std::span<const long double>(candidate),
+             allow_candidates ? &candidate_defects : nullptr);
++        if (extra) {
++          long double score = 0;
++          for (std::size_t k = 0; k < 5; ++k)
++            score = std::max(score, candidate_defects[k] / search_scales[k]);
++          std::fprintf(stderr, "R275_CHECK %d %d %.17g %.17g\n", int(checked.measure <= 1),
++              int(score <= 1), double(checked.measure), double(score));
++        }
+         const long double best_measure_before = best_assessment.measure;
+         // 额外真验被拒时不能改变旧搜索的重启基点。受控验收仍使用本次真实方向。
+         const bool candidate_improved = (scheduled || checked.measure <= 1) &&
+             checked.measure < best_assessment.measure;
